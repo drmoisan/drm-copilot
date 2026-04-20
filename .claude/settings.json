@@ -1,31 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "agent": "orchestrator",
-  "defaultPermissionMode": "acceptEdits",
-  "hooks": {
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "command": "pwsh -NoProfile -File .claude/hooks/validate-bash.ps1",
-            "type": "command"
-          }
-        ],
-        "matcher": "Bash"
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "command": "pwsh -NoProfile -Command \"$input = $env:CLAUDE_HOOK_INPUT | ConvertFrom-Json; $output = $input.output; if (-not ($output -match '(plan-path|research-path|review-artifact|PREFLIGHT|evidence/)')) { Write-Error 'Subagent stopped without required completion artifact path'; exit 1 }; exit 0\"",
-            "type": "command"
-          }
-        ],
-        "matcher": "atomic-planner|atomic-executor|feature-review|task-researcher|prd-feature|staged-review|epic-review|status-updater"
-      }
-    ]
-  },
   "permissions": {
     "allow": [
       "Bash(git *)",
@@ -59,7 +33,8 @@
       "Skill(review-staged *)",
       "Skill(review-epic *)",
       "Skill(update-status *)",
-      "Skill(fill-feature-docs *)"
+      "Skill(fill-feature-docs *)",
+      "Edit(/.claude/skills/fill-feature-docs/**)"
     ],
     "deny": [
       "Read(./.env)",
@@ -68,5 +43,40 @@
       "Edit(./secrets/**)",
       "Write(./secrets/**)"
     ]
-  }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File .claude/hooks/validate-bash.ps1"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File .claude/hooks/validate-prd-preconditions.ps1"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "atomic-planner|atomic-executor|feature-review|task-researcher|prd-feature|staged-review|epic-review|status-updater",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -Command \"$input = $env:CLAUDE_HOOK_INPUT | ConvertFrom-Json; $output = $input.output; if (-not ($output -match '(plan-path|research-path|review-artifact|PREFLIGHT|PRECONDITION-FAILED|evidence/)')) { Write-Error 'Subagent stopped without required completion artifact path'; exit 1 }; exit 0\""
+          }
+        ]
+      }
+    ]
+  },
+  "agent": "orchestrator",
+  "defaultPermissionMode": "acceptEdits"
 }
