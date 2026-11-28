@@ -5,7 +5,8 @@ Generated projection of `artifacts/orchestration/epic-orchestrator-state.json`. 
 - Epic issue: #1217
 - Integration branch: `epic/documentation-estate-families-integration`
 - Current wave: 2
-- Generated at: 2026-11-24T17:52:29Z
+- Generated at: 2026-11-24T18:19:33Z
+- Status: complete
 - Fan-in: all six features merged into the integration branch.
 - Child CI: per-child CI ran for 1218, 1219, 1221, 1222, and 1223; it was waived for 1220 by owner instruction 2026-11-24. The integration-to-main PR runs full CI.
 - Unrelated issue filed during the run: #1230.
@@ -21,4 +22,7 @@ Generated projection of `artifacts/orchestration/epic-orchestrator-state.json`. 
 
 ## Integration-to-main PR
 
-Not opened.
+- PR: [#1240](https://github.com/drmoisan/drm-copilot/pull/1240), opened 2026-11-24T17:56:37Z, head 5f79f8ad2723fb2003a1960a1ed2cf68852f2707
+- CI: run 45454099581, conclusion success (32 checks pass), verified 2026-11-24T18:18:45Z
+- Merged: 2026-11-24T18:19:09Z, merge commit 11b2c598652eb6cf6c3a3ccb1e7ea4340dda57d2, confirmed on origin/main 2026-11-24T18:19:33Z
+- Epic issue #1217: closed

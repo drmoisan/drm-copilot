@@ -5,7 +5,7 @@
 reduction: 0015
 Date: 2026-11-24
 Issue: #1233
-Merge commit: pending (PR #1233)
+Merge commit: dd18a05aad8e284ffbde81f0bc2faeae77130c3f
 
 Adds the epic-level opt-out `child_ci: integration_only`. Under the opt-out an epic child merges into its integration branch on verified local final-QC evidence and a current concurrent review instead of a green `CI` run on its own head: the item checkpoint records `child_ci: "integration_only"` (relayed by the kickoff line `Child CI: integration_only.`) and a `local_qc_gate` record in place of `ci_gate`, S9 neither queries checks as a gate nor dispatches `CI` for the child head, and the merge gate helper `enforce-epic-merge-gate-child-ci.ps1` verifies the live base, `review_mode: "concurrent"`, the record, and the evidence file at the live head, denying with `EPIC_MERGE_GATE_BLOCKED: EPIC_CHILD_LOCAL_QC_NOT_VERIFIED: stage <id> (<name>): <detail>`. The validators (Python, TypeScript, PowerShell) and both completion-consistency hooks accept `local_qc_gate` in place of `ci_gate` only under the opt-out. The default `per_child`, an absent key, and every other value keep the previous behavior on every surface. Until the pull request exists, the `Merge commit:` line carries the canonical issue number as a stand-in, as entries 0004 and 0005 did, and the orchestrator replaces it with the pull request number right after PR creation.
 
