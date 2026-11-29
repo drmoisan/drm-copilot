@@ -95,12 +95,12 @@ Each criterion maps to the spec acceptance criteria named in parentheses.
 - [x] The merge-changes group context menu and the Source Control title bar each offer the command, only for the Git provider, with the exact `when` clauses stated in the spec, and the Command Palette title is exactly `drm-copilot: Resolve Additive Index Conflicts` (spec AC-65, AC-66, AC-67).
 - [x] The title-bar entry appears while any Git repository has unmerged paths and disappears when they are resolved, a repository is closed, or no Git API is available (spec AC-68, AC-69).
 - [x] A menu invocation runs the resolver on the repository that owns the clicked group or title bar, falls back to the selected repository and then the workspace root, and shows the JSON result as a message and in the output channel (spec AC-70, AC-71).
-- [ ] The new modules meet the per-file coverage thresholds, the extension entry point and the activation test harness are unchanged, and the README and CHANGELOG describe the Source Control placements (spec AC-72, AC-73, AC-74).
+- [x] The new modules meet the per-file coverage thresholds, the extension entry point and the activation test harness are unchanged, and the README and CHANGELOG describe the Source Control placements (spec AC-72, AC-73, AC-74).
 
 ### Quality
 
 - [x] The resolver is TypeScript only, each new production file meets 85% line and 75% branch coverage in Jest, tests use no temporary files and run in parallel, and file-size tiers are met (spec AC-55, AC-56, AC-57, AC-58, AC-59).
-- [ ] The pull request states that installed MCP clients receive the tool only after an extension release that carries it (spec AC-60).
+- [x] The pull request states that installed MCP clients receive the tool only after an extension release that carries it (spec AC-60).
 
 ## Non-Goals
 

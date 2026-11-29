@@ -184,7 +184,12 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
    (`git -C <consolidation root> diff --name-only --diff-filter=U` is empty), it runs
    `git -c core.editor=true -C <consolidation root> cherry-pick --continue`, which keeps the
    original message, and then cherry-picks the same branch's `SKIPPED-BRANCH` commits in order,
-   repeating this pass on each conflict. Otherwise it runs
+   repeating this pass on each conflict. When `cherry-pick --continue` exits non-zero and
+   `git -C <consolidation root> diff --cached --quiet HEAD` exits 0 (the union added nothing), it
+   runs `git -C <consolidation root> cherry-pick --skip`, treats the commit as equivalent, and
+   continues with the `SKIPPED-BRANCH` commits; any other non-zero exit runs
+   `git -C <consolidation root> cherry-pick --abort` and keeps the `CONFLICT` record. When `refused` or `untouched` is
+   non-empty or an unmerged path remains, it runs
    `git -C <consolidation root> cherry-pick --abort` and keeps the `CONFLICT` record. When the
    tool is unavailable, today's procedure runs unchanged and the `CONFLICT` record stands.
 

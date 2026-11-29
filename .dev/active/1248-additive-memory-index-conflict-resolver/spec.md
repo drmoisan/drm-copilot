@@ -284,7 +284,7 @@ Test names refer to Jest test files under `extensions/drm-copilot/test/` unless 
 - [x] AC-57: No new test creates a temporary file or directory, and the Jest suites run in the default parallel worker mode through the `test-execution-policy` launcher.
 - [x] AC-58: Every new or edited production and test file is at or below 800 logical lines, and `jest.config.cjs` stays below 700 logical lines.
 - [x] AC-59: The toolchain loop (format, lint, type check, architecture checks, unit tests, contract checks) completes in one clean pass for TypeScript, plus the existing Python and Pester contract tests named above.
-- [ ] AC-60: The pull request description states that installed MCP clients receive `resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed.
+- [x] AC-60: The pull request description states that installed MCP clients receive `resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed.
 
 ### Clarified rules (`### Clarifications of existing rules (no new rule)`)
 
@@ -303,7 +303,7 @@ Test names refer to Jest test files under `extensions/drm-copilot/test/` unless 
 - [x] AC-70: `test/lib/additive-index/additive-index-command-target.test.ts` verifies that `resolveAdditiveIndexCommandRoot` returns the workspace root for no arguments, the `rootUri.fsPath` of a `SourceControl`-shaped first argument, the seam's repository root for the first `resourceUri` of a resource-group-shaped first argument, the selected repository root when menu arguments are present but unresolvable (including a resource group with no resources and a resource outside every repository), and the workspace root when no repository is selected.
 - [x] AC-71: `test/additive-index-command-registration.test.ts` verifies that invoking the command with a `SourceControl`-shaped argument and with a resource-group-shaped argument calls the service with the resolved repository root, appends the pretty-printed JSON result to the output channel, and shows the compact JSON result as an information message, or as a warning message when `refused` is non-empty; invoking it with no arguments still calls the service with the workspace root (AC-43 unchanged); and the registration returns the context-key disposable together with the command disposable.
 - [x] AC-72: `jest.additive-index-coverage.json` holds a `{ "lines": 85, "branches": 75 }` entry for `./src/lib/additive-index/additive-index-scm-context-key.ts`, `./src/lib/additive-index/additive-index-command-target.ts`, and `./src/additive-index-scm-context.ts`, and the Jest coverage run meets each; the two pure modules contain no run-time `vscode` import.
-- [ ] AC-73: `extensions/drm-copilot/src/extension.ts` is unchanged, and the activation suites that use `test/extension-test-harness.ts` (including `test/extension.test.ts` and `test/extension.integration.test.ts`) pass with the harness unchanged.
+- [x] AC-73: `extensions/drm-copilot/src/extension.ts` is unchanged, and the activation suites that use `test/extension-test-harness.ts` (including `test/extension.test.ts` and `test/extension.integration.test.ts`) pass with the harness unchanged.
 - [x] AC-74: The extension `README.md` and `CHANGELOG.md` state that the command is available from the Command Palette, from the merge-changes group context menu, and from the Source Control title bar, and that the Source Control entries appear only for Git repositories with unmerged paths.
 
 ## Out of Scope
@@ -318,7 +318,7 @@ Test names refer to Jest test files under `extensions/drm-copilot/test/` unless 
 ## Definition of Done
 
 - [x] Acceptance criteria documented and mapped to tests
-- [ ] Behavior matches acceptance criteria on `ubuntu-latest` and `windows-latest` CI
+- [x] Behavior matches acceptance criteria on `ubuntu-latest` and `windows-latest` CI
 - [x] Tests added and pins updated
 - [x] Edge cases and error handling covered by tests
 - [x] Extension `README.md` and `CHANGELOG.md` list the command, its Source Control placements, and the tool

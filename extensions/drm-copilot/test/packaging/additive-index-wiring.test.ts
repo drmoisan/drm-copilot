@@ -150,6 +150,8 @@ function checkCleanup(text: string): string[] {
       MCP_TOOL,
       "`refused` and `untouched` are empty and no unmerged path remains",
       "git -c core.editor=true -C <consolidation root> cherry-pick --continue",
+      "git -C <consolidation root> diff --cached --quiet HEAD",
+      "git -C <consolidation root> cherry-pick --skip",
       "cherry-pick --abort",
       "keeps the `CONFLICT` record",
       "**Cleanup context.**",
