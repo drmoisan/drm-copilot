@@ -54,7 +54,7 @@ Each criterion is verified by the spec acceptance criterion named in parentheses
 - [ ] US-05 The dry-run report lists each `.dev/active` folder with its issue state and its include or exclude decision (spec AC-08, `ProductRename.Report.Tests.ps1`).
 - [ ] US-06 Path renames are performed with `git mv`, deepest first, and a dry run writes no file (spec AC-09 and AC-11, `Invoke-ProductRename.Tests.ps1`).
 - [ ] US-07 The guard fails on a reintroduced old-name token in a surface with a marker, passes a clean marked surface, ignores surfaces without a marker, rejects invalid markers, and in full-enforcement mode checks every non-excluded path (spec AC-13 and AC-14, `Invoke-ProductRenameGuard.Tests.ps1`).
-- [ ] US-08 This child renames nothing in the product, ships no marker, and the guard passes on the current tree (spec AC-15, `ProductRename.RepoGate.Tests.ps1`).
+- [ ] US-08 This child renames nothing in the product, ships no marker (one-time scope evidence at this child's head), and the guard passes on the current tree (spec AC-15, `ProductRename.RepoGate.Tests.ps1`, which accepts the valid markers later children add).
 - [ ] US-09 Line coverage is >= 85% for each new PowerShell production file (spec AC-17).
 - [ ] US-10 The guard CI job runs on pull requests and reports success on the integration PR (spec AC-18; pending integration CI, `child_ci: integration_only`).
 
