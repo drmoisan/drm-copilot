@@ -21,6 +21,7 @@ import {
   findPowerShellInputDivergences,
   findPythonCoverageStepViolations,
 } from "./push-down-ci-contract.test-helpers";
+import { readCiBundleResource } from "./ci-bundle-resource.test-helpers";
 
 const REPO_ROOT = join(__dirname, "..", "..", "..", "..", "..");
 const EXTENSION_ROOT = join(REPO_ROOT, "extensions", "drm-copilot");
@@ -40,7 +41,7 @@ function readRepo(path: string): string {
 
 /** Read a CI bundle file by its bundle-relative POSIX path. */
 function readBundle(path: string): string {
-  return readFileSync(join(CI_BUNDLE, ...path.split("/")), "utf8");
+  return readCiBundleResource(`ci-workflows/${path}`);
 }
 
 /** List every file under a directory as POSIX paths relative to it. */
@@ -85,10 +86,7 @@ function renderAll(mode: "reference" | "copy"): string {
     fragments: Object.fromEntries(
       CI_STEMS.map((stem) => [
         stem,
-        readFileSync(
-          join(EXTENSION_ROOT, "resources", ciFragmentSource(stem)),
-          "utf8",
-        ),
+        readCiBundleResource(ciFragmentSource(stem)),
       ]),
     ),
   });
@@ -219,18 +217,18 @@ describe("destination CI contract", () => {
   });
 
   it("CI bundle is complete and copies match", () => {
+    // The derived workflows/ folder is built from .github/workflows/ (issue #1247);
+    // its byte identity is checked in push-down-ci-bundle-sync.test.ts.
     const declared = [
       "Set-CiRequiredChecks.ps1",
       "caller/drm-copilot-ci.template.yml",
       ...CI_STEMS.map((stem) => `caller/jobs/${stem}.yml`),
       "ci-required-checks.json",
-      ...CI_STEMS.map((stem) => `workflows/harness-${stem}.yml`),
     ].sort();
 
-    expect(listFiles(CI_BUNDLE)).toEqual(declared);
-    for (const stem of CI_STEMS) {
-      expect(readBundle(`workflows/harness-${stem}.yml`)).toBe(HARNESS[stem]);
-    }
+    expect(
+      listFiles(CI_BUNDLE).filter((file) => !file.startsWith("workflows/")),
+    ).toEqual(declared);
     expect(readBundle("Set-CiRequiredChecks.ps1")).toBe(
       readRepo("scripts/ci/Set-CiRequiredChecks.ps1"),
     );

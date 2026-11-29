@@ -9,7 +9,13 @@
 // wrappers, policy_audit assets, the PoshQC tree, and the customization data
 // payloads) are still copied so the server's commands keep working.
 
-const { cpSync } = require("node:fs");
+const {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} = require("node:fs");
 const path = require("node:path");
 
 const SOURCE_DIR = path.join(
@@ -64,7 +70,67 @@ function shouldCopy(source) {
   return true;
 }
 
-module.exports = { SOURCE_DIR, PYTHON_HELPER_PREFIX, shouldCopy };
+const REPOSITORY_ROOT = path.join(__dirname, "..", "..");
+
+// Issue #1247: the harness workflows are not committed under the extension
+// resources; each is copied from its `.github/workflows/` source after the
+// tree copy. The list equals CI_DERIVED_BUNDLE_FILES of the extension.
+const DERIVED_FILES = [
+  {
+    bundlePath: "ci-workflows/workflows/harness-python.yml",
+    sourcePath: ".github/workflows/harness-python.yml",
+  },
+  {
+    bundlePath: "ci-workflows/workflows/harness-powershell.yml",
+    sourcePath: ".github/workflows/harness-powershell.yml",
+  },
+  {
+    bundlePath: "ci-workflows/workflows/harness-typescript.yml",
+    sourcePath: ".github/workflows/harness-typescript.yml",
+  },
+  {
+    bundlePath: "ci-workflows/workflows/harness-dotnet.yml",
+    sourcePath: ".github/workflows/harness-dotnet.yml",
+  },
+];
+
+/**
+ * Copy each derived file from its repository source into DESTINATION_DIR,
+ * byte for byte.
+ *
+ * @param {{ exists: (p: string) => boolean, readFile: (p: string) => Uint8Array,
+ *   writeFile: (p: string, bytes: Uint8Array) => void,
+ *   mkdir: (p: string) => void }} seams File-system seams.
+ * @returns {void}
+ * @throws {Error} Naming the source path when a source is missing; nothing is written then.
+ */
+function copyDerivedFiles(seams) {
+  const copies = DERIVED_FILES.map((file) => {
+    const source = path.join(REPOSITORY_ROOT, ...file.sourcePath.split("/"));
+    if (!seams.exists(source)) {
+      throw new Error(
+        `mcp-server prepack: source ${file.sourcePath} is missing (bundle path ${file.bundlePath}).`,
+      );
+    }
+    return {
+      destination: path.join(DESTINATION_DIR, ...file.bundlePath.split("/")),
+      bytes: seams.readFile(source),
+    };
+  });
+  for (const copy of copies) {
+    seams.mkdir(path.dirname(copy.destination));
+    seams.writeFile(copy.destination, copy.bytes);
+  }
+}
+
+module.exports = {
+  SOURCE_DIR,
+  DESTINATION_DIR,
+  DERIVED_FILES,
+  PYTHON_HELPER_PREFIX,
+  shouldCopy,
+  copyDerivedFiles,
+};
 
 // Copy only when run as `node prepack.cjs` (the package prepack script), so a
 // test can require this module without copying anything.
@@ -73,5 +139,11 @@ if (require.main === module) {
     recursive: true,
     force: true,
     filter: shouldCopy,
+  });
+  copyDerivedFiles({
+    exists: existsSync,
+    readFile: (source) => readFileSync(source),
+    writeFile: (destination, bytes) => writeFileSync(destination, bytes),
+    mkdir: (directory) => mkdirSync(directory, { recursive: true }),
   });
 }
