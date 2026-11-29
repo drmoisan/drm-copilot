@@ -3,9 +3,9 @@ epic: drm-harness-rename
 integration_branch: epic/drm-harness-rename-integration
 created_at: 2026-11-29T02:13:11Z
 child_ci: integration_only
-# Planning manifest. issue_num values are back-filled from the child promotion receipts
-# (2026-11-29). feature_folder hints for #1250 and #1256 resolve on their preparation branches
-# until those children clear preflight and fan in.
+# FINAL RESOLVED MANIFEST (2026-11-29). All issue_num values are real issues; every child
+# cleared preflight and is fanned in to the integration branch; depends_on uses issue_num
+# values. Kickoff: epic-kickoff.md in this folder. Execution is held under D4.
 intent:
   epic_type: enabler
   business_outcome_hypothesis: The product is identified everywhere as drm-harness (extension DanMoisan.drm-harness, npm package @danmoisan/drm-harness-mcp, MCP server key drm-harness, Python runtime drm_harness_discovery), existing users and destination repositories convert without manual edits, and the old name cannot reappear outside the exclusion list.
