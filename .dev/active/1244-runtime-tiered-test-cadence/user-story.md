@@ -75,6 +75,8 @@ The cadence of #1228 (reduction 0014) is fixed: the full suite always runs local
 - [ ] Ledger entry 0016 records every reduction with prior-text blocks, the README revert-step labels, and the revert signals, and the ledger chain and index tests pass (spec AC-27).
 - [ ] The resolver and diagnostic are PowerShell with mirrored Pester tests using injected seams and no temporary files; test runs are parallel-only; evidence is append-only; no artifact contains an absolute host path (spec AC-28, AC-29, AC-30).
 
+Combined scope note (2026-11-29): this item is delivered in one pull request with #1246 and #1247. The criterion on the frozen epic surfaces and the Non-Goal on the epic-orchestrate skill and the epic-orchestrator agent apply to the #1244 change set, as decision CS-1 of spec `## Combined Scope` states; the clause on insertions in files shared with sibling item 3 is read with decision CS-2 (decision CS-5).
+
 ## Non-Goals
 
 - Separating integration and golden lane tests out of the CI unit jobs, and fixing the slow Pester test files; these are recorded in the potential entry for a later item.
