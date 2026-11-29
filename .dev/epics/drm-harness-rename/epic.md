@@ -141,6 +141,9 @@ initial Surface Table where they differ. The #1250 tool data (`rename-mapping.js
 | X-12 | Protected spans for historical built-artifact names that records and residual documents assert: `drm_copilot_discovery-2.0.0-py3-none-any.whl`, `drm-copilot.vsix`, `danmoisan-drm-copilot-mcp-1.1.22.tgz`. | #1256 G-3 | #1256, #1257 |
 | X-13 | `tests/scripts/dev-tools/publish-sideloaded-extension.Tests.ps1` moves to the extension surface, because it asserts the extension manifest `name` and `displayName` that the extension sweep changes in wave 1. | #1256 G-4 | #1256, #1254 |
 
+| X-14 | Extension `reference_rewrites` gain split-form folder-path pairs (one-line rewrite pairs for path spellings split across lines, including the pyright `exclude` entry in `pyproject.toml`, its check in `test_pyright_config_alignment.py`, and `packages/mcp-server/prepack.cjs`), applied by #1256 in its Phase 1 data edits. | #1256 D-19 | #1256 |
+| X-15 | #1250's committed-data tests are rule-based (#1250 spec `### Committed-Data Test Rules (Revision 0.4)`, rules R1 to R10): a surface child adds its marker, its own surface rows, and its protected spans without editing any #1250 test. | #1256 D-14 / D-17, #1250 revision 0.4 | all surface children |
+
 X-10 to X-13 were found by the #1256 revision after #1250 was prepared. #1250's design lets a
 surface child edit its own surface rows and add a twin path to its surface (`rename-surfaces.json`,
 one row block per surface), so #1256 applies X-10 to X-13 as tool data edits in its own Phase 1
