@@ -136,6 +136,16 @@ initial Surface Table where they differ. The #1250 tool data (`rename-mapping.js
 | X-7 | MCP server key: hard cutover, no `drm-copilot` alias (`MCP_SERVER_KEY_ALIASES` empty). | #1256 P4 decision, #1253 PD3 | #1252, #1253 |
 | X-8 | `.dev/active` issue binding is read from the `Issue: #N` line of `issue.md`; no binding or a failed `gh issue view` excludes the folder and reports it (fail closed). | #1257 D-R5, D1a | #1250, #1257 |
 | X-9 | New edge: #1253 depends on #1252 (its tests run against the regenerated bundle). | #1253 PD2 | waves |
+| X-10 | Extension `reference_rewrites` gain the pathlib form `"extensions" / "drm-copilot"` (used by tracked Python tests under `tests/scripts/dev_tools/`). | #1256 G-1 | #1256 |
+| X-11 | Extension `reference_rewrites` drop `drm-copilot-extension-tests` (the job and workflow file rename in the residual wave under X-6), and `extensions/*/test/package-typecheck-script.test.ts` moves to the residual surface so it flips with the workflow file it reads. | #1256 G-2 | #1256, #1257 |
+| X-12 | Protected spans for historical built-artifact names that records and residual documents assert: `drm_copilot_discovery-2.0.0-py3-none-any.whl`, `drm-copilot.vsix`, `danmoisan-drm-copilot-mcp-1.1.22.tgz`. | #1256 G-3 | #1256, #1257 |
+| X-13 | `tests/scripts/dev-tools/publish-sideloaded-extension.Tests.ps1` moves to the extension surface, because it asserts the extension manifest `name` and `displayName` that the extension sweep changes in wave 1. | #1256 G-4 | #1256, #1254 |
+
+X-10 to X-13 were found by the #1256 revision after #1250 was prepared. #1250's design lets a
+surface child edit its own surface rows and add a twin path to its surface (`rename-surfaces.json`,
+one row block per surface), so #1256 applies X-10 to X-13 as tool data edits in its own Phase 1
+before its dry run, verified by the #1250 collision and data-validation tests. #1250's plan is not
+revised for them.
 
 Children whose prepared plans conflict with these rows and need one revision: #1250 (encode X-1 to
 X-6 and X-8 in its data and tests; plus its own round-two defect), #1256 (cite X-3 to X-6 and fix
