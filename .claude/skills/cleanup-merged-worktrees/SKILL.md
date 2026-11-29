@@ -21,6 +21,7 @@ allowed-tools:
   - "Bash(gh issue view *)"
   - mcp__drm-copilot__new_potential_bug_entry
   - mcp__drm-copilot__potential_to_issue
+  - mcp__drm-copilot__resolve_additive_index_conflicts
 ---
 
 # Cleanup Merged Worktrees
@@ -175,6 +176,17 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
    pre-existing `documentationandmemories` branch stops the run with a report — never
    reuse it silently. Conflicts are aborted and surfaced as `CONFLICT` for editorial
    resolution, never auto-resolved.
+
+   **Additive index pass (issue #1248).** After a `COMMIT|<branch>|<sha>|CONFLICT|` record, the
+   session re-runs `git -C <consolidation root> cherry-pick -x <sha>` in the consolidation root
+   and calls `mcp__drm-copilot__resolve_additive_index_conflicts` with `workspace_root` set to
+   the consolidation root. When `refused` and `untouched` are empty and no unmerged path remains
+   (`git -C <consolidation root> diff --name-only --diff-filter=U` is empty), it runs
+   `git -c core.editor=true -C <consolidation root> cherry-pick --continue`, which keeps the
+   original message, and then cherry-picks the same branch's `SKIPPED-BRANCH` commits in order,
+   repeating this pass on each conflict. Otherwise it runs
+   `git -C <consolidation root> cherry-pick --abort` and keeps the `CONFLICT` record. When the
+   tool is unavailable, today's procedure runs unchanged and the `CONFLICT` record stands.
 
    **Cleanup context.** A cleanup run writes no orchestration checkpoint, so the enforcement
    hooks recognize its operations by the cleanup context instead: the sanctioned-removal
@@ -623,7 +635,8 @@ and is prohibited by this skill, which is the term the residual rests on.
   `ACTION|delete|main|BLOCKED-PROTECTED-BASE` before any re-verification, worktree
   removal, or branch deletion runs.
 - Never use commit-message text matching as a classification input, and never
-  auto-resolve cherry-pick conflicts.
+  auto-resolve cherry-pick conflicts that `mcp__drm-copilot__resolve_additive_index_conflicts`
+  does not resolve.
 - Never delete an origin branch, or run plain filesystem removal on an orphaned
   worktree-tracking directory, without explicit per-item user confirmation — both are
   outside this skill's pre-approved tool surface regardless of how the triage verdict

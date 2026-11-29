@@ -28,6 +28,7 @@ import type { DiscoveryServiceResult } from "./discovery-service-types";
 import type { PushDownReport } from "./lib/push-down/push-down-report";
 import type { DetectIntegrationResult } from "./lib/push-down-integration/integration-detect";
 import type { ValidateIntegrationResult } from "./lib/push-down-integration/integration-validate";
+import type { AdditiveIndexResolution } from "./lib/additive-index/resolve-additive-index-conflicts";
 import type { PushDownIntegrationToolInput } from "./mcp-tool-inputs-push-down-integration";
 import type {
   DocsCommandOutcome,
@@ -343,4 +344,8 @@ export interface RepoAutomationService {
   validatePushDownIntegration?(
     input: PushDownIntegrationToolInput,
   ): Promise<ValidateIntegrationResult>;
+  /** Resolve purely additive index conflicts and stage them (issue #1248). */
+  resolveAdditiveIndexConflicts?(
+    input: WorkspaceExecutionInput,
+  ): Promise<AdditiveIndexResolution>;
 }

@@ -1,0 +1,13 @@
+# Task Check P3-T4 (issue #1248)
+
+Timestamp: 2026-11-29T05-12
+Command: artifacts/issue-1248-draft/issue-1248-taskcheck.sh p3t4 @artifacts/issue-1248-draft/p3t4-regex.txt package.json (format, lint, type check, Jest selection through the jest-extension launcher suite); artifacts/issue-1248-draft/issue-1248-p3t4-tests.sh (env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest <24 files>; sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath <42 files>)
+EXIT_CODE: 0
+Changed files: scripts/harness-generation/sources/mcp-servers.json (codex.enabled_tools gains resolve_additive_index_conflicts after validate_push_down_integration, no tool_approval_modes entry), .agents/skills/repo-automation-adapter/SKILL.md and its codex-and-agents bundle copy (## Published MCP Tool Surface item), .agents/skills/execution-environment/SKILL.md and its codex-and-agents bundle copy (bullet "- Additive index resolver (#1248):" after the Child-CI opt-out (#1233) bullet of ## MCP Surfaces Run the Installed Extension), the four generated files listed in evidence/other/harness-generation.2026-11-29T05-12.md, tests/scripts/dev_tools/test_push_down_codex_and_agents_resource_contracts.py (EXPECTED_DRM_COPILOT_TOOLS gains the name after validate_push_down_integration; the APPROVED_DRM_COPILOT_TOOLS exclusion set gains it)
+Selection: every test file under tests/scripts and extensions/drm-copilot/test that names the execution-environment skill, a Codex config.toml, the repo-automation-adapter skill, or mcp-servers.json, plus HarnessGeneration.RepoGate.Tests.ps1. Jest: 19 files (including push-down-integration-exposure and push-down-integration-brief). Pytest: 24 files. Pester: 42 files.
+Output Summary:
+- prettier --check, eslint, tsc (src and tests): EXIT_CODE 0.
+- Jest selection: EXIT_CODE 0; 19 suites, 222 passed, 0 failed.
+- Pytest selection: EXIT_CODE 0; 254 passed, including test_codex_config_files_retain_full_drm_copilot_transport.
+- Pester selection, first run: the launcher refused with "TEST_EXECUTION_POLICY_BLOCKED: local integration lane is CI-only evidence" because the selection named tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1. That file was removed from the local selection (CI evidence; see evidence/other/deviation-integration-lane.2026-11-29T05-12.md).
+- Pester selection, second run: EXIT_CODE 0; Invoke-PoshQCParallelTest workers=8; merged JUnit tests=2433, failures=0, errors=0, disabled=10 (pre-existing skip conditions), 42 files, including HarnessGeneration.RepoGate.Tests.ps1 and "Committed process-reduction ledger chain" (the brief bullet sits outside the 0015 Current fence).

@@ -543,20 +543,27 @@ Remediation is child-owned and parent-initiated. The conflict is always between 
 branch and `origin/main`; there is no integration branch and therefore no fan-in conflict path on
 this surface.
 
-Project-file conflicts are resolved by the parent first (issue #643); the numbered steps below are
-the escalation path.
+Additive index conflicts (issue #1248) and project-file conflicts (issue #643) are resolved by the
+parent first; the numbered steps below are the escalation path.
 
 - (a) On a conflicted `gh pr merge --merge`, or a `not_queued` merge confirmation whose
   `mergeable` value is `CONFLICTING`, the parent runs the two commands
   `git -C <worktree_path> fetch origin main` and
   `git -C <worktree_path> merge --no-commit origin/main`.
-- (b) The parent then runs
+- (b) The parent first calls `mcp__drm-copilot__resolve_additive_index_conflicts` with
+  `workspace_root` set to `<worktree_path>` (issue #1248); the tool stages each purely additive
+  index union and creates no commit. When no unmerged path remains
+  (`git -C <worktree_path> diff --name-only --diff-filter=U` is empty), the parent skips the #643
+  call and the three dotnet commands of step (c), commits with a message that lists the resolved
+  index paths, and continues at step (d). When the tool is unavailable, today's procedure runs
+  unchanged. Otherwise the parent then runs
   `pwsh -NoProfile -File .claude/lib/project-file-merge/Resolve-MergeableConflict.ps1 -Worktree <worktree_path>`
   and parses its single JSON object. A `result` of `escalate` makes the parent run
   `git -C <worktree_path> merge --abort`
   and continue with step 1 below, including `escalate_paths` in the Blocking finding.
 - (c) On `resolved` the parent stages and commits the resolved paths with a message body listing
-  every entry added from each side and every version choice, then runs the three commands
+  every entry added from each side, every version choice, and the index paths that step (b)
+  resolved, then runs the three commands
   `dotnet tool restore --tool-manifest <worktree_path>/.config/dotnet-tools.json`,
   `dotnet csharpier check <worktree_path>`, and
   `dotnet build <worktree_path>/<solution>`, each with path arguments rather than `cd` (forms: the Command-Text Restrictions table of the `execution-environment` brief).
