@@ -4,7 +4,7 @@
     {
       "file": "SKILL.md",
       "find": "description: Scope and prepare a multi-feature epic end-to-end before execution through the Codex epic-planner agent.\n",
-      "replace": "description: Scope and prepare a multi-feature epic end-to-end before execution for the epic-planner agent - epic-worthiness gate, decomposition, dependency-wave design, complexity assessment, preparation-mode child orchestrator delegations, integration-branch fan-in, and the epic-orchestrator kickoff prompt artifact.\nargument-hint: \"[epic objective or epic-manifest-path]\"\ncontext: fork\nagent: epic-planner\n"
+      "replace": "description: Scope and prepare a multi-feature epic end-to-end before execution for the epic-planner agent - epic-worthiness gate, decomposition, dependency-wave design, complexity assessment, preparation-mode child orchestrator delegations, integration-branch fan-in, and the epic-orchestrator kickoff prompt artifact.\nargument-hint: \"[--fast] [epic objective or epic-manifest-path]\"\ncontext: fork\nagent: epic-planner\n"
     },
     {
       "file": "SKILL.md",

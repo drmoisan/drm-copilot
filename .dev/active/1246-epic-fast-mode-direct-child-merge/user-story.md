@@ -51,16 +51,16 @@ Today no hook reads a `git merge` in the integration worktree, so a direct merge
 
 ## Acceptance Criteria
 
-- [ ] US-1: An owner can turn fast mode on with the manifest key `fast_mode: true`, with `/epic-plan --fast`, or with `/epic-run --fast`; fast mode is off when none is given, and the epic checkpoint records the effective value and its source.
-- [ ] US-2: A malformed `fast_mode` value, or `fast_mode: true` combined with a `child_ci` value other than `integration_only`, stops the epic before kickoff with a synthetic Blocking finding.
+- [x] US-1: An owner can turn fast mode on with the manifest key `fast_mode: true`, with `/epic-plan --fast`, or with `/epic-run --fast`; fast mode is off when none is given, and the epic checkpoint records the effective value and its source.
+- [x] US-2: A malformed `fast_mode` value, or `fast_mode: true` combined with a `child_ci` value other than `integration_only`, stops the epic before kickoff with a synthetic Blocking finding.
 - [x] US-3: A fast-mode child completes without opening a pull request: it records a concurrent review and `local_qc_gate`, pushes its branch, and its checkpoint passes the Python, TypeScript, and PowerShell validators and both completion-consistency hooks without `pr_gate` or a `pr-author` receipt.
-- [ ] US-4: The epic orchestrator merges a fast-mode child only with `git merge --no-ff` of the recorded child head, and the merge gate allows it only when every verification stage passes.
+- [x] US-4: The epic orchestrator merges a fast-mode child only with `git merge --no-ff` of the recorded child head, and the merge gate allows it only when every verification stage passes.
 - [x] US-5: Every other child merge into an integration branch is denied with `EPIC_MERGE_GATE_BLOCKED: EPIC_FAST_MERGE_NOT_VERIFIED:` and a stage code, including a merge in a non-fast epic, a stale or missing review, a missing or stale local QC record, a branch-name operand, and a non-canonical command form.
 - [x] US-6: Main-sync merges, cross-epic integration merges, merge abort and continue, child-side syncs, and merges outside an epic keep the decision they had before this item.
 - [x] US-7: The integration pull request to `main` still requires a green CI run, and a fast-mode epic cannot push its integration tip to `main` directly.
 - [x] US-8: A fast-mode merged child qualifies for the #1141 follow-up allowance, so its CI-dependent criteria can be checked off after the integration pull request CI succeeds.
 - [ ] US-9: The change is recorded in `.dev/engineering/process-reductions/0017-epic-fast-mode.md` with prior text, revert steps, and revert signals, so the owner can revert fast mode without `git revert`.
-- [ ] US-10: The skills, rule, brief, and template describe fast mode in labeled units on every runtime surface, produced from their sources by one generator run, and the documented limitations state that the control is policy-level.
+- [x] US-10: The skills, rule, brief, and template describe fast mode in labeled units on every runtime surface, produced from their sources by one generator run, and the documented limitations state that the control is policy-level.
 
 ## Non-Goals
 
