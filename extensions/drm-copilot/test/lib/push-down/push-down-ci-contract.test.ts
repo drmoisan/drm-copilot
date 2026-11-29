@@ -113,6 +113,48 @@ describe("destination CI contract", () => {
     ]);
   });
 
+  it("rendered callers pass none of the destination-preserving inputs", () => {
+    // Issue #1247: working_directory and artifact_name exist for the self-test;
+    // a destination caller keeps their defaults by passing neither.
+    for (const mode of ["reference", "copy"] as const) {
+      const rendered = renderAll(mode);
+      expect(rendered).not.toMatch(/^\s+working_directory:/m);
+      expect(rendered).not.toMatch(/^\s+artifact_name:/m);
+    }
+  });
+
+  it("reports an unanchored copy-mode exclusion regex", () => {
+    const unanchored = HARNESS.powershell.replace(
+      "[System.IO.Path]::GetRelativePath($PWD.Path, $_.FullName) -notmatch '(^|[\\\\/])(tests|artifacts|node_modules|\\.git)[\\\\/]'",
+      "$_.FullName -notmatch '[\\\\/](tests|artifacts|node_modules|\\.git)[\\\\/]'",
+    );
+
+    expect(unanchored).not.toBe(HARNESS.powershell);
+    expect(findHarnessWorkflowViolations("powershell", unanchored)).toContain(
+      "powershell: copy-mode exclusion regex is not anchored to the working-directory relative path",
+    );
+  });
+
+  it("reports a harness PowerShell test step without an explicit exit", () => {
+    const withoutExit = HARNESS.powershell.replace(
+      "          Invoke-Pester -Configuration $configuration\n          exit 0\n",
+      "          Invoke-Pester -Configuration $configuration\n",
+    );
+    const withoutRunExit = HARNESS.powershell.replace(
+      "          $configuration.Run.Exit = $true\n",
+      "",
+    );
+
+    expect(withoutExit).not.toBe(HARNESS.powershell);
+    expect(findHarnessWorkflowViolations("powershell", withoutExit)).toContain(
+      "powershell: test step does not end with an explicit exit",
+    );
+    expect(withoutRunExit).not.toBe(HARNESS.powershell);
+    expect(
+      findHarnessWorkflowViolations("powershell", withoutRunExit),
+    ).toContain("powershell: copy-mode Pester step does not set Run.Exit");
+  });
+
   it("harness workflows are destination-generic", () => {
     for (const stem of CI_STEMS) {
       expect(findHarnessWorkflowViolations(stem, HARNESS[stem])).toEqual([]);
