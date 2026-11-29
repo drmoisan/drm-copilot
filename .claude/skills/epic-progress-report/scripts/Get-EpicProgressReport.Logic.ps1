@@ -304,10 +304,7 @@ function Resolve-EpicProgressEasternZone {
         try {
             $zone = & $ZoneResolver $id
         } catch [System.TimeZoneNotFoundException], [System.InvalidTimeZoneException] {
-            $zone = $null
-        } catch [System.Management.Automation.MethodInvocationException] {
-            $inner = $_.Exception.InnerException
-            if (-not ($inner -is [System.TimeZoneNotFoundException] -or $inner -is [System.InvalidTimeZoneException])) { throw }
+            # The typed catch also matches these exceptions when a method-invocation exception wraps them.
             $zone = $null
         }
         if ($null -ne $zone) { return [System.TimeZoneInfo] $zone }

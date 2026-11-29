@@ -45,7 +45,7 @@ The TL;DR starts with the progress sentence and carries no time, and the Full re
 - [x] Task titles in the report are short and readable: backticks removed, `|` replaced with `/`, cut at the first sentence, and at most 60 characters (spec D9 and cases X10 to X22).
 - [x] `.claude/skills/epic-progress-report/SKILL.md` documents the timestamp line, the `**Next:**` line, the ET heading, the next-steps table, and the push-text rule, and stays under its pinned 500-line bound.
 - [x] The bundle copies of the changed skill files under `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-progress-report/` are byte-identical to their sources and were made by the documented byte-copy mechanism.
-- [ ] The tests that prove these criteria never read the wall clock or the host's local time zone and create no temporary files, and every changed file stays within the file-size tiers stated in spec AC-15.
+- [x] The tests that prove these criteria never read the wall clock or the host's local time zone and create no temporary files, and every changed file stays within the file-size tiers stated in spec AC-15.
 
 ## Non-Goals
 

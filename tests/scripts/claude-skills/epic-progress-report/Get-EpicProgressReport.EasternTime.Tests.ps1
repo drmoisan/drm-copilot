@@ -117,6 +117,12 @@ Describe 'US Eastern time conversion (issue #1245)' {
         (Resolve-EpicProgressEasternZone -ZoneResolver $resolver).BaseUtcOffset | Should -Be ([timespan]::FromHours(-5))
     }
 
+    It 'lets a wrapped exception of another type propagate with no fallback' {
+        $resolver = { param([string] $Id) throw [System.Management.Automation.MethodInvocationException]::new("lookup of $Id failed", [System.InvalidOperationException]::new('resolver failed')) }
+
+        { Resolve-EpicProgressEasternZone -ZoneResolver $resolver } | Should -Throw -ExpectedMessage '*failed*'
+    }
+
     It 'converts every Table A instant with the built-in zone' {
         $rows = @(
             , @([datetime]::new(2026, 3, 8, 6, 59, 0, [System.DateTimeKind]::Utc), '2026-03-08 01:59 ET (EST)')
