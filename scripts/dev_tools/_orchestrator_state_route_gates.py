@@ -45,12 +45,22 @@ __all__ = [
     "_missing_pr_gate_keys",
     "validate_completion_pr_gate",
     "_string_list",
+    "FAST_MODE_CHILD_CI_ERROR",
+    "is_child_fast_mode",
+    "validate_fast_mode_child_ci",
 ]
 
 ROUTING_MATRIX_PATH = (
     Path(__file__).resolve().parents[2] / "config" / "orchestration-routing.json"
 )
 PR_GATE_KEYS = ("pr_number", "pr_url", "head_branch", "head_sha")
+# Epic fast mode (issue #1246): the child_ci value the fast predicate requires and
+# the completion error for a fast-mode checkpoint that records any other value.
+FAST_MODE_CHILD_CI_VALUE = "integration_only"
+FAST_MODE_CHILD_CI_ERROR = (
+    "Checkpoint completion validation failed: fast_mode requires child_ci "
+    "integration_only."
+)
 # Mandatory canonical phases that must appear in `completed_steps` for a given
 # route before completion. Routes absent from this map impose no phase-completeness
 # requirement, preserving backward compatibility for routes without a defined set.
@@ -356,6 +366,10 @@ def validate_completion_pr_gate(
         return []
 
     pr_gate: object = state.get("pr_gate")
+    # A fast-mode epic child opens no pull request (issue #1246), so an absent
+    # pr_gate is not an error for it; a present pr_gate is still shape-checked.
+    if pr_gate is None and is_child_fast_mode(state):
+        return []
     missing = _missing_pr_gate_keys(pr_gate)
     if not isinstance(pr_gate, dict):
         return [
@@ -367,6 +381,60 @@ def validate_completion_pr_gate(
             "Checkpoint completion validation failed: pr_gate missing required "
             f"fields: {', '.join(missing)}."
         ]
+    return []
+
+
+def is_child_fast_mode(state: dict[str, Any]) -> bool:
+    """Report whether a checkpoint is a fast-mode epic child (issue #1246).
+
+    Purpose:
+        Restate the #1233 child CI opt-out predicate inline (importing it from
+        the validator module would form an import cycle) and add the fast-mode
+        key, so the PR-gate and pr-author receipt waivers apply only to a child
+        that merges into its integration branch without a pull request.
+
+    Args:
+        state (dict[str, Any]): Parsed checkpoint state.
+
+    Returns:
+        bool: True only when `epic_mode` and `fast_mode` are the JSON boolean
+        true and `child_ci` is exactly the string `integration_only`.
+
+    Raises:
+        None.
+    """
+    child_ci = state.get("child_ci")
+    return (
+        state.get("epic_mode") is True
+        and isinstance(child_ci, str)
+        and child_ci == FAST_MODE_CHILD_CI_VALUE
+        and state.get("fast_mode") is True
+    )
+
+
+def validate_fast_mode_child_ci(state: dict[str, Any]) -> list[str]:
+    """Reject a fast-mode epic child that does not opt out of per-child CI.
+
+    Args:
+        state (dict[str, Any]): Parsed checkpoint state.
+
+    Returns:
+        list[str]: The single fast-mode error when `epic_mode` and `fast_mode`
+        are the JSON boolean true and `child_ci` is not exactly
+        `integration_only`; otherwise an empty list.
+
+    Raises:
+        None.
+    """
+    child_ci = state.get("child_ci")
+    # Fast mode implies the #1233 opt-out; any other child_ci value, including a
+    # case variant or an absent key, is a malformed fast-mode child.
+    if (
+        state.get("epic_mode") is True
+        and state.get("fast_mode") is True
+        and not (isinstance(child_ci, str) and child_ci == FAST_MODE_CHILD_CI_VALUE)
+    ):
+        return [FAST_MODE_CHILD_CI_ERROR]
     return []
 
 

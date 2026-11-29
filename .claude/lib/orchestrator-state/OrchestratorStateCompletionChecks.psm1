@@ -45,6 +45,7 @@ $ErrorActionPreference = 'Stop'
 # pushed-down pack regardless of the working directory.
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateCheckpointValue.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateRoutingMatrix.psm1') -Force -ErrorAction Stop
+Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateFastMode.psm1') -Force -ErrorAction Stop
 
 # The six step-status keys, in report order.
 $script:STEP_STATUS_KEYS = @(
@@ -344,6 +345,9 @@ function Get-OrchestratorStateCompletionPrGateError {
     }
 
     $prGate = (Get-CheckpointObjectMember -Owner $State -Name 'pr_gate').Value
+    # A fast-mode epic child opens no pull request (issue #1246), so an absent pr_gate
+    # is not an error for it; a present pr_gate is still shape-checked.
+    if ($null -eq $prGate -and (Test-OrchestratorStateChildFastMode -State $State)) { return $errors.ToArray() }
     $missing = @(Get-MissingGateKey -Value $prGate -GateKey $script:PR_GATE_KEYS)
 
     # A non-object pr_gate reports only the shape error; the field list would be

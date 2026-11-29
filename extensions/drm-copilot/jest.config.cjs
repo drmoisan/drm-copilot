@@ -164,6 +164,11 @@ module.exports = {
       lines: 85,
       branches: 75,
     },
+    // Issue #1246: the epic fast-mode predicates of the completion validators.
+    "./src/lib/validate/orchestrator-state-fast-mode.ts": {
+      lines: 85,
+      branches: 75,
+    },
     "./src/lib/validate/orchestration-artifacts.ts": {
       lines: 85,
       branches: 75,

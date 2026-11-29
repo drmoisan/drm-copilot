@@ -287,6 +287,7 @@
     ".claude/lib/model-routing/ModelRouting.psm1",
     ".claude/lib/orchestrator-state/OrchestratorState.psm1",
     ".claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1",
+    ".claude/lib/orchestrator-state/OrchestratorStateFastMode.psm1",
     ".claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1",
     ".claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1",
     ".claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1",

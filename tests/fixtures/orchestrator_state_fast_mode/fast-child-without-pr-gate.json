@@ -1,0 +1,32 @@
+{
+  "name": "fast-child-without-pr-gate",
+  "notes": "A fast-mode child with no pr_gate and no pr-author receipt completes.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": true,
+    "child_ci": "integration_only",
+    "fast_mode": true,
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      },
+      {
+        "agent_name": "feature-review"
+      }
+    ]
+  },
+  "expected_errors": []
+}
