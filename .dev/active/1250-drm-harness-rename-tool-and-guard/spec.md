@@ -5,8 +5,8 @@
 - **Owner:** drmoisan
 - **Last Updated:** 2026-11-29
 - **Status:** Draft
-- **Version:** 0.2
-- **Design input:** `research/research.2026-11-29T03-00.md` (this folder); epic manifest `.dev/epics/drm-harness-rename/epic.md` (Surface Table, Shared Design, D1a, P1-P5)
+- **Version:** 0.3 (revision: epic Cross-Child Contracts X-1 to X-6 and X-8; round-two preflight defect)
+- **Design input:** `research/research.2026-11-29T03-00.md` (this folder); epic manifest `.dev/epics/drm-harness-rename/epic.md` (Surface Table, Shared Design, D1a, P1-P5, and `## Cross-Child Contracts (reconciled by epic-planner, 2026-11-29)`, which supersedes the Surface Table where they differ)
 
 ## Overview
 
@@ -21,7 +21,7 @@ The interface in `## API / CLI Surface` and `## Data & State` is the cross-child
 - `scripts/product-rename/Invoke-ProductRename.ps1` reads the tracked path list, classifies every tracked path into exactly one surface, applies the exclusion rules, and either reports (dry run) or performs (apply) the content rewrites and path renames of one selected surface.
 - Content rewrite uses the versioned mapping table `scripts/product-rename/rename-mapping.json`: ordinal, case-sensitive, longest match first, with protected spans masked.
 - Path renames use `git mv`, deepest unit first.
-- Each `.dev/active/<folder>` is resolved to an issue number, and the issue state is read at run time through `gh issue view <N> --json state` (read-only) behind an injectable adapter. Open issues are included; closed, unresolved, mismatched, and failed lookups are excluded (fail closed). No GitHub issue body is edited.
+- Each `.dev/active/<folder>` is resolved to an issue number from the `Issue: #N` line of its `issue.md` (X-8), and the issue state is read at run time through `gh issue view <N> --json state` (read-only) behind an injectable adapter. Open issues are included; closed, unresolved, mismatched, and failed lookups are excluded (fail closed). No GitHub issue body is edited.
 - `scripts/product-rename/Invoke-ProductRenameGuard.ps1` scans the surfaces that have a marker file under `scripts/product-rename/enforced/` and fails on any old-name token. A reserved marker `full.json` switches to full enforcement. The guard excludes `.dev/**` and needs no network and no `gh` token.
 - A reusable workflow `.github/workflows/_product-rename-guard.yml` runs the guard on every CI run, and `ci-required-gate` requires its success.
 
@@ -38,7 +38,7 @@ The interface in `## API / CLI Surface` and `## Data & State` is the cross-child
   - Content rewrites and `git mv` renames (tool, apply mode only).
   - Guard finding lines and one summary line (guard).
   - Named error lines on the error stream, and the exit codes in `### Exit Codes and Named Errors`.
-- Config keys and defaults: held in the two JSON data files; the runbook path default `docs/runbooks/drm-harness-rename.runbook.md` is held as data (`runbook_path`), not as code.
+- Config keys and defaults: held in the two JSON data files; the runbook path `docs/drm-harness-rename-runbook.md` (the exact path in `.dev/active/1255-drm-harness-rename-runbook/spec.md`; it replaces the earlier TG-D9 default everywhere) is held as data (`runbook_path`, and as a `permanent_exclusions` entry), not as code.
 - Versioning: both data files carry `schema_version: 1`; the mapping file also carries an integer `mapping_version`, which the report prints. A loader rejects any other `schema_version`.
 
 ## API / CLI Surface
@@ -93,7 +93,7 @@ Apply sequence:
 1. Load and validate both data files and the tracked path list; run the collision check over every tracked path.
 2. Refuse a dirty tree: a non-empty `git status --porcelain=v1 -z` gives `PRODUCT_RENAME_TREE_DIRTY`.
 3. Resolve `.dev/active` folders and read issue states.
-4. Rewrite the content of every non-excluded text file the selected surface claims; write a file only when its bytes changed.
+4. Rewrite the content of every non-excluded text file the selected surface claims; write a file only when its bytes changed. When the selected surface has `reference_follow_through: true` (X-3), the same run also applies that surface's `reference_rewrites` to every non-excluded text file of every other surface except `tool` and `runbook`, as in `### Reference Scope`.
 5. Perform the selected surface's path renames deepest-first with `git mv -- <old> <new>`, creating the destination parent directory through the store seam first.
 6. Emit the report.
 
@@ -137,8 +137,8 @@ A named error is written to the error stream as one line `<CODE>: <detail>`, and
 | 2 | `PRODUCT_RENAME_SURFACE_NOT_INVOCABLE` | tool | `-Surface tool` or `-Surface runbook`. |
 | 2 | `PRODUCT_RENAME_REPORT_PATH_INVALID` | tool | `-ReportPath` is not a safe repository-relative path. |
 | 2 | `PRODUCT_RENAME_MARKER_INVALID` | guard | A marker file breaks a rule in `### Marker Files`. |
-| 3 | `PRODUCT_RENAME_MAPPING_INVALID` | both | `rename-mapping.json` breaks a rule M1 to M5. |
-| 3 | `PRODUCT_RENAME_SURFACES_INVALID` | both | `rename-surfaces.json` breaks a rule S1 to S5. |
+| 3 | `PRODUCT_RENAME_MAPPING_INVALID` | both | `rename-mapping.json` breaks a rule M1 to M6. |
+| 3 | `PRODUCT_RENAME_SURFACES_INVALID` | both | `rename-surfaces.json` breaks a rule S1 to S6. |
 | 4 | `PRODUCT_RENAME_SURFACE_COLLISION` | both | A tracked path is claimed by two or more surfaces; detail `<path>: <surface>, <surface>[, ...]`, one line per path. |
 | 5 | `PRODUCT_RENAME_TREE_DIRTY` | tool | Apply mode with a dirty working tree. |
 | 6 | `PRODUCT_RENAME_MOVE_FAILED` | tool | A `git mv` returned non-zero. |
@@ -162,7 +162,7 @@ Markdown, LF line endings, one trailing newline. Sections appear in this fixed o
 4. `## Path Renames`: `| Old | New | Unit | Status |`. `Unit` is `file` or `directory`. `Status` is `planned` (dry run), `applied` (apply), or `deferred-to-owner:<surface>` when the move unit is a directory that another surface's `directory_renames` names.
 5. `## .dev/active Folders`: `| Folder | Issue | State | Decision | Reason |`, one row per directory directly under `.dev/active/`, on every run regardless of `-Surface`. `Issue` is `#<N>` or `-`. `State` is one of `OPEN`, `CLOSED`, `LOOKUP_FAILED`, `UNRESOLVED`, `MISMATCH`. `Decision` is `include` or `exclude`. `Reason` is one of `open`, `closed`, `lookup-failed`, `unresolved`, `mismatch`, `epic-child`, `override`.
 6. `## Skipped Files`: `| Path | Reason |`, with `Reason` one of `BINARY`, `NOT_UTF8`, `UNSUPPORTED_ENCODING`, `SYMLINK`.
-7. `## Cross-Surface References`: `| Path | Owner Surface | Reference | Occurrences |`; `None.` outside reference scope.
+7. `## Cross-Surface References`: `| Path | Owner Surface | Reference | Occurrences |`, one row per edited file of another surface and per `reference_rewrites` `from` it holds. It has rows in reference scope and in a full-mapping run of a surface with `reference_follow_through: true` (X-3, the old-folder path forms' own section); otherwise it is `None.`
 8. `## Hash-Coupled Advisories`: `| Path Glob | Owner Surface | Note |`, from `hash_coupled_advisories`.
 9. `## .dev Areas Outside D1a`: `| Area | Files With Tokens |`, one row per `dev_areas_outside_d1a` entry, counting tracked files with at least one token that no exclusion rule removes.
 
@@ -177,29 +177,36 @@ Rows are sorted ordinally by their first column (folders by folder name). Every 
   "schema_version": 1,
   "mapping_version": 1,
   "entries": [ { "from": "@danmoisan/drm-copilot-mcp", "to": "@danmoisan/drm-harness-mcp" } ],
-  "protected_spans": [ { "kind": "literal", "value": "drmoisan/drm-copilot" } ]
+  "protected_spans": [
+    { "kind": "literal", "value": "drmoisan/drm-copilot" },
+    { "kind": "literal", "value": "drmCopilotExtension.", "paths": ["extensions/*/README.md"], "line_contains": "deprecated" }
+  ]
 }
 ```
 
-The committed `entries`, in this order:
+The committed `entries`, in this order (the canonical order of M5; X-2 adds `mcp_drmcopilotext_` and `drmcopilotshell`, and its other three rows were already present). Revision 0.3 corrects the 0.2 order, which listed the 19-character `drmcopilotextension` before the 21-character `DanMoisan.drm-copilot` and so broke M5:
 
 | From | To |
 | --- | --- |
 | `@danmoisan/drm-copilot-mcp` | `@danmoisan/drm-harness-mcp` |
-| `drmcopilotextension` | `drmharnessextension` |
 | `DanMoisan.drm-copilot` | `DanMoisan.drm-harness` |
 | `danmoisan.drm-copilot` | `danmoisan.drm-harness` |
 | `drmCopilotExtension` | `drmHarnessExtension` |
+| `drmcopilotextension` | `drmharnessextension` |
 | `mcp__drm-copilot__` | `mcp__drm-harness__` |
+| `mcp_drmcopilotext_` | `mcp_drmharnessext_` |
+| `drmcopilotshell` | `drmharnessshell` |
 | `drmcopilotext` | `drmharnessext` |
+| `DRM Copilot` | `DRM Harness` |
 | `DRM-COPILOT` | `DRM-HARNESS` |
 | `DRM_COPILOT` | `DRM_HARNESS` |
-| `DRM Copilot` | `DRM Harness` |
 | `drm-copilot` | `drm-harness` |
 | `drm_copilot` | `drm_harness` |
-| `drmCopilot` | `drmHarness` |
 | `DrmCopilot` | `DrmHarness` |
+| `drmCopilot` | `drmHarness` |
 | `drmcopilot` | `drmharness` |
+
+`drmcopilotextension` also covers the Copilot agent tool prefix `drmcopilotextension/` (rewritten to `drmharnessextension/`).
 
 Load rules (each failure gives `PRODUCT_RENAME_MAPPING_INVALID: <rule>: <detail>`):
 
@@ -208,10 +215,35 @@ Load rules (each failure gives `PRODUCT_RENAME_MAPPING_INVALID: <rule>: <detail>
 - M3. Idempotency: no `to` contains any `from`.
 - M4. `schema_version` is `1` and `mapping_version` is a positive integer.
 - M5. The file order equals the canonical order (length of `from` descending, then ordinal), and no `from` or `to` contains CR or LF.
+- M6. Every protected span has exactly the keys `kind` (the string `literal`) and `value` (non-empty, no CR or LF, and containing at least one `from`), plus optionally `paths` (a non-empty array of globs that satisfy S3) and `line_contains` (a non-empty string with no CR or LF); no other key; no two spans have the same `value`, `paths`, and `line_contains`.
 
 Rewrite algorithm: scan the decoded text left to right; at each position outside a protected span, replace the longest `from` that starts there and continue after it. Matching is ordinal and case-sensitive (`DRM-copilot` is not a token). An occurrence that overlaps a protected span is left unchanged and is not counted. By M2, the output does not depend on entry order.
 
-Protected spans: `drmoisan/drm-copilot` (the repository slug, including URLs and `uses:` lines), kept until owner decision D3.
+Protected spans (X-1 and X-5). A span masks every ordinal occurrence of its `value` in a file, subject to its qualifiers. With `paths`, it applies only in a file whose path matches one of the globs. With `line_contains`, it applies only on a line (text between LF characters, with a CR before the LF ignored) that contains the qualifier, compared with ordinal case-insensitive matching (decision TG-D13). Without qualifiers it applies everywhere. Masking is the same in the tool (dry run, apply, reference scope) and in the guard: a masked occurrence is never rewritten, counted, or reported, and an occurrence of the same string outside the qualifiers is rewritten and reported as usual.
+
+Committed `protected_spans`, in this order:
+
+| # | `value` | `paths` | `line_contains` | Source |
+| --- | --- | --- | --- | --- |
+| 1 | `urn:drm-copilot:` (covers `urn:drm-copilot:discovery:`) | none | none | X-1 |
+| 2 | `https://drm-copilot.dev/schemas/` | none | none | X-1 |
+| 3 | `drm-copilot.dev/schemas/` | none | none | X-1 |
+| 4 | `semantic-tool:drm-copilot.` | none | none | X-1 |
+| 5 | `drm-copilot/discovery` | none | none | X-1 |
+| 6 | `drm-copilot\discovery` | none | none | X-1 |
+| 7 | `'drm-copilot', 'discovery'` | none | none | X-1 |
+| 8 | `"drm-copilot", "discovery"` | none | none | X-1 |
+| 9 | `drm-copilot/test-execution` | none | none | X-1 |
+| 10 | `drm-copilot\test-execution` | none | none | X-1 |
+| 11 | `'drm-copilot', 'test-execution'` | none | none | X-1 |
+| 12 | `"drm-copilot", "test-execution"` | none | none | X-1 |
+| 13 | `drm-copilot.generation` | none | none | X-1 |
+| 14 | `drm-copilot.migration-v1` | none | none | X-1 |
+| 15 | `drmoisan/drm-copilot` (repository slug, including URLs and `uses:` lines; until D3) | none | none | X-1 |
+| 16 | `drm-copilot CI Required Gate` | `scripts/ci/Set-CiRequiredChecks.ps1`, `extensions/*/resources/ci-workflows/Set-CiRequiredChecks.ps1`, `tests/scripts/ci/Set-CiRequiredChecks.Tests.ps1` | `Legacy` | X-5 (a) |
+| 17 | `drmCopilotExtension.` | `extensions/*/README.md` | `deprecated` | X-5 (b) |
+
+Spans 5 to 12 are the user-state segments in each spelling found in the tree (slash, backslash, and the single- and double-quoted array forms of PowerShell and TypeScript).
 
 ### Surface Table (`rename-surfaces.json`)
 
@@ -221,13 +253,13 @@ Protected spans: `drmoisan/drm-copilot` (the repository slug, including URLs and
   "surfaces": [
     { "name": "extension", "owner_child": "drm-harness-extension-and-mcp-identity", "invocable": true,
       "fallback": false, "include": ["extensions/*/**"], "exclude": ["extensions/*/resources/**"],
-      "directory_renames": ["extensions/drm-copilot"],
-      "reference_rewrites": [ { "from": "extensions/drm-copilot/", "to": "extensions/drm-harness/" } ] }
+      "directory_renames": ["extensions/drm-copilot"], "reference_follow_through": true,
+      "reference_rewrites": [ { "from": "extensions/drm-copilot", "to": "extensions/drm-harness" } ] }
   ],
   "lock_files": ["package-lock.json", "extensions/*/package-lock.json", "packages/mcp-server/package-lock.json", "poetry.lock"],
-  "permanent_exclusions": [".dev/completed/**", ".dev/archive/**", ".dev/potential/promoted/**", ".dev/epics/drm-harness-rename/**"],
+  "permanent_exclusions": [".dev/completed/**", ".dev/archive/**", ".dev/potential/promoted/**", ".dev/epics/drm-harness-rename/**", ".dev/active/*/evidence/**", "docs/drm-harness-rename-runbook.md"],
   "epic_child_slugs": ["drm-harness-rename-tool-and-guard"],
-  "runbook_path": "docs/runbooks/drm-harness-rename.runbook.md",
+  "runbook_path": "docs/drm-harness-rename-runbook.md",
   "folder_issue_overrides": {},
   "hash_coupled_advisories": [ { "path": "packages/discovery-runtime/src/*/_build_manifest.json", "owner": "python", "note": "records sha256 of package files" } ],
   "dev_areas_outside_d1a": [".dev/potential/", ".dev/epics/", ".dev/research/", ".dev/parallel/", ".dev/engineering/"]
@@ -246,29 +278,32 @@ Committed surface rows (`include` / `exclude`):
 | --- | --- | --- |
 | tool | `scripts/product-rename/**`, `tests/scripts/product-rename/**`, `.github/workflows/_product-rename-guard.yml`, `tests/scripts/workflows/ProductRenameGuardWorkflow.Tests.ps1` | none |
 | runbook | the `runbook_path` value | none |
-| extension | `extensions/*/**`, `packages/mcp-server/**`, `.vscode/**`, `.github/workflows/_drm-copilot-extension-tests.yml`, `.github/workflows/_drm-harness-extension-tests.yml`, `.github/workflows/ci.yml`, `.github/workflows/_npm-audit-gate.yml`, `.github/workflows/README.md`, `.github/dependabot.yml`, `package.json`, `package-lock.json`, `jest.config.cjs`, `run-node-tool.cjs`, `.gitignore`, `quality-tiers.yml`, `tests/unit/**`, `tests/scripts/workflows/**` | `extensions/*/resources/**`, `extensions/*/src/lib/push-down/**`, `extensions/*/src/lib/push-down-integration/**`, `extensions/*/src/**/*push-down*`, `extensions/*/test/lib/push-down/**`, `extensions/*/test/lib/push-down-integration/**`, `extensions/*/test/**/*push-down*`, `extensions/*/PUBLISHING.md`, `extensions/*/CHANGELOG.md`, `tests/scripts/workflows/PublishMcpNpmWorkflow.Tests.ps1`, `tests/scripts/workflows/VerifyPublishedReleasesWorkflow.Tests.ps1`, `tests/scripts/workflows/ProductRenameGuardWorkflow.Tests.ps1` |
-| harness | `scripts/harness-generation/**`, `scripts/harness/**`, `.claude/**`, `.agents/**`, `.codex/**`, `.github/agents/**`, `.github/instructions/**`, `.github/codex/**`, `.github/hooks/**`, `.github/copilot-instructions.md`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `extensions/*/resources/**`, `config/harness-parity-matrix.json`, `config/harness-parity-matrix.schema.json`, `tests/scripts/claude-hooks/**`, `tests/scripts/codex-hooks/**`, `tests/scripts/copilot-hooks/**`, `tests/scripts/claude-lib/**`, `tests/scripts/claude-runtime/**`, `tests/scripts/claude-skills/**`, `tests/scripts/codex-scripts/**`, `tests/scripts/harness-generation/**`, `tests/scripts/harness/**` | `extensions/*/resources/ci-workflows/**` |
-| python | `packages/discovery-runtime/**`, `tests/discovery_runtime/**`, `pyproject.toml`, `poetry.lock`, `scripts/dev_tools/**`, `tests/scripts/dev_tools/**` | none |
-| push-down | `extensions/*/src/lib/push-down/**`, `extensions/*/src/lib/push-down-integration/**`, `extensions/*/src/**/*push-down*`, `extensions/*/test/lib/push-down/**`, `extensions/*/test/lib/push-down-integration/**`, `extensions/*/test/**/*push-down*`, `extensions/*/resources/ci-workflows/**`, `.github/workflows/harness-*.yml`, `scripts/ci/Set-CiRequiredChecks.ps1`, `tests/scripts/ci/Set-CiRequiredChecks.Tests.ps1` | none |
+| extension | `extensions/*/**`, `packages/mcp-server/**`, `.vscode/**`, `.github/workflows/_npm-audit-gate.yml`, `.github/dependabot.yml`, `package.json`, `package-lock.json`, `jest.config.cjs`, `run-node-tool.cjs`, `.gitignore`, `quality-tiers.yml`, `tests/unit/**`, `tests/scripts/dev_tools/test_discovery_documentation_contracts.py`, `.dev/engineering/legacy-discovery-and-parity/cli-reference.md` | `extensions/*/resources/**`, `extensions/*/src/lib/push-down/**`, `extensions/*/src/lib/push-down-integration/**`, `extensions/*/src/**/*push-down*`, `extensions/*/test/lib/push-down/**`, `extensions/*/test/lib/push-down-integration/**`, `extensions/*/test/**/*push-down*`, `extensions/*/jest.push-down-coverage.json`, `extensions/*/PUBLISHING.md`, `extensions/*/CHANGELOG.md` |
+| harness | `scripts/harness-generation/**`, `scripts/harness/**`, `.claude/**`, `.agents/**`, `.codex/**`, `.github/agents/**`, `.github/instructions/**`, `.github/codex/**`, `.github/hooks/**`, `.github/copilot-instructions.md`, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`, `extensions/*/resources/**`, `config/harness-parity-matrix.json`, `config/harness-parity-matrix.schema.json`, `config/orchestration-handoff-registry.json`, `config/orchestration-handoff.schema.json`, `scripts/dev_tools/orchestration_handoff_contract_support.py`, `.dev/engineering/claude-code-architecture.md`, `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`, `tests/scripts/dev_tools/test_orchestration_handoff_contract.py`, `tests/scripts/dev_tools/test_orchestration_handoff_schema.py`, `tests/fixtures/discovery_host/sentinel-consumption.json`, `tests/fixtures/codex-hooks/invalid-operation-orchestration-handoff-registry.json`, `tests/fixtures/codex-hooks/invalid-alias-orchestration-handoff-registry.json`, `tests/fixtures/orchestration-handoff/contract/semantic-mcp-alias-cases.json`, `tests/scripts/claude-hooks/**`, `tests/scripts/codex-hooks/**`, `tests/scripts/copilot-hooks/**`, `tests/scripts/claude-lib/**`, `tests/scripts/claude-runtime/**`, `tests/scripts/claude-skills/**`, `tests/scripts/codex-scripts/**`, `tests/scripts/harness-generation/**`, `tests/scripts/harness/**` | `extensions/*/resources/ci-workflows/**` |
+| python | `packages/discovery-runtime/**`, `tests/discovery_runtime/**`, `tests/schemas/discovery/**`, `pyproject.toml`, `poetry.lock`, `scripts/dev_tools/**`, `tests/scripts/dev_tools/**` | `scripts/dev_tools/push_down_claude_gitignore_merge.py`, `scripts/dev_tools/orchestration_handoff_contract_support.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_merge.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_parity.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_delivery.py`, `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`, `tests/scripts/dev_tools/test_orchestration_handoff_contract.py`, `tests/scripts/dev_tools/test_orchestration_handoff_schema.py`, `tests/scripts/dev_tools/test_discovery_documentation_contracts.py` |
+| push-down | `extensions/*/src/lib/push-down/**`, `extensions/*/src/lib/push-down-integration/**`, `extensions/*/src/**/*push-down*`, `extensions/*/test/lib/push-down/**`, `extensions/*/test/lib/push-down-integration/**`, `extensions/*/test/**/*push-down*`, `extensions/*/jest.push-down-coverage.json`, `extensions/*/resources/ci-workflows/**`, `.github/workflows/harness-*.yml`, `scripts/ci/Set-CiRequiredChecks.ps1`, `tests/scripts/ci/Set-CiRequiredChecks.Tests.ps1`, `tests/fixtures/push_down/**`, `scripts/dev_tools/push_down_claude_gitignore_merge.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_merge.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_parity.py`, `tests/scripts/dev_tools/test_push_down_claude_gitignore_delivery.py` | none |
 | release | `.github/workflows/publish-*.yml`, `.github/workflows/verify-published-releases.yml`, `extensions/*/PUBLISHING.md`, `extensions/*/CHANGELOG.md`, `scripts/powershell/Publish-*Extension.ps1`, `tests/scripts/powershell/Publish-*Extension.Tests.ps1`, `scripts/dev-tools/Invoke-FullRelease*.ps1`, `scripts/dev-tools/Invoke-MarketplacePublish.ps1`, `scripts/dev-tools/Invoke-ReleaseReconciliation.ps1`, `scripts/dev-tools/Invoke-ReleaseTagPush.ps1`, `scripts/dev-tools/Invoke-ReleaseVerification*.ps1`, `scripts/dev-tools/SideloadedExtensionPublish.psm1`, `scripts/dev-tools/publish-sideloaded-extension.ps1`, `tests/scripts/dev-tools/Invoke-FullRelease*.Tests.ps1`, `tests/scripts/dev-tools/Invoke-MarketplacePublish.Tests.ps1`, `tests/scripts/dev-tools/Invoke-ReleaseReconciliation.Tests.ps1`, `tests/scripts/dev-tools/Invoke-ReleaseTagPush*.Tests.ps1`, `tests/scripts/dev-tools/Invoke-ReleaseVerification*.Tests.ps1`, `tests/scripts/dev-tools/SideloadedExtensionPublish*.Tests.ps1`, `tests/scripts/dev-tools/publish-sideloaded-extension.Tests.ps1`, `tests/scripts/workflows/PublishMcpNpmWorkflow.Tests.ps1`, `tests/scripts/workflows/VerifyPublishedReleasesWorkflow.Tests.ps1` | none |
 | residual | (fallback: every tracked path no other surface claims) | n/a |
 
 Ownership decisions encoded in the table (TG-D3):
 
-- A path an epic Surface Table row names keeps that owner. Paths no epic row names are assigned by this child.
-- Joined to extension because the extension change breaks or pins them: `.github/workflows/ci.yml`, `.github/workflows/_npm-audit-gate.yml`, `.github/workflows/README.md`, `.github/dependabot.yml`, `.gitignore`, `quality-tiers.yml`. Root `package.json`, `jest.config.cjs`, and `run-node-tool.cjs` are owned whole-file by extension.
-- Joined to push-down: `.github/workflows/harness-*.yml` and `scripts/ci/Set-CiRequiredChecks.ps1` with its test (byte-pinned to `extensions/*/resources/ci-workflows/**`, which is push-down data, not generator output). Wiring files named `*push-down*` under `extensions/*/src/` and `extensions/*/test/` are push-down.
-- Joined to harness: `scripts/harness/**`, `.github/hooks/**`, `.github/copilot-instructions.md`.
-- The two release workflow tests are excluded from extension's `tests/scripts/workflows/**` and included in release; the guard workflow test is excluded from extension and included in tool.
-- Every other unnamed path is residual, including `schemas/**`, `examples/**`, `tests/fixtures/**`, `config/**` other than the parity matrix files, `docs/**` other than the runbook, `.devcontainer/**`, root `README.md`, the tracked root `testResults.xml`, non-release `scripts/dev-tools/**`, `scripts/ci/**` other than `Set-CiRequiredChecks.ps1`, other workflows, and open `.dev/**` records.
+- A path an epic Surface Table row or a Cross-Child Contract row names keeps that owner; where they differ, the Cross-Child Contract row (X-6) wins. Paths no row names are assigned by this child.
+- Joined to extension because the extension change breaks or pins them: `.github/workflows/_npm-audit-gate.yml`, `.github/dependabot.yml`, `.gitignore`, `quality-tiers.yml`. Root `package.json` (including its `name` and `displayName`, X-6), `jest.config.cjs`, and `run-node-tool.cjs` are owned whole-file by extension. X-6 also gives extension `tests/scripts/dev_tools/test_discovery_documentation_contracts.py` and the CLI reference document it reads, `.dev/engineering/legacy-discovery-and-parity/cli-reference.md`, because the test strips the `drmCopilotExtension.` prefix and must flip with the command ids.
+- Joined to push-down (X-6, #1253 PD1): `.github/workflows/harness-*.yml`, `extensions/*/resources/ci-workflows/**`, `scripts/ci/Set-CiRequiredChecks.ps1` with its test, `tests/fixtures/push_down/**`, `scripts/dev_tools/push_down_claude_gitignore_merge.py` with its three tests (`merge`, `parity`, `delivery`), and `extensions/*/jest.push-down-coverage.json`. Wiring files named `*push-down*` under `extensions/*/src/` and `extensions/*/test/` are push-down.
+- Joined to harness: `scripts/harness/**`, `.github/hooks/**`, `.github/copilot-instructions.md`, and the AD3 coupled sets of `.dev/active/1252-drm-harness-harness-sources-regeneration/spec.md` (X-6): `config/orchestration-handoff-registry.json`, `config/orchestration-handoff.schema.json`, `scripts/dev_tools/orchestration_handoff_contract_support.py`, `.dev/engineering/claude-code-architecture.md`, `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`, the four AD3a fixtures, and the two AD3a pytest readers `test_orchestration_handoff_contract.py` and `test_orchestration_handoff_schema.py` (decision TG-D15).
+- Joined to python (X-6): `tests/schemas/discovery/**`.
+- Reconciliation of TG-D3 with X-6 (decision TG-D14): `.github/workflows/ci.yml`, `.github/workflows/_drm-copilot-extension-tests.yml`, `.github/workflows/_drm-harness-extension-tests.yml`, and `tests/scripts/workflows/**` move from extension to residual, as X-6 states, and `.github/workflows/README.md` moves with them because it enumerates the `ci.yml` job ids; `scripts/ci/CiRequiredGate.psm1` stays residual. The two release workflow tests stay in release and the guard workflow test stays in tool, because each mirrors a workflow of that surface; X-6 gives residual the remainder of `tests/scripts/workflows/**`. Path strings inside the residual files still follow the folder move through X-3.
+- Every other unnamed path is residual, including `schemas/**`, `examples/**`, `tests/fixtures/**` other than the push-down and AD3a fixtures, `config/**` other than the parity matrix and handoff registry files, `docs/**` other than the runbook, `.devcontainer/**`, root `README.md`, the tracked root `testResults.xml`, non-release `scripts/dev-tools/**`, `scripts/ci/**` other than `Set-CiRequiredChecks.ps1`, other workflows, and open `.dev/**` records.
 
 `directory_renames`: extension `extensions/drm-copilot`; python `packages/discovery-runtime/src/drm_copilot_discovery`. The target of a rename is the mapping applied to the source.
 
-`reference_rewrites` (committed initial values; each `to` must equal the mapping applied to its `from`): extension `extensions/drm-copilot/` and `drm-copilot-extension-tests`; python `drm_copilot_discovery`. A surface child that needs another reference edits only its own row.
+`reference_rewrites` (committed initial values; each `to` must equal the mapping applied to its `from`). Extension, covering every literal form of the old folder path (X-3): `extensions/drm-copilot` (which also covers the trailing-slash form), `extensions\drm-copilot`, `extensions\\drm-copilot` (the escaped form in JSON and TypeScript strings), `"extensions","drm-copilot"`, `"extensions", "drm-copilot"`, `'extensions','drm-copilot'`, `'extensions', 'drm-copilot'`, and `drm-copilot-extension-tests`. Python: `drm_copilot_discovery`. Pairs are applied with the rewrite algorithm (longest `from` first, ordinal, protected spans masked). A surface child that needs another reference edits only its own row.
+
+`reference_follow_through` (X-3, decision TG-D12): a boolean on every surface, `true` only for extension. A full-mapping run (dry run or apply) of a surface with `true` also applies its `reference_rewrites` to every non-excluded text file of every other surface except `tool` and `runbook`, in the same run as its `git mv`, and reports those edits in `## Cross-Surface References`. Every other surface keeps `false`, so its run edits only its own files (the python child requires that no other surface's path appears in its run).
 
 `epic_child_slugs`: `drm-harness-rename-tool-and-guard`, `drm-harness-rename-runbook`, `drm-harness-extension-and-mcp-identity`, `drm-harness-python-discovery-runtime`, `drm-harness-harness-sources-regeneration`, `drm-harness-push-down-compatibility`, `drm-harness-release-and-deprecation`, `drm-harness-residual-sweep-and-guard-enforcement`. Epic children are identified by these static slugs, not by issue number or the sub-issue API (GitHub records no sub-issues for #1249).
 
-`hash_coupled_advisories` (report only; the owner regenerates): `packages/discovery-runtime/src/*/_build_manifest.json` (python), `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py` (python; pins byte hashes of harness files), `examples/discovery/v2/**/scn-*.feature` (residual; named by content hash).
+`hash_coupled_advisories` (report only; the owner regenerates): `packages/discovery-runtime/src/*/_build_manifest.json` (python), `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py` (harness, per X-6 and AD3; pins byte hashes of harness files), `examples/discovery/v2/**/scn-*.feature` (residual; named by content hash).
 
 Load rules (each failure gives `PRODUCT_RENAME_SURFACES_INVALID: <rule>: <detail>`):
 
@@ -277,22 +312,23 @@ Load rules (each failure gives `PRODUCT_RENAME_SURFACES_INVALID: <rule>: <detail
 - S3. Every glob is non-empty, uses `/`, and is not absolute.
 - S4. Every `reference_rewrites` pair satisfies the mapping consistency rule M2.
 - S5. `epic_child_slugs`, `lock_files`, and `permanent_exclusions` are non-empty string arrays; `folder_issue_overrides` values are positive integers or the string `exclude`.
+- S6. Every surface has a boolean `reference_follow_through`; it is `true` only on a surface with non-empty `directory_renames` and non-empty `reference_rewrites`; and `permanent_exclusions` contains the `runbook_path` value.
 
 Collision rule: the collision check runs over every tracked path on every invocation of either script, not only over the selected surface.
 
 ### Exclusion Rules
 
-Evaluated before rewrite and move. An excluded path is never rewritten and never moved.
+Evaluated before rewrite and move, in dry run, apply, and reference scope alike; the guard applies the same rules except X2, which G1 replaces. An excluded path is never rewritten, never moved, and never reported as a finding.
 
 | Rule | Paths |
 | --- | --- |
 | X1 | `.dev/completed/**`, `.dev/archive/**`, `.dev/potential/promoted/**` (D1a) |
 | X2 | `.dev/active/<folder>/**` whose decision is `exclude` (D1a; see `### .dev/active Resolution`) |
-| X3 | `.dev/epics/drm-harness-rename/**` (P2) |
+| X3 | every other `permanent_exclusions` glob (P2 and X-4): `.dev/epics/drm-harness-rename/**`, `.dev/active/*/evidence/**` (evidence is append-only), `extensions/*/src/legacy-identity/**`, `extensions/*/test/legacy-identity/**`, `extensions/*/src/lib/push-down/legacy-name-mapping.ts`, `extensions/*/test/lib/push-down/legacy-name-mapping.test.ts`, and the runbook path `docs/drm-harness-rename-runbook.md` |
 | X4 | `.dev/active/<digits>-<slug>/**` and `.dev/potential/*-<slug>.md` for each `epic_child_slugs` value (P2) |
 | X5 | every path claimed by `tool` or `runbook` (P2) |
 | X6 | `lock_files`: never rewritten by the tool; the owning child regenerates them |
-| X7 | protected spans inside any file (D3) |
+| X7 | protected spans inside any file, with their `paths` and `line_contains` qualifiers (D3, X-1, X-5) |
 | X8 | marker `exclude` globs (guard only) |
 | G1 | `.dev/**` (guard only; replaces X2 so the guard needs no `gh`) |
 
@@ -300,17 +336,15 @@ Evaluated before rewrite and move. An excluded path is never rewritten and never
 
 ### .dev/active Resolution
 
-For each directory directly under `.dev/active/`, in this order:
+For each directory directly under `.dev/active/`, in this order (X-8, decision TG-D11: the issue binding is read only from `issue.md`; the folder name is not parsed for a number):
 
 1. `folder_issue_overrides` entry: a number is used as the issue; `exclude` gives state `UNRESOLVED`, decision `exclude`, reason `override`.
-2. A name matching `^\d{4}-\d{2}-\d{2}-` takes the trailing `-(\d+)$` number.
-3. Otherwise a leading `^(\d+)-` number, with leading zeros removed.
-4. Otherwise state `UNRESOLVED`, decision `exclude`, reason `unresolved`.
-5. When the folder's `issue.md` exists and has a `- Issue: #<N>` line whose number differs from the resolved number: state `MISMATCH`, decision `exclude`, reason `mismatch`.
-6. Otherwise look up the state: `OPEN` gives `include`/`open`; `CLOSED` gives `exclude`/`closed`; a non-zero exit, empty output, non-JSON output, or a `state` value other than `OPEN` or `CLOSED` gives `LOOKUP_FAILED`, `exclude`, `lookup-failed`.
-7. A folder whose name matches X4 has decision `exclude` and reason `epic-child`, whatever its state.
+2. Otherwise read `.dev/active/<folder>/issue.md` through the store. Its binding lines are the lines that, after a trailing CR and trailing spaces are removed, match `^(- )?Issue: #([1-9][0-9]*)$`. No `issue.md`, an `issue.md` that is skipped under `### Encoding and Bytes`, or no binding line gives state `UNRESOLVED`, decision `exclude`, reason `unresolved`.
+3. Binding lines that name two or more different numbers give state `MISMATCH`, decision `exclude`, reason `mismatch`.
+4. Otherwise look up the bound number: `OPEN` gives `include`/`open`; `CLOSED` gives `exclude`/`closed`; a non-zero exit, empty output, non-JSON output, or a `state` value other than `OPEN` or `CLOSED` gives `LOOKUP_FAILED`, `exclude`, `lookup-failed`.
+5. A folder whose name matches X4 has decision `exclude` and reason `epic-child`, whatever its state.
 
-Each distinct issue number is looked up once per run (in-memory cache), in ascending numeric order. With the committed data, `0004-epic-1019-main-sync` resolves to #4, which is closed, so it is excluded with no override.
+Every excluded folder appears in `## .dev/active Folders` with its state and reason (fail closed and reported). Each distinct issue number is looked up once per run (in-memory cache), in ascending numeric order. With the committed data, `0004-epic-1019-main-sync` has no `issue.md`, so it is `UNRESOLVED` and excluded with no override.
 
 ### Encoding and Bytes
 
@@ -367,7 +401,7 @@ Standing constraints:
 
 Risks:
 
-- Cross-surface identifiers (`extensions/drm-copilot/`, `drm-copilot-extension-tests`) appear in files of several surfaces. Mitigation: reference scope (`### Reference Scope`); each surface child's planner decides whether to use it.
+- Cross-surface identifiers (the old-folder path forms and `drm-copilot-extension-tests`) appear in files of several surfaces. Mitigation: the extension run carries them through `reference_follow_through` in the same run as its folder move (X-3), and `-ReferenceScope` remains available to any surface child (`### Reference Scope`).
 - A byte-pinned mirror pair not identified by research (for example under `extensions/*/resources/templates/`) could split across two surfaces. Mitigation: a child that finds one moves the path into its twin's surface by editing the surface table, and the collision repository-gate test re-verifies the table.
 - Two wave-1 children editing their own `reference_rewrites` rows could conflict textually in `rename-surfaces.json`. Mitigation: one surface object per line block, and each child edits only its own row.
 - Hash-coupled files are invalidated by a text rewrite and cannot be detected by the tool. Mitigation: listed as advisories in every report.
@@ -377,7 +411,20 @@ Risks:
 
 ### Reference Scope
 
-`-Surface <name> -ReferenceScope` applies only that surface's `reference_rewrites` pairs (ordinal literal replacement, protected spans masked) to every tracked, non-excluded text file of any surface other than `tool` and `runbook`. Exclusions X1 to X7 apply. The full mapping is not applied and no path is renamed. Edits are reported only in `## Cross-Surface References`, with the owner surface of each edited file.
+`-Surface <name> -ReferenceScope` applies only that surface's `reference_rewrites` pairs (ordinal literal replacement, protected spans masked) to every tracked, non-excluded text file of any surface other than `tool` and `runbook`. Exclusions X1 to X7 apply. The full mapping is not applied: any other token in an edited file, for example `drm_copilot`, keeps its bytes. No path is renamed. Edits are reported only in `## Cross-Surface References`, with the owner surface of each edited file.
+
+Reference follow-through (X-3): a full-mapping run of a surface with `reference_follow_through: true` applies the same reference pass to the files of every other surface in the same run as its full-mapping rewrite of its own files and its `git mv`, and reports the reference edits in `## Cross-Surface References` beside its `## Files` and `## Path Renames` rows. `-ReferenceScope` keeps its reference-only meaning.
+
+### Revision 0.3 Decisions (autonomous mode, recommended option)
+
+The stable contract is unchanged: `scripts/product-rename/Invoke-ProductRename.ps1`, `-Surface`, `-ReferenceScope`, `-DryRun`, `rename-mapping.json`, `rename-surfaces.json`, the `enforced/<surface>.json` markers, and `full.json` keep their names and meaning.
+
+- TG-D11 (X-8): the `.dev/active` binding comes only from the `issue.md` binding line; a missing binding or a failed lookup excludes the folder and is reported. Reason: X-8 names `issue.md` as the source, and a folder-name number can disagree with the bound issue.
+- TG-D12 (X-3): follow-through is the per-surface data flag `reference_follow_through`, `true` for extension only. Reason: X-3 requires the reference pass in the same run as the extension `git mv`, while the python child requires a run that edits no other surface.
+- TG-D13 (X-5): `line_contains` matches ordinally ignoring case. Reason: the X-5 example line `$legacyRulesetName` must match the qualifier `Legacy`; every other comparison stays ordinal and case-sensitive.
+- TG-D14 (X-6 against TG-D3): stated under `Ownership decisions encoded in the table`; the release and tool workflow tests keep their owners.
+- TG-D15 (AD3a): the two pytest readers of `semantic-mcp-alias-cases.json` move to harness with the fixture, because the #1252 plan has the harness run update them.
+- TG-D16 (M5): the mapping table is listed in canonical order; the 0.2 order broke M5.
 
 ## Implementation Strategy
 
@@ -385,8 +432,8 @@ New files:
 
 | Path | Role |
 | --- | --- |
-| `scripts/product-rename/ProductRename.Mapping.psm1` | Pure: mapping load and M1-M5, protected spans, rewrite and occurrence count, byte and encoding decisions |
-| `scripts/product-rename/ProductRename.Surface.psm1` | Pure: surface load and S1-S5, claim and collision check, exclusion decision, `.dev/active` resolution, move units, marker validation |
+| `scripts/product-rename/ProductRename.Mapping.psm1` | Pure: mapping load and M1-M6, protected spans with their `paths` and `line_contains` qualifiers, rewrite and occurrence count, byte and encoding decisions |
+| `scripts/product-rename/ProductRename.Surface.psm1` | Pure: surface load and S1-S6, claim and collision check, exclusion decision, `.dev/active` resolution, move units, marker validation |
 | `scripts/product-rename/ProductRename.Report.psm1` | Pure: report rendering and guard finding lines |
 | `scripts/product-rename/Invoke-ProductRename.ps1` | Entry: parameters, `Invoke-GitExe`, `Invoke-GhExe`, default store, apply sequence |
 | `scripts/product-rename/Invoke-ProductRenameGuard.ps1` | Entry: guard, `Invoke-GitExe`, default store |
@@ -402,7 +449,7 @@ New files:
 | `tests/scripts/product-rename/ProductRename.RepoGate.Tests.ps1` | Committed data against the tracked tree; guard result on the current tree |
 | `tests/scripts/workflows/ProductRenameGuardWorkflow.Tests.ps1` | Text invariants of `_product-rename-guard.yml` and the `ci.yml` caller |
 
-Each production file is planned under 500 lines. Glob matching imports `.claude/lib/blast-radius/BlastRadiusGlob.psm1`.
+Each production file is planned under 500 lines. Glob matching, including the protected-span `paths` qualifier, imports `.claude/lib/blast-radius/BlastRadiusGlob.psm1`.
 
 Changed files:
 
@@ -418,24 +465,25 @@ Dependency changes: none. Logging: named error lines and the report only. Rollou
 
 ## Acceptance Criteria
 
-- [ ] AC-01 Mapping: the committed `rename-mapping.json` loads, and a fixture breaking each of M1 to M5 fails with `PRODUCT_RENAME_MAPPING_INVALID` naming the rule; every row of the mapping table is rewritten to its target, longest match first and case-sensitive (`DRM-copilot` unchanged); and `drmoisan/drm-copilot` inside URLs and `uses:` lines is neither rewritten nor counted (`ProductRename.Mapping.Tests.ps1`).
+- [ ] AC-01 Mapping: the committed `rename-mapping.json` loads with the 17 entries (including the X-2 rows) and the 17 protected spans of the spec tables, and a fixture breaking each of M1 to M6 fails with `PRODUCT_RENAME_MAPPING_INVALID` naming the rule; every row of the mapping table is rewritten to its target, longest match first and case-sensitive (`DRM-copilot` unchanged); and each unqualified protected span (X-1), including `drmoisan/drm-copilot` inside URLs and `uses:` lines, is neither rewritten nor counted (`ProductRename.Mapping.Tests.ps1`).
 - [ ] AC-02 Bytes: UTF-8 BOM, CRLF, LF, mixed endings, and a missing final newline are preserved byte for byte; binary, non-UTF-8, UTF-16, and symlink inputs are skipped and reported as `BINARY`, `NOT_UTF8`, `UNSUPPORTED_ENCODING`, and `SYMLINK` (`ProductRename.Mapping.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-03 Determinism: two dry runs on the same in-memory tree produce byte-identical reports, and after an apply a second run reports zero files, zero occurrences, and zero path renames and writes no file (`Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-04 Collision: a path claimed by two surfaces makes both scripts exit 4 with `PRODUCT_RENAME_SURFACE_COLLISION: <path>: <surface>, <surface>`, and a path no surface claims is classified `residual` (`ProductRename.Surface.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
-- [ ] AC-05 Committed surface table: `rename-surfaces.json` passes S1 to S5 and yields zero collisions over the tracked path list and over the same list with `extensions/drm-copilot/` replaced by `extensions/drm-harness/`, and each path reassigned by TG-D3 resolves to its stated surface (`ProductRename.RepoGate.Tests.ps1`).
-- [ ] AC-06 Exclusions: a path under each rule X1 to X7 is never rewritten and never moved in apply mode (`ProductRename.Surface.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
-- [ ] AC-07 Issue state: `.dev/active` folders resolve by the override, dated, leading-number, unresolved, and mismatch rules; `OPEN` is included, `CLOSED` is excluded, and a non-zero exit, empty output, non-JSON output, or unknown state is `LOOKUP_FAILED` and excluded; each issue is looked up once in ascending order; every gh argument list is `issue view <N> --json state` with `--repo` only when `-Repository` is given, and none contains `edit`, `comment`, `close`, `create`, or `api` (`ProductRename.Surface.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
+- [ ] AC-05 Committed surface table: `rename-surfaces.json` passes S1 to S6 and yields zero collisions over the tracked path list and over the same list with `extensions/drm-copilot/` replaced by `extensions/drm-harness/`, and each path reassigned by TG-D3 or X-6 (as reconciled by TG-D14 and TG-D15) resolves to its stated surface (`ProductRename.RepoGate.Tests.ps1`, `ProductRename.Surface.Tests.ps1`).
+- [ ] AC-06 Exclusions: a path under each rule X1 to X7, including each X-4 glob of X3, is never rewritten and never moved in dry run, apply, and reference scope, and an X3 path under a marker gives no guard finding (`ProductRename.Surface.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`, `Invoke-ProductRenameGuard.Tests.ps1`).
+- [ ] AC-07 Issue state: `.dev/active` folders resolve by the override rule and the `issue.md` binding line (X-8), a folder with no `issue.md` or no binding line is `UNRESOLVED` and excluded, conflicting binding lines are `MISMATCH` and excluded, and the folder name is not used as the issue number; `OPEN` is included, `CLOSED` is excluded, and a non-zero exit, empty output, non-JSON output, or unknown state is `LOOKUP_FAILED` and excluded; each issue is looked up once in ascending order; every gh argument list is `issue view <N> --json state` with `--repo` only when `-Repository` is given, and none contains `edit`, `comment`, `close`, `create`, or `api` (`ProductRename.Surface.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-08 The dry-run report lists each `.dev/active` folder with its issue state and its include or exclude decision (`ProductRename.Report.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-09 Report format: the sections appear in the order of `### Report Format`, an empty section renders `None.`, the output contains no drive letter, no leading `/` path, and no `\`, and a dry run records zero store writes and zero `git mv` calls (`ProductRename.Report.Tests.ps1`, `Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-10 CLI contract: each parameter rule and each tool exit code in `### Exit Codes and Named Errors` is produced by its triggering input, including `PRODUCT_RENAME_SURFACE_NOT_INVOCABLE` for `tool` and `runbook` and dry run as the default mode (`Invoke-ProductRename.Tests.ps1`).
 - [ ] AC-11 Apply: a dirty tree exits 5 with `PRODUCT_RENAME_TREE_DIRTY` before any write; path renames are issued as `git mv -- <old> <new>` deepest-first after the destination parent is created, a directory unit of another surface is reported `deferred-to-owner:<surface>`, and a failing move exits 6 with `PRODUCT_RENAME_MOVE_FAILED` and the list of applied moves (`Invoke-ProductRename.Tests.ps1`).
-- [ ] AC-12 Reference scope: `-ReferenceScope` applies only the selected surface's `reference_rewrites` across every non-excluded surface other than `tool` and `runbook`, renames no path, and reports the edits only in `## Cross-Surface References`; every report lists the hash-coupled advisories (`Invoke-ProductRename.Tests.ps1`, `ProductRename.Report.Tests.ps1`).
+- [ ] AC-12 Reference scope: `-ReferenceScope` applies only the selected surface's `reference_rewrites` across every non-excluded surface other than `tool` and `runbook`, leaves every other token's bytes unchanged, renames no path, and reports the edits only in `## Cross-Surface References` with the owner surface of each file; a full-mapping run of extension (`reference_follow_through: true`) rewrites each X-3 old-folder path form in other surfaces' files in the same run as its `git mv` and reports them in `## Cross-Surface References`, while a run of a surface with `false` edits no other surface's file; every report lists the hash-coupled advisories (`Invoke-ProductRename.Tests.ps1`, `ProductRename.Report.Tests.ps1`).
 - [ ] AC-13 Guard modes: the guard exits 1 with finding lines in the format of `### Invoke-ProductRenameGuard.ps1` for a token in a marked surface, exits 0 for a clean marked surface and for a token in an unmarked surface, scans every non-excluded path when `full.json` is present, never reports `.dev/**` paths or protected spans, and makes no gh call (`Invoke-ProductRenameGuard.Tests.ps1`).
 - [ ] AC-14 Markers: a stem mismatch, a `tool` or `runbook` marker, an unknown stem, an unknown key, an `exclude` in `full.json`, and an `exclude` glob matching a path outside the declaring surface each exit 2 with `PRODUCT_RENAME_MARKER_INVALID` (`Invoke-ProductRenameGuard.Tests.ps1`, `ProductRename.Surface.Tests.ps1`).
-- [ ] AC-15 No product rename: `scripts/product-rename/enforced/` contains only `.gitkeep`, the guard exits 0 on the current tree (`ProductRename.RepoGate.Tests.ps1`), and `git diff --name-status main...HEAD` lists no rename entry and changes no file outside the paths named in `## Implementation Strategy`.
+- [ ] AC-15 No product rename: `scripts/product-rename/enforced/` contains only `.gitkeep`, the guard exits 0 on the current tree (`ProductRename.RepoGate.Tests.ps1`), and `git diff --name-status` from the merge base of `origin/epic/drm-harness-rename-integration` and `HEAD` (this child's base) lists no rename entry other than this child's promotion move and changes no file outside the paths named in `## Implementation Strategy` and this child's own records.
 - [ ] AC-16 CI wiring: `ProductRenameGuardWorkflow.Tests.ps1` asserts the triggers, permissions, runner, checkout credentials, and run line of `_product-rename-guard.yml` and the ungated caller in `ci.yml`; WG02 in `CiRequiredGateWorkflow.Tests.ps1` passes with 12; the `quality-tiers.yml` T4 entry passes the tier-classification check; and the execution-environment brief source, its generated copy, and both bundle copies are byte-identical (`test_brief_copies_are_byte_identical`, `HarnessGeneration.RepoGate.Tests.ps1`, `Invoke-HarnessGeneration.ps1 -Check`).
 - [ ] AC-17 Coverage: line coverage is >= 85% for each new PowerShell production file in `artifacts/pester/powershell-coverage.xml` of the final QA parallel run.
 - [ ] AC-18 The guard CI job `product-rename-guard / Product Rename Guard` runs on pull requests and reports `success` on the integration PR (pending integration CI, `child_ci: integration_only`).
+- [ ] AC-19 Qualified protected spans (X-5): span 16 protects `drm-copilot CI Required Gate` only on a line containing `Legacy` (any case) in one of its three paths, and span 17 protects `drmCopilotExtension.` only on a line containing `deprecated` in `extensions/*/README.md`; the same string on another line or in another path is rewritten by the tool and reported by the guard (`ProductRename.Mapping.Tests.ps1`, `Invoke-ProductRenameGuard.Tests.ps1`).
 
 ## Definition of Done
 
