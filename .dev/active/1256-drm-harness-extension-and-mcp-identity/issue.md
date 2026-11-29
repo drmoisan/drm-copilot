@@ -1,8 +1,12 @@
-# drm-harness-extension-and-mcp-identity (Potential)
+# drm-harness-extension-and-mcp-identity (Issue #1256)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1256-drm-harness-extension-and-mcp-identity/ (Issue #1256)
+
+- Issue: #1256
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1256
+- Last Updated: 2026-11-29
 - Work Mode: full-feature
 
 ## Problem / Why
