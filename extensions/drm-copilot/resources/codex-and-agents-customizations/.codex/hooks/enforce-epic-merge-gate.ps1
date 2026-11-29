@@ -73,6 +73,7 @@ else {
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-child-ci.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-child-ci.ps1' -ErrorRecord $_ }
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-regeneration.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-regeneration.ps1' -ErrorRecord $_ }
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-release.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-release.ps1' -ErrorRecord $_ }
+try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-direct.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-direct.ps1' -ErrorRecord $_ }
 
 # Reason codes for the standalone-merge authorization branch (issue #670), spelled
 # byte-identically to the Claude helpers file. Each of the four assignments below is the only
@@ -174,7 +175,9 @@ function Invoke-CodexEpicMergeDecision {
         [Parameter(Mandatory)][string] $PayloadRaw,
         [AllowNull()][AllowEmptyString()][string] $ChildCheckpointRaw,
         [AllowNull()][AllowEmptyString()][string] $EpicCheckpointRaw,
-        [AllowNull()][AllowEmptyString()][string] $RepositoryRoot
+        [AllowNull()][AllowEmptyString()][string] $RepositoryRoot,
+        [AllowNull()][scriptblock] $ReadEpicCheckpointText,
+        [AllowNull()][scriptblock] $ReadChildCheckpointText
     )
     $dependencyDecision = Get-HookDependencyFailureDecision -HookEvent PreToolUse -ReasonPrefix 'EPIC_MERGE_GATE_BLOCKED:'
     if ($null -ne $dependencyDecision) { return $dependencyDecision }
@@ -184,6 +187,12 @@ function Invoke-CodexEpicMergeDecision {
         return $null
     }
     $command = [string]$payload.tool_input.command
+    # Direct-merge leg (issue #1246): runs before the scope filter when the readers are supplied; it decides only when Applies holds.
+    if ($null -ne $ReadEpicCheckpointText -and $null -ne $ReadChildCheckpointText) {
+        $sessionRoot = $RepositoryRoot
+        $direct = Get-EpicMergeGateDirectMergeDecision -CommandText $command -GetSessionRoot ({ $sessionRoot }.GetNewClosure())-ReadEpicCheckpointText $ReadEpicCheckpointText -ReadChildCheckpointText $ReadChildCheckpointText
+        if ($direct.Applies) { if ($direct.Allowed) { return $null } else { return [ordered]@{ hookSpecificOutput = [ordered]@{ hookEventName = 'PreToolUse'; permissionDecision = 'deny'; permissionDecisionReason = $direct.Reason } } } }
+    }
     # Scope (issue #952): every gh pr merge invocation except a pure --disable-auto, and every gh api
     # merge or enqueue mutation, is gated; Test-EpicMergeGateCommandInScope holds the predicate.
     $inScope = Test-EpicMergeGateCommandInScope -CommandText $command
@@ -450,7 +459,9 @@ try {
     $epicPath = Join-Path $repositoryRoot 'artifacts/orchestration/epic-orchestrator-state.json'
     $childRaw = if (Test-Path -LiteralPath $childPath -PathType Leaf) { Get-Content -Raw -LiteralPath $childPath } else { '' }
     $epicRaw = if (Test-Path -LiteralPath $epicPath -PathType Leaf) { Get-Content -Raw -LiteralPath $epicPath } else { '' }
-    $decision = Invoke-CodexEpicMergeDecision -PayloadRaw $payloadRaw -ChildCheckpointRaw $childRaw -EpicCheckpointRaw $epicRaw -RepositoryRoot $repositoryRoot
+    $readEpic = { param($Root) $p = Join-Path $Root 'artifacts/orchestration/epic-orchestrator-state.json'; if (Test-Path -LiteralPath $p -PathType Leaf) { Get-Content -Raw -LiteralPath $p } else { $null } }
+    $readChild = { param($Root) $p = Join-Path $Root 'artifacts/orchestration/orchestrator-state.json'; if (Test-Path -LiteralPath $p -PathType Leaf) { Get-Content -Raw -LiteralPath $p } else { $null } }
+    $decision = Invoke-CodexEpicMergeDecision -PayloadRaw $payloadRaw -ChildCheckpointRaw $childRaw -EpicCheckpointRaw $epicRaw -RepositoryRoot $repositoryRoot -ReadEpicCheckpointText $readEpic -ReadChildCheckpointText $readChild
     if ($null -ne $decision) {
         $decision | ConvertTo-Json -Compress -Depth 5 | Write-Output
     }

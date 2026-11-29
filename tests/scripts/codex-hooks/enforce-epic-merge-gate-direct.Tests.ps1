@@ -80,6 +80,16 @@ BeforeAll {
         return Get-EpicMergeGateDirectMergeDecision -CommandText ([string]$script:Row.command) -GetSessionRoot $script:GetSessionRoot -ReadEpicCheckpointText $script:ReadEpic -ReadChildCheckpointText $script:ReadChild
     }
 
+    function Invoke-DirectCodexGate {
+        # Run the Codex gate on the selected entry's command with the counting reader fakes, or without readers.
+        param([switch] $WithoutReaders, [string] $EpicCheckpointRaw = '')
+        $payloadRaw = @{ tool_name = 'Bash'; tool_input = @{ command = [string]$script:Row.command } } | ConvertTo-Json -Compress
+        $arguments = @{ PayloadRaw = $payloadRaw; ChildCheckpointRaw = ''; EpicCheckpointRaw = $EpicCheckpointRaw; RepositoryRoot = [string]$script:Row.session_root }
+        if (-not $WithoutReaders) { $arguments.ReadEpicCheckpointText = $script:ReadEpic; $arguments.ReadChildCheckpointText = $script:ReadChild }
+        return Invoke-CodexEpicMergeDecision @arguments
+    }
+
+    $script:RealDirectLeg = if (Get-Command Get-EpicMergeGateDirectMergeDecision -CommandType Function -ErrorAction SilentlyContinue) { ${function:Get-EpicMergeGateDirectMergeDecision} }
     $script:GetSessionRoot = { $script:SessionCalls++; return [string]$script:Row.session_root }
     $script:ReadEpic = {
         param($Root)
@@ -118,7 +128,7 @@ BeforeAll {
 
 AfterAll {
     if ($script:TableDocument) { $script:TableDocument.Dispose() }
-    foreach ($name in 'Initialize-DirectEntry', 'Get-DirectExpectedReason', 'Invoke-DirectLeg') { Remove-Item -LiteralPath "Function:\$name" -ErrorAction SilentlyContinue }
+    foreach ($name in 'Initialize-DirectEntry', 'Get-DirectExpectedReason', 'Invoke-DirectLeg', 'Invoke-DirectCodexGate') { Remove-Item -LiteralPath "Function:\$name" -ErrorAction SilentlyContinue }
 }
 
 Describe 'Codex direct-merge leg of the epic merge gate (issue #1246)' {
@@ -214,6 +224,74 @@ Describe 'Codex direct-merge leg of the epic merge gate (issue #1246)' {
                 # Assert
                 $result.Reason | Should -BeLike ($script:Prefix + "stage $($faults[0]) (*") -Because "$($row.alternative_id) denies at its first fault"
             }
+        }
+    }
+
+    Context 'gate wiring' {
+        BeforeEach {
+            Mock Invoke-DocsOnlyGhExe { [pscustomobject]@{ ExitCode = 1; Output = '' } }
+        }
+
+        It '<AlternativeId> reaches the leg before the scope filter (AC-4, AC-18)' -ForEach @(
+            @{ AlternativeId = 'A-D1-1'; Decision = 'allow' }
+            @{ AlternativeId = 'A-D9-1'; Decision = 'deny' }
+            @{ AlternativeId = 'A-D21-1'; Decision = 'deny' }
+        ) {
+            # Arrange
+            $row = @($script:Table.entries | Where-Object { $_.alternative_id -ceq $AlternativeId })[0]
+            Initialize-DirectEntry -Id $row.id
+            $realLeg = $script:RealDirectLeg
+            Mock Get-EpicMergeGateDirectMergeDecision { & $realLeg @PesterBoundParameters }
+            Mock Test-EpicMergeGateCommandInScope { $true }
+
+            # Act
+            $gateResult = Invoke-DirectCodexGate
+
+            # Assert
+            if ($Decision -ceq 'allow') { $gateResult | Should -BeNullOrEmpty -Because "$AlternativeId is admitted by the leg" }
+            else {
+                $gateResult.hookSpecificOutput.permissionDecision | Should -BeExactly 'deny'
+                $gateResult.hookSpecificOutput.permissionDecisionReason | Should -BeExactly (Get-DirectExpectedReason -Row $row)
+            }
+            Should -Invoke Get-EpicMergeGateDirectMergeDecision -Exactly -Times 1 -Scope It
+            Should -Invoke Invoke-DocsOnlyGitExe -Exactly -Times ([int]$row.git_calls) -Scope It
+            Should -Invoke Test-EpicMergeGateCommandInScope -Exactly -Times 0 -Scope It
+        }
+
+        It '<AlternativeId> keeps the decision the gate made without the leg (AC-10)' -ForEach @(
+            @{ AlternativeId = 'A-D23-1' }
+            @{ AlternativeId = 'A-D24-1' }
+            @{ AlternativeId = 'A-D33-1' }
+            @{ AlternativeId = 'A-D34-1' }
+        ) {
+            # Arrange
+            $row = @($script:Table.entries | Where-Object { $_.alternative_id -ceq $AlternativeId })[0]
+            Initialize-DirectEntry -Id $row.id
+
+            # Act
+            $wired = Invoke-DirectCodexGate | ConvertTo-Json -Depth 6 -Compress
+            $without = Invoke-DirectCodexGate -WithoutReaders | ConvertTo-Json -Depth 6 -Compress
+
+            # Assert
+            $wired | Should -BeExactly $without -Because "$AlternativeId holds no candidate invocation, so the leg does not apply"
+            $wired | Should -Not -BeLike '*EPIC_FAST_MERGE_NOT_VERIFIED*'
+            Should -Invoke Invoke-DocsOnlyGitExe -Exactly -Times 0 -Scope It
+        }
+
+        It 'decides the integration PR merge of a fast-mode epic by its final CI gate as before (D23 deny, D24 allow)' {
+            # Arrange
+            Initialize-DirectEntry -Id 'E-D23-1'
+            $deniedEpic = $script:EpicTexts[[string]$script:Row.session_root]
+
+            # Act
+            $denied = Invoke-DirectCodexGate -EpicCheckpointRaw $deniedEpic
+            Initialize-DirectEntry -Id 'E-D24-1'
+            $allowed = Invoke-DirectCodexGate -EpicCheckpointRaw $script:EpicTexts[[string]$script:Row.session_root]
+
+            # Assert
+            $deniedEpic | Should -Match '"fast_mode"\s*:\s*true'
+            $denied.hookSpecificOutput.permissionDecision | Should -BeExactly 'deny'
+            $allowed | Should -BeNullOrEmpty -Because 'a successful final epic CI gate with a matching PR number still admits the integration PR merge'
         }
     }
 

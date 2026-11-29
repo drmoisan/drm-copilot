@@ -248,11 +248,11 @@ Describe 'Claude direct-merge leg of the epic merge gate (issue #1246)' {
             Mock Test-EpicMergeGateCommandInScope { $true }
 
             # Act
-            $decision = Invoke-DirectGate
+            $gateResult = Invoke-DirectGate
 
             # Assert
-            $decision.hookSpecificOutput.permissionDecision | Should -BeExactly $Decision
-            if ($Decision -ceq 'deny') { $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly (Get-DirectExpectedReason -Row $row) }
+            $gateResult.hookSpecificOutput.permissionDecision | Should -BeExactly $Decision
+            if ($Decision -ceq 'deny') { $gateResult.hookSpecificOutput.permissionDecisionReason | Should -BeExactly (Get-DirectExpectedReason -Row $row) }
             Should -Invoke Invoke-DocsOnlyGitExe -Exactly -Times ([int]$row.git_calls) -Scope It
             Should -Invoke Test-EpicMergeGateCommandInScope -Exactly -Times 0 -Scope It
         }
