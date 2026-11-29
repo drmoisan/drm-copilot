@@ -59,7 +59,7 @@ Today no hook reads a `git merge` in the integration worktree, so a direct merge
 - [x] US-6: Main-sync merges, cross-epic integration merges, merge abort and continue, child-side syncs, and merges outside an epic keep the decision they had before this item.
 - [x] US-7: The integration pull request to `main` still requires a green CI run, and a fast-mode epic cannot push its integration tip to `main` directly.
 - [x] US-8: A fast-mode merged child qualifies for the #1141 follow-up allowance, so its CI-dependent criteria can be checked off after the integration pull request CI succeeds.
-- [ ] US-9: The change is recorded in `.dev/engineering/process-reductions/0017-epic-fast-mode.md` with prior text, revert steps, and revert signals, so the owner can revert fast mode without `git revert`.
+- [x] US-9: The change is recorded in `.dev/engineering/process-reductions/0017-epic-fast-mode.md` with prior text, revert steps, and revert signals, so the owner can revert fast mode without `git revert`.
 - [x] US-10: The skills, rule, brief, and template describe fast mode in labeled units on every runtime surface, produced from their sources by one generator run, and the documented limitations state that the control is policy-level.
 
 ## Non-Goals
