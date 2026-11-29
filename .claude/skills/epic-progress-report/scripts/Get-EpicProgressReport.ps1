@@ -314,6 +314,20 @@ function Get-EpicProgressUtcNow {
     return [datetime]::UtcNow
 }
 
+function Get-EpicProgressTimeZone {
+    <#
+    .SYNOPSIS
+        Return the system time zone with the given id; the only host zone lookup (issue #1245, decision D3).
+    .PARAMETER Id
+        The zone id, for example America/New_York.
+    #>
+    [CmdletBinding()]
+    [OutputType([System.TimeZoneInfo])]
+    param([Parameter(Mandatory = $true)] [string] $Id)
+
+    return [System.TimeZoneInfo]::FindSystemTimeZoneById($Id)
+}
+
 function Get-EpicProgressLastExitCode {
     <#
     .SYNOPSIS
