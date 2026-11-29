@@ -25,11 +25,11 @@
 
 ### Phase 0 — Baseline Capture
 
-- [ ] [P0-T1] Capture the static PowerShell baseline in `FEATURE/evidence/baseline/powershell-static.<timestamp>.md`.
+- [x] [P0-T1] Capture the static PowerShell baseline in `FEATURE/evidence/baseline/powershell-static.<timestamp>.md`.
   - Scope: the three production files, `.claude/skills/epic-progress-report/SKILL.md`, and the six existing test files edited later (`Get-EpicProgressReport.Tests.ps1`, `Get-EpicProgressReport.ItemMode.Tests.ps1`, `Get-EpicProgressReport.CriticalPath.Tests.ps1`, `Get-EpicProgressReport.Render.Tests.ps1`, `Get-EpicProgressReport.Render.CriticalPath.Tests.ps1`, `EpicProgressReport.SkillContract.Tests.ps1`, all under `tests/scripts/claude-skills/epic-progress-report/`).
   - Steps: format check in check mode (count of scoped `.ps1` files whose `Invoke-Formatter` output differs from their text; no file is written, and `git status --porcelain` is identical before and after); a direct `Invoke-ScriptAnalyzer` run with the PoshQC settings file (finding count per file); `Invoke-PoshQCLeakScan` (exit code); the physical line count of every scoped file from `@(Get-Content -LiteralPath <file>).Count`.
   - Acceptance: the artifact carries `Timestamp:`, `Command:`, `EXIT_CODE:`, and `Output Summary:` for each step, with the per-file counts and the line counts.
-- [ ] [P0-T2] Run the `Phase 0 baseline` Pester gate (one full `Invoke-PoshQCParallelTest` run through the launcher `pester` suite, coverage on) and record `FEATURE/evidence/baseline/pester-gate.<timestamp>.md`.
+- [x] [P0-T2] Run the `Phase 0 baseline` Pester gate (one full `Invoke-PoshQCParallelTest` run through the launcher `pester` suite, coverage on) and record `FEATURE/evidence/baseline/pester-gate.<timestamp>.md`.
   - Acceptance: `Output Summary:` records the launcher exit code, pass and fail counts from `artifacts/pester/pester-junit.xml`, the repo-wide line coverage and the line coverage of each of the three production files from `artifacts/pester/powershell-coverage.xml`, and the name of every failing test. An exit 75 is recorded as a queue timeout and the gate re-runs after the holder finishes. If the run is not green, the failing tests are listed by name as pre-existing failures and the per-file figures come from the shard output under `artifacts/pester/parallel/`.
 
 ### Phase 1 — Eastern Time and Next-Step Logic
