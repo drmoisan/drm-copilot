@@ -1,10 +1,13 @@
-# drm-harness-push-down-compatibility (Potential)
+# drm-harness-push-down-compatibility (Issue #1253)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1253-drm-harness-push-down-compatibility/ (Issue #1253)
 - Work Mode: full-feature
 
+- Issue: #1253
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1253
+- Last Updated: 2026-11-29
 ## Problem / Why
 
 Destination repositories that received a push-down under the old name carry `.mcp.json` server keys, hook matchers, and permission rules that name `drm-copilot` and `mcp__drm-copilot__*`. After the rename, a fresh push-down writes new names, but destination-owned files (for example `.claude/settings.json` permission rules or a destination-modified hook) keep old names, and hooks then fail to match.

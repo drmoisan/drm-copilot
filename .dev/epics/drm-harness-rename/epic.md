@@ -3,8 +3,9 @@ epic: drm-harness-rename
 integration_branch: epic/drm-harness-rename-integration
 created_at: 2026-11-29T02:13:11Z
 child_ci: integration_only
-# Planning manifest. issue_num values 90001-90008 are placeholders that are back-filled from
-# each child's promotion receipt during fan-in; depends_on uses feature_folder hints until then.
+# Planning manifest. issue_num values are back-filled from the child promotion receipts
+# (2026-11-29). feature_folder hints for #1250 and #1256 resolve on their preparation branches
+# until those children clear preflight and fan in.
 intent:
   epic_type: enabler
   business_outcome_hypothesis: The product is identified everywhere as drm-harness (extension DanMoisan.drm-harness, npm package @danmoisan/drm-harness-mcp, MCP server key drm-harness, Python runtime drm_harness_discovery), existing users and destination repositories convert without manual edits, and the old name cannot reappear outside the exclusion list.
@@ -19,30 +20,30 @@ intent:
     - Line coverage >= 85% on new PowerShell (no branch gate); line >= 85% and branch >= 75% on new TypeScript; files stay within the 500/700/800 line tiers.
     - Parallel-only test runs; full suite only at Phase 0 baseline and final QA; evidence append-only; no absolute paths in artifacts.
 features:
-  - issue_num: 90001
-    feature_folder: drm-harness-rename-tool-and-guard
+  - issue_num: 1250
+    feature_folder: 1250-drm-harness-rename-tool-and-guard
     depends_on: []
-  - issue_num: 90007
-    feature_folder: drm-harness-rename-runbook
+  - issue_num: 1255
+    feature_folder: 1255-drm-harness-rename-runbook
     depends_on: []
-  - issue_num: 90002
-    feature_folder: drm-harness-extension-and-mcp-identity
-    depends_on: [drm-harness-rename-tool-and-guard]
-  - issue_num: 90004
-    feature_folder: drm-harness-python-discovery-runtime
-    depends_on: [drm-harness-rename-tool-and-guard]
-  - issue_num: 90003
-    feature_folder: drm-harness-harness-sources-regeneration
-    depends_on: [drm-harness-rename-tool-and-guard, drm-harness-extension-and-mcp-identity]
-  - issue_num: 90005
-    feature_folder: drm-harness-push-down-compatibility
-    depends_on: [drm-harness-rename-tool-and-guard, drm-harness-extension-and-mcp-identity]
-  - issue_num: 90006
-    feature_folder: drm-harness-release-and-deprecation
-    depends_on: [drm-harness-extension-and-mcp-identity]
-  - issue_num: 90008
-    feature_folder: drm-harness-residual-sweep-and-guard-enforcement
-    depends_on: [drm-harness-harness-sources-regeneration, drm-harness-python-discovery-runtime, drm-harness-push-down-compatibility, drm-harness-release-and-deprecation]
+  - issue_num: 1256
+    feature_folder: 1256-drm-harness-extension-and-mcp-identity
+    depends_on: [1250]
+  - issue_num: 1251
+    feature_folder: 1251-drm-harness-python-discovery-runtime
+    depends_on: [1250]
+  - issue_num: 1252
+    feature_folder: 1252-drm-harness-harness-sources-regeneration
+    depends_on: [1250, 1256]
+  - issue_num: 1254
+    feature_folder: 1254-drm-harness-release-and-deprecation
+    depends_on: [1256]
+  - issue_num: 1253
+    feature_folder: 1253-drm-harness-push-down-compatibility
+    depends_on: [1250, 1256, 1252]
+  - issue_num: 1257
+    feature_folder: 1257-drm-harness-residual-sweep-and-guard-enforcement
+    depends_on: [1252, 1251, 1253, 1254]
 ---
 
 # Epic: rename drm-copilot to drm-harness
@@ -117,6 +118,29 @@ A test path belongs to the surface of the production path it mirrors.
 | runbook | rename-runbook | the new runbook document (permanently excluded from the guard) |
 | residual | residual-sweep-and-guard-enforcement | every other tracked path, including `schemas/`, `examples/`, `tests/fixtures/`, `config/`, `docs/`, `.devcontainer/`, other workflows, root files, and open-issue `.dev/active/` folders under D1a |
 
+## Cross-Child Contracts (reconciled by epic-planner, 2026-11-29)
+
+Preparation surfaced contracts that the rename tool (#1250) must deliver and that other children
+verify fail-closed from the tool's dry-run report at execution time. These decisions supersede the
+initial Surface Table where they differ. The #1250 tool data (`rename-mapping.json`,
+`rename-surfaces.json`, exclusions) must encode every row.
+
+| ID | Decision | Source | Consumers |
+| --- | --- | --- | --- |
+| X-1 | Frozen persisted identifiers (protected spans, never rewritten by tool or flagged by guard): `urn:drm-copilot:` (all URNs, including `urn:drm-copilot:discovery:`), `https://drm-copilot.dev/schemas/` and `drm-copilot.dev/schemas/`, `semantic-tool:drm-copilot.`, the user-state segments `drm-copilot/discovery` and `drm-copilot/test-execution` in every spelling (including the PowerShell array forms `'drm-copilot', 'discovery'` and `'drm-copilot', 'test-execution'`), `drm-copilot.generation`, `drm-copilot.migration-v1`, and the repository slug `drmoisan/drm-copilot` (until D3). Reason: existing discovery artifacts, handoff records, authority records, and user state in destination repositories must keep validating. This overrides #1257 decision D-R2 (rename URNs and schema ids). | #1251 D-A, #1252 AD1/AD2, #1256 CC-d, #1257 D-R4 | #1250, #1251, #1252, #1256, #1257 |
+| X-2 | Additional mapping rows: `DRM_COPILOT` to `DRM_HARNESS`, `DRM Copilot` to `DRM Harness`, `drmcopilotextension` to `drmharnessextension` (including the Copilot agent tool prefix `drmcopilotextension/`), `mcp_drmcopilotext_` to `mcp_drmharnessext_`, `drmcopilotshell` to `drmharnessshell`. | #1256 CC-c, #1257 R1, #1251 H-3 | all sweeping children |
+| X-3 | Moved-path follow-through: the extension surface's `-ReferenceScope` rewrites cover every literal form of the old folder path (`extensions/drm-copilot`, backslash forms, and the quoted segment pair `"extensions"`,`"drm-copilot"`) in every non-excluded tracked file, reported in their own dry-run section, in the same run as the directory `git mv`. This also resolves #1257 D-R3 (residual folder-reference files flip with the move). | #1256 CC-b, #1257 D-R3 | #1256, #1257 |
+| X-4 | Permanent path exclusions (tool and guard): `extensions/*/src/legacy-identity/**`, `extensions/*/test/legacy-identity/**`, `extensions/*/src/lib/push-down/legacy-name-mapping.ts` and its test `extensions/*/test/lib/push-down/legacy-name-mapping.test.ts`, the runbook path recorded by #1255, `.dev/active/*/evidence/**` (evidence append-only), and P2 records. Exclusions apply to dry run, apply, and guard alike. | #1256 CC-a, #1253 PD5, #1257 D-R6/D-R7 | #1253, #1256, #1257 |
+| X-5 | Line-scoped protected spans: a protected-span entry may carry `paths` and `line_contains` qualifiers so a deliberate old-name literal survives later sweeps and the guard without protecting other occurrences of the same string. Rows: (a) value `drm-copilot CI Required Gate`, paths `scripts/ci/Set-CiRequiredChecks.ps1`, `extensions/*/resources/ci-workflows/Set-CiRequiredChecks.ps1`, `tests/scripts/ci/Set-CiRequiredChecks.Tests.ps1`, line_contains `Legacy` (the #1253 legacy literal's line names `Legacy`, for example `$legacyRulesetName`; the `RulesetName` defaults are renamed); (b) value `drmCopilotExtension.`, path `extensions/*/README.md`, line_contains `deprecated` (the #1256 deprecation note). | #1253 PD5a, #1256 CC-a / AC-37 | #1253, #1256 |
+| X-6 | Surface assignments added to the table: push-down takes `.github/workflows/harness-*.yml`, `extensions/*/resources/ci-workflows/**`, `scripts/ci/Set-CiRequiredChecks.ps1` and its test, `tests/fixtures/push_down/**`, `scripts/dev_tools/push_down_claude_gitignore_merge.py` and its three tests (PD1); harness takes the AD3 coupled sets listed in #1252 spec AD3; python takes `tests/schemas/discovery/**` (#1251 H-2); extension takes root `package.json` `name` and `displayName` (#1256 CC-e) and `tests/scripts/dev_tools/test_discovery_documentation_contracts.py` together with the CLI reference document it reads (ordering finding: the test strips the `drmCopilotExtension.` prefix, so it must flip with the command ids); residual takes `.github/workflows/_drm-copilot-extension-tests.yml`, `.github/workflows/ci.yml`, `scripts/ci/CiRequiredGate.psm1`, and `tests/scripts/workflows/**`, so the file name, workflow `name:`, job ids, and callers rename together in the last wave (#1256 CC-f); path strings inside them still follow the folder move through X-3. | #1253 PD1, #1252 AD3, #1251 H-2, #1256 CC-e/CC-f | all |
+| X-7 | MCP server key: hard cutover, no `drm-copilot` alias (`MCP_SERVER_KEY_ALIASES` empty). | #1256 P4 decision, #1253 PD3 | #1252, #1253 |
+| X-8 | `.dev/active` issue binding is read from the `Issue: #N` line of `issue.md`; no binding or a failed `gh issue view` excludes the folder and reports it (fail closed). | #1257 D-R5, D1a | #1250, #1257 |
+| X-9 | New edge: #1253 depends on #1252 (its tests run against the regenerated bundle). | #1253 PD2 | waves |
+
+Children whose prepared plans conflict with these rows and need one revision: #1250 (encode X-1 to
+X-6 and X-8 in its data and tests; plus its own round-two defect), #1256 (cite X-3 to X-6 and fix
+its two round-two defects), #1257 (X-1 overrides its D-R2 rename of URNs and schema ids).
+
 ## Decomposition and Waves
 
 | Wave | Feature | Complexity | Rationale |
@@ -126,9 +150,9 @@ A test path belongs to the surface of the production path it mirrors.
 | 1 | drm-harness-extension-and-mcp-identity | C3 | Extension id and folder move, command ids, settings keys, one-time settings migration, deprecated command aliases, npm package name, server-key transition decision. |
 | 1 | drm-harness-python-discovery-runtime | C2 | Distribution and import package rename with all callers; mechanical through the tool plus lock regeneration. |
 | 2 | drm-harness-harness-sources-regeneration | C3 | Largest surface; hook matchers for renamed tool names must each be covered by tests; regeneration into the renamed extension folder. |
-| 2 | drm-harness-push-down-compatibility | C3 | New conversion of destination `.mcp.json`, hook matchers, and permission rules, reported through `.push-down-integration-needed.json`. |
+| 3 | drm-harness-push-down-compatibility | C3 | New conversion of destination `.mcp.json`, hook matchers, and permission rules, reported through `.push-down-integration-needed.json`. |
 | 2 | drm-harness-release-and-deprecation | C2 | Workflows and token scope for the new listings; ordered publish-then-deprecate procedure (#723, #724 context). |
-| 3 | drm-harness-residual-sweep-and-guard-enforcement | C2 | Sweeps the remainder and open `.dev/active` folders, then turns the guard to full enforcement. |
+| 4 | drm-harness-residual-sweep-and-guard-enforcement | C2 | Sweeps the remainder and open `.dev/active` folders, then turns the guard to full enforcement. |
 
 Edges are contracts only: the surface children consume the tool; the harness, push-down, and
 release children consume the renamed extension folder and package identity; the residual child
