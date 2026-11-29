@@ -1,10 +1,13 @@
-# drm-harness-rename-runbook (Potential)
+# drm-harness-rename-runbook (Issue #1255)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1255-drm-harness-rename-runbook/ (Issue #1255)
 - Work Mode: full-feature
 
+- Issue: #1255
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1255
+- Last Updated: 2026-11-29
 ## Problem / Why
 
 Owner decision D3: the owner renames the GitHub repository from `drmoisan/drm-copilot` to `drmoisan/drm-harness` after the code rename merges. Renaming the local folder changes the Claude Code per-project memory path (`~/.claude/projects/<encoded path>/memory`), so the memory directory must move with it. These steps cannot be automated by the epic and need a runbook.
