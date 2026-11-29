@@ -333,6 +333,9 @@ function Invoke-TestCadenceCommand {
     [OutputType([System.Collections.Specialized.OrderedDictionary])]
     param([Parameter(Mandatory)][hashtable] $Argument, [Parameter(Mandatory)][scriptblock] $NowProvider)
     $invalid = { param([string] $Name, [string[]] $Errors) [ordered]@{ schema_version = 1; command = $Name; exit_code = 2; errors = @($Errors) } }
+    $Argument = @{} + $Argument
+    # A parameter the caller did not pass takes the documented default of ## API / CLI Surface.
+    foreach ($default in @(@('ChildCi', 'full'), @('RecordPath', 'artifacts/test-cadence/ci-timings.json'), @('ConfigPath', 'config/test-cadence.json'))) { if (-not $Argument.ContainsKey($default[0])) { $Argument[$default[0]] = $default[1] } }
     $name = [string] $Argument['Command']
     # Routing table: resolve and refresh carry their own validation; the other commands need a valid configuration first.
     switch ($name) {
@@ -378,7 +381,6 @@ function Invoke-TestCadenceCommand {
 if ($MyInvocation.InvocationName -ne '.') {
     $now = { [datetime]::UtcNow }
     $arguments = @{} + $PSBoundParameters
-    foreach ($default in @(@('ChildCi', $ChildCi), @('RecordPath', $RecordPath), @('ConfigPath', $ConfigPath))) { if (-not $arguments.ContainsKey($default[0])) { $arguments[$default[0]] = $default[1] } }
     $Suite = @($Suite | ForEach-Object { $_ -split ',' } | Where-Object { $_ -ne '' })
     if ($arguments.ContainsKey('ChangedPath')) { $arguments['ChangedPath'] = @($ChangedPath | ForEach-Object { $_ -split ',' }) }
     if ($arguments.ContainsKey('Suite')) { $arguments['Suite'] = $Suite }

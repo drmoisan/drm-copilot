@@ -189,7 +189,7 @@ function Compare-TestCadenceCoverage {
     if ([int] $Head['tests_failed'] -gt [int] $Baseline['tests_failed']) { & $add 'COMPARE_NEW_FAILURE' 'repo-wide' 'tests_failed' $Baseline['tests_failed'] $Head['tests_failed'] }
     $baselineFiles = @{}
     foreach ($file in @($Baseline['files'])) { $baselineFiles[[string] $file['path']] = $file }
-    $changed = [System.Collections.Generic.HashSet[string]]::new([string[]] @($ChangedPath | ForEach-Object { $_.Replace('\', '/') }), [System.StringComparer]::OrdinalIgnoreCase)
+    $changed = [System.Collections.Generic.HashSet[string]]::new([string[]] @($ChangedPath | Where-Object { -not [string]::IsNullOrEmpty($_) } | ForEach-Object { $_.Replace('\', '/') }), [System.StringComparer]::OrdinalIgnoreCase)
     # Per-file checks: a drop against the baseline figure, then the thresholds for changed and new files.
     foreach ($file in @($Head['files'])) {
         $path = [string] $file['path']

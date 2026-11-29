@@ -2,24 +2,9 @@
   "table": "Normative Tier-Resolution Table",
   "clock": "2026-11-28T12:00:00Z",
   "sets": {
-    "M4": [
-      "pester",
-      "pytest",
-      "jest",
-      "jest-extension"
-    ],
-    "U2": [
-      "mstest",
-      "bats"
-    ],
-    "L6": [
-      "pester",
-      "pytest",
-      "jest",
-      "jest-extension",
-      "mstest",
-      "bats"
-    ]
+    "M4": ["pester", "pytest", "jest", "jest-extension"],
+    "U2": ["mstest", "bats"],
+    "L6": ["pester", "pytest", "jest", "jest-extension", "mstest", "bats"]
   },
   "rows": [
     {
@@ -842,9 +827,7 @@
     },
     {
       "id": "TRS-44",
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "record": {
         "seconds": 867,
         "kind": "base"
@@ -863,10 +846,7 @@
     },
     {
       "id": "TRS-45",
-      "suites": [
-        "jest",
-        "jest-extension"
-      ],
+      "suites": ["jest", "jest-extension"],
       "record": {
         "seconds": 250,
         "kind": "base"
@@ -899,9 +879,7 @@
         "diagnostic_required": true,
         "measured_tier": "T6",
         "diagnostic": "pass",
-        "caps_applied": [
-          "CAP_CODEX_RUNTIME"
-        ],
+        "caps_applied": ["CAP_CODEX_RUNTIME"],
         "effective_cadence": "T4",
         "reason": "TIER_T6_CAPPED"
       },
@@ -923,9 +901,7 @@
         "diagnostic_required": true,
         "measured_tier": "T6",
         "diagnostic": "pass",
-        "caps_applied": [
-          "CAP_CHILD_CI_INTEGRATION_ONLY"
-        ],
+        "caps_applied": ["CAP_CHILD_CI_INTEGRATION_ONLY"],
         "effective_cadence": "T4",
         "reason": "TIER_T6_CAPPED"
       },
@@ -947,9 +923,7 @@
         "diagnostic_required": true,
         "measured_tier": "T6",
         "diagnostic": "pass",
-        "caps_applied": [
-          "CAP_FAST_MODE"
-        ],
+        "caps_applied": ["CAP_FAST_MODE"],
         "effective_cadence": "T4",
         "reason": "TIER_T6_CAPPED"
       },
@@ -971,9 +945,7 @@
         "diagnostic_required": true,
         "measured_tier": "T6",
         "diagnostic": "pass",
-        "caps_applied": [
-          "CAP_NO_CI_PER_FILE_COVERAGE"
-        ],
+        "caps_applied": ["CAP_NO_CI_PER_FILE_COVERAGE"],
         "effective_cadence": "T4",
         "reason": "TIER_T6_CAPPED"
       },
@@ -1026,10 +998,7 @@
         "diagnostic_required": true,
         "measured_tier": "T6",
         "diagnostic": "pass",
-        "caps_applied": [
-          "CAP_CODEX_RUNTIME",
-          "CAP_FAST_MODE"
-        ],
+        "caps_applied": ["CAP_CODEX_RUNTIME", "CAP_FAST_MODE"],
         "effective_cadence": "T4",
         "reason": "TIER_T6_CAPPED"
       },
@@ -1150,10 +1119,7 @@
     },
     {
       "id": "TRS-57",
-      "suites": [
-        "pester",
-        "bats"
-      ],
+      "suites": ["pester", "bats"],
       "record": {
         "seconds": {
           "pester": 360
@@ -1181,10 +1147,7 @@
     },
     {
       "id": "TRS-58",
-      "suites": [
-        "pytest",
-        "pester"
-      ],
+      "suites": ["pytest", "pester"],
       "record": {
         "seconds": {
           "pytest": 100,
@@ -1213,10 +1176,7 @@
     },
     {
       "id": "TRS-59",
-      "suites": [
-        "pester",
-        "pytest"
-      ],
+      "suites": ["pester", "pytest"],
       "record": {
         "seconds": {
           "pester": 360,
@@ -1248,10 +1208,7 @@
     },
     {
       "id": "TRS-60",
-      "suites": [
-        "bats",
-        "pester"
-      ],
+      "suites": ["bats", "pester"],
       "record": {
         "case": "TRF-04",
         "kind": "trf"
@@ -1280,9 +1237,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "mocha"
-        ],
+        "Suite": ["mocha"],
         "Runtime": "claude"
       },
       "exit": 2
@@ -1292,10 +1247,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester",
-          "pester"
-        ],
+        "Suite": ["pester", "pester"],
         "Runtime": "claude"
       },
       "exit": 2
@@ -1305,9 +1257,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "Pester"
-        ],
+        "Suite": ["Pester"],
         "Runtime": "claude"
       },
       "exit": 2
@@ -1327,9 +1277,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": null
       },
       "exit": 2
@@ -1339,9 +1287,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "copilot"
       },
       "exit": 2
@@ -1351,9 +1297,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude",
         "ChildCi": "per_child"
       },
@@ -1364,9 +1308,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude",
         "RecordPath": "C:/work/ci-timings.json"
       },
@@ -1377,9 +1319,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude",
         "ConfigPath": "/etc/test-cadence.json"
       },
@@ -1390,9 +1330,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude",
         "RecordPath": "artifacts/../ci-timings.json"
       },
@@ -1403,9 +1341,7 @@
       "suites": null,
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude",
         "ConfigPath": "config/../test-cadence.json"
       },
@@ -1425,9 +1361,7 @@
       },
       "diag": "not-invoked",
       "params": {
-        "Suite": [
-          "pester"
-        ],
+        "Suite": ["pester"],
         "Runtime": "claude"
       },
       "exit": 2

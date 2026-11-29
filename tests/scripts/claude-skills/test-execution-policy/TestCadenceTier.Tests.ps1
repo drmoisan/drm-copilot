@@ -52,7 +52,7 @@ BeforeAll {
 
     function Invoke-TctResolve {
         # Runs Resolve-TestCadence with in-memory seams and returns the result with seam call counts.
-        param([AllowNull()][string] $RecordText, [AllowNull()][string] $ConfigText = $script:ConfigText, [hashtable] $Parameters, [object] $Diagnostic = 'pass', [int] $AncestryExit = 0)
+        param([AllowNull()][object] $RecordText, [AllowNull()][object] $ConfigText = $script:ConfigText, [hashtable] $Parameters, [object] $Diagnostic = 'pass', [int] $AncestryExit = 0)
         $counter = @{ Ancestry = 0; Diagnostic = 0; Reads = 0 }
         $seam = @{ Record = $RecordText; Config = $ConfigText; Diagnostic = $Diagnostic; AncestryExit = $AncestryExit }
         $readText = { param([string] $Path) $counter.Reads++; if ($Path -ceq 'config/test-cadence.json') { $seam.Config } else { $seam.Record } }.GetNewClosure()
@@ -87,8 +87,8 @@ Describe 'TestCadenceTier timing-record field table (TRF)' {
         if ($null -ne $expected['ancestry_calls']) { $run.Calls.Ancestry | Should -Be $expected['ancestry_calls'] -Because 'ancestry seam calls' }
     }
 
-    It 'TCT-TRF-IDS-PINNED holds exactly TRF-01 to TRF-134' {
-        @($script:TrfCases | ForEach-Object { $_['id'] }) | Should -Be (Get-TctExpandedId -Prefix 'TRF' -Count 134)
+    It 'TCT-TRF-IDS-PINNED holds exactly TRF-01 to TRF-134' -ForEach @(@{ Ids = @($script:TrfCases | ForEach-Object { $_['id'] }) }) {
+        $Ids | Should -Be (Get-TctExpandedId -Prefix 'TRF' -Count 134)
     }
 }
 
@@ -109,7 +109,7 @@ Describe 'TestCadenceTier tier-resolution table (TRS)' {
         elseif ($row.Contains('record')) {
             $seconds = @{}
             if ($row['record']['seconds'] -is [System.Collections.IDictionary]) { foreach ($key in $row['record']['seconds'].Keys) { $seconds[$key] = $row['record']['seconds'][$key] } }
-            else { foreach ($suite in @($Suite | Where-Object { $script:Config['suites'].Contains($_) })) { $seconds[$suite] = $row['record']['seconds'] } }
+            else { foreach ($suite in @($Suite | Where-Object { $_ -and $script:Config['suites'].Contains($_) })) { $seconds[$suite] = $row['record']['seconds'] } }
             $noCoverage = if ($caps['per_file_coverage'] -eq $false) { @($seconds.Keys) } else { @() }
             $recordText = Get-TctRecordText -Seconds $seconds -NoCoverage $noCoverage
         }
@@ -156,7 +156,7 @@ Describe 'TestCadenceTier tier-resolution table (TRS)' {
         $got.reason | Should -BeExactly $want['reason']
     }
 
-    It 'TCT-TRS-IDS-PINNED holds the 251 expanded case IDs' {
+    It 'TCT-TRS-IDS-PINNED holds the 251 expanded case IDs' -ForEach @(@{ Ids = @($script:TrsCases | ForEach-Object { $_.CaseId }) }) {
         # Arrange: TRS-01 to TRS-09 over L6, TRS-10 over U2, TRS-11 to TRS-43 over M4, TRS-44, TRS-45 over the two Jest suites, TRS-46 to TRS-56 over M4, TRS-57 to TRS-72.
         $sets = @{ L6 = @('pester', 'pytest', 'jest', 'jest-extension', 'mstest', 'bats'); U2 = @('mstest', 'bats'); M4 = @('pester', 'pytest', 'jest', 'jest-extension') }
         $expected = [System.Collections.Generic.List[string]]::new()
@@ -168,7 +168,7 @@ Describe 'TestCadenceTier tier-resolution table (TRS)' {
 
         # Act and Assert
         $expected.Count | Should -Be 251
-        @($script:TrsCases | ForEach-Object { $_.CaseId }) | Should -Be $expected.ToArray()
+        $Ids | Should -Be $expected.ToArray()
     }
 }
 
@@ -193,8 +193,8 @@ Describe 'TestCadenceTier restart path normalization (SRN)' {
         for ($i = 0; $i -lt @($Row['triggers']).Count; $i++) { @($result.triggers[$i].files) | Should -BeExactly @($Row['triggers'][$i]['files']) }
     }
 
-    It 'TCT-SRN-IDS-PINNED holds exactly SRN-01 to SRN-30' {
-        @($script:SrnCases | ForEach-Object { $_.CaseId }) | Should -Be (Get-TctExpandedId -Prefix 'SRN' -Count 30)
+    It 'TCT-SRN-IDS-PINNED holds exactly SRN-01 to SRN-30' -ForEach @(@{ Ids = @($script:SrnCases | ForEach-Object { $_.CaseId }) }) {
+        $Ids | Should -Be (Get-TctExpandedId -Prefix 'SRN' -Count 30)
     }
 }
 

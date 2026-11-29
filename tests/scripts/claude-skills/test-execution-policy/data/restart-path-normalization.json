@@ -4,9 +4,7 @@
   "rows": [
     {
       "id": "SRN-01",
-      "changed_path": [
-        "scripts/powershell/Foo.ps1"
-      ],
+      "changed_path": ["scripts/powershell/Foo.ps1"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -15,9 +13,7 @@
     },
     {
       "id": "SRN-02",
-      "changed_path": [
-        "scripts\\powershell\\Foo.ps1"
-      ],
+      "changed_path": ["scripts\\powershell\\Foo.ps1"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -26,9 +22,7 @@
     },
     {
       "id": "SRN-03",
-      "changed_path": [
-        "Scripts/PowerShell/FOO.ps1"
-      ],
+      "changed_path": ["Scripts/PowerShell/FOO.ps1"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -61,9 +55,7 @@
     },
     {
       "id": "SRN-06",
-      "changed_path": [
-        "./scripts/powershell/Foo.ps1"
-      ],
+      "changed_path": ["./scripts/powershell/Foo.ps1"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -72,9 +64,7 @@
     },
     {
       "id": "SRN-07",
-      "changed_path": [
-        "scripts//powershell/Foo.ps1"
-      ],
+      "changed_path": ["scripts//powershell/Foo.ps1"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -94,9 +84,7 @@
     },
     {
       "id": "SRN-09",
-      "changed_path": [
-        ".DEV/Active/1244-Runtime-Tiered-Test-Cadence/spec.md"
-      ],
+      "changed_path": [".DEV/Active/1244-Runtime-Tiered-Test-Cadence/spec.md"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -105,9 +93,7 @@
     },
     {
       "id": "SRN-10",
-      "changed_path": [
-        ".dev/active/1244-runtime-tiered-test-cadence/spec.md"
-      ],
+      "changed_path": [".dev/active/1244-runtime-tiered-test-cadence/spec.md"],
       "other": {
         "FeatureFolder": ".dev\\active\\1244-runtime-tiered-test-cadence"
       },
@@ -118,17 +104,13 @@
     },
     {
       "id": "SRN-11",
-      "changed_path": [
-        "Config\\Test-Cadence.json"
-      ],
+      "changed_path": ["Config\\Test-Cadence.json"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "TOOL_CONFIG",
-          "files": [
-            "Config/Test-Cadence.json"
-          ]
+          "files": ["Config/Test-Cadence.json"]
         }
       ],
       "changed_file_count": 1,
@@ -136,9 +118,7 @@
     },
     {
       "id": "SRN-12",
-      "changed_path": [
-        "config/sub/x.json"
-      ],
+      "changed_path": ["config/sub/x.json"],
       "other": {},
       "decision": "scoped",
       "triggers": [],
@@ -147,17 +127,13 @@
     },
     {
       "id": "SRN-13",
-      "changed_path": [
-        ".GitHub\\Workflows\\ci.yml"
-      ],
+      "changed_path": [".GitHub\\Workflows\\ci.yml"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "WORKFLOW",
-          "files": [
-            ".GitHub/Workflows/ci.yml"
-          ]
+          "files": [".GitHub/Workflows/ci.yml"]
         }
       ],
       "changed_file_count": 1,
@@ -165,17 +141,13 @@
     },
     {
       "id": "SRN-14",
-      "changed_path": [
-        "tests\\Fixtures\\a.json"
-      ],
+      "changed_path": ["tests\\Fixtures\\a.json"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "SHARED_TEST_SUPPORT",
-          "files": [
-            "tests/Fixtures/a.json"
-          ]
+          "files": ["tests/Fixtures/a.json"]
         }
       ],
       "changed_file_count": 1,
@@ -183,17 +155,13 @@
     },
     {
       "id": "SRN-15",
-      "changed_path": [
-        "tests/x/CONFTEST.PY"
-      ],
+      "changed_path": ["tests/x/CONFTEST.PY"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "SHARED_TEST_SUPPORT",
-          "files": [
-            "tests/x/CONFTEST.PY"
-          ]
+          "files": ["tests/x/CONFTEST.PY"]
         }
       ],
       "changed_file_count": 1,
@@ -201,17 +169,13 @@
     },
     {
       "id": "SRN-16",
-      "changed_path": [
-        "Package.JSON"
-      ],
+      "changed_path": ["Package.JSON"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "MANIFEST",
-          "files": [
-            "Package.JSON"
-          ]
+          "files": ["Package.JSON"]
         }
       ],
       "changed_file_count": 1,
@@ -219,17 +183,13 @@
     },
     {
       "id": "SRN-17",
-      "changed_path": [
-        "Poetry.Lock"
-      ],
+      "changed_path": ["Poetry.Lock"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "LOCKFILE",
-          "files": [
-            "Poetry.Lock"
-          ]
+          "files": ["Poetry.Lock"]
         }
       ],
       "changed_file_count": 1,
@@ -237,19 +197,13 @@
     },
     {
       "id": "SRN-18",
-      "changed_path": [
-        "a\\B.PS1",
-        "c\\D.PY"
-      ],
+      "changed_path": ["a\\B.PS1", "c\\D.PY"],
       "other": {},
       "decision": "full",
       "triggers": [
         {
           "trigger": "MULTI_LANGUAGE",
-          "files": [
-            "a/B.PS1",
-            "c/D.PY"
-          ]
+          "files": ["a/B.PS1", "c/D.PY"]
         }
       ],
       "changed_file_count": 2,
@@ -345,9 +299,7 @@
     },
     {
       "id": "SRN-22",
-      "changed_path": [
-        "C:/repo/x.ps1"
-      ],
+      "changed_path": ["C:/repo/x.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -356,9 +308,7 @@
     },
     {
       "id": "SRN-23",
-      "changed_path": [
-        "C:\\repo\\x.ps1"
-      ],
+      "changed_path": ["C:\\repo\\x.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -367,9 +317,7 @@
     },
     {
       "id": "SRN-24",
-      "changed_path": [
-        "/repo/x.ps1"
-      ],
+      "changed_path": ["/repo/x.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -378,9 +326,7 @@
     },
     {
       "id": "SRN-25",
-      "changed_path": [
-        "\\\\server\\share\\x.ps1"
-      ],
+      "changed_path": ["\\\\server\\share\\x.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -389,9 +335,7 @@
     },
     {
       "id": "SRN-26",
-      "changed_path": [
-        "..\\x.ps1"
-      ],
+      "changed_path": ["..\\x.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -400,9 +344,7 @@
     },
     {
       "id": "SRN-27",
-      "changed_path": [
-        "a/../b.ps1"
-      ],
+      "changed_path": ["a/../b.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -411,9 +353,7 @@
     },
     {
       "id": "SRN-28",
-      "changed_path": [
-        "a\\..\\b.ps1"
-      ],
+      "changed_path": ["a\\..\\b.ps1"],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -422,9 +362,7 @@
     },
     {
       "id": "SRN-29",
-      "changed_path": [
-        ""
-      ],
+      "changed_path": [""],
       "other": {},
       "decision": "invalid",
       "triggers": [],
@@ -433,9 +371,7 @@
     },
     {
       "id": "SRN-30",
-      "changed_path": [
-        "scripts/powershell/Foo.ps1"
-      ],
+      "changed_path": ["scripts/powershell/Foo.ps1"],
       "other": {
         "FeatureFolder": "C:/repo/.dev/active/x"
       },

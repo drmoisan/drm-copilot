@@ -212,7 +212,7 @@ function Get-TestCadenceRecordState {
     [CmdletBinding()]
     [OutputType([pscustomobject])]
     param([AllowNull()][object] $Text, [Parameter(Mandatory)][System.Collections.IDictionary] $Config, [Parameter(Mandatory)][scriptblock] $NowProvider, [Parameter(Mandatory)][scriptblock] $AncestryProvider)
-    $result = { param([string] $State, [string] $Detail) [pscustomobject]@{ State = $State; Detail = $Detail; RunId = $null; Suites = @{} } }
+    $result = { param([string] $State, [AllowNull()][object] $Detail) [pscustomobject]@{ State = $State; Detail = $Detail; RunId = $null; Suites = @{} } }
     if ($null -eq $Text) { return (& $result 'missing' $null) }
     try { $document = [System.Text.Json.JsonDocument]::Parse([string] $Text) } catch { return (& $result 'unparseable' 'RECORD_NOT_JSON') }
     try {

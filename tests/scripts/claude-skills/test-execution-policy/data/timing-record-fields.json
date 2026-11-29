@@ -7,9 +7,7 @@
       "id": "TRF-01",
       "record": "{",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_NOT_JSON",
@@ -24,9 +22,7 @@
       "id": "TRF-02",
       "record": "[]",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_NOT_OBJECT",
@@ -41,9 +37,7 @@
       "id": "TRF-03",
       "record": "",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_NOT_JSON",
@@ -56,14 +50,12 @@
     },
     {
       "id": "TRF-04",
-      "record": "",
+      "record": null,
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "missing",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIMING_RECORD_MISSING"
         },
@@ -75,9 +67,7 @@
       "id": "TRF-05",
       "record": "{\"notes\":\"x\",\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_KEY",
@@ -92,9 +82,7 @@
       "id": "TRF-06",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_DUPLICATE_KEY",
@@ -109,9 +97,7 @@
       "id": "TRF-07",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"Branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_DUPLICATE_KEY",
@@ -126,9 +112,7 @@
       "id": "TRF-08",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"Branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_KEY",
@@ -143,12 +127,10 @@
       "id": "TRF-09",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -160,9 +142,7 @@
       "id": "TRF-10",
       "record": "{\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -177,9 +157,7 @@
       "id": "TRF-11",
       "record": "{\"schema_version\":null,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -194,9 +172,7 @@
       "id": "TRF-12",
       "record": "{\"schema_version\":2,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SCHEMA_VERSION",
@@ -211,9 +187,7 @@
       "id": "TRF-13",
       "record": "{\"schema_version\":0,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SCHEMA_VERSION",
@@ -228,9 +202,7 @@
       "id": "TRF-14",
       "record": "{\"schema_version\":\"1\",\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -245,9 +217,7 @@
       "id": "TRF-15",
       "record": "{\"schema_version\":1.0,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -262,9 +232,7 @@
       "id": "TRF-16",
       "record": "{\"schema_version\":true,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -279,9 +247,7 @@
       "id": "TRF-17",
       "record": "{\"schema_version\":1,\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -296,9 +262,7 @@
       "id": "TRF-18",
       "record": "{\"schema_version\":1,\"workflow\":null,\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -313,9 +277,7 @@
       "id": "TRF-19",
       "record": "{\"schema_version\":1,\"workflow\":1,\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -330,9 +292,7 @@
       "id": "TRF-20",
       "record": "{\"schema_version\":1,\"workflow\":\"\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -347,9 +307,7 @@
       "id": "TRF-21",
       "record": "{\"schema_version\":1,\"workflow\":\"Nightly\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_WORKFLOW",
@@ -364,9 +322,7 @@
       "id": "TRF-22",
       "record": "{\"schema_version\":1,\"workflow\":\"ci\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_WORKFLOW",
@@ -381,9 +337,7 @@
       "id": "TRF-23",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -398,9 +352,7 @@
       "id": "TRF-24",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":null,\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -415,9 +367,7 @@
       "id": "TRF-25",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":[\"push\"],\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -432,9 +382,7 @@
       "id": "TRF-26",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"pull_request\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_EVENT",
@@ -449,9 +397,7 @@
       "id": "TRF-27",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"Push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_EVENT",
@@ -466,9 +412,7 @@
       "id": "TRF-28",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -483,9 +427,7 @@
       "id": "TRF-29",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":null,\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -500,9 +442,7 @@
       "id": "TRF-30",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":{},\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -517,9 +457,7 @@
       "id": "TRF-31",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"release\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_BRANCH",
@@ -534,9 +472,7 @@
       "id": "TRF-32",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"refs/heads/main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_BRANCH",
@@ -551,9 +487,7 @@
       "id": "TRF-33",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -568,9 +502,7 @@
       "id": "TRF-34",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":null,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -585,9 +517,7 @@
       "id": "TRF-35",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":0,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -602,9 +532,7 @@
       "id": "TRF-36",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":-1,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -619,9 +547,7 @@
       "id": "TRF-37",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404.5,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -636,9 +562,7 @@
       "id": "TRF-38",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":\"46196706404\",\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -653,12 +577,10 @@
       "id": "TRF-39",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":1,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -670,9 +592,7 @@
       "id": "TRF-40",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":true,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -687,12 +607,10 @@
       "id": "TRF-41",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -704,12 +622,10 @@
       "id": "TRF-42",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -721,9 +637,7 @@
       "id": "TRF-43",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef0123456\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -738,9 +652,7 @@
       "id": "TRF-44",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef012345678\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -755,9 +667,7 @@
       "id": "TRF-45",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -772,9 +682,7 @@
       "id": "TRF-46",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -789,9 +697,7 @@
       "id": "TRF-47",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789ABCDEF0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -806,9 +712,7 @@
       "id": "TRF-48",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdeg0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -823,9 +727,7 @@
       "id": "TRF-49",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -840,9 +742,7 @@
       "id": "TRF-50",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":null,\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -857,9 +757,7 @@
       "id": "TRF-51",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -874,9 +772,7 @@
       "id": "TRF-52",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":123,\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -891,12 +787,10 @@
       "id": "TRF-53",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -908,9 +802,7 @@
       "id": "TRF-54",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -925,9 +817,7 @@
       "id": "TRF-55",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00+00:00\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -942,9 +832,7 @@
       "id": "TRF-56",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -959,9 +847,7 @@
       "id": "TRF-57",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00.000Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -976,9 +862,7 @@
       "id": "TRF-58",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-02-30T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -993,9 +877,7 @@
       "id": "TRF-59",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -1010,9 +892,7 @@
       "id": "TRF-60",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":null,\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1027,9 +907,7 @@
       "id": "TRF-61",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1044,9 +922,7 @@
       "id": "TRF-62",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":1764327600,\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1061,9 +937,7 @@
       "id": "TRF-63",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T12:00:01Z\",\"recorded_at\":\"2026-11-28T12:00:01Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_TIME_FUTURE",
@@ -1078,12 +952,10 @@
       "id": "TRF-64",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-21T12:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -1095,9 +967,7 @@
       "id": "TRF-65",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-21T11:59:59Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "stale",
         "record_detail": "RECORD_STALE",
@@ -1112,12 +982,10 @@
       "id": "TRF-66",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T12:00:00Z\",\"recorded_at\":\"2026-11-28T12:00:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -1129,9 +997,7 @@
       "id": "TRF-67",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -1146,9 +1012,7 @@
       "id": "TRF-68",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00.5Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -1163,9 +1027,7 @@
       "id": "TRF-69",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":null,\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1180,9 +1042,7 @@
       "id": "TRF-70",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1197,9 +1057,7 @@
       "id": "TRF-71",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T12:00:01Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_TIME_FUTURE",
@@ -1214,9 +1072,7 @@
       "id": "TRF-72",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T10:59:59Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_TIME_ORDER",
@@ -1231,12 +1087,10 @@
       "id": "TRF-73",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:00:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -1248,9 +1102,7 @@
       "id": "TRF-74",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\"}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1265,9 +1117,7 @@
       "id": "TRF-75",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":null}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1282,9 +1132,7 @@
       "id": "TRF-76",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":[]}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1299,9 +1147,7 @@
       "id": "TRF-77",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SUITE_MISSING",
@@ -1316,9 +1162,7 @@
       "id": "TRF-78",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SUITE_MISSING",
@@ -1333,9 +1177,7 @@
       "id": "TRF-79",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"mocha\":{},\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_SUITE",
@@ -1350,9 +1192,7 @@
       "id": "TRF-80",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"bats\":{},\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_SUITE",
@@ -1367,9 +1207,7 @@
       "id": "TRF-81",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_DUPLICATE_KEY",
@@ -1384,9 +1222,7 @@
       "id": "TRF-82",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"Pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_DUPLICATE_KEY",
@@ -1401,9 +1237,7 @@
       "id": "TRF-83",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":null,\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1418,9 +1252,7 @@
       "id": "TRF-84",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":360,\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1435,9 +1267,7 @@
       "id": "TRF-85",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"median\":1,\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_KEY",
@@ -1452,9 +1282,7 @@
       "id": "TRF-86",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1469,9 +1297,7 @@
       "id": "TRF-87",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":null,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1486,9 +1312,7 @@
       "id": "TRF-88",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":240.5,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1503,9 +1327,7 @@
       "id": "TRF-89",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":240.0,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1520,9 +1342,7 @@
       "id": "TRF-90",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":\"240\",\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1537,9 +1357,7 @@
       "id": "TRF-91",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":true,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1554,9 +1372,7 @@
       "id": "TRF-92",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":[240],\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1571,9 +1387,7 @@
       "id": "TRF-93",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":{},\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1588,9 +1402,7 @@
       "id": "TRF-94",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":-1,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":-1},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -1605,12 +1417,10 @@
       "id": "TRF-95",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":0,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":0},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":0}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T0"
         },
@@ -1622,12 +1432,10 @@
       "id": "TRF-96",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":86400,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":86400},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -1639,9 +1447,7 @@
       "id": "TRF-97",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":86401,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":86401},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -1656,9 +1462,7 @@
       "id": "TRF-98",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":2.4e2,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1673,9 +1477,7 @@
       "id": "TRF-99",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":300,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":299},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SECONDS_NOT_MAX",
@@ -1690,9 +1492,7 @@
       "id": "TRF-100",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":299,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":300},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_SECONDS_NOT_MAX",
@@ -1707,9 +1507,7 @@
       "id": "TRF-101",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1724,9 +1522,7 @@
       "id": "TRF-102",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":null,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1741,9 +1537,7 @@
       "id": "TRF-103",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":\"true\",\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1758,9 +1552,7 @@
       "id": "TRF-104",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":1,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1775,12 +1567,10 @@
       "id": "TRF-105",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":false,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6_CAPPED"
         },
@@ -1792,9 +1582,7 @@
       "id": "TRF-106",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1809,9 +1597,7 @@
       "id": "TRF-107",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":null},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1826,9 +1612,7 @@
       "id": "TRF-108",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_JOBS_EMPTY",
@@ -1843,9 +1627,7 @@
       "id": "TRF-109",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":{}},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1860,9 +1642,7 @@
       "id": "TRF-110",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[\"shard 1\",{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1877,9 +1657,7 @@
       "id": "TRF-111",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -1894,9 +1672,7 @@
       "id": "TRF-112",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":null,\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -1911,9 +1687,7 @@
       "id": "TRF-113",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":1,\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -1928,9 +1702,7 @@
       "id": "TRF-114",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_FORMAT",
@@ -1945,9 +1717,7 @@
       "id": "TRF-115",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC static\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_JOB_NAME",
@@ -1962,9 +1732,7 @@
       "id": "TRF-116",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_JOB_NAME",
@@ -1979,9 +1747,7 @@
       "id": "TRF-117",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_JOB_NAME",
@@ -1996,9 +1762,7 @@
       "id": "TRF-118",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\"},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_ABSENT",
@@ -2013,9 +1777,7 @@
       "id": "TRF-119",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":null},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_NULL",
@@ -2030,9 +1792,7 @@
       "id": "TRF-120",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60.5}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -2047,9 +1807,7 @@
       "id": "TRF-121",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":\"60\"}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_TYPE",
@@ -2064,9 +1822,7 @@
       "id": "TRF-122",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":-1}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -2081,9 +1837,7 @@
       "id": "TRF-123",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":86401,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":86401}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -2098,12 +1852,10 @@
       "id": "TRF-124",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":0}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
@@ -2115,9 +1867,7 @@
       "id": "TRF-125",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360,\"conclusion\":\"success\"},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_UNKNOWN_KEY",
@@ -2132,9 +1882,7 @@
       "id": "TRF-126",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360,\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_DUPLICATE_KEY",
@@ -2149,9 +1897,7 @@
       "id": "TRF-127",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":-1,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":-1},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -2166,12 +1912,7 @@
       "id": "TRF-128",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":-1,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":-1},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester",
-        "pytest",
-        "jest",
-        "jest-extension"
-      ],
+      "suites": ["pester", "pytest", "jest", "jest-extension"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -2189,9 +1930,7 @@
       "id": "TRF-129",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "bats"
-      ],
+      "suites": ["bats"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_JOBS_EMPTY",
@@ -2206,9 +1945,7 @@
       "id": "TRF-130",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"release\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-21T11:59:59Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "stale",
         "record_detail": "RECORD_STALE",
@@ -2223,9 +1960,7 @@
       "id": "TRF-131",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":0,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-21T11:59:59Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "unparseable",
         "record_detail": "RECORD_FIELD_RANGE",
@@ -2240,9 +1975,7 @@
       "id": "TRF-132",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 1,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_ANCESTRY",
@@ -2257,9 +1990,7 @@
       "id": "TRF-133",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 128,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "not-on-main",
         "record_detail": "RECORD_NOT_ON_MAIN_ANCESTRY",
@@ -2274,12 +2005,10 @@
       "id": "TRF-134",
       "record": "{\"schema_version\":1,\"workflow\":\"CI\",\"run_id\":46196706404,\"event\":\"push\",\"branch\":\"main\",\"head_sha\":\"0123456789abcdef0123456789abcdef01234567\",\"run_created_at\":\"2026-11-28T11:00:00Z\",\"recorded_at\":\"2026-11-28T11:30:00Z\",\"suites\":{\"pester\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"poshqc / PowerShell QC shard 1\",\"seconds\":360},{\"name\":\"poshqc / PowerShell QC shard 2\",\"seconds\":60}]},\"pytest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"quality-checks7 / Python 3.13 coverage shard 1\",\"seconds\":360},{\"name\":\"quality-checks7 / Python 3.13 coverage shard 2\",\"seconds\":60}]},\"jest\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"root-typescript-tests / Root TypeScript Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"root-typescript-tests / Root TypeScript Tests (windows-latest)\",\"seconds\":60}]},\"jest-extension\":{\"seconds\":360,\"per_file_coverage\":true,\"jobs\":[{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)\",\"seconds\":360},{\"name\":\"drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)\",\"seconds\":60}]}}}",
       "ancestry_exit": 0,
-      "suites": [
-        "pester"
-      ],
+      "suites": ["pester"],
       "expected": {
         "record_state": "present-fresh",
-        "record_detail": "",
+        "record_detail": null,
         "reasons": {
           "pester": "TIER_T6"
         },
