@@ -55,6 +55,7 @@ Each decision below is recorded under autonomous mode. Where the research left a
 - **D16. Pre-2007 instants are out of scope.** The built-in rule starts on 2007-01-01; the report never prints an earlier instant.
 - **D17. SKILL.md decision labels (planner decision, autonomous mode).** The `## Decisions` section of `SKILL.md` already uses `D1:` to `D13:` (issue #1118) and `E1:` to `E15:` (issue #1153), and the contract test `states the step model, default durations and decisions` pins them. Decisions D1 to D16 of this spec are therefore recorded in `SKILL.md` as `F1:` to `F16:` under an `Issue #1245 decisions` lead-in, in the same order; AC-11 is read with that mapping.
 - **D18. Next-steps rendering source (planner decision, autonomous mode).** `Get-EpicProgressNextLine` and the Full next-steps table iterate `Summary.Running` in kickoff order and print each feature that has a non-empty entry in `Summary.NextStep`; when no feature qualifies, the Next line is `**Next:** no feature is running.` and the table is omitted. In Full mode the table block is one empty line followed by the header, the separator, and one row per feature, inserted after the last State-table row and before the empty line that precedes the Wave table.
+- **D19. Definition of Done platform wording (orchestrator decision, autonomous mode, 2026-11-29).** The Definition of Done item that required behavior to match "on the Windows CI shards and the Linux devcontainer" cannot be proven by CI as worded: in `.github/workflows/_poshqc.yml` the `tests/scripts/claude-skills/epic-progress-report` suites run only in the `poshqc / PowerShell QC` shards on `windows-latest`, and the Linux job `poshqc / PowerShell hook suites (Linux)` runs only the hook-suite folders. The item is amended to name the CI evidence that exists, the green `poshqc / PowerShell QC` and `CI Required Gate` checks on the pull request head. Linux behavior rests on the host-independent test design: no test reads the host zone or culture (AC-14), unit tests use `New-EpicProgressEasternZone` or a stub resolver, and the only system zone lookup is `UTC`, which resolves on both platforms.
 - **Orchestrator-relayed corrections (2026-11-28).** (1) The Constraints bullet on evidence named the non-canonical kinds `baselines`, `qa`, and `coverage`; it now names the canonical kinds `baseline`, `qa-gates`, and `other` of the evidence-and-timestamp-conventions skill. (2) AC-16 took per-file coverage from a selection run, which `## Test Cadence (Mandatory)` of the atomic-plan-contract skill does not allow; it now requires the selection to pass at each phase gate and reads per-file coverage from the final QA loop's full gate run, compared with the Phase 0 baseline run.
 
 ## Inputs / Outputs
@@ -292,14 +293,14 @@ Each case is a named unit test in the new test files under `## Implementation St
 
 ## Definition of Done
 
-- [ ] Acceptance criteria documented and mapped to tests
-- [ ] Behavior matches acceptance criteria on the Windows CI shards and the Linux devcontainer
-- [ ] Tests updated and added (unit and data-driven)
-- [ ] Edge cases and error handling covered by tests (Adversarial Input Enumeration)
-- [ ] `SKILL.md` and the bundle copies updated
-- [ ] Toolchain pass completed (format, lint, test) for PowerShell
+- [x] Acceptance criteria documented and mapped to tests
+- [x] Behavior matches acceptance criteria on the Windows CI shards (`poshqc / PowerShell QC` and `CI Required Gate` green on the pull request head); Linux behavior rests on the host-independent test design of D19
+- [x] Tests updated and added (unit and data-driven)
+- [x] Edge cases and error handling covered by tests (Adversarial Input Enumeration)
+- [x] `SKILL.md` and the bundle copies updated
+- [x] Toolchain pass completed (format, lint, test) for PowerShell
 
 ## Seeded Test Conditions (from potential)
 
-- [ ] DST boundary dates; a clock in UTC near midnight. (Table A rows A1 to A13.)
-- [ ] Plan with zero, one, two, and many unchecked tasks. (Table B rows B2 to B5, B14, B15.)
+- [x] DST boundary dates; a clock in UTC near midnight. (Table A rows A1 to A13.)
+- [x] Plan with zero, one, two, and many unchecked tasks. (Table B rows B2 to B5, B14, B15.)

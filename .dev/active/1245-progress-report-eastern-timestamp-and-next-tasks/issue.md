@@ -22,9 +22,9 @@ The TL;DR starts with the progress sentence and carries no time, and the Full re
 
 ## Acceptance Criteria (early draft)
 
-- [ ] Every report type begins with the Eastern-time timestamp, with the correct EST or EDT label across a DST change.
-- [ ] Each running feature shows its next two tasks or steps; a feature with fewer remaining shows what remains.
-- [ ] `SKILL.md` documents the new lines; the bundle copies are regenerated.
+- [x] Every report type begins with the Eastern-time timestamp, with the correct EST or EDT label across a DST change.
+- [x] Each running feature shows its next two tasks or steps; a feature with fewer remaining shows what remains.
+- [x] `SKILL.md` documents the new lines; the bundle copies are regenerated.
 
 ## Constraints & Risks
 
@@ -33,9 +33,9 @@ The TL;DR starts with the progress sentence and carries no time, and the Full re
 
 ## Test Conditions to Consider
 
-- [ ] DST boundary dates; a clock in UTC near midnight.
-- [ ] Plan with zero, one, two, and many unchecked tasks.
+- [x] DST boundary dates; a clock in UTC near midnight.
+- [x] Plan with zero, one, two, and many unchecked tasks.
 
 ## Next Step
 
-- [ ] Promote to GitHub issue (feature request template)
+- [x] Promote to GitHub issue (feature request template)
