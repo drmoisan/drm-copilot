@@ -1,8 +1,12 @@
-# drm-harness-rename-tool-and-guard (Potential)
+# drm-harness-rename-tool-and-guard (Issue #1250)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1250-drm-harness-rename-tool-and-guard/ (Issue #1250)
+
+- Issue: #1250
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1250
+- Last Updated: 2026-11-29
 - Work Mode: full-feature
 
 ## Problem / Why
