@@ -36,13 +36,13 @@ The TL;DR starts with the progress sentence and carries no time, and the Full re
 
 ## Acceptance Criteria
 
-- [ ] Every report the operator reads (TL;DR and Full, epic mode and item mode) begins with a line `<yyyy-MM-dd HH:mm> ET (<EST|EDT>)` that matches Table A of the spec, with the correct EST or EDT label on both sides of the 2026 and 2027 DST changes and at both offsets of the repeated hour.
-- [ ] The Full report heading and elapsed text show US Eastern time with their own labels (spec Tables A and C), and no report line shows a UTC time.
-- [ ] The TL;DR shows a `**Next:**` line listing, for each running feature in kickoff order, its next two tasks with titles during execution or its next two typed steps otherwise, and shows what remains when fewer than two steps remain (spec Table B).
-- [ ] When no feature is running, the TL;DR prints `**Next:** no feature is running.` and the Full report prints no next-steps table.
-- [ ] The Full report shows a `| Feature | Next step | Step after |` table directly after the State table, with `none` in the `Step after` cell when only one step remains.
-- [ ] The push-notification text begins with the same timestamp as the report's first line, contains no `**`, and stays under 200 characters by dropping the running sentence when needed.
-- [ ] Task titles in the report are short and readable: backticks removed, `|` replaced with `/`, cut at the first sentence, and at most 60 characters (spec D9 and cases X10 to X22).
+- [x] Every report the operator reads (TL;DR and Full, epic mode and item mode) begins with a line `<yyyy-MM-dd HH:mm> ET (<EST|EDT>)` that matches Table A of the spec, with the correct EST or EDT label on both sides of the 2026 and 2027 DST changes and at both offsets of the repeated hour.
+- [x] The Full report heading and elapsed text show US Eastern time with their own labels (spec Tables A and C), and no report line shows a UTC time.
+- [x] The TL;DR shows a `**Next:**` line listing, for each running feature in kickoff order, its next two tasks with titles during execution or its next two typed steps otherwise, and shows what remains when fewer than two steps remain (spec Table B).
+- [x] When no feature is running, the TL;DR prints `**Next:** no feature is running.` and the Full report prints no next-steps table.
+- [x] The Full report shows a `| Feature | Next step | Step after |` table directly after the State table, with `none` in the `Step after` cell when only one step remains.
+- [x] The push-notification text begins with the same timestamp as the report's first line, contains no `**`, and stays under 200 characters by dropping the running sentence when needed.
+- [x] Task titles in the report are short and readable: backticks removed, `|` replaced with `/`, cut at the first sentence, and at most 60 characters (spec D9 and cases X10 to X22).
 - [ ] `.claude/skills/epic-progress-report/SKILL.md` documents the timestamp line, the `**Next:**` line, the ET heading, the next-steps table, and the push-text rule, and stays under its pinned 500-line bound.
 - [ ] The bundle copies of the changed skill files under `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-progress-report/` are byte-identical to their sources and were made by the documented byte-copy mechanism.
 - [ ] The tests that prove these criteria never read the wall clock or the host's local time zone and create no temporary files, and every changed file stays within the file-size tiers stated in spec AC-15.

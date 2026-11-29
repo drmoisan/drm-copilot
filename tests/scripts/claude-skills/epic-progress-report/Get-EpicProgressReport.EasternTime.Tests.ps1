@@ -212,11 +212,82 @@ Describe 'issue #1245 seam and repository constraints' {
         $calls[0].Function | Should -Be 'Get-EpicProgressTimeZone'
     }
 
+    It 'mocks the clock and the zone seam in every entry-level test file (AC-14)' {
+        $folder = $PSScriptRoot
+        $entryFiles = @('Get-EpicProgressReport.Tests.ps1', 'Get-EpicProgressReport.ItemMode.Tests.ps1', 'Get-EpicProgressReport.CriticalPath.Tests.ps1')
+        $forbiddenText = @('FindSystemTimeZoneById', 'TimeZoneInfo]::Local', ']::UtcNow', ']::Now')
+
+        foreach ($name in $entryFiles) {
+            $tokens = $null
+            $parseErrors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path -Path $folder -ChildPath $name), [ref] $tokens, [ref] $parseErrors)
+            $blocks = @($ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'BeforeEach' }, $true))
+            $clockBlocks = @($blocks | Where-Object { $_.Extent.Text.Contains('Mock Get-EpicProgressUtcNow') })
+
+            $clockBlocks.Count | Should -BeGreaterThan 0 -Because "$name registers the clock mock"
+            foreach ($block in $clockBlocks) {
+                $block.Extent.Text.Contains('Mock Get-EpicProgressTimeZone') | Should -BeTrue -Because "every BeforeEach of $name that mocks the clock also mocks the zone seam"
+            }
+        }
+        foreach ($file in @(Get-ChildItem -LiteralPath $folder -Filter '*.Tests.ps1' -File | Where-Object { $_.Name -ne 'Get-EpicProgressReport.EasternTime.Tests.ps1' })) {
+            $tokens = $null
+            $parseErrors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref] $tokens, [ref] $parseErrors)
+            $text = Get-Content -LiteralPath $file.FullName -Raw
+
+            @($ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Get-Date' }, $true)).Count | Should -Be 0 -Because "$($file.Name) reads no wall clock"
+            foreach ($token in $forbiddenText) {
+                $text.Contains($token) | Should -BeFalse -Because "$($file.Name) must not contain '$token'"
+            }
+        }
+    }
+
     It 'keeps each changed production script below 700 lines (AC-15)' {
         foreach ($name in @('Get-EpicProgressReport.ps1', 'Get-EpicProgressReport.Logic.ps1', 'Get-EpicProgressReport.Render.ps1')) {
             $count = @(Get-Content -LiteralPath (Join-Path -Path $script:scriptFolder -ChildPath $name)).Count
 
             $count | Should -BeLessThan 700 -Because "$name must stay below the 700-line advisory tier"
+        }
+    }
+}
+
+Describe 'Eastern summary fields and Full heading (issue #1245, decisions D1 and D14)' {
+    BeforeAll {
+        function Get-TestEasternSummary {
+            # A summary with no feature, a stub critical path, and the given instants; -EasternZone is omitted.
+            param([datetime] $NowUtc, [datetime] $StartUtc)
+            $estimate = Get-EpicProgressTypeEstimate -Step @() -Ledger @{} -Default (Resolve-EpicProgressStepDefault) -NowUnixSeconds ([DateTimeOffset]::new($NowUtc).ToUnixTimeSeconds())
+            $path = [pscustomobject]@{
+                Feature = @(); Excluded = @(); DefaultRate = 12.0; Pooled = [pscustomobject]@{ Median = [double]::NaN; StandardDeviation = [double]::NaN; Count = 0; Rate = @() }
+                Cap = 4; CapSource = 'built-in'; DependencySource = 'waves'; GraphMessage = ''; Tail = [pscustomobject]@{ TailSeconds = 0.0; PredictedSync = $false; Step = @() }
+                FinishSeconds = 0.0; HeadlineSeconds = 0.0; Chain = '#1 -> tail'; SerialSumSeconds = 0.0
+                Range = [pscustomobject]@{ FastSeconds = [double]::NaN; SlowSeconds = [double]::NaN; NoUpperBound = $false; StandardDeviation = [double]::NaN; SdSource = 'n/a'; Reason = 'none' }
+            }
+            Get-EpicProgressSummary -Feature @() -Estimate $estimate -CriticalPath $path -StartUtc $StartUtc -NowUtc $NowUtc -WeeklyPct 10 -BaselineWeeklyPct 0 -EpicIssue '42'
+        }
+    }
+
+    It 'uses the built-in zone when Get-EpicProgressSummary receives no zone (D14)' {
+        $summary = Get-TestEasternSummary -NowUtc ([datetime]::new(2026, 3, 8, 7, 0, 0, [System.DateTimeKind]::Utc)) -StartUtc ([datetime]::new(2026, 3, 8, 6, 30, 0, [System.DateTimeKind]::Utc))
+
+        $summary.Timestamp.Stamp | Should -BeExactly '2026-03-08 03:00 ET (EDT)'
+        $summary.StartEastern.Clock | Should -BeExactly '01:30 ET (EST)'
+        $summary.NextStep | Should -BeOfType [hashtable]
+        $summary.NextStep.Count | Should -Be 0
+    }
+
+    It 'prints the Full heading and elapsed text with the invariant culture under fr-FR (D4)' {
+        $saved = [System.Globalization.CultureInfo]::CurrentCulture
+        try {
+            [System.Globalization.CultureInfo]::CurrentCulture = [System.Globalization.CultureInfo]::GetCultureInfo('fr-FR')
+            $summary = Get-TestEasternSummary -NowUtc ([datetime]::new(2027, 1, 15, 17, 0, 0, [System.DateTimeKind]::Utc)) -StartUtc ([datetime]::new(2027, 1, 15, 14, 0, 0, [System.DateTimeKind]::Utc))
+
+            $full = @(Get-EpicProgressFullLine -Summary $summary)
+
+            $full[1] | Should -BeLike '*status at 12:00 ET (EST), Jan 15'
+            $full[3].Contains('since 09:00 ET (EST).') | Should -BeTrue -Because "the elapsed line '$($full[3])' states the Eastern start"
+        } finally {
+            [System.Globalization.CultureInfo]::CurrentCulture = $saved
         }
     }
 }

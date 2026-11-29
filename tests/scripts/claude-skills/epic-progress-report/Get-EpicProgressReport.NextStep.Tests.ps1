@@ -220,3 +220,90 @@ Describe 'Next steps (issue #1245, decisions D6 to D8)' {
         (@($map['120'].Label) -join '; ') | Should -BeExactly 'merge'
     }
 }
+
+Describe 'Next line and next-steps table (issue #1245, decisions D8 and D18)' {
+    BeforeAll {
+        function Get-TestNextSummary {
+            # A summary over the given features (Issue, State) and next-step map, with a stub estimate and critical path.
+            param([object[]] $Feature, [hashtable] $NextStep, [string] $EpicIssue = '42')
+            $nowUtc = [datetime]::new(2026, 1, 5, 12, 0, 0, [System.DateTimeKind]::Utc)
+            $records = @($Feature | ForEach-Object { [pscustomobject]@{ Issue = $_.Issue; Wave = 1; Band = ''; Total = 1; Done = 0; State = $_.State; Phase = ''; Pr = ''; BlockedReason = 'halt'; TasksDone = 0; TasksTotal = 0 } })
+            $estimate = Get-EpicProgressTypeEstimate -Step @() -Ledger @{} -Default (Resolve-EpicProgressStepDefault) -NowUnixSeconds ([DateTimeOffset]::new($nowUtc).ToUnixTimeSeconds())
+            $path = [pscustomobject]@{
+                Feature = @(); Excluded = @(); DefaultRate = 12.0; Pooled = [pscustomobject]@{ Median = [double]::NaN; StandardDeviation = [double]::NaN; Count = 0; Rate = @() }
+                Cap = 4; CapSource = 'built-in'; DependencySource = 'waves'; GraphMessage = ''; Tail = [pscustomobject]@{ TailSeconds = 0.0; PredictedSync = $false; Step = @() }
+                FinishSeconds = 0.0; HeadlineSeconds = 0.0; Chain = '#1 -> tail'; SerialSumSeconds = 0.0
+                Range = [pscustomobject]@{ FastSeconds = [double]::NaN; SlowSeconds = [double]::NaN; NoUpperBound = $false; StandardDeviation = [double]::NaN; SdSource = 'n/a'; Reason = 'none' }
+            }
+            Get-EpicProgressSummary -Feature $records -Estimate $estimate -CriticalPath $path -StartUtc $nowUtc.AddHours(-3) -NowUtc $nowUtc -WeeklyPct 10 -BaselineWeeklyPct 0 -EpicIssue $EpicIssue -NextStep $NextStep
+        }
+
+        function Get-TestLabelRecord {
+            param([string[]] $Label)
+            [object[]] @($Label | ForEach-Object { [pscustomobject]@{ Type = $_; Cycle = 0; TaskId = ''; Title = ''; Label = $_ } })
+        }
+    }
+
+    It 'prints the Next line for one, several, and no running feature' {
+        $one = Get-TestNextSummary -Feature @([pscustomobject]@{ Issue = '101'; State = 'Running' }) -NextStep @{ '101' = (Get-TestLabelRecord -Label 'review', 'pr') }
+        $several = Get-TestNextSummary -Feature @([pscustomobject]@{ Issue = '205'; State = 'Running' }, [pscustomobject]@{ Issue = '101'; State = 'Completed' }, [pscustomobject]@{ Issue = '120'; State = 'Running' }) -NextStep @{ '205' = (Get-TestLabelRecord -Label 'spec', 'plan'); '120' = (Get-TestLabelRecord -Label 'merge') }
+        $none = Get-TestNextSummary -Feature @([pscustomobject]@{ Issue = '101'; State = 'Completed' }) -NextStep @{}
+
+        Get-EpicProgressNextLine -Summary $one | Should -BeExactly '**Next:** #101: review; pr.'
+        Get-EpicProgressNextLine -Summary $several | Should -BeExactly '**Next:** #205: spec; plan. #120: merge.'
+        Get-EpicProgressNextLine -Summary $none | Should -BeExactly '**Next:** no feature is running.'
+    }
+
+    It 'omits the next-steps table without a qualifying feature' {
+        # #101 runs but has no next step, so no feature qualifies; #205 qualifies in the second summary.
+        $empty = Get-TestNextSummary -Feature @([pscustomobject]@{ Issue = '101'; State = 'Running' }) -NextStep @{ '101' = [object[]] @() }
+        $filled = Get-TestNextSummary -Feature @([pscustomobject]@{ Issue = '205'; State = 'Running' }) -NextStep @{ '205' = (Get-TestLabelRecord -Label 'merge') }
+
+        $emptyFull = @(Get-EpicProgressFullLine -Summary $empty)
+        $filledFull = @(Get-EpicProgressFullLine -Summary $filled)
+
+        $emptyFull | Should -Not -Contain '| Feature | Next step | Step after |'
+        Get-EpicProgressNextLine -Summary $empty | Should -BeExactly '**Next:** no feature is running.'
+        $index = [array]::IndexOf($filledFull, '| Feature | Next step | Step after |')
+        $index | Should -BeGreaterThan 0
+        $filledFull[$index - 2] | Should -BeExactly '| Blocked | None |'
+        $filledFull[$index + 1] | Should -BeExactly '|---|---|---|'
+        $filledFull[$index + 2] | Should -BeExactly '| #205 | merge | none |'
+        $filledFull[$index + 3] | Should -BeExactly ''
+        $filledFull[$index + 4] | Should -BeExactly '| Wave | Children | Steps | Done |'
+    }
+
+    Context 'push-notification text (decision D10)' {
+        BeforeAll {
+            # One running feature; the epic issue text pads the whole push text, timestamp included, to a chosen length.
+            $script:pushFeature = @([pscustomobject]@{ Issue = '12345'; State = 'Running' })
+            $script:pushStamp = '2026-01-05 07:00 ET (EST) '
+            $script:pushBase = (Get-EpicProgressPushText -Summary (Get-TestNextSummary -Feature $script:pushFeature -NextStep @{} -EpicIssue '1')).Length
+        }
+
+        It 'X24: keeps the running sentence at 199 characters' {
+            $summary = Get-TestNextSummary -Feature $script:pushFeature -NextStep @{} -EpicIssue ('1' + ('0' * (199 - $script:pushBase)))
+            $whole = $script:pushStamp + (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
+
+            $push = Get-EpicProgressPushText -Summary $summary
+
+            $whole.Length | Should -Be 199
+            $push | Should -BeExactly $whole
+            $push.StartsWith($script:pushStamp) | Should -BeTrue
+            $push | Should -BeLike '*#12345 is running (0 of 1 steps).'
+            $push.Contains('**') | Should -BeFalse
+        }
+
+        It 'X25: drops the running sentence at 200 characters' {
+            $summary = Get-TestNextSummary -Feature $script:pushFeature -NextStep @{} -EpicIssue ('1' + ('0' * (200 - $script:pushBase)))
+            $whole = $script:pushStamp + (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
+
+            $push = Get-EpicProgressPushText -Summary $summary
+
+            $whole.Length | Should -Be 200
+            $push | Should -BeExactly $whole.Replace(' #12345 is running (0 of 1 steps).', '')
+            $push.StartsWith($script:pushStamp) | Should -BeTrue
+            $push.Contains('**') | Should -BeFalse
+        }
+    }
+}
