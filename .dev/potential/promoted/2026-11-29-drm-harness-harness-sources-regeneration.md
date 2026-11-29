@@ -1,10 +1,13 @@
-# drm-harness-harness-sources-regeneration (Potential)
+# drm-harness-harness-sources-regeneration (Issue #1252)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1252-drm-harness-harness-sources-regeneration/ (Issue #1252)
 - Work Mode: full-feature
 
+- Issue: #1252
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1252
+- Last Updated: 2026-11-29
 ## Problem / Why
 
 The harness surfaces (`.claude/`, `.agents/`, `.codex/`, `.github/` customization files, `.mcp.json`, `AGENTS.md`, `CLAUDE.md`) and their bundle copies under the extension's `resources/` reference `drm-copilot` and `mcp__drm-copilot__*` tool names in hooks, permission rules, agent tool lists, and skills. Hook matchers that miss a renamed tool name fail open or closed silently.

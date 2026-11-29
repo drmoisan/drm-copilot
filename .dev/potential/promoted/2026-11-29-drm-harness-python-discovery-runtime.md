@@ -1,10 +1,13 @@
-# drm-harness-python-discovery-runtime (Potential)
+# drm-harness-python-discovery-runtime (Issue #1251)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1251-drm-harness-python-discovery-runtime/ (Issue #1251)
 - Work Mode: full-feature
 
+- Issue: #1251
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1251
+- Last Updated: 2026-11-29
 ## Problem / Why
 
 Owner decision D1 renames the Python distribution `drm-copilot-discovery` and the import package `drm_copilot_discovery` to `drm-harness-discovery` and `drm_harness_discovery`, with all callers updated.

@@ -1,8 +1,12 @@
-# drm-harness-release-and-deprecation (Potential)
+# drm-harness-release-and-deprecation (Issue #1254)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1254-drm-harness-release-and-deprecation/ (Issue #1254)
+
+- Issue: #1254
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1254
+- Last Updated: 2026-11-29
 - Work Mode: full-feature
 
 ## Problem / Why
