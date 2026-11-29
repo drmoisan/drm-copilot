@@ -1,10 +1,13 @@
-# drm-harness-residual-sweep-and-guard-enforcement (Potential)
+# drm-harness-residual-sweep-and-guard-enforcement (Issue #1257)
 
 - Date captured: 2026-11-29
 - Author: epic-planner (epic #1249, drm-harness-rename)
-- Status: Draft
+- Status: Promoted -> .dev/active/1257-drm-harness-residual-sweep-and-guard-enforcement/ (Issue #1257)
 - Work Mode: full-feature
 
+- Issue: #1257
+- Issue URL: https://github.com/drmoisan/drm-copilot/issues/1257
+- Last Updated: 2026-11-29
 ## Problem / Why
 
 After the surface children sweep their surfaces, the remainder of the tree (`schemas/`, `examples/`, `tests/fixtures/`, `config/`, `docs/`, `.devcontainer/`, other workflows, root files such as `README.md`, `quality-tiers.yml`, `.gitignore`, `.github/dependabot.yml`) still names `drm-copilot`. Under owner decision D1a, the `.dev/active/` folders of issues open at execution time, including their plans, must also be rewritten so those plans stay valid.
