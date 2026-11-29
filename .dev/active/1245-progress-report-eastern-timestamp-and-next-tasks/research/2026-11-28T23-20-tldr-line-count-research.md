@@ -1,0 +1,44 @@
+# Research: TL;DR-mode line count for spec AC-04 (Issue #1245)
+
+- Issue: #1245
+- Branch: feature/progress-report-eastern-timestamp-and-next-tasks-1245
+- Author: prd-feature agent
+- Purpose: numeric derivation evidence for the one count-based acceptance criterion in `.dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/spec.md` (AC-04: TL;DR-mode output has exactly seven lines). This record supersedes claim N1 of `.dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/research/research.2026-11-28T22-45.md` for that criterion; that record's scope was limited to three named locations and did not declare a repository-wide search.
+- Timestamp note: the file-name timestamp is the authoring date with an approximate time; this agent has no clock-read tool. No evidence stamp depends on it.
+- Method: every result below was read with the Grep and Read tools in the item worktree.
+
+The other numbers in the spec acceptance criteria are design constants or thresholds, not counts of a family: the owner's "next two" steps, the 60-character title cap, the 200-character push-text limit, the pinned 500-line `SKILL.md` bound, the 700 and 800 file-size tiers, and the 85% line-coverage threshold. Row and case identifiers (A1 to A15, B1 to B17, C1 to C3, X1 to X25) index tables that the spec defines itself. The files the item changes are named individually in the spec rather than counted. None of these asserts a derived population, so none needs a derivation.
+
+## Numeric Derivation Evidence
+
+### Claim L1: TL;DR-mode output is 7 lines (the timestamp, the 5 existing TL;DR lines, the `**Next:**` line)
+
+The derivation below establishes the 5 existing TL;DR-mode lines. The specified change (spec D13) adds exactly the timestamp line before them and the `**Next:**` line after them, giving 7.
+
+- Complete Family: `Get-EpicProgressTldrLine`, `Get-EpicProgressTldrHead`, `Invoke-EpicProgressReport`
+- Exhaustive Search Scope: the whole repository working tree, every file type, excluding only `.dev/` (requirement and plan records, not producers) and the bundle mirror under `extensions/drm-copilot/resources/` (byte copies verified by the bundle-parity contract test); within it, every definition, overload, and caller of `Get-EpicProgressTldrLine`, of `Get-EpicProgressTldrHead`, and of `Invoke-EpicProgressReport`, every Python, TypeScript, shell, or PowerShell file that could emit a TL;DR line, and every test that pins the TL;DR line set.
+- Inclusion Rules: a line is a member when it is added to the returned output array of `Invoke-EpicProgressReport` with `-Mode TLDR`, in epic mode or item mode, by any function in scope, including lines produced by `Get-EpicProgressTldrLine` and `Get-EpicProgressTldrHead` and lines added directly by `Invoke-EpicProgressReport`.
+- Exclusion Rules: lines added only when `-Mode` is not `TLDR` (the output of `Get-EpicProgressFullLine`); push-notification text from `Get-EpicProgressPushText`; warnings written to a stream other than the returned array; comment and help text; test assertions (used for the cross-check only, never as producers).
+- Primary Search Strategy or Query Expression: producer reading. Grep the whole repository outside the two exclusions for `TL;DR` to list candidate producer files; Grep `*.ps1` for `function Get-EpicProgressTldrLine|Get-EpicProgressTldrLine\b` to find every definition and call of `Get-EpicProgressTldrLine`; Grep for `function Get-EpicProgressTldrHead|Get-EpicProgressTldrHead\b` to find every definition and call of `Get-EpicProgressTldrHead`; Grep outside `tests/` for `Invoke-EpicProgressReport\b` to find every definition and call of `Invoke-EpicProgressReport`; then Read the `return [string[]] @(...)` array of `Get-EpicProgressTldrLine` and the output composition block of `Invoke-EpicProgressReport`, and record each returned element by its leading label.
+- Primary Member Set: `**TL;DR:**`, `**Elapsed:**`, `**Now:**`, `**Velocity:**`, `**Estimated time remaining:**`
+- Primary Count: 5
+- Cross-check Search Strategy or Query Expression: emitted-prefix search, constructed without starting from the producer names. Grep every `*.{ps1,psm1,py,ts,sh}` file in the repository for the string-literal pattern `"\*\*(TL;DR|Elapsed|Now|Velocity|Estimated time remaining|Next):\*\*` and attribute each hit to its enclosing function, which reaches the lines of `Get-EpicProgressTldrLine`, `Get-EpicProgressTldrHead`, and `Invoke-EpicProgressReport` from the emitted text; Grep every `SKILL.md` for line starts `^\*\*(TL;DR|Elapsed|Now|Velocity|Estimated time remaining):\*\*`; Grep `tests/` for `\$prefixes\s*=` to read the pinned TL;DR prefix arrays; and Grep `tests/` for `Get-EpicProgressTldrHead|Get-EpicProgressTldrLine|Invoke-EpicProgressReport` to list every test that drives a family member.
+- Cross-check Member Set: `**TL;DR:**`, `**Elapsed:**`, `**Now:**`, `**Velocity:**`, `**Estimated time remaining:**`
+- Cross-check Count: 5
+- Member-set Comparison: the primary and cross-check member sets are identical, element by element and in the same order; each family member agrees in both derivations (`Get-EpicProgressTldrHead` supplies `**TL;DR:**`, `Get-EpicProgressTldrLine` returns all five, `Invoke-EpicProgressReport` adds none in TL;DR mode); 5 existing lines plus the 2 specified lines give 7.
+
+### Notes for claim L1 (search results)
+
+Primary derivation results:
+
+- The `TL;DR` search outside the exclusions found five files: `.claude/skills/epic-progress-report/scripts/Get-EpicProgressReport.Render.ps1` (producer), `.claude/skills/epic-progress-report/scripts/Get-EpicProgressReport.ps1` (composition and help text), `.claude/skills/epic-progress-report/scripts/Get-EpicProgressReport.Velocity.ps1` (help text only, line 145), `.claude/skills/epic-progress-report/SKILL.md` (documentation), and `extensions/drm-copilot/CHANGELOG.md` (documentation). No Python, TypeScript, or shell file matched.
+- `Get-EpicProgressTldrLine`: definition at `Get-EpicProgressReport.Render.ps1` line 209; the only production call is `Get-EpicProgressReport.ps1` line 518, inside `Invoke-EpicProgressReport`. Its return array (Render lines 257 to 263) has five elements: the head line joined from `Head`, `DoneSentence`, and `Running`, then the `**Elapsed:**`, `**Now:**`, `**Velocity:**`, and `**Estimated time remaining:**` lines.
+- `Get-EpicProgressTldrHead`: definition at Render line 118; calls at Render line 228 (inside `Get-EpicProgressTldrLine`) and Render line 277 (inside `Get-EpicProgressPushText`, excluded). Its `Head` field begins with `**TL;DR:**` (Render line 158).
+- `Invoke-EpicProgressReport`: definition at `Get-EpicProgressReport.ps1` line 330; the only call outside tests is line 530, `Invoke-EpicProgressReport @PSBoundParameters`, inside the script entry block, which emits the returned array to the pipeline as it is. The composition block (lines 517 to 520) adds the `Get-EpicProgressTldrLine` output and, only when `-Mode` is not `TLDR`, the `Get-EpicProgressFullLine` output.
+
+Cross-check derivation results:
+
+- Emitted-prefix hits in code: `Get-EpicProgressReport.Render.ps1` line 158 (`**TL;DR:**`, in `Get-EpicProgressTldrHead`), lines 259 to 262 (`**Elapsed:**`, `**Now:**`, `**Velocity:**`, `**Estimated time remaining:**`, in `Get-EpicProgressTldrLine`), and line 374 (`**Elapsed:** ... since ... UTC`, in `Get-EpicProgressFullLine`, excluded as Full-only). No file emits `**Next:**` yet. `Invoke-EpicProgressReport` emits no labelled line of its own. The remaining hits are bundle-mirror copies and test assertions, both outside the producer set.
+- `SKILL.md` format block of `.claude/skills/epic-progress-report/SKILL.md`, lines 142 to 146: the same five labels in the same order. Lines 173 to 177 are the fictional example of the same five lines; line 186 is the Full elapsed line.
+- Pinned prefix arrays: `$prefixes = @('**TL;DR:**', '**Elapsed:**', '**Now:**', '**Velocity:**', '**Estimated time remaining:**')` in `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.CriticalPath.Tests.ps1` line 393 and `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.Render.CriticalPath.Tests.ps1` lines 71 and 282.
+- Tests that drive a family member: 50 matches in `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.CriticalPath.Tests.ps1` (4), `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.ItemMode.Tests.ps1` (4), `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.Render.CriticalPath.Tests.ps1` (11), `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.Render.Tests.ps1` (20), and `tests/scripts/claude-skills/epic-progress-report/Get-EpicProgressReport.Tests.ps1` (11). `Get-EpicProgressTldrHead` has no direct test call; its line is pinned as `**TL;DR:**`, the first element of the `Get-EpicProgressTldrLine` output, by the prefix arrays above.
