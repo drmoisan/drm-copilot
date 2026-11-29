@@ -1,0 +1,1436 @@
+{
+  "table": "Normative Tier-Resolution Table",
+  "clock": "2026-11-28T12:00:00Z",
+  "sets": {
+    "M4": [
+      "pester",
+      "pytest",
+      "jest",
+      "jest-extension"
+    ],
+    "U2": [
+      "mstest",
+      "bats"
+    ],
+    "L6": [
+      "pester",
+      "pytest",
+      "jest",
+      "jest-extension",
+      "mstest",
+      "bats"
+    ]
+  },
+  "rows": [
+    {
+      "id": "TRS-01",
+      "suites": "L6",
+      "config": "absent",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_CONFIG_MISSING"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-02",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-04",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_MISSING"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-03",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-65",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_STALE"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-04",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-01",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_UNPARSEABLE"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-05",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-94",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_UNPARSEABLE"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-06",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-129",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_UNPARSEABLE"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-07",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-132",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_NOT_ON_MAIN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-08",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-133",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_NOT_ON_MAIN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-09",
+      "suites": "L6",
+      "record": {
+        "case": "TRF-31",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIMING_RECORD_NOT_ON_MAIN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-10",
+      "suites": "U2",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": null,
+        "diagnostic_required": false,
+        "measured_tier": "none",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "SUITE_NOT_MAPPED"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-11",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T6",
+        "reason": "TIER_T6"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-12",
+      "suites": "M4",
+      "record": {
+        "seconds": 0,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": 0,
+        "diagnostic_required": false,
+        "measured_tier": "T0",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T0"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-13",
+      "suites": "M4",
+      "record": {
+        "seconds": 119,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": 119,
+        "diagnostic_required": false,
+        "measured_tier": "T0",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T0"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-14",
+      "suites": "M4",
+      "record": {
+        "seconds": 120,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": 120,
+        "diagnostic_required": false,
+        "measured_tier": "T0",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T0"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-15",
+      "suites": "M4",
+      "record": {
+        "seconds": 121,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": 121,
+        "diagnostic_required": false,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-16",
+      "suites": "M4",
+      "record": {
+        "seconds": 179,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "expected": {
+        "seconds": 179,
+        "diagnostic_required": false,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-17",
+      "suites": "M4",
+      "record": {
+        "seconds": 179,
+        "kind": "base"
+      },
+      "diag": "not-invoked-configured-fail",
+      "expected": {
+        "seconds": 179,
+        "diagnostic_required": false,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-18",
+      "suites": "M4",
+      "record": {
+        "seconds": 180,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 180,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-19",
+      "suites": "M4",
+      "record": {
+        "seconds": 180,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 180,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-20",
+      "suites": "M4",
+      "record": {
+        "seconds": 180,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 180,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-21",
+      "suites": "M4",
+      "record": {
+        "seconds": 181,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 181,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-22",
+      "suites": "M4",
+      "record": {
+        "seconds": 181,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 181,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-23",
+      "suites": "M4",
+      "record": {
+        "seconds": 181,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 181,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-24",
+      "suites": "M4",
+      "record": {
+        "seconds": 239,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 239,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T2"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-25",
+      "suites": "M4",
+      "record": {
+        "seconds": 239,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 239,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-26",
+      "suites": "M4",
+      "record": {
+        "seconds": 239,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 239,
+        "diagnostic_required": true,
+        "measured_tier": "T2",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-27",
+      "suites": "M4",
+      "record": {
+        "seconds": 240,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 240,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-28",
+      "suites": "M4",
+      "record": {
+        "seconds": 240,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 240,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-29",
+      "suites": "M4",
+      "record": {
+        "seconds": 240,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 240,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-30",
+      "suites": "M4",
+      "record": {
+        "seconds": 241,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 241,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-31",
+      "suites": "M4",
+      "record": {
+        "seconds": 241,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 241,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-32",
+      "suites": "M4",
+      "record": {
+        "seconds": 241,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 241,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-33",
+      "suites": "M4",
+      "record": {
+        "seconds": 359,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 359,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-34",
+      "suites": "M4",
+      "record": {
+        "seconds": 359,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 359,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-35",
+      "suites": "M4",
+      "record": {
+        "seconds": 359,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 359,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-36",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T6",
+        "reason": "TIER_T6"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-37",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-38",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-39",
+      "suites": "M4",
+      "record": {
+        "seconds": 361,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 361,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T6",
+        "reason": "TIER_T6"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-40",
+      "suites": "M4",
+      "record": {
+        "seconds": 361,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 361,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-41",
+      "suites": "M4",
+      "record": {
+        "seconds": 361,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "expected": {
+        "seconds": 361,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-42",
+      "suites": "M4",
+      "record": {
+        "seconds": 86400,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 86400,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T6",
+        "reason": "TIER_T6"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-43",
+      "suites": "M4",
+      "record": {
+        "seconds": 86400,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 86400,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-44",
+      "suites": [
+        "pester"
+      ],
+      "record": {
+        "seconds": 867,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "expected": {
+        "seconds": 867,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-45",
+      "suites": [
+        "jest",
+        "jest-extension"
+      ],
+      "record": {
+        "seconds": 250,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected": {
+        "seconds": 250,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-46",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "runtime": "codex"
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_CODEX_RUNTIME"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-47",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "child_ci": "integration_only"
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_CHILD_CI_INTEGRATION_ONLY"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-48",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "fast_mode": true
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_FAST_MODE"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-49",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "per_file_coverage": false
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_NO_CI_PER_FILE_COVERAGE"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-50",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "runtime": "codex",
+        "fast_mode": true,
+        "child_ci": "integration_only",
+        "per_file_coverage": false
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_CODEX_RUNTIME",
+          "CAP_CHILD_CI_INTEGRATION_ONLY",
+          "CAP_FAST_MODE",
+          "CAP_NO_CI_PER_FILE_COVERAGE"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-51",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "fast_mode": true,
+        "runtime": "codex"
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "pass",
+        "caps_applied": [
+          "CAP_CODEX_RUNTIME",
+          "CAP_FAST_MODE"
+        ],
+        "effective_cadence": "T4",
+        "reason": "TIER_T6_CAPPED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-52",
+      "suites": "M4",
+      "record": {
+        "seconds": 359,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "runtime": "codex",
+        "fast_mode": true,
+        "child_ci": "integration_only",
+        "per_file_coverage": false
+      },
+      "expected": {
+        "seconds": 359,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-53",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "fail",
+      "caps": {
+        "runtime": "codex"
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "fail",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_FAILED"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-54",
+      "suites": "M4",
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "not-run",
+      "caps": {
+        "runtime": "codex"
+      },
+      "expected": {
+        "seconds": 360,
+        "diagnostic_required": true,
+        "measured_tier": "T6",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "DIAGNOSTIC_NOT_RUN"
+      },
+      "exit": 3
+    },
+    {
+      "id": "TRS-55",
+      "suites": "M4",
+      "record": {
+        "seconds": 120,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "caps": {
+        "runtime": "codex"
+      },
+      "expected": {
+        "seconds": 120,
+        "diagnostic_required": false,
+        "measured_tier": "T0",
+        "diagnostic": "not-run",
+        "caps_applied": [],
+        "effective_cadence": "CURRENT",
+        "reason": "TIER_T0"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-56",
+      "suites": "M4",
+      "record": {
+        "seconds": 240,
+        "kind": "base"
+      },
+      "diag": "pass",
+      "caps": {
+        "per_file_coverage": false
+      },
+      "expected": {
+        "seconds": 240,
+        "diagnostic_required": true,
+        "measured_tier": "T4",
+        "diagnostic": "pass",
+        "caps_applied": [],
+        "effective_cadence": "T4",
+        "reason": "TIER_T4"
+      },
+      "exit": 0
+    },
+    {
+      "id": "TRS-57",
+      "suites": [
+        "pester",
+        "bats"
+      ],
+      "record": {
+        "seconds": {
+          "pester": 360
+        },
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected_suites": [
+        {
+          "suite": "pester",
+          "seconds": 360,
+          "diagnostic_required": true,
+          "effective_cadence": "T6",
+          "reason": "TIER_T6"
+        },
+        {
+          "suite": "bats",
+          "seconds": null,
+          "diagnostic_required": false,
+          "effective_cadence": "CURRENT",
+          "reason": "SUITE_NOT_MAPPED"
+        }
+      ],
+      "exit": 3
+    },
+    {
+      "id": "TRS-58",
+      "suites": [
+        "pytest",
+        "pester"
+      ],
+      "record": {
+        "seconds": {
+          "pytest": 100,
+          "pester": 240
+        },
+        "kind": "base"
+      },
+      "diag": "pass",
+      "expected_suites": [
+        {
+          "suite": "pytest",
+          "seconds": 100,
+          "diagnostic_required": false,
+          "effective_cadence": "CURRENT",
+          "reason": "TIER_T0"
+        },
+        {
+          "suite": "pester",
+          "seconds": 240,
+          "diagnostic_required": true,
+          "effective_cadence": "T4",
+          "reason": "TIER_T4"
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "TRS-59",
+      "suites": [
+        "pester",
+        "pytest"
+      ],
+      "record": {
+        "seconds": {
+          "pester": 360,
+          "pytest": 360
+        },
+        "kind": "base"
+      },
+      "diag": {
+        "pester": "fail",
+        "pytest": "not-run"
+      },
+      "expected_suites": [
+        {
+          "suite": "pester",
+          "seconds": 360,
+          "diagnostic_required": true,
+          "effective_cadence": "CURRENT",
+          "reason": "DIAGNOSTIC_FAILED"
+        },
+        {
+          "suite": "pytest",
+          "seconds": 360,
+          "diagnostic_required": true,
+          "effective_cadence": "CURRENT",
+          "reason": "DIAGNOSTIC_NOT_RUN"
+        }
+      ],
+      "exit": 3
+    },
+    {
+      "id": "TRS-60",
+      "suites": [
+        "bats",
+        "pester"
+      ],
+      "record": {
+        "case": "TRF-04",
+        "kind": "trf"
+      },
+      "diag": "not-invoked",
+      "expected_suites": [
+        {
+          "suite": "bats",
+          "seconds": null,
+          "diagnostic_required": false,
+          "effective_cadence": "CURRENT",
+          "reason": "TIMING_RECORD_MISSING"
+        },
+        {
+          "suite": "pester",
+          "seconds": null,
+          "diagnostic_required": false,
+          "effective_cadence": "CURRENT",
+          "reason": "TIMING_RECORD_MISSING"
+        }
+      ],
+      "exit": 3
+    },
+    {
+      "id": "TRS-61",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "mocha"
+        ],
+        "Runtime": "claude"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-62",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester",
+          "pester"
+        ],
+        "Runtime": "claude"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-63",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "Pester"
+        ],
+        "Runtime": "claude"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-64",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": null,
+        "Runtime": "claude"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-65",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": null
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-66",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "copilot"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-67",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude",
+        "ChildCi": "per_child"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-68",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude",
+        "RecordPath": "C:/work/ci-timings.json"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-69",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude",
+        "ConfigPath": "/etc/test-cadence.json"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-70",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude",
+        "RecordPath": "artifacts/../ci-timings.json"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-71",
+      "suites": null,
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude",
+        "ConfigPath": "config/../test-cadence.json"
+      },
+      "exit": 2
+    },
+    {
+      "id": "TRS-72",
+      "suites": null,
+      "config": {
+        "override": {
+          "boundaries.t4MinSeconds": "240"
+        }
+      },
+      "record": {
+        "seconds": 360,
+        "kind": "base"
+      },
+      "diag": "not-invoked",
+      "params": {
+        "Suite": [
+          "pester"
+        ],
+        "Runtime": "claude"
+      },
+      "exit": 2
+    }
+  ]
+}
