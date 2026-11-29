@@ -426,6 +426,8 @@ This section applies wherever a merge conflict would become a synthetic Blocking
    Then today's procedure runs unchanged from its first step: a fresh merge, the synthetic Blocking finding, and the R1-R5 loop.
 7. **Attempt accounting.** The regenerate path consumes no remediation attempt, writes no remediation_loop.cycles[] entry, and leaves completed_attempts unchanged on success or fallback. A fallback cycle consumes an attempt exactly as today, so the three-attempt guard and invariant R7 are unchanged.
 
+Additive index pass (issue #1248). When a fresh `git merge --no-commit` of the incoming branch leaves conflicts, and before the conflicted-file list becomes a synthetic Blocking finding, the orchestrator calls `mcp__drm-copilot__resolve_additive_index_conflicts` with `workspace_root` set to the feature worktree. The tool unions purely additive index conflicts (default `**/MEMORY.md`), stages each resolved path, and creates no commit. When its result lists no `refused` path and `git diff --name-only --diff-filter=U` is empty, the orchestrator commits the merge with `git commit -F <message file>`, pushes, and re-runs S9; this consumes no remediation attempt. Otherwise, and when the tool is unavailable (an installed extension older than the release that carries it), today's procedure runs unchanged for the conflicted paths that remain.
+
 ## Concurrent Review and CI (review_mode)
 
 This section applies to a run whose checkpoint records `review_mode: "concurrent"` (issue #1097). The feature review and CI then run at the same time on an open pull request, and the merge waits for both. A run without that value is sequential and follows every other section of this skill unchanged.

@@ -88,6 +88,10 @@ import {
 import type { DetectIntegrationResult } from "./lib/push-down-integration/integration-detect";
 import type { ValidateIntegrationResult } from "./lib/push-down-integration/integration-validate";
 import type { PushDownIntegrationToolInput } from "./mcp-tool-inputs-push-down-integration";
+import {
+  resolveAdditiveIndexConflictsInWorkspace,
+  type AdditiveIndexResolution,
+} from "./lib/additive-index/resolve-additive-index-conflicts";
 
 export type {
   RepoAutomationExecutionResult,
@@ -502,6 +506,15 @@ class DefaultRepoAutomationService
     input: PushDownIntegrationToolInput,
   ): Promise<ValidateIntegrationResult> {
     return validatePushDownIntegrationServiceCall(input, this.pushDownDeps);
+  }
+
+  async resolveAdditiveIndexConflicts(
+    input: WorkspaceExecutionInput,
+  ): Promise<AdditiveIndexResolution> {
+    return resolveAdditiveIndexConflictsInWorkspace(input.workspaceRoot, {
+      runner: this.runner,
+      fileSystem: this.fileSystem,
+    });
   }
 
   async migrateDevelopmentDocs(
