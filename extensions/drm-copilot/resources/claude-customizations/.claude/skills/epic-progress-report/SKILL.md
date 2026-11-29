@@ -1,6 +1,6 @@
 ---
 name: epic-progress-report
-description: 'Post recurring epic progress reports from the coordinator session: a five-line TL;DR every 20 minutes and an hourly full status update with a push notification. Progress is measured in plan tasks and typed steps (research, spec, plan, preflight, execution, review, PR, CI, merge, main sync, integration PR); the time remaining is a dependency-aware critical path, list-scheduled under the parallel cap at each feature sequential task velocity, with sequential and aggregate velocity, a range, and the serial sum as the upper bound. Use when an epic or a standalone item is running and the owner wants scheduled progress and time-remaining reports, or when the reports must be started, reset after a pause, moved to a new cadence, stopped, or recreated after a restart.'
+description: 'Post recurring epic progress reports from the coordinator session: a timestamped seven-line TL;DR every 20 minutes and an hourly full status update with a push notification, each starting with the US Eastern time and listing the next two steps of each running feature. Progress is measured in plan tasks and typed steps (research, spec, plan, preflight, execution, review, PR, CI, merge, main sync, integration PR); the time remaining is a dependency-aware critical path, list-scheduled under the parallel cap at each feature sequential task velocity, with sequential and aggregate velocity, a range, and the serial sum as the upper bound. Use when an epic or a standalone item is running and the owner wants scheduled progress and time-remaining reports, or when the reports must be started, reset after a pause, moved to a new cadence, stopped, or recreated after a restart.'
 argument-hint: "[epic-folder]"
 allowed-tools:
   - Read
@@ -16,7 +16,7 @@ allowed-tools:
 # Epic Progress Report
 
 This skill runs the epic progress report script and schedules two recurring reports in the coordinator's main
-session: a five-line TL;DR and an hourly full status update. The script is
+session: a timestamped seven-line TL;DR and an hourly full status update. The script is
 `.claude/skills/epic-progress-report/scripts/Get-EpicProgressReport.ps1`. It reads the epic kickoff, the
 feature plans, each live item checkpoint, the epic checkpoint, the `epic.md` dependency lists, the
 routing-config cap, the pull-request state, and the weekly quota, prints the report, and keeps its samples,
@@ -63,7 +63,7 @@ its duration ledger, its pause spans, and its baseline in a state file. It also 
 | `-StatePath` | `.claude/state/epic-progress-<epic-folder>.json`, or `.claude/state/progress-item-<n>.json` in item mode | State file under the repository root; the directory is created when missing. |
 | `-WaveOverheadHours` | 1.25 | Accepted for compatibility; it affects no figure (decisions D13 and E10). |
 | `-SampleCap` | 14 | Maximum number of check-in samples kept; the duration ledger is not limited by it. |
-| `-Mode` | `Full` | `TLDR` prints the five TL;DR lines; `Full` prints them followed by the full report. |
+| `-Mode` | `Full` | `TLDR` prints the timestamp, the five TL;DR lines, and the Next line; `Full` prints them followed by the full report. |
 | `-ResetBaseline` | off | Discards the check-in samples and blocked spans and restarts the baseline now (see the reset section). |
 | `-PairSamples` | off | One-shot: pairs the stored check-in samples for a cadence change (see the cadence section). Cannot be combined with `-ResetBaseline`. |
 | `-StepDefaultMinutes` | built-in defaults | Hashtable of per-type default durations in minutes, for example `@{ ci = 25 }`. An unknown type or a value that is not a number above 0 stops the script before any I/O. |
@@ -136,17 +136,26 @@ estimate. A run with no new checked task is never treated as a blockage.
 
 Values in angle brackets are placeholders; the examples use the fictional epic folder `example-epic` and issue `42`.
 
-TL;DR (both modes print these five lines first; decision E1):
+TL;DR (both modes print these seven lines first: the US Eastern timestamp, the five lines of decision E1, and
+the Next line; issue #1245):
 
 ```text
+<yyyy-MM-dd HH:mm> ET (<EST|EDT>)
 **TL;DR:** Epic #<issue> is at <tdone> of <ttotal> tasks, <sdone> of <stotal> steps (<pct>%). <done-sentence> <running-sentence>
 **Elapsed:** <H h MM min>; critical path about <H h MM min> left (<chain>, cap <k>[; excludes <b> blocked: #<x>, #<y>]). **Weekly** quota is at <weekly>.
 **Now:** #<i> <type> (<elapsed> of median <m>)[, ...]. <k> of <n> types use defaults.
 **Velocity:** sequential <v> tasks / hr per feature (<source>, median of <n>, SD <sd>); aggregate <avg> tasks / hr average, <recent> recent, SD <isd> over <m> intervals (aggregate, informational).
 **Estimated time remaining:** range <fast> to <slow> (velocity +/- 2.05 SD, <sd-source>); serial sum <H h MM min> (upper bound, no parallelism).
+**Next:** #<i>: <step>; <step>. #<j>: <step>.
 ```
 
 Variants:
+
+- The timestamp line is plain text (no `**`): the current instant in US Eastern time, labelled `EST` or `EDT` by
+  the instant, so the repeated local hour of a DST end prints both labels.
+- Next line: one `#<i>: <step>; <step>.` group per running feature in kickoff order, the next two steps or what
+  remains; an execution step prints `<task id> <title>`, another step its type. With no running feature the
+  line is `**Next:** no feature is running.`
 
 - In item mode the subject reads `Item #<issue>`, the chain is `#<issue>` with no tail and no cap text, and the
   headline equals the item's remaining time.
@@ -165,25 +174,16 @@ Variants:
   `(<elapsed> of median <m>, over median)`; a step without a recorded start reads `(start not recorded; median <m>)`.
 - `<pct>` and the rates are rounded to one decimal with invariant culture; an integral value prints without a
   decimal. `<weekly>` is `<value>%` or `n/a`. Any non-finite value prints `n/a`; no report prints `NaN` or `Infinity`.
-- Push text: the first line with every `**` removed, without the running sentence at 200 characters or more.
-
-Example (fictional):
-
-```text
-**TL;DR:** Epic #42 is at 31 of 60 tasks, 19 of 35 steps (54.3%). 1 of 3 features are done. #12345 is running (6 of 13 steps).
-**Elapsed:** 3 h 10 min; critical path about 2 h 05 min left (#12345 -> #12346 -> tail, cap 4). **Weekly** quota is at 41%.
-**Now:** no step is in progress. 10 of 10 types use defaults.
-**Velocity:** sequential 8 tasks / hr per feature (pooled, median of 3, SD 2); aggregate 9.5 tasks / hr average, 7.2 recent, SD 1.8 over 6 intervals (aggregate, informational).
-**Estimated time remaining:** range 1 h 40 min to 3 h 30 min (velocity +/- 2.05 SD, across-feature SD); serial sum 4 h 15 min (upper bound, no parallelism).
-```
+- Push text: the timestamp, one space, and the `**TL;DR:**` line with every `**` removed, without the running
+  sentence when the whole text is 200 characters or more (decision F10).
 
 Full mode prints the TL;DR lines, then these lines:
 
 ```text
 
-## Epic #<issue> <epic-folder>: status at <HH:mm> UTC, <MMM d>
+## Epic #<issue> <epic-folder>: status at <HH:mm> ET (<EST|EDT>), <MMM d>
 
-**Elapsed:** <H h MM min> since <HH:mm> UTC. **Progress:** <done> of <total> steps complete, **<pct>%**.
+**Elapsed:** <H h MM min> since <HH:mm> ET (<EST|EDT>). **Progress:** <done> of <total> steps complete, **<pct>%**.
 
 | State | Features |
 |---|---|
@@ -191,6 +191,10 @@ Full mode prints the TL;DR lines, then these lines:
 | Running | #<i> (wave <w>, <band>): <d> of <t> steps (<share>%).<phase><pr> |
 | Blocked | <blocked> |
 | Pending, wave <w> | #<i> (<t>), #<j> (<t>) |
+
+| Feature | Next step | Step after |
+|---|---|---|
+| #<i> | <step> | <step or none> |
 
 | Wave | Children | Steps | Done |
 |---|---|---|---|
@@ -227,6 +231,8 @@ Full report contents:
 - In item mode the State header reads `| State | Item |`, the Running and Pending rows carry no wave or band
   label (`| Running | #<i>: ...` and `| Pending | #<i> (<t>) |`), and the weekly line ends `points since the
   measurement started. This pool also covers the other runs in this session, so it is not this item's cost alone.`
+- Next-steps table: one row per running feature with a next step, in kickoff order, directly after the State
+  table; `Step after` reads `none` when one step remains, and the table is omitted when no feature is running.
 - One `Running` row per running feature, with ` Now at: <phase>.` and ` PR <state>.` when present and
   `(wave <w>)` when the item has no band; one `Pending, wave <w>` row per wave with pending features. The `Epic`
   wave row appears when epic-level steps exist.
@@ -241,7 +247,7 @@ Full report contents:
   `(default)` for a type without samples and `(approx)` when an approximate sample is retained.
 - One `<type>: no measured duration; default <n> min` line per type that uses a default; the `**Blocked:**`
   line (`1 step` when one is blocked) appears only when a step is blocked; the unmapped line reads `none.` when
-  no such time was recorded. Times use invariant culture and UTC.
+  no such time was recorded. Printed times use the invariant culture and US Eastern time, labelled `EST` or `EDT`.
 
 ## Calculation Rules
 
@@ -307,6 +313,13 @@ Full report contents:
   local-time values.
 - Weekly quota: the seven-day percentage of the active account in `cswap list --json`; `n/a` when `cswap` is missing or prints
   nothing parseable.
+- Next steps (issue #1245, F6 to F8): only `Running` features are listed, in kickoff order. Candidates are the steps
+  with status `in_progress` or `remaining`, ranked: rank 0 holds the cycle-0 research, spec, plan, preflight, execution, and
+  review steps, rank 1 the remediation-cycle steps by cycle, and rank 2 the cycle-0 pr, ci, and merge steps; ties break
+  on the list index, and the first two are printed. A cycle step appends `(cycle <n>)`.
+- Task titles (F9): the text after `[P#-T#]` with backticks removed, `|` replaced by `/`, whitespace collapsed, cut at
+  the first `. `, and one trailing `.` removed; a title longer than 60 characters keeps 57 characters and appends `...`.
+  The first occurrence of a duplicated task id wins; a task without a title prints its task id alone.
 - `n/a`: every printed number passes through a formatter that returns `n/a` for NaN or infinity.
 
 ## Starting the Reports
@@ -344,9 +357,9 @@ Run `pwsh -NoProfile -File .claude/skills/epic-progress-report/scripts/Get-EpicP
 
 Notes on the prompts:
 
-- Push-notification text: the first TL;DR output line with every `**` removed. When that text is 200
-  characters or longer, drop the running-features sentence; the remaining text (prefix, task and step counts,
-  percentage, and done-sentence) is under 200 characters.
+- Push-notification text: the timestamp line, one space, and the TL;DR line with every `**` removed. When that
+  whole text is 200 characters or longer, drop the running-features sentence; the remaining text (timestamp,
+  prefix, task and step counts, percentage, and done-sentence) is under 200 characters.
 - The prompts omit `-StartUtc`, `-BaselineDone`, `-ResetBaseline`, and `-PairSamples`. The baseline is read
   from the state file, so a later reset is never overridden by a stale scheduled argument, and pairing is never
   repeated by a recurring job. For a standalone item, replace `-EpicFolder <epic-folder>` with `-Issue <n>`.
@@ -454,37 +467,22 @@ Pairing affects only the check-in samples; the duration ledger and the estimate 
 
 Each decision is an orchestrator default adopted for autonomous delivery; the owner may revisit any of them.
 
-- D1: blockage is read from recorded state only; a missed handoff is not detected.
-- D2: composite remediation stages give no per-type samples and are reported as unmapped composite time;
-  remaining remediation steps use the medians of the same types.
-- D3: no `git log` or `git ls-tree` call is added; approximate durations come only from epic rows, review
-  artifact stamps named by checkpoint paths, and cycle entry times, each marked approximate.
-- D4: each recorded attempt is one step and gives one sample.
-- D5: the default durations above, overridable with `-StepDefaultMinutes`.
-- D6: a child with no checkpoint whose plan exists counts research, spec, and plan as done.
-- D7: (superseded by #1153, E4, E6, and E10) the headline estimate is the serial sum over types; wave-parallel
-  is secondary.
-- D8: the completion percentage is by step count.
-- D9: standalone items use the `Item` parameter set with a mandatory `-Issue`.
-- D10: (amended by E11) `-ResetBaseline` keeps the duration ledger and the tick anchors.
-- D11: (superseded by #1153, E8, for the predicted tail only) main syncs are counted once recorded in the epic
-  checkpoint; future syncs are not predicted.
-- D12: durations are kept per state file.
-- D13: (superseded by #1153, E3 and E9) the velocity, SD, and range lines are dropped and their functions
-  removed; `-WaveOverheadHours` stays accepted and affects no figure.
+- D1: blockage is read from recorded state only; a missed handoff is not detected. D2: composite remediation stages give no per-type samples and are reported as unmapped composite time; remaining remediation steps use the medians of the same types. D3: no `git log` or `git ls-tree` call is added; approximate durations come only from epic rows, review artifact stamps named by checkpoint paths, and cycle entry times, each marked approximate.
+- D4: each recorded attempt is one step and gives one sample. D5: the default durations above, overridable with `-StepDefaultMinutes`. D6: a child with no checkpoint whose plan exists counts research, spec, and plan as done. D7: (superseded by #1153, E4, E6, and E10) the headline estimate is the serial sum over types; wave-parallel is secondary.
+- D8: the completion percentage is by step count. D9: standalone items use the `Item` parameter set with a mandatory `-Issue`. D10: (amended by E11) `-ResetBaseline` keeps the duration ledger and the tick anchors. D11: (superseded by #1153, E8, for the predicted tail only) main syncs are counted once recorded in the epic checkpoint; future syncs are not predicted.
+- D12: durations are kept per state file. D13: (superseded by #1153, E3 and E9) the velocity, SD, and range lines are dropped and their functions removed; `-WaveOverheadHours` stays accepted and affects no figure.
 
 Issue #1153 decisions (the rules are stated under Calculation Rules):
 
-- E1: the five-line TL;DR; the percentage stays by step count. E2: the default rate is 3600 / the execution
-  default seconds. E3: sequential velocity, qualifying at 5 tasks and 15 active minutes, pooled by median.
-- E4: per-feature remaining time prices tasks at 3600 / rate (`-MedianOverride`). E5: dependencies from the
-  checkpoint, else `epic.md`, else waves; the cap from the checkpoint, else the routing config, else 4.
-- E6: list scheduling gives the headline and the chain. E7: blocked features and their dependents are
-  excluded and listed. E8: the tail is a predicted main sync and the integration PR.
-- E9: the range at rate +/- 2.05 SD, unbounded at or below 0.5 tasks per hour. E10: the wave-parallel figure
-  is retired. E11: pause spans above 3600 s and on reset are excluded; intervals combine to 600 s.
-- E12: state version 3 with a version-2 migration. E13: TL;DR cron `*/20 * * * *`, hourly `7 * * * *`. E14:
-  pure logic in the Velocity, Schedule, and CriticalPath files, reads in Gather, wiring in the entry. E15: this record.
+- E1: the five-line TL;DR; the percentage stays by step count. E2: the default rate is 3600 / the execution default seconds. E3: sequential velocity, qualifying at 5 tasks and 15 active minutes, pooled by median. E4: per-feature remaining time prices tasks at 3600 / rate (`-MedianOverride`). E5: dependencies from the checkpoint, else `epic.md`, else waves; the cap from the checkpoint, else the routing config, else 4.
+- E6: list scheduling gives the headline and the chain. E7: blocked features and their dependents are excluded and listed. E8: the tail is a predicted main sync and the integration PR. E9: the range at rate +/- 2.05 SD, unbounded at or below 0.5 tasks per hour. E10: the wave-parallel figure is retired. E11: pause spans above 3600 s and on reset are excluded; intervals combine to 600 s.
+- E12: state version 3 with a version-2 migration. E13: TL;DR cron `*/20 * * * *`, hourly `7 * * * *`. E14: pure logic in the Velocity, Schedule, and CriticalPath files, reads in Gather, wiring in the entry. E15: this record.
+
+Issue #1245 decisions (spec decisions D1 to D16, recorded as F1 to F16):
+
+- F1: the Full heading and elapsed text print US Eastern time with their own EST or EDT label; no report line prints a UTC time. F2: the zone is `America/New_York`, else `Eastern Standard Time`, else the built-in US Eastern rule (base -05:00, daylight from the second Sunday of March to the first Sunday of November at 02:00 local, from 2007); a missing or invalid zone moves to the next id, and any other error propagates. F3: the only system zone lookup is `Get-EpicProgressTimeZone`, called once per run. F4: the label comes from the instant, formatted with the invariant culture.
+- F5: a Utc or Unspecified instant is read as UTC, and a Local instant is rejected. F6: only running features are listed, in kickoff order. F7: next steps are ranked and ordered by an explicit list-index key. F8: an execution step prints `<task id> <title>`, another step its type, a cycle step `(cycle <n>)`, and the table prints `none` for a missing second step. F9: the title rule under Calculation Rules.
+- F10: the push text is the timestamp, one space, and the head line without `**`, dropping the running sentence at 200 characters. F11: no script parameter is added. F12: no file is added to the skill folder. F13: `Get-EpicProgressReportLine` composes the lines. F14: `Get-EpicProgressSummary` takes an optional zone (null selects the built-in rule) and a next-step map. F15: new tests go to new test files. F16: instants before 2007 are out of scope.
 
 ## Notes
 
