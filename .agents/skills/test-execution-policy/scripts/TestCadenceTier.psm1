@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+#Requires -Version 7.0
 # Pure functions of the runtime-tiered test cadence (issue #1244): configuration, timing-record validity, tier resolution,
 # exit-code precedence, and the scoped-restart decision. File reads, the clock, the ancestry check, and the diagnostic
 # reach this module only through script-block seams, so the module performs no I/O of its own.

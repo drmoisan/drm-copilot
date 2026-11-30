@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     Entry script of the runtime-tiered test cadence (issue #1244): refresh, resolve, diagnose, baseline,

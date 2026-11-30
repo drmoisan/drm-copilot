@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     The three diagnostic checks of the runtime-tiered test cadence (issue #1244, rule DG): parallel

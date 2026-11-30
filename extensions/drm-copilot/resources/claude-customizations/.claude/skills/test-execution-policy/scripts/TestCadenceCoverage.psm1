@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     Coverage parsing, the CI merge-base baseline result, and the head-against-baseline comparison of
