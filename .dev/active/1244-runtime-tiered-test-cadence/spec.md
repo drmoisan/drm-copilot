@@ -1182,7 +1182,7 @@ Decisions of the plan revision after preflight (2026-11-28, autonomous mode; eac
 
 ## Acceptance Criteria
 
-- [ ] AC-1 (Closes): The pull request description states that it closes #1244 and #1095. (Overview)
+- [x] AC-1 (Closes): The pull request description states that it closes #1244 and #1095. (Overview)
 - [x] AC-2 (RT, TR-2, TR-3): `refresh` writes `artifacts/test-cadence/ci-timings.json` with the schema of rule TR-2 from the newest qualifying green `main` run, through the `gh` seam; a Pester test with a mocked seam verifies the record content and that no path or host value is stored.
 - [x] AC-3 (TR-4): `refresh` with no qualifying run or a failing `gh` seam exits 3, writes nothing, and leaves an existing record unchanged; verified by a Pester test.
 - [x] AC-4 (Tier table): `tests/scripts/claude-skills/test-execution-policy/TestCadenceTier.Tests.ps1` holds one data-driven `It -ForEach` test over every expanded case of `### Normative Tier-Resolution Table` and one over every case of `### Normative Timing-Record Field Table`, read from their data files (rule ND-1); every TRS case asserts `seconds`, `diagnostic_required`, measured tier, diagnostic, caps applied, effective cadence, cadence object, reason, and exit code, and every TRF case asserts `record_state`, `record_detail`, and the resolve reason, as the row states.
@@ -1195,7 +1195,7 @@ Decisions of the plan revision after preflight (2026-11-28, autonomous mode; eac
 - [x] AC-11 (DG-6, DG-7): the tier evidence of this item's orchestration records the diagnostic result for the suites at or above 180 seconds, and `.dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md` exists, describes both causes, and names the files the diagnostic reported; no CI lane or slow test is changed by this item.
 - [x] AC-12 (BL-1 to BL-4): `baseline` selects the green full `push` run on the exact merge-base commit and reports per-file and repository-wide coverage with repository-relative paths; each fallback of rule BL-3 gives `local-fallback`, `CI_BASELINE_UNAVAILABLE`, its `detail` code, and exit 3; verified by Pester cases through the seams.
 - [x] AC-13 (BL-5): `compare` fails with the matching reason for a new failing test, a per-file coverage drop, a repository-wide drop, and a value below the policy threshold, and passes when none occurs; verified by Pester cases.
-- [ ] AC-14 (BL-6): `.github/workflows/_quality-checks.yml` uploads artifact `python-coverage` with `coverage.xml` and `artifacts/python/coverage.json` from the combine job, gated on `inputs.run-heavy`; the contract test pins the step, and the branch-head CI run is green.
+- [x] AC-14 (BL-6): `.github/workflows/_quality-checks.yml` uploads artifact `python-coverage` with `coverage.xml` and `artifacts/python/coverage.json` from the combine job, gated on `inputs.run-heavy`; the contract test pins the step, and the branch-head CI run is green.
 - [x] AC-15 (T6-1, T6-2, Cadence Definitions): `### Runtime Tiers` in both atomic-plan-contract sources states that at `T6` there is no local full run, the local test step runs the selection of changed code in coverage mode, and the PR-head CI run is the full run and the coverage gate; the contract test pins this wording.
 - [x] AC-16 (T6-3): `.claude/skills/orchestrate/SKILL.md` carries the `Runtime-tier coverage gate (issue #1244):` paragraph after the `CI-dependent acceptance criteria:` paragraph and before the `DONE is not written while` paragraph, stating the compare call, the evidence location, the `step9_status` rule, and the Blocking-finding route into `## Remediation Loop — CI-Failure Handling`; the contract test pins it, and the existing orchestrate contract tests pass unchanged.
 - [x] AC-17 (T6-4, FR): `.claude/skills/orchestrate/SKILL.md` carries `### Runtime Tier Before Planning (issue #1244)` stating `refresh`, `resolve`, the tier evidence, and the `Runtime tiers:` planner-prompt line; the atomic-planner source states that a prompt without that line means `CURRENT`.
@@ -1221,11 +1221,11 @@ Decisions of the plan revision after preflight (2026-11-28, autonomous mode; eac
 ## Definition of Done
 
 - [x] Acceptance criteria documented and mapped to tests or demos
-- [ ] Behavior matches acceptance criteria in all documented environments
+- [x] Behavior matches acceptance criteria in all documented environments
 - [x] Tests updated/added (unit/integration as applicable)
 - [x] Edge cases and error handling covered by tests
 - [x] Docs updated (README, .dev/active/... links)
-- [ ] Telemetry/logging added or updated (if applicable)
+- [x] Telemetry/logging added or updated (if applicable)
 - [x] Toolchain pass completed (format → lint → type-check → test)
 
 ## Seeded Test Conditions (from potential)

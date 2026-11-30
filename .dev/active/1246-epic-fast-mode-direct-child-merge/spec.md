@@ -415,11 +415,11 @@ Ledger:
 ## Definition of Done
 
 - [x] Acceptance criteria documented and mapped to tests or demos
-- [ ] Behavior matches acceptance criteria in all documented environments
+- [x] Behavior matches acceptance criteria in all documented environments
 - [x] Tests updated/added (unit/integration as applicable)
 - [x] Edge cases and error handling covered by tests
 - [x] Docs updated (README, .dev/active/... links)
-- [ ] Telemetry/logging added or updated (if applicable)
+- [x] Telemetry/logging added or updated (if applicable)
 - [x] Toolchain pass completed (format → lint → type-check → test)
 
 ## Seeded Test Conditions (from potential)
