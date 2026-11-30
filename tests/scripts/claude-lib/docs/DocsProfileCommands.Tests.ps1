@@ -294,6 +294,20 @@ Describe 'Invoke-DocsInitCommand' {
         @($result.Result.profile['surface_selection']['source_roots']) | Should -Be @('my_app')
         $result.Result.profile['documentation_roots'][0]['path'] | Should -BeExactly 'docs/guide'
     }
+
+    It 'previews planned writes and exits 0 when pyproject.toml has blank lines and src lists no file (issue 1262)' {
+        # Arrange
+        $pyproject = "[tool.poetry]`nname = `"other`"`n`npackages = [{ include = `"pkg_inline`" }]`n`n[tool.other]`n`nkey = 1`n"
+        $test = New-DocsTestContext -File @{ 'pyproject.toml' = $pyproject; 'pkg_inline/__init__.py' = ''; '.claude/lib/docs/templates/accept.txt' = '' }
+
+        # Act
+        $result = Invoke-DocsInitCommand -Argument @{} -Context $test.Context -TemplateRow @($script:EmptyTemplate)
+
+        # Assert
+        $result.ExitCode | Should -Be 0
+        $test.WriteLog.Count | Should -Be 0
+        @($result.Result.planned_writes | Where-Object { $_.action -eq 'create' }).Count | Should -BeGreaterThan 0
+    }
 }
 
 Describe 'Invoke-DocsValidateProfileCommand' {

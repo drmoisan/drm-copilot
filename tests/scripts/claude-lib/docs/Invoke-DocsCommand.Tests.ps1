@@ -241,6 +241,19 @@ Describe 'Invoke-DocsCommandCli exit codes and output' {
         $outcome.ExitCode | Should -Be 1
         @($outcome.Stdout.TrimEnd("`n") -split "`n")[-1] | Should -Match '^validate-profile: exit=1 errors=1 warnings=0 infos=0$'
     }
+
+    It 'exits 0 for init on a pyproject.toml with blank lines and no src file (issue 1262)' {
+        # Arrange
+        $pyproject = "[tool.poetry]`nname = `"other`"`n`npackages = [{ include = `"pkg_inline`" }]`n`n[tool.other]`n`nkey = 1`n"
+        $test = New-DocsTestContext -File @{ 'pyproject.toml' = $pyproject; 'pkg_inline/__init__.py' = '' }
+
+        # Act
+        $outcome = Invoke-DocsCommandCli -Command 'init' -Context $test.Context
+
+        # Assert
+        $outcome.ExitCode | Should -Be 0
+        $test.WriteLog.Count | Should -Be 0
+    }
 }
 
 Describe 'New-DocsCommandContext (read-only against committed files)' {
