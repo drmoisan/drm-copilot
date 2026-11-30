@@ -32,7 +32,8 @@
           "resolve_atomic_plan_prompt",
           "validate_orchestration_artifacts",
           "detect_push_down_integration",
-          "validate_push_down_integration"
+          "validate_push_down_integration",
+          "resolve_additive_index_conflicts"
         ],
         "pin_version": true,
         "required": true,

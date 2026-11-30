@@ -117,6 +117,7 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
         Mock Read-EpicProgressFile { param([string] $Path) $fixture.Reads.Add($Path); return $fixture.Files[$Path] }
         Mock Write-EpicProgressState { param([string] $Path, [string] $Content) $fixture.Writes.Add([pscustomobject]@{ Path = $Path; Content = $Content }) }
         Mock Get-EpicProgressUtcNow { return $fixture.Now }
+        Mock Get-EpicProgressTimeZone { param([string] $Id) $null = $Id; return (New-EpicProgressEasternZone) }
         Mock Get-EpicProgressLastExitCode { return 0 }
     }
 
@@ -141,15 +142,17 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
                 "$($type): no measured duration; default $minutes min"
             })
         $expected = @(
+            '2026-01-05 07:00 ET (EST)'
             '**TL;DR:** Epic #42 is at 0 of 10 tasks, 12 of 43 steps (27.9%). None of the 4 features is done yet. No feature is running.'
             '**Elapsed:** 3 h 00 min; critical path about 3 h 58 min left (#102 -> #104 -> tail, cap 2). **Weekly** quota is at n/a.'
             '**Now:** no step is in progress. 10 of 10 types use defaults.'
             '**Velocity:** sequential 12 tasks / hr per feature (default, median of 0, SD n/a); aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
             '**Estimated time remaining:** range n/a (fewer than 2 qualifying features and fewer than 3 intervals); serial sum 5 h 51 min (upper bound, no parallelism).'
+            '**Next:** no feature is running.'
             ''
-            '## Epic #42 example-epic: status at 12:00 UTC, Jan 5'
+            '## Epic #42 example-epic: status at 07:00 ET (EST), Jan 5'
             ''
-            '**Elapsed:** 3 h 00 min since 09:00 UTC. **Progress:** 12 of 43 steps complete, **27.9%**.'
+            '**Elapsed:** 3 h 00 min since 04:00 ET (EST). **Progress:** 12 of 43 steps complete, **27.9%**.'
             ''
             '| State | Features |'
             '|---|---|'
@@ -216,7 +219,7 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
         # Epic mode probes the routing config (the positive control for the item-mode case).
         $fixture.Probes | Should -Contain $script:routingPath
         $absent | Should -Contain '**Schedule inputs:** dependency source checkpoint+manifest; cap 4 (built-in).'
-        $absent[1] | Should -BeLike '*, cap 4). *'
+        $absent[2] | Should -BeLike '*, cap 4). *'
         $present | Should -Contain '**Schedule inputs:** dependency source checkpoint+manifest; cap 3 (config).'
     }
 
@@ -314,9 +317,9 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
             $withoutSpan = Get-TestRun -Extra @{ Mode = 'TLDR' }
 
             @($writtenWithSpan.pauses).Count | Should -Be 0
-            $withSpan[3] | Should -BeLike '**Velocity:** *'
-            $withSpan[3] | Should -Not -BeLike '*aggregate n/a tasks / hr average*' -Because 'the stored samples form an interval, so the compared average is finite'
-            $withSpan[3] | Should -Be $withoutSpan[3]
+            $withSpan[4] | Should -BeLike '**Velocity:** *'
+            $withSpan[4] | Should -Not -BeLike '*aggregate n/a tasks / hr average*' -Because 'the stored samples form an interval, so the compared average is finite'
+            $withSpan[4] | Should -Be $withoutSpan[4]
         }
     }
 
@@ -333,8 +336,8 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
         $fixture.Files[$script:statePath] = Get-TestStateText -Durations $durations -Items (Get-TestAnchor -Checked '"P0-T1","P0-T2","P0-T3","P0-T4","P0-T5"' -LastTick ($script:nowUnix - 600))
         $noSample = Get-TestRun
 
-        @($newSample | Where-Object { $_ -like '| #101 |*' }) | Should -Be @('| #101 | Running | 5 of 6 | 10 tasks / hr | own | 0 h 45 min | 0 h 00 min | 0 h 45 min |')
-        @($noSample | Where-Object { $_ -like '| #101 |*' })[0] | Should -BeLike '| #101 | Running | 5 of 6 | 12 tasks / hr | default |*'
+        @($newSample | Where-Object { $_ -like '| #101 | Running |*' }) | Should -Be @('| #101 | Running | 5 of 6 | 10 tasks / hr | own | 0 h 45 min | 0 h 00 min | 0 h 45 min |')
+        @($noSample | Where-Object { $_ -like '| #101 | Running |*' })[0] | Should -BeLike '| #101 | Running | 5 of 6 | 12 tasks / hr | default |*'
     }
 
     It 'prints the aggregate over 0 intervals and writes the current task baseline on the first run after a version-2 migration (E12)' {
@@ -345,7 +348,7 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
 
         $lines = Get-TestRun -Extra @{ Mode = 'TLDR' }
 
-        $lines[3] | Should -BeLike '*; aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
+        $lines[4] | Should -BeLike '*; aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
         $written = Get-TestWritten
         $written.version | Should -Be 3
         $written.baselineDoneTasks | Should -Be 1
@@ -369,8 +372,8 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
 
         $lines = @(Invoke-EpicProgressReport -Issue 1118 -StartUtc ([datetime]::new(2026, 1, 5, 9, 0, 0, [System.DateTimeKind]::Utc)) -RepositoryRoot '/fixture-repo' -Mode TLDR)
 
-        $lines.Count | Should -Be 5
-        $lines[1] | Should -BeLike '*; critical path about * left (#1118). *'
+        $lines.Count | Should -Be 7
+        $lines[2] | Should -BeLike '*; critical path about * left (#1118). *'
         $fixture.Probes.Count | Should -BeGreaterThan 0
         @(@($fixture.Probes) + @($fixture.Reads) | Where-Object { $_ -like '*orchestration-routing.json' }).Count | Should -Be 0
         @($fixture.Git | Where-Object { $_ -like '*epic.md' }).Count | Should -Be 0
@@ -392,9 +395,9 @@ Describe 'Invoke-EpicProgressReport critical-path wiring (issue #1153)' {
 
             $prefixes = @('**TL;DR:**', '**Elapsed:**', '**Now:**', '**Velocity:**', '**Estimated time remaining:**')
             for ($index = 0; $index -lt 5; $index++) {
-                $lines[$index].StartsWith($prefixes[$index]) | Should -BeTrue -Because "line $index starts with $($prefixes[$index])"
+                $lines[$index + 1].StartsWith($prefixes[$index]) | Should -BeTrue -Because "line $index starts with $($prefixes[$index])"
             }
-            $lines[6] | Should -BeLike '## Epic #42 example-epic: status at *'
+            $lines[8] | Should -BeLike '## Epic #42 example-epic: status at *'
             $lines | Should -Contain '| Feature | State | Tasks | Rate | Source | Remaining | Start | Finish |'
             $LASTEXITCODE | Should -Be 0
             $fixture.Writes.Count | Should -Be 1

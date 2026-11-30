@@ -166,6 +166,11 @@
         "title": "drm-copilot: Show Subagent Tree"
       },
       {
+        "command": "drmCopilotExtension.resolveAdditiveIndexConflicts",
+        "title": "drm-copilot: Resolve Additive Index Conflicts",
+        "icon": "$(git-merge)"
+      },
+      {
         "command": "drmCopilotExtension.validateDiscoveryArtifacts",
         "title": "drm-copilot: Validate Discovery Artifacts"
       },
@@ -217,7 +222,23 @@
         "command": "drmCopilotExtension.linkDiscoveryEvidence",
         "title": "drm-copilot: Link Discovery Evidence"
       }
-    ]
+    ],
+    "menus": {
+      "scm/resourceGroup/context": [
+        {
+          "command": "drmCopilotExtension.resolveAdditiveIndexConflicts",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "drmCopilot@1"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "drmCopilotExtension.resolveAdditiveIndexConflicts",
+          "when": "scmProvider == git && drmCopilot.additiveIndexConflictsPresent",
+          "group": "navigation"
+        }
+      ]
+    }
   },
   "scripts": {
     "compile": "npm run sync:ci-workflows && tsc -p ./ --noEmit && npm run bundle:extension && npm run bundle:mcp-server",

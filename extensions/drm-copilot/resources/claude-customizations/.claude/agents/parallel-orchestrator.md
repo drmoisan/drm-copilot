@@ -33,6 +33,7 @@ tools:
   - "Bash(dotnet build *)"
   - "mcp__drm-copilot__collect_pr_context"
   - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-copilot__resolve_additive_index_conflicts"
 skills:
   - policy-compliance-order
   - parallel-orchestrate

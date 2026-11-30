@@ -8,6 +8,8 @@ const docsCoverageThresholds = require("./jest.docs-coverage.json");
 const developmentDocsMigrationCoverageThresholds = require("./jest.development-docs-migration-coverage.json"); // Issue #1016
 // Issue #1029: the push-down pipeline modules keep their thresholds in jest.push-down-coverage.json.
 const pushDownCoverageThresholds = require("./jest.push-down-coverage.json");
+// Issue #1248: the additive index resolver modules keep their thresholds in jest.additive-index-coverage.json.
+const additiveIndexCoverageThresholds = require("./jest.additive-index-coverage.json");
 
 /** @type {import('jest').Config} */
 module.exports = {
@@ -38,6 +40,7 @@ module.exports = {
     ...docsCoverageThresholds,
     ...developmentDocsMigrationCoverageThresholds,
     ...pushDownCoverageThresholds,
+    ...additiveIndexCoverageThresholds,
     // Issue #1162: the three epic validator modules extended with the key-gated
     // cross-epic dependency invariants.
     "./src/lib/validate/epic-orchestrator-state-resolution.ts": {

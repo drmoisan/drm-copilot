@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 
+import { registerResolveAdditiveIndexConflictsCommand } from "./additive-index-command-registration";
 import { registerRepoAutomationAdminCommands } from "./repo-automation-command-registration-admin";
 import { registerRepoAutomationFeatureWorkflowCommands } from "./repo-automation-command-registration-feature-workflows";
 import type { RepoAutomationCommandRegistrationOptions } from "./repo-automation-command-registration-types";
@@ -17,5 +18,6 @@ export function registerRepoAutomationCommands(
   return [
     ...registerRepoAutomationAdminCommands(options),
     ...registerRepoAutomationFeatureWorkflowCommands(options),
+    ...registerResolveAdditiveIndexConflictsCommand(options),
   ];
 }
