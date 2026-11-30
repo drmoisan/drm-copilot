@@ -196,6 +196,5 @@ function Invoke-HarnessSelfTestEntry {
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
-    if ((Invoke-HarnessSelfTestEntry -Mode $Mode -EventName $EventName -EventPath $EventPath -SelectAll:$SelectAll -NeedsJson $NeedsJson -ArtifactRoot $ArtifactRoot -VsixPath $VsixPath) -eq 0) { exit 0 }
-    exit 1
+    exit (Invoke-HarnessSelfTestEntry -Mode $Mode -EventName $EventName -EventPath $EventPath -SelectAll:$SelectAll -NeedsJson $NeedsJson -ArtifactRoot $ArtifactRoot -VsixPath $VsixPath)
 }

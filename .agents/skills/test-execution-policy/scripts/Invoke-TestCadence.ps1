@@ -378,16 +378,31 @@ function Invoke-TestCadenceCommand {
     }
 }
 
-if ($MyInvocation.InvocationName -ne '.') {
-    $now = { [datetime]::UtcNow }
-    $arguments = @{} + $PSBoundParameters
-    $Suite = @($Suite | ForEach-Object { $_ -split ',' } | Where-Object { $_ -ne '' })
-    if ($arguments.ContainsKey('ChangedPath')) { $arguments['ChangedPath'] = @($ChangedPath | ForEach-Object { $_ -split ',' }) }
-    if ($arguments.ContainsKey('Suite')) { $arguments['Suite'] = $Suite }
+function Invoke-TestCadenceMain {
+    <#
+    .SYNOPSIS
+        Run one command from the script's bound parameters and return the printed text and the exit code.
+    .DESCRIPTION
+        Splits comma-joined -Suite and -ChangedPath values, runs the command from the repository root,
+        and renders the result as one JSON object or, with -Format evidence, as the evidence body.
+        The script's main block only prints Text and exits with ExitCode.
+    #>
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param([Parameter(Mandatory)][hashtable] $BoundParameters, [Parameter(Mandatory)][scriptblock] $NowProvider)
+    $arguments = @{} + $BoundParameters
+    $suites = @(@($BoundParameters['Suite']) | ForEach-Object { "$_" -split ',' } | Where-Object { $_ -ne '' })
+    if ($arguments.ContainsKey('ChangedPath')) { $arguments['ChangedPath'] = @(@($BoundParameters['ChangedPath']) | ForEach-Object { "$_" -split ',' }) }
+    if ($arguments.ContainsKey('Suite')) { $arguments['Suite'] = $suites }
     Push-Location -LiteralPath $script:RepositoryRoot
-    try { $result = Invoke-TestCadenceCommand -Argument $arguments -NowProvider $now } finally { Pop-Location }
-    $words = @('Invoke-TestCadence.ps1', $Command) + @($PSBoundParameters.Keys | Where-Object { $_ -ne 'Command' } | ForEach-Object { if ($PSBoundParameters[$_] -is [switch]) { "-$_" } else { "-$_ $(@($PSBoundParameters[$_]) -join ',')" } })
-    if ($Format -eq 'evidence') { Write-Output (ConvertTo-TestCadenceEvidenceText -Result $result -CommandLine ($words -join ' ') -Now (& $now) -RequestedSuite $Suite) }
-    else { Write-Output (ConvertTo-Json -InputObject $result -Depth 10 -Compress) }
-    exit ([int] $result['exit_code'])
+    try { $result = Invoke-TestCadenceCommand -Argument $arguments -NowProvider $NowProvider } finally { Pop-Location }
+    $words = @('Invoke-TestCadence.ps1', $BoundParameters['Command']) + @($BoundParameters.Keys | Where-Object { $_ -ne 'Command' } | ForEach-Object { if ($BoundParameters[$_] -is [switch]) { "-$_" } else { "-$_ $(@($BoundParameters[$_]) -join ',')" } })
+    $text = if ($BoundParameters['Format'] -eq 'evidence') { ConvertTo-TestCadenceEvidenceText -Result $result -CommandLine ($words -join ' ') -Now (& $NowProvider) -RequestedSuite $suites } else { ConvertTo-Json -InputObject $result -Depth 10 -Compress }
+    return [pscustomobject]@{ Text = $text; ExitCode = [int] $result['exit_code'] }
+}
+
+if ($MyInvocation.InvocationName -ne '.') {
+    $main = Invoke-TestCadenceMain -BoundParameters (@{} + $PSBoundParameters) -NowProvider { [datetime]::UtcNow }
+    Write-Output $main.Text
+    exit $main.ExitCode
 }

@@ -183,3 +183,13 @@ Describe 'Invoke-HarnessSelfTest.ps1 -Mode VerifyPackage' {
         [System.Text.Encoding]::UTF8.GetString($entries['extension/resources/ci-workflows/workflows/harness-python.yml']) | Should -BeExactly "name: extension/resources/ci-workflows/workflows/harness-python.yml`r`n"
     }
 }
+
+Describe 'Invoke-HarnessSelfTest.ps1 environment seam' {
+    It 'Get-HarnessSelfTestVariable returns nothing for a variable that no process sets' {
+        # Act
+        $value = Get-HarnessSelfTestVariable -Name 'DRM_COPILOT_HARNESS_SELF_TEST_UNSET_VARIABLE'
+
+        # Assert
+        $value | Should -BeNullOrEmpty
+    }
+}

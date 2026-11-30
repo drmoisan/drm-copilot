@@ -402,3 +402,62 @@ Describe 'Invoke-TestCadence evidence, paths, and dot-sourcing' {
         Get-Content -Raw -LiteralPath $script:EntryScript | Should -Not -Match '[A-Za-z]:[\\/][A-Za-z]|\\Users\\|/home/[a-z]'
     }
 }
+
+Describe 'Invoke-TestCadence main block and read seams' {
+    It 'ITC-MAIN-JSON splits comma-joined values and returns the JSON text and the command exit code' {
+        # Arrange
+        Mock Invoke-TestCadenceCommand { @{ command = 'resolve'; exit_code = 3; suites = @() } }
+
+        # Act
+        $main = Invoke-TestCadenceMain -BoundParameters @{ Command = 'resolve'; Suite = @('pester,pytest'); ChangedPath = @('a.ps1,b.py') } -NowProvider $script:Now
+
+        # Assert
+        $main.ExitCode | Should -Be 3
+        ($main.Text | ConvertFrom-Json).exit_code | Should -Be 3
+        Should -Invoke Invoke-TestCadenceCommand -Times 1 -Exactly -ParameterFilter { ($Argument['Suite'] -join '|') -eq 'pester|pytest' -and ($Argument['ChangedPath'] -join '|') -eq 'a.ps1|b.py' }
+    }
+
+    It 'ITC-MAIN-EVIDENCE renders the evidence body with the command line of the bound parameters' {
+        # Arrange
+        Mock Invoke-TestCadenceCommand { @{ command = 'resolve'; exit_code = 0; suites = @() } }
+        Mock ConvertTo-TestCadenceEvidenceText { 'EVIDENCE-BODY' }
+
+        # Act
+        $main = Invoke-TestCadenceMain -BoundParameters @{ Command = 'resolve'; Format = 'evidence'; Suite = @('pester'); FastMode = [switch]::new($true) } -NowProvider $script:Now
+
+        # Assert
+        $main.Text | Should -BeExactly 'EVIDENCE-BODY'
+        $main.ExitCode | Should -Be 0
+        Should -Invoke ConvertTo-TestCadenceEvidenceText -Times 1 -Exactly -ParameterFilter { $CommandLine.StartsWith('Invoke-TestCadence.ps1 resolve ') -and $CommandLine.Contains('-FastMode') -and $CommandLine.Contains('-Suite pester') -and ($RequestedSuite -join '|') -eq 'pester' }
+    }
+
+    It 'ITC-SEAM-READ-TEXT reads a committed file and returns nothing for an absent one' {
+        # Act
+        $present = Read-TestCadenceText -Path 'config/test-cadence.json'
+        $absent = Read-TestCadenceText -Path 'config/test-cadence.absent.json'
+
+        # Assert
+        $present | Should -Match '"schema_version"'
+        $absent | Should -BeNullOrEmpty
+    }
+
+    It 'ITC-SEAM-READ-DIRECTORY lists committed files with forward-slash names and nothing for an absent folder' {
+        # Act
+        $items = Read-TestCadenceDirectory -Path 'tests/scripts/claude-skills/test-execution-policy/data'
+        $absent = Read-TestCadenceDirectory -Path 'tests/scripts/claude-skills/test-execution-policy/absent-data'
+
+        # Assert
+        @($items | ForEach-Object { $_.Name }) | Should -Contain 'refresh-job-mapping.json'
+        @($items | Where-Object { $_.Text.Contains('Normative Refresh Job-Mapping Table') } | ForEach-Object { $_.Name }) | Should -Be @('refresh-job-mapping.json')
+        $absent.Count | Should -Be 0
+    }
+
+    It 'ITC-UNKNOWN-COMMAND returns exit 2 and names the allowed commands' {
+        # Act
+        $result = Invoke-TestCadenceCommand -Argument @{ Command = 'unknown' } -NowProvider $script:Now
+
+        # Assert
+        $result.exit_code | Should -Be 2
+        ($result.errors -join ' ') | Should -Match 'refresh, resolve, diagnose, baseline, compare, or restart-decision'
+    }
+}
