@@ -619,12 +619,12 @@ Honest disclosure: the release pull-request legs are a policy-level control, not
 ### Revert Block: .claude/skills/execution-environment/SKILL.md
 
 ````Current
-- Child-CI opt-out (#1233): installed MCP applies the `child_ci` `integration_only` completion rule only after the extension release that carries the TypeScript port is installed. Until then a Claude run validates an opted-out child checkpoint through `scripts/dev_tools/validate_orchestration_artifacts.py` in its `orchestrator-state` subcommand with `--require-complete`, and on Codex, whose orchestrator requires the installed MCP validator with no fallback, the opt-out is unavailable.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 - Fast mode (#1246): installed MCP applies the fast-mode completion rules (no `pr_gate` and no pr-author receipt for a fast-mode child, and the error `Checkpoint completion validation failed: fast_mode requires child_ci integration_only.`) only after the extension release that carries the TypeScript port is installed. Until then a Claude run validates a fast-mode child checkpoint through `scripts/dev_tools/validate_orchestration_artifacts.py` in its `orchestrator-state` subcommand with `--require-complete`, and on Codex, whose orchestrator requires the installed MCP validator, fast mode is unavailable.
 ````
 
 ````Prior
-- Child-CI opt-out (#1233): installed MCP applies the `child_ci` `integration_only` completion rule only after the extension release that carries the TypeScript port is installed. Until then a Claude run validates an opted-out child checkpoint through `scripts/dev_tools/validate_orchestration_artifacts.py` in its `orchestrator-state` subcommand with `--require-complete`, and on Codex, whose orchestrator requires the installed MCP validator with no fallback, the opt-out is unavailable.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 ````
 
 ### Revert Block: .claude/skills/execution-environment/SKILL.md
