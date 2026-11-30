@@ -21,7 +21,8 @@ BeforeDiscovery {
         if ($expand) { foreach ($member in $members) { @{ CaseId = "$($row['id'])@$member"; Row = $row; Suite = @($member) } } }
         else { @{ CaseId = $row['id']; Row = $row; Suite = $members } }
     }
-    $script:SrnCases = @((Get-Content -Raw -LiteralPath (Join-Path $dataRoot 'restart-path-normalization.json') | ConvertFrom-Json -AsHashtable)['rows'] | ForEach-Object { @{ CaseId = $_['id']; Row = $_ } })
+    $srn = Get-Content -Raw -LiteralPath (Join-Path $dataRoot 'restart-path-normalization.json') | ConvertFrom-Json -AsHashtable
+    $script:SrnCases = @($srn['rows'] | ForEach-Object { @{ CaseId = $_['id']; Row = $_; DefaultFolder = $srn['default_feature_folder'] } })
 }
 
 BeforeAll {
@@ -175,7 +176,7 @@ Describe 'TestCadenceTier tier-resolution table (TRS)' {
 Describe 'TestCadenceTier restart path normalization (SRN)' {
     It 'TCT-SRN-CASE <CaseId> gives the decision, triggers, count, and exit' -ForEach $script:SrnCases {
         # Arrange
-        $folder = if ($Row['other'].Contains('FeatureFolder')) { $Row['other']['FeatureFolder'] } else { '.dev/active/1244-runtime-tiered-test-cadence' }
+        $folder = if ($Row['other'].Contains('FeatureFolder')) { $Row['other']['FeatureFolder'] } else { $DefaultFolder }
 
         # Act
         $result = Get-TestCadenceRestartDecision -ChangedPath ([string[]] @($Row['changed_path'])) -FeatureFolder $folder -Config $script:Config
