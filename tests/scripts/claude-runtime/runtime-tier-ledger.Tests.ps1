@@ -139,8 +139,8 @@ Describe 'Ledger entry 0016 key table (LK)' {
         }
     }
 
-    It 'RTL-LK-IDS-PINNED holds exactly LK-01 to LK-53' -ForEach @(@{ Ids = @($script:LkCases | ForEach-Object { $_.CaseId }) }) {
-        $Ids | Should -Be @(1..53 | ForEach-Object { 'LK-{0:D2}' -f $_ })
+    It 'RTL-LK-IDS-PINNED holds exactly LK-01 to LK-55' -ForEach @(@{ Ids = @($script:LkCases | ForEach-Object { $_.CaseId }) }) {
+        $Ids | Should -Be @(1..55 | ForEach-Object { 'LK-{0:D2}' -f $_ })
     }
 
     It 'RTL-BLOCK-ORDER orders the blocks by class, LK row, and file position' {
@@ -180,7 +180,7 @@ Describe 'Ledger entry 0016 key table (LK)' {
         $actual = @((Get-RtlSection -Text $script:EntryText -Heading 'Files Changed').Split("`n") | Where-Object { $_.StartsWith('- `', [System.StringComparison]::Ordinal) })
 
         # Assert
-        $expected.Count | Should -Be 101
+        $expected.Count | Should -Be 103
         $actual | Should -Be $expected
     }
 

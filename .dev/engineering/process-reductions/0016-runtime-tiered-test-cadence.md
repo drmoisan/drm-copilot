@@ -134,6 +134,8 @@ Derivation: the changed paths of the rows of `### Ledger Chain Keys and Ordering
 - `tests/scripts/claude-runtime/data/runtime-tier-ledger.json`, source
 - `.dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md`, source
 - `.dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md`, source
+- `extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts`, source
+- `extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts`, source
 
 ## Prior Text
 
@@ -769,6 +771,54 @@ If a fail-before run is required but impossible, include a short exception dossi
 A Phase 0 test-suite baseline artifact's `Output Summary:` records the pass and fail counts and the numeric coverage of its one parallel gate run (one `Invoke-PoshQCParallelTest`, one `pytest -n auto` with coverage, or one Jest coverage run); the final gate is compared with this `Phase 0 baseline`.
 
 If a fail-before run is required but impossible, include a short exception dossier with:
+````
+
+### Revert Block: extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts
+
+````Current
+      reason: "runs the sibling Invoke-TestSuite.ps1",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+      layer: "codex",
+      reason:
+        "reads config/test-cadence.json and imports the three sibling test-cadence modules, none of which is in the shared set",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+      layer: "codex",
+      reason:
+        "is imported only by the sibling Invoke-TestCadence.ps1, an ecosystem-layer script",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+      layer: "codex",
+      reason:
+        "dot-sources test-execution-policy.ps1 from .claude/hooks or .codex/hooks, none of which is in the shared set",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+      layer: "codex",
+      reason:
+        "is imported only by the sibling Invoke-TestCadence.ps1, an ecosystem-layer script",
+    }),
+  ] as const);
+````
+
+````Prior
+      reason: "runs the sibling Invoke-TestSuite.ps1",
+    }),
+  ] as const);
+````
+
+### Revert Block: extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts
+
+````Current
+    expect(SHARED_LAYER_ECOSYSTEM_EXCEPTIONS).toHaveLength(7);
+````
+
+````Prior
+    expect(SHARED_LAYER_ECOSYSTEM_EXCEPTIONS).toHaveLength(3);
 ````
 
 ## Revert Steps
