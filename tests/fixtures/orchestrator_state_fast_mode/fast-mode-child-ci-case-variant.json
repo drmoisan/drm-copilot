@@ -1,0 +1,36 @@
+{
+  "name": "fast-mode-child-ci-case-variant",
+  "notes": "child_ci is compared ordinally, so Integration_Only does not satisfy fast mode.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": true,
+    "child_ci": "Integration_Only",
+    "fast_mode": true,
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      },
+      {
+        "agent_name": "feature-review"
+      }
+    ]
+  },
+  "expected_errors": [
+    "Checkpoint completion validation failed: pr_gate must be an object with keys: pr_number, pr_url, head_branch, head_sha.",
+    "Checkpoint missing required agent receipt: pr-author.",
+    "Checkpoint completion validation failed: fast_mode requires child_ci integration_only."
+  ]
+}

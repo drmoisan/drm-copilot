@@ -47,6 +47,14 @@
     "lines": 85,
     "branches": 75
   },
+  "./src/lib/push-down/push-down-ci-bundle-sync.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/tools/sync-ci-workflow-bundle.ts": {
+    "lines": 85,
+    "branches": 75
+  },
   "./src/push-down-command-support.ts": {
     "lines": 85,
     "branches": 75

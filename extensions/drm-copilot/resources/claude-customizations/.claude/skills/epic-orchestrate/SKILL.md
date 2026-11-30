@@ -73,6 +73,13 @@ features:
   `per_child` or `integration_only`, and an absent key means `per_child`. Any other value is a
   malformed manifest and is rejected before epic kickoff as a synthetic Blocking finding.
 
+Fast mode (issue #1246): the optional manifest key `fast_mode` is off when absent and takes a YAML
+boolean `true` or `false` as written; any other present value (`"true"`, `1`, `yes`, `null`, a
+list, or a map) is a malformed manifest and a synthetic Blocking finding before kickoff, as for
+`child_ci`. `fast_mode: true` implies the child CI opt-out: with `child_ci` absent the epic
+checkpoint records `child_ci: "integration_only"` at kickoff, and `fast_mode: true` with
+`child_ci: per_child` or any other value is a malformed manifest.
+
 ## Wave Assignment
 
 Wave assignment is computed deterministically by longest-path layering over the dependency DAG,
@@ -189,6 +196,21 @@ committed local final-QC evidence and a current concurrent review, which the sam
 `CI` run that the repository workflow triggers on `epic/**`; that run is not a merge condition.
 
 The run gates `enforce-orchestration-preimplementation-gate.ps1` and `enforce-epic-wave-barrier.ps1` locate the epic checkpoint by the `integration_branch:` value of this line. They select the live worktree whose `artifacts/orchestration/epic-orchestrator-state.json` records `route_id` `epic` and that integration branch, prefer the worktree that has the branch checked out when more than one records it, and deny the delegation with `TARGET_WORKTREE_NOT_DERIVABLE` or `TARGET_WORKTREE_AMBIGUOUS` when none or more than one remains. A stale copy of the epic checkpoint is moved to `artifacts/orchestration/handoff/` rather than left at a worktree root. The child run's own delegations to implementation agents carry the canonical issue-number line and `branch:` label defined in `.claude/skills/orchestrate/SKILL.md` `## Issue Number Consistency`.
+
+Fast mode (issue #1246): a fast-mode child opens no pull request, so after it returns with
+`step9_status: "passed"` and a pushed head the epic orchestrator merges it directly into the
+integration branch in seven steps. (1) Fetch the child branch and write `direct_merge: { head_sha,
+requested_at }` to the child's `features[]` entry, where `head_sha` equals
+`refs/remotes/origin/<branch_name>`. (2) Run `git -C <integration worktree> merge --no-ff --no-edit
+<head_sha>` as its own Bash call; the direct-merge leg of the merge gate verifies it and denies
+every other form with `EPIC_FAST_MERGE_NOT_VERIFIED`. (3) Confirm the merge commit with
+`git rev-parse HEAD` and that its second parent equals `direct_merge.head_sha`. (4) Push the
+integration branch, then record `merge_status: "merged"`, `merge_confirmed_at`, `merge_commit_sha`,
+`direct_merge.merged_at`, and `pr_number`, `pr_url`, and `pr_opened_at` as JSON `null`; worktree
+removal is unchanged. (5) Write `none (fast mode direct merge)` in the PR column of
+`epic-status.md`. (6) On a conflict, follow the fast-mode conflict unit; dependents follow the
+fast-mode unit of `## Early Dependent Starts (early_start)`. (7) Integration-tip regeneration is
+unchanged. The integration pull request into `main` still requires a green `CI` run.
 
 ## Bounded Child Return Contract
 
@@ -309,6 +331,12 @@ Procedure, triggered by S9 step 6's merge failure:
    the epic checkpoint's per-feature `merge_status: "blocked_conflict_loop_limit"` field.
 6. A resolved conflict produces a new child head, so S9 runs again against it, and the fan-in
    merge is accepted only with a green `CI` run on that new head (issue #1130).
+
+Fast mode (issue #1246): a conflicting direct merge is never resolved on the integration branch.
+The epic orchestrator runs `git merge --abort` in the integration worktree, records
+`merge_status: "merge_conflict"` for the child, and resumes the child at S9 with the conflict as a
+synthetic Blocking finding; after the child syncs, its concurrent review and `local_qc_gate` are
+re-established at the new head before the direct merge is retried.
 
 ## Wave Barrier (Two-Layer Design)
 
@@ -435,6 +463,11 @@ The validators compare no timestamps on this edge; the ancestry check of step 9 
 Layer 1 skips only the named edge while the upstream is at `worktree_created`, `pr_open`,
 `ci_green`, or `merge_conflict`, and its deny text is unchanged. Every other edge keeps the
 checks of `## Wave Barrier (Two-Layer Design)`.
+
+Fast mode (issue #1246): under fast mode the early-start procedure of this section does not run,
+because its wait step reads a merged child pull request that does not exist. A dependent feature
+launches only after the `features[]` entry of its dependency records `merge_status` `merged` or
+`worktree_removed`.
 
 ## Cross-Epic Dependencies (cross_epic_depends_on)
 
@@ -632,6 +665,13 @@ top level of the epic checkpoint at kickoff; an absent manifest key records noth
 **Post-fan-in allowance (issue #1136).** Once fan-in is complete, meaning every `features[]` entry records `merge_status` `merged` or `worktree_removed`, the preimplementation gate admits a narrow set of writes on the integration branch that its epic-scope readiness predicate would otherwise deny with `'merge-in-progress'`. The allowance applies only when the worktree HEAD equals `integration_branch` and only for that exact readiness failure. It admits a Write or Edit of `artifacts/pr_body_<N>.md` or `artifacts/pr_body_<N>.receipt.json`, and a `git add` or `git commit` of the status document `docs/features/epics/<epic_feature_folder>/epic-status.md`, where the slug is one plain path segment and agrees with `epic_status_doc_path` when that field is set. A commit may carry only `-m`, `--message`, `-F`, `--file`, and `--trailer`, followed by no pathspec or by `-- <status doc>`; a commit without a pathspec is admitted only when the staged index of the integration worktree is exactly the status document. Two limits apply: a `-F` value or any other token containing a backslash makes the command unresolvable, so use a forward-slash path or `-m`; and in a chained `git add ... && git commit ...` without a pathspec the index is read before the add runs, so issue the commit separately or name `-- <status doc>`. Every other path and command keeps its deny. The allowance (`hook-epic-fan-in.ps1`) is a policy-level control, not a security control.
 
 **Merged-feature follow-up allowance (issue #1141).** Before fan-in is complete, a follow-up on a child feature that has already merged into the integration branch, such as an evidence or documentation correction, is made in the integration worktree on the integration branch. The preimplementation gate admits it for the same exact `'merge-in-progress'` readiness failure, on the integration branch only, when the matching `features[]` entry of the epic checkpoint qualifies: `merge_status` is `merged` or `worktree_removed`, the `feature_folder` basename (after an optional `docs/features/active/` or `docs/features/completed/` prefix) is one plain path segment, `merge_commit_sha` is 40 or 64 lowercase hex characters, and `pr_number` is an integer greater than 0. The allowed roots are `docs/features/active/<basename>/` and `docs/features/completed/<basename>/` of each qualifying feature, plus the epic status document. The gate admits a Write or Edit whose path lies under an allowed root, a `git add [--] <paths>` whose every operand does, and a `git commit` carrying only `-m`, `--message`, `-F`, `--file`, or `--trailer`, followed by `-- <paths>` under the allowed roots or by no pathspec when the staged index is non-empty and every entry lies under an allowed root. `-a`, `--all`, `--amend`, `-A`, any other flag, globs, `..` segments, backslashes, chained non-git commands, and sibling folders such as `<basename>-x/` keep their unchanged deny. The epic checkpoint entry is the only evidence: the allowance reads no per-item checkpoint. Code corrections are not follow-ups; they go through a new orchestrated child. Agents never hand-author a readiness checkpoint to pass the gate. The allowance (`Get-EpicMergedFeatureFollowUpAllowance` in `hook-epic-fan-in.ps1`) is a policy-level control, not a security control.
+
+Fast mode (issue #1246): at kickoff the epic checkpoint always records the top-level keys
+`fast_mode` (JSON boolean) and `fast_mode_source` (`"manifest"`, `"argument"`, or `"default"`); an
+epic checkpoint without the key is off. Under fast mode a child's `features[]` entry carries the
+tolerated object `direct_merge` with `head_sha`, `requested_at`, and, after the merge, `merged_at`;
+no new `merge_status` value is used. A child checkpoint records `fast_mode: true` only when fast
+mode is on.
 
 ## Completion Requirements
 

@@ -62,6 +62,7 @@ Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateModelR
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateUnconditional.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateCompletionChecks.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateRoutingContract.psm1') -Force -ErrorAction Stop
+Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateFastMode.psm1') -Force -ErrorAction Stop
 
 # The two optional keys the M3 leg re-validates, guarded on key presence so an
 # absent key does not emit a spurious "must be a list when present" error.
@@ -415,6 +416,8 @@ function Test-OrchestratorStateCompletionReadiness {
     $errors.AddRange([string[]]@(Get-OrchestratorStateCompletionBlockedReasonError -State $state))
     $errors.AddRange([string[]]@(Get-OrchestratorStateCompletionPrGateError -State $state))
     $errors.AddRange([string[]]@(Get-OrchestratorStateCompletionCiGateError -State $state))
+    # Epic fast mode (issue #1246) requires the child CI opt-out.
+    $errors.AddRange([string[]]@(Get-OrchestratorStateFastModeChildCiError -State $state))
     $errors.AddRange([string[]]@(Get-OrchestratorStatePhaseCompletenessError -State $state))
     $errors.AddRange([string[]]@(Get-OrchestratorStateRoutingContractError -State $state))
     $errors.AddRange([string[]]@(Get-OrchestratorStatePreparationTerminalError -State $state))
@@ -433,4 +436,33 @@ function Test-OrchestratorStateCompletionReadiness {
     return @{ ExitCode = 0; Output = '' }
 }
 
-Export-ModuleMember -Function Test-OrchestratorStateCompletionReadiness
+function Get-OrchestratorStateFastModeCompletionError {
+    <#
+    .SYNOPSIS
+        Return the completion errors the fast-mode corpus pins (issue #1246).
+    .DESCRIPTION
+        Mirrors Python collect_fast_mode_completion_errors: the pr_gate errors, then
+        the agent-receipt errors of the routing contract, then the fast-mode child_ci
+        error, in that order, byte-identical to the corpus
+        tests/fixtures/orchestrator_state_fast_mode/.
+    .PARAMETER State
+        The parsed checkpoint object.
+    .OUTPUTS
+        System.String[] - the ordered fast-mode completion errors.
+    #>
+    [CmdletBinding()]
+    [OutputType([string[]])]
+    param([Parameter(Mandatory = $true)][psobject] $State)
+
+    $errors = [System.Collections.Generic.List[string]]::new()
+    $errors.AddRange([string[]]@(Get-OrchestratorStateCompletionPrGateError -State $State))
+    # Keep only the agent-receipt errors of the routing contract: the corpus pins the
+    # pr-author waiver, not the skill, MCP, or list-field requirements.
+    foreach ($routingError in @(Get-OrchestratorStateRoutingContractError -State $State)) {
+        if ($routingError.StartsWith('Checkpoint missing required agent receipt: ', [System.StringComparison]::Ordinal)) { $errors.Add($routingError) }
+    }
+    $errors.AddRange([string[]]@(Get-OrchestratorStateFastModeChildCiError -State $State))
+    return $errors.ToArray()
+}
+
+Export-ModuleMember -Function Test-OrchestratorStateCompletionReadiness, Get-OrchestratorStateFastModeCompletionError

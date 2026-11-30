@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "research_path": ".dev/active/1247-bundled-ci-workflows-generated-and-exercised/research/research.2026-11-28T23-02.md",
+  "spec_path": ".dev/active/1247-bundled-ci-workflows-generated-and-exercised/spec.md",
+  "plan_path": ".dev/active/1247-bundled-ci-workflows-generated-and-exercised/plan.2026-11-28T17-43.md",
+  "plan_hash": "515e6d8e70f36aca3cdce34a1689bccded0f57c6",
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "ALL CLEAR",
+  "recorded_at": "2026-11-29T00:55:55Z"
+}

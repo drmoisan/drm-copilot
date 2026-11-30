@@ -1,0 +1,11 @@
+# Task Check: P8-T1
+
+Timestamp: 2026-11-29T17-29
+Command: sh SCRATCH/issue-1244-p8t1-apply.sh (key-only workflow edits); sh SCRATCH/issue-1244-ts-check.sh p8t1 and p8t1b (Prettier --write, extension ESLint, extension typecheck, launcher jest-extension); sh SCRATCH/issue-1244-sync.sh (npm run sync:ci-workflows) between the two passes
+EXIT_CODE: 0
+Output Summary:
+- Changed files: `.github/workflows/harness-dotnet.yml` (inputs `working_directory` and `artifact_name`, job-level `defaults.run.working-directory` on both jobs, both upload steps use `${{ inputs.artifact_name }}` and a `${{ inputs.working_directory }}/` path), `.github/workflows/harness-python.yml` (inputs `working_directory` and, by decision D16, `artifact_name` with default `python-coverage`; job defaults; prefixed upload path), `.github/workflows/harness-typescript.yml` (input `working_directory`, job defaults, `cache-dependency-path`, prefixed upload path); no `run:` block changed; descriptions name no `scripts/`, `packages/`, or `extensions/drm-copilot` token. Created `extensions/drm-copilot/test/lib/push-down/push-down-ci-harness-inputs.test.ts` (rows I01 to I03 and I09 to I14, the completeness check over each named file's input set, its in-memory negative case). Added the case `rendered callers pass none of the destination-preserving inputs` to `push-down-ci-contract.test.ts`.
+- Decision D16 (1247-AD-1): `FEATURE/evidence/other/decisions.2026-11-29T17-25.md`; the #1247 spec tables I, W (W11, W19), and the self-test table were updated with it.
+- Selection rule: the new test, the contract test, and every test that reads the harness workflows through `readCiBundleResource` or the derived folder (`push-down-ci-bundle-sync`, `push-down-harness.ci-workflows`, `workflow-yaml-reader-templates`, `integration-end-to-end`).
+- First pass: Prettier rewrote the new test (layout only); Jest failed only the on-disk derived-bundle case, because the gitignored derived copies predated the source edit. `npm run sync:ci-workflows` refreshed them (the plan's sync-before-Jest rule), and the check restarted.
+- Second pass: Prettier unchanged, ESLint exit 0, typecheck exit 0; Jest 6 suites, 64 tests passed, including `python harness threshold step parses the report with -AsHashtable` and `harness workflows are destination-generic` (unchanged).

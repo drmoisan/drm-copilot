@@ -1,0 +1,10 @@
+# Task Check: P8-T2
+
+Timestamp: 2026-11-29T17-32
+Command: sh SCRATCH/issue-1244-p8t2-apply.sh (workflow edit); sh SCRATCH/issue-1244-sync.sh (npm run sync:ci-workflows); sh SCRATCH/issue-1244-ts-check.sh p8t2 and p8t2b (Prettier --write, extension ESLint, extension typecheck, launcher jest-extension)
+EXIT_CODE: 0
+Output Summary:
+- Changed files: `.github/workflows/harness-powershell.yml` (inputs `working_directory` default `.` and `artifact_name` default `powershell-coverage`; job-level `defaults.run.working-directory`; PoshQC imported through `Join-Path $env:GITHUB_WORKSPACE` with `.drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1`; the copy-mode exclusion regex `(^|[\\/])(tests|artifacts|node_modules|\.git)[\\/]` is matched against `[System.IO.Path]::GetRelativePath` of the working directory; both test steps end with the run line `exit 0`, and `$configuration.Run.Exit = $true` is kept (D15); the upload uses `${{ inputs.artifact_name }}` and a `${{ inputs.working_directory }}/` path). `push-down-ci-harness-inputs.test.ts` gains rows I04 to I08. `findPowerShellHarnessViolations` in `push-down-ci-contract.test-helpers.ts` calls the new `findPowerShellTestStepViolations` (the three checks and messages of the task); the helpers file is 500 logical lines, which does not pass 500, so no sibling module was needed. `push-down-ci-contract.test.ts` gains `reports an unanchored copy-mode exclusion regex` and `reports a harness PowerShell test step without an explicit exit` with in-memory variants.
+- Selection rule: as P8-T1 (the harness-input test, the contract test, and every test that reads the harness workflows).
+- First pass: Prettier rewrote two test files (layout only); one new case failed because its replacement literal was under-escaped and did not change the text; fixed, and the check restarted.
+- Second pass: Prettier unchanged, ESLint exit 0, typecheck exit 0; Jest 6 suites, 72 tests passed, including the unchanged cases `harness workflows are destination-generic` and `rendered PowerShell job inputs match harness-powershell.yml declarations`.
