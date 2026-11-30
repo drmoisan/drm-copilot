@@ -311,7 +311,7 @@ Criteria marked **(pending-CI)** are verified from the `CI` run on the PR head a
 
 - [x] `.github/workflows/harness-dotnet.yml`, `.github/workflows/harness-powershell.yml`, `.github/workflows/harness-python.yml`, and `.github/workflows/harness-typescript.yml` declare `working_directory` (default `.`), applied through job-level `defaults.run.working-directory` and prefixed upload paths (and `cache-dependency-path` in `harness-typescript.yml`); `harness-dotnet.yml` declares `artifact_name` (default `dotnet-coverage`) and `harness-powershell.yml` declares `artifact_name` (default `powershell-coverage`); `extensions/drm-copilot/test/lib/push-down/push-down-ci-harness-inputs.test.ts` case `harness input <id> matches table I` asserts these inputs and defaults over rows I01 to I13 of table I, with the table's completeness check.
 - [x] `harness-powershell.yml` copy mode matches its exclusion regex against the path relative to the working directory, and reference mode imports PoshQC from `$env:GITHUB_WORKSPACE/.drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1`; `findPowerShellHarnessViolations` stays satisfied, asserted by `extensions/drm-copilot/test/lib/push-down/push-down-ci-contract.test.ts` cases `harness workflows are destination-generic` and `reports an unanchored copy-mode exclusion regex`.
-- [ ] Push-down still writes byte-identical workflow files to destinations: the existing push-down suites under `extensions/drm-copilot/test/lib/push-down/` and `extensions/drm-copilot/test/lib/push-down-integration/` pass, and the rendered destination callers pass none of the new inputs, asserted by `extensions/drm-copilot/test/lib/push-down/push-down-ci-contract.test.ts` case `rendered callers pass none of the destination-preserving inputs`.
+- [x] Push-down still writes byte-identical workflow files to destinations: the existing push-down suites under `extensions/drm-copilot/test/lib/push-down/` and `extensions/drm-copilot/test/lib/push-down-integration/` pass, and the rendered destination callers pass none of the new inputs, asserted by `extensions/drm-copilot/test/lib/push-down/push-down-ci-contract.test.ts` case `rendered callers pass none of the destination-preserving inputs`.
 
 ### Self-test
 
@@ -331,7 +331,7 @@ Criteria marked **(pending-CI)** are verified from the `CI` run on the PR head a
 
 - [x] `.agents/skills/execution-environment/SKILL.md` lists the `harness-self-test` job and the updated `CI Required Gate` docs-only skippable set; its generated copies are produced by `scripts/harness-generation/Invoke-HarnessGeneration.ps1`, and `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
 - [x] `.github/workflows/README.md` updates `## Triggers`, the docs-only and `## CI Required Gate (Issue #1074)` skippable sets, and the byte-identity sentence of `## Destination Harness Workflows (Issue #1050)` to describe build-time derivation; `extensions/drm-copilot/CHANGELOG.md` records the new harness inputs and the derived bundle.
-- [ ] The toolchain loop is clean for every language in scope, no new Python script, hook, or library is added, and no committed file or evidence artifact contains an absolute host path.
+- [x] The toolchain loop is clean for every language in scope, no new Python script, hook, or library is added, and no committed file or evidence artifact contains an absolute host path.
 
 ## Out of Scope
 
@@ -345,8 +345,8 @@ Criteria marked **(pending-CI)** are verified from the `CI` run on the PR head a
 
 ## Definition of Done
 
-- [ ] Acceptance criteria documented and mapped to tests or CI jobs
-- [ ] Tests updated/added (unit and contract as applicable)
-- [ ] Edge cases and error handling covered by tests
-- [ ] Docs updated (README, CHANGELOG, execution-environment brief through its source)
-- [ ] Toolchain pass completed (format, lint, type-check, architecture, test)
+- [x] Acceptance criteria documented and mapped to tests or CI jobs
+- [x] Tests updated/added (unit and contract as applicable)
+- [x] Edge cases and error handling covered by tests
+- [x] Docs updated (README, CHANGELOG, execution-environment brief through its source)
+- [x] Toolchain pass completed (format, lint, type-check, architecture, test)
