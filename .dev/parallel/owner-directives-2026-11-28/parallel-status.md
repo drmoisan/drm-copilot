@@ -11,14 +11,14 @@ This document is regenerated from the parallel-orchestrator checkpoint and must 
 - `max_concurrency`: 4
 - `current_cohort`: 0
 - `recolor_generation`: 0
-- `last_updated`: 2026-11-29T13:26:38Z
+- `last_updated`: 2026-11-30T15:52:19Z
 
 **Items**
 
 | issue_num | feature_folder | cohort_index | state | merge_status | pr_url | merge_commit_sha | worktree_created_at | merged_at | worktree_removed_at |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1244 | .dev/active/1244-runtime-tiered-test-cadence | 0 | in_flight | worktree_created |  |  | 2026-11-29T03-08 |  |  |
-| 1245 | .dev/active/1245-progress-report-eastern-timestamp-and-next-tasks | 0 | merged | merged | https://github.com/drmoisan/drm-copilot/pull/1259 | 0230773971003dd7d46d8ed72c2f4d00aecfc799 | 2026-11-29T03-08 | 2026-11-29T13-25 |  |
+| 1244 | .dev/active/1244-runtime-tiered-test-cadence | 0 | merged | worktree_removed | https://github.com/drmoisan/drm-copilot/pull/1264 | 3b5ead607e7a5ddd6d8efd2c2d0a92d3083adf6b | 2026-11-29T03-08 | 2026-11-30T15-50 | 2026-11-30T15-52 |
+| 1245 | .dev/active/1245-progress-report-eastern-timestamp-and-next-tasks | 0 | merged | worktree_removed | https://github.com/drmoisan/drm-copilot/pull/1259 | 0230773971003dd7d46d8ed72c2f4d00aecfc799 | 2026-11-29T03-08 | 2026-11-29T13-25 | 2026-11-30T15-52 |
 
 **Cohorts**
 
