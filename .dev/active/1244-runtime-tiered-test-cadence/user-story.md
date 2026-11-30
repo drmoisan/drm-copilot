@@ -64,16 +64,16 @@ The cadence of #1228 (reduction 0014) is fixed: the full suite always runs local
 
 ## Acceptance Criteria
 
-- [ ] `Invoke-TestCadence.ps1 refresh` writes the timing record from the newest qualifying green `main` CI run, stores no path or host value, and leaves an existing record unchanged on failure (spec AC-2, AC-3).
-- [ ] `resolve` returns, for each suite, the measured tier, diagnostic result, caps applied, effective cadence, cadence object, reason, and exit code exactly as the normative tier table of the spec states, verified by one data-driven Pester test over that table (spec AC-4, AC-5, AC-6).
-- [ ] `diagnose` checks parallel execution, absence of integration and golden lane tests (suffixes matched case-insensitively through the launcher's classifier), and outlier files above `max(10 x median, 60 s)`, and reports pass, fail, or not-run with the reason codes of the spec (spec AC-7 to AC-10).
-- [ ] The item records the expected diagnostic failure and creates `.dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md` describing the causes, without changing CI lanes or slow tests (spec AC-11).
-- [ ] At the 4-minute tier the baseline comes from the green CI run on the merge-base commit, with the recorded fallbacks to a local baseline run, and the final-QA comparison uses it (spec AC-12, AC-13, AC-14).
-- [ ] At the 6-minute tier there is no local full run, local tests cover only the selection of changed code, and S9 runs the CI coverage comparison and routes a failure into the CI-failure remediation loop (spec AC-15, AC-16, AC-17, AC-18).
-- [ ] The #1095 scoped restart, its full-pass triggers with N = 10, the single full confirmation pass, and the evidence fields are part of the final QA loop, the plan templates, and the contract wording (spec AC-19, AC-20, AC-21, AC-22).
-- [ ] The generator runs report no drift, the hand-maintained copies are byte-identical to their sources, the frozen epic surfaces are unchanged, and edits to files shared with sibling item 3 are insertions only (spec AC-23 to AC-26).
+- [x] `Invoke-TestCadence.ps1 refresh` writes the timing record from the newest qualifying green `main` CI run, stores no path or host value, and leaves an existing record unchanged on failure (spec AC-2, AC-3).
+- [x] `resolve` returns, for each suite, the measured tier, diagnostic result, caps applied, effective cadence, cadence object, reason, and exit code exactly as the normative tier table of the spec states, verified by one data-driven Pester test over that table (spec AC-4, AC-5, AC-6).
+- [x] `diagnose` checks parallel execution, absence of integration and golden lane tests (suffixes matched case-insensitively through the launcher's classifier), and outlier files above `max(10 x median, 60 s)`, and reports pass, fail, or not-run with the reason codes of the spec (spec AC-7 to AC-10).
+- [x] The item records the expected diagnostic failure and creates `.dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md` describing the causes, without changing CI lanes or slow tests (spec AC-11).
+- [x] At the 4-minute tier the baseline comes from the green CI run on the merge-base commit, with the recorded fallbacks to a local baseline run, and the final-QA comparison uses it (spec AC-12, AC-13, AC-14).
+- [x] At the 6-minute tier there is no local full run, local tests cover only the selection of changed code, and S9 runs the CI coverage comparison and routes a failure into the CI-failure remediation loop (spec AC-15, AC-16, AC-17, AC-18).
+- [x] The #1095 scoped restart, its full-pass triggers with N = 10, the single full confirmation pass, and the evidence fields are part of the final QA loop, the plan templates, and the contract wording (spec AC-19, AC-20, AC-21, AC-22).
+- [x] The generator runs report no drift, the hand-maintained copies are byte-identical to their sources, the frozen epic surfaces are unchanged, and edits to files shared with sibling item 3 are insertions only (spec AC-23 to AC-26).
 - [x] Ledger entry 0016 records every reduction with prior-text blocks, the README revert-step labels, and the revert signals, and the ledger chain and index tests pass (spec AC-27).
-- [ ] The resolver and diagnostic are PowerShell with mirrored Pester tests using injected seams and no temporary files; test runs are parallel-only; evidence is append-only; no artifact contains an absolute host path (spec AC-28, AC-29, AC-30).
+- [x] The resolver and diagnostic are PowerShell with mirrored Pester tests using injected seams and no temporary files; test runs are parallel-only; evidence is append-only; no artifact contains an absolute host path (spec AC-28, AC-29, AC-30).
 
 Combined scope note (2026-11-29): this item is delivered in one pull request with #1246 and #1247. The criterion on the frozen epic surfaces and the Non-Goal on the epic-orchestrate skill and the epic-orchestrator agent apply to the #1244 change set, as decision CS-1 of spec `## Combined Scope` states; the clause on insertions in files shared with sibling item 3 is read with decision CS-2 (decision CS-5).
 

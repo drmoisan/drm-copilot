@@ -414,15 +414,15 @@ Ledger:
 
 ## Definition of Done
 
-- [ ] Acceptance criteria documented and mapped to tests or demos
+- [x] Acceptance criteria documented and mapped to tests or demos
 - [ ] Behavior matches acceptance criteria in all documented environments
-- [ ] Tests updated/added (unit/integration as applicable)
-- [ ] Edge cases and error handling covered by tests
-- [ ] Docs updated (README, .dev/active/... links)
+- [x] Tests updated/added (unit/integration as applicable)
+- [x] Edge cases and error handling covered by tests
+- [x] Docs updated (README, .dev/active/... links)
 - [ ] Telemetry/logging added or updated (if applicable)
-- [ ] Toolchain pass completed (format → lint → type-check → test)
+- [x] Toolchain pass completed (format → lint → type-check → test)
 
 ## Seeded Test Conditions (from potential)
 
-- [ ] Fast mode on and off; missing local QC record; review at a stale head.
-- [ ] Integration PR gate unchanged.
+- [x] Fast mode on and off; missing local QC record; review at a stale head.
+- [x] Integration PR gate unchanged.

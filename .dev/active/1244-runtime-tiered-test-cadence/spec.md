@@ -1197,15 +1197,15 @@ Decisions of the plan revision after preflight (2026-11-28, autonomous mode; eac
 - [x] AC-13 (BL-5): `compare` fails with the matching reason for a new failing test, a per-file coverage drop, a repository-wide drop, and a value below the policy threshold, and passes when none occurs; verified by Pester cases.
 - [ ] AC-14 (BL-6): `.github/workflows/_quality-checks.yml` uploads artifact `python-coverage` with `coverage.xml` and `artifacts/python/coverage.json` from the combine job, gated on `inputs.run-heavy`; the contract test pins the step, and the branch-head CI run is green.
 - [x] AC-15 (T6-1, T6-2, Cadence Definitions): `### Runtime Tiers` in both atomic-plan-contract sources states that at `T6` there is no local full run, the local test step runs the selection of changed code in coverage mode, and the PR-head CI run is the full run and the coverage gate; the contract test pins this wording.
-- [ ] AC-16 (T6-3): `.claude/skills/orchestrate/SKILL.md` carries the `Runtime-tier coverage gate (issue #1244):` paragraph after the `CI-dependent acceptance criteria:` paragraph and before the `DONE is not written while` paragraph, stating the compare call, the evidence location, the `step9_status` rule, and the Blocking-finding route into `## Remediation Loop — CI-Failure Handling`; the contract test pins it, and the existing orchestrate contract tests pass unchanged.
-- [ ] AC-17 (T6-4, FR): `.claude/skills/orchestrate/SKILL.md` carries `### Runtime Tier Before Planning (issue #1244)` stating `refresh`, `resolve`, the tier evidence, and the `Runtime tiers:` planner-prompt line; the atomic-planner source states that a prompt without that line means `CURRENT`.
-- [ ] AC-18 (T6-5): both feature-review-workflow sources carry the sentence of rule T6-5.
+- [x] AC-16 (T6-3): `.claude/skills/orchestrate/SKILL.md` carries the `Runtime-tier coverage gate (issue #1244):` paragraph after the `CI-dependent acceptance criteria:` paragraph and before the `DONE is not written while` paragraph, stating the compare call, the evidence location, the `step9_status` rule, and the Blocking-finding route into `## Remediation Loop — CI-Failure Handling`; the contract test pins it, and the existing orchestrate contract tests pass unchanged.
+- [x] AC-17 (T6-4, FR): `.claude/skills/orchestrate/SKILL.md` carries `### Runtime Tier Before Planning (issue #1244)` stating `refresh`, `resolve`, the tier evidence, and the `Runtime tiers:` planner-prompt line; the atomic-planner source states that a prompt without that line means `CURRENT`.
+- [x] AC-18 (T6-5): both feature-review-workflow sources carry the sentence of rule T6-5.
 - [x] AC-19 (SR-1 to SR-5): `restart-decision` returns `full` with the matching trigger and files for each trigger of rule SR-4, returns `scoped` for 10 changed files and `full` for 11, excludes feature-folder files from the count, and rejects an absolute path or `..` segment with exit 2; verified by one Pester case per trigger and per boundary.
 - [x] AC-20 (SR-6, SR-7): `### Runtime Tiers` and `## Final QA Loop (Required for Code/Test Changes)` state the scoped pass without coverage, the single full confirmation pass on the review tree where thresholds and the baseline comparison are evaluated, the cycle restart on its failure, and the evidence fields `Pass type:`, `Tier:`, `Restart reason:`, `Trigger files:`, `Duration seconds:`; the contract test pins them.
 - [x] AC-21 (SR-8): each plan template under `.dev/templates/` and its bundle copy carries the runtime-tier and confirmation-pass instruction, and the contract test has one row per template copy.
 - [x] AC-22 (SR-9): ledger entry 0016 names the #1095 pilot measurement as a revert signal, and the spec and ledger state that the pilot is recorded later from `stage_timing` and evidence.
 - [x] AC-23 (SF-1, SF-4, SF-5): after the source edits, `scripts/harness-generation/Invoke-HarnessGeneration.ps1 -Check` and the Codex generator `--check` report no drift, and the bundle-parity, push-down resource, pack-manifest completeness, and pack-manifest dependency-closure contract tests pass.
-- [ ] AC-24 (SF-2, SF-8): the new wording appears on the surfaces of rule SF-2 and avoids every token of rule SF-8; `tests/scripts/claude-runtime/test-cadence-wording.Tests.ps1`, `parallel-gate-wording.Tests.ps1`, `planning-contract-wording.Tests.ps1`, and the execution-environment brief contract tests pass without edits.
+- [x] AC-24 (SF-2, SF-8): the new wording appears on the surfaces of rule SF-2 and avoids every token of rule SF-8; `tests/scripts/claude-runtime/test-cadence-wording.Tests.ps1`, `parallel-gate-wording.Tests.ps1`, `planning-contract-wording.Tests.ps1`, and the execution-environment brief contract tests pass without edits.
 - [x] AC-25 (SF-6): the branch diff contains no change to `.claude/skills/epic-orchestrate/SKILL.md`, `.claude/agents/epic-orchestrator.md`, or any other epic-orchestrate or epic-orchestrator file, and the orchestrate edits are confined to the files listed in rules SF-2 and SF-5.
 - [x] AC-26 (SF-7): every change to a file shared with sibling item 3 is an insertion that removes, rewords, and reorders no existing line, verified by a diff of those files that shows added lines only.
 - [x] AC-27 (LG-1 to LG-7): `.dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md` exists with the sections of the README format, `## Prior Text` blocks (no stored patch), the README revert-step labels in order, and the revert signals of rule LG-6; the README index carries the 0016 row; `tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1` and `ProcessReductionLedger.Index.Tests.ps1` pass.
@@ -1220,17 +1220,17 @@ Decisions of the plan revision after preflight (2026-11-28, autonomous mode; eac
 
 ## Definition of Done
 
-- [ ] Acceptance criteria documented and mapped to tests or demos
+- [x] Acceptance criteria documented and mapped to tests or demos
 - [ ] Behavior matches acceptance criteria in all documented environments
-- [ ] Tests updated/added (unit/integration as applicable)
-- [ ] Edge cases and error handling covered by tests
-- [ ] Docs updated (README, .dev/active/... links)
+- [x] Tests updated/added (unit/integration as applicable)
+- [x] Edge cases and error handling covered by tests
+- [x] Docs updated (README, .dev/active/... links)
 - [ ] Telemetry/logging added or updated (if applicable)
-- [ ] Toolchain pass completed (format → lint → type-check → test)
+- [x] Toolchain pass completed (format → lint → type-check → test)
 
 ## Seeded Test Conditions (from potential)
 
-- [ ] Tier boundaries at exactly 2, 4, and 6 minutes. (rows TRS-14, TRS-15, TRS-27, TRS-36)
-- [ ] Missing or stale CI timing record falls back to the current cadence. (rows TRS-02, TRS-03)
-- [ ] Diagnostic failure on each of the three checks. (AC-7, AC-8, AC-9)
-- [ ] Contract tests over the regenerated wording on every surface. (AC-24)
+- [x] Tier boundaries at exactly 2, 4, and 6 minutes. (rows TRS-14, TRS-15, TRS-27, TRS-36)
+- [x] Missing or stale CI timing record falls back to the current cadence. (rows TRS-02, TRS-03)
+- [x] Diagnostic failure on each of the three checks. (AC-7, AC-8, AC-9)
+- [x] Contract tests over the regenerated wording on every surface. (AC-24)

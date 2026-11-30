@@ -27,15 +27,15 @@ The four harness workflows exist as sources in `.github/workflows/` and as commi
 ### Maintainer receiving Dependabot bumps
 
 - [ ] A Dependabot-style change that edits only the harness sources passes CI with no bundle change (spec: the pending-CI Dependabot-style criterion under `### Single source`).
-- [ ] No committed bundle workflow copy can drift from its source undetected (spec: the drift-case criterion under `### Single source` and `## Drift Cases (Adversarial)`).
+- [x] No committed bundle workflow copy can drift from its source undetected (spec: the drift-case criterion under `### Single source` and `## Drift Cases (Adversarial)`).
 - [ ] The modern .NET variant runs against its fixture and produces `artifacts/csharp/coverage.xml` with `LINE` and `BRANCH` counters, and the other harness workflows run against their fixtures (spec: the pending-CI `harness-self-test` criteria under `### Self-test`).
 - [ ] The legacy .NET variant has a stated cadence and has run in the PR-head `CI` run with every stem selected (spec: the legacy cadence criterion and the PR-head all-stems criterion under `### Self-test`, decision D8).
 - [ ] The `setup-dotnet` v6 and `setup-msbuild` v3 runs are recorded as evidence under `.dev/active/1247-bundled-ci-workflows-generated-and-exercised/evidence/qa-gates/` (spec: the evidence criterion under `### Self-test`).
 
 ### Destination repository receiving pushed-down workflows
 
-- [ ] Push-down still writes byte-identical workflow files, and the existing push-down suites pass (spec: the push-down criterion under `### Harness contract`).
-- [ ] The new harness inputs have defaults that keep destination behavior unchanged (spec: the input criterion under `### Harness contract`).
+- [x] Push-down still writes byte-identical workflow files, and the existing push-down suites pass (spec: the push-down criterion under `### Harness contract`).
+- [x] The new harness inputs have defaults that keep destination behavior unchanged (spec: the input criterion under `### Harness contract`).
 - [ ] The packaged VSIX and the npm MCP package carry harness workflows byte-identical to the sources (spec: the VSIX-check and prepack list-parity criteria under `### Single source`).
 
 ## Non-Goals
