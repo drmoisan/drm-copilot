@@ -127,14 +127,14 @@ Seeded from issue:
 
 
 ## Acceptance Criteria
-- [ ] Repro steps now produce the expected behavior in all documented environments.
-- [ ] Regression test(s) added and passing (list file path and test name).
-- [ ] Edge cases and invalid inputs are handled with correct errors or fallbacks.
-- [ ] No unintended behavior changes outside the defined scope.
-- [ ] Required logs/telemetry updated and validated (if applicable).
-- [ ] Performance constraints met or explicitly waived with rationale.
-- [ ] Full toolchain pass completed (format → lint → type-check → test).
-- [ ] Docs/config references updated to match the new behavior.
+- [x] Repro steps now produce the expected behavior in all documented environments.
+- [x] Regression test(s) added and passing (list file path and test name). Files: tests/scripts/claude-lib/docs/DocsProfileSourceRoot.Tests.ps1 (Describe "Get-DocsProfileSourceRootDefault blank pyproject lines": four "selects the <Name> package directory for <Eol> text with blank lines" cases, "does not throw on a blank pyproject line (issue 1262)", "retains src when src lists a file and pyproject text has blank lines"); DocsProfileCommands.Tests.ps1 ("previews planned writes and exits 0 when pyproject.toml has blank lines and src lists no file (issue 1262)"); Invoke-DocsCommand.Tests.ps1 ("exits 0 for init on a pyproject.toml with blank lines and no src file (issue 1262)").
+- [x] Edge cases and invalid inputs are handled with correct errors or fallbacks.
+- [x] No unintended behavior changes outside the defined scope.
+- [ ] Required logs/telemetry updated and validated (if applicable). N/A: the change is a parameter attribute and updates no log or telemetry.
+- [ ] Performance constraints met or explicitly waived with rationale. N/A: the change is a parameter attribute and touches no performance path.
+- [x] Full toolchain pass completed (format → lint → type-check → test).
+- [ ] Docs/config references updated to match the new behavior. N/A: no document or configuration reference describes the changed parameter binding.
 
 ## Risks & Mitigations
 - Technical or operational risks:
