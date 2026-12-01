@@ -1,0 +1,27 @@
+{
+  "edges": [],
+  "items": [
+    {
+      "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+      "branch_name": "feature/runtime-tiered-test-cadence-1244",
+      "complexity_band": "C4",
+      "issue_num": 1244,
+      "plan_hash": "189bc5479dd59f364bc22d693439fad5cc72cb39",
+      "plan_path": ".dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T20-37.md",
+      "preparation_status": "prepared"
+    },
+    {
+      "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+      "branch_name": "feature/progress-report-eastern-timestamp-and-next-tasks-1245",
+      "complexity_band": "C3",
+      "issue_num": 1245,
+      "plan_hash": "83a4130bf5feb2c6ffd352c9c1b610f37176061a",
+      "plan_path": ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/plan.2026-11-28T17-43.md",
+      "preparation_status": "prepared"
+    }
+  ],
+  "parallel_slug": "owner-directives-2026-11-28",
+  "precedence": [],
+  "schema_version": 1,
+  "tolerated_overlaps": []
+}
