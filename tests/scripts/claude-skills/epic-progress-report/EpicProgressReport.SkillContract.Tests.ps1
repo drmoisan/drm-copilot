@@ -63,7 +63,8 @@ Describe 'epic-progress-report SKILL.md frontmatter' {
     }
 
     It 'describes a five-line TL;DR every 20 minutes (issue #1153, AC-45)' {
-        $script:frontmatter.Contains('a five-line TL;DR every 20 minutes') | Should -BeTrue
+        # Issue #1245: the TL;DR gains the Eastern timestamp line and the Next line.
+        $script:frontmatter.Contains('a timestamped seven-line TL;DR every 20 minutes') | Should -BeTrue
     }
 
     It 'carries a single-quoted non-empty description and an argument-hint' {
@@ -131,7 +132,12 @@ Describe 'epic-progress-report SKILL.md structure and content' {
             'no measured duration; default <n> min', '**Unmapped and composite stage time:**', '(approx)'
             # Issue #1162 (D9): the cross-epic line and the default label of an external node.
             '**Cross-epic:**', 'external (default)'
+            # Issue #1245 (D1, D8, D18): the Eastern timestamp, the Next line, the Eastern heading and elapsed text, and the next-steps table.
+            '<yyyy-MM-dd HH:mm> ET (<EST|EDT>)', '**Next:** #<i>: <step>; <step>. #<j>: <step>.', '**Next:** no feature is running.'
+            'status at <HH:mm> ET (<EST|EDT>), <MMM d>', 'since <HH:mm> ET (<EST|EDT>)', '| Feature | Next step | Step after |'
         )
+        # Issue #1245 (D1): the section states no UTC time.
+        $section.Contains('UTC') | Should -BeFalse
         # Issue #1153 (E1) superseded the #1118 sentence that no velocity or range line is printed.
         $section.Contains('No velocity, standard-deviation, straight-line, or range line is printed') | Should -BeFalse
 
@@ -153,6 +159,8 @@ Describe 'epic-progress-report SKILL.md structure and content' {
             'ties by ascending issue number', 'predicted `main-sync`', 'equal to the cap-1 schedule'
             # Remediation cycle 1 (CR2): no average before the first interval.
             'average is `n/a` while no interval exists'
+            # Issue #1245 (D7 and D9): the next-step ranks, the cycle suffix, and the title cap.
+            'rank 0', 'rank 1', 'rank 2', '(cycle <n>)', '57 characters'
         )
 
         foreach ($value in $values) {
@@ -193,7 +201,7 @@ Describe 'epic-progress-report SKILL.md structure and content' {
     It 'states the push-notification text rule, local cron time and jitter' {
         $section = ConvertTo-TestFlatText (Get-TestSection -Heading 'Scheduling Prompts')
 
-        foreach ($fragment in @('first TL;DR output line with every `**` removed', '200 characters or longer', 'drop the running-features sentence', 'Cron times are local time', '0 to 10 minutes late', '0 to 30 minutes late', '`https://code.claude.com/docs/en/scheduled-tasks`')) {
+        foreach ($fragment in @('the timestamp line, one space, and the TL;DR line with every', '200 characters or longer', 'drop the running-features sentence', 'Cron times are local time', '0 to 10 minutes late', '0 to 30 minutes late', '`https://code.claude.com/docs/en/scheduled-tasks`')) {
             $section.Contains($fragment) | Should -BeTrue -Because "the Scheduling Prompts section must state '$fragment'"
         }
         # Issue #1153 (E13) superseded the 10-minute jitter text.
@@ -256,6 +264,10 @@ Describe 'epic-progress-report SKILL.md structure and content' {
         # Issue #1153 (E15): E1 to E15 are recorded, D7, D11, and D13 are superseded in place, and D10 is amended.
         foreach ($number in 1..15) {
             $decisions.Contains("E$($number):") | Should -BeTrue -Because "the Decisions section must state E$number"
+        }
+        # Issue #1245 (spec D17): decisions D1 to D16 of that spec are recorded as F1 to F16.
+        foreach ($number in 1..16) {
+            $decisions.Contains("F$($number):") | Should -BeTrue -Because "the Decisions section must state F$number"
         }
         foreach ($marker in @('D7: (superseded by #1153', 'D11: (superseded by #1153', 'D13: (superseded by #1153', 'D10: (amended by E11)')) {
             $decisions.Contains($marker) | Should -BeTrue -Because "the Decisions section must state '$marker'"

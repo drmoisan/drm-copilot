@@ -342,3 +342,30 @@ function Invoke-SingleOccurrenceEdit {
     $spliced = $normalizedText.Substring(0, $firstIndex) + $normalizedNew + $normalizedText.Substring($afterFirst)
     return [pscustomobject]@{ Content = $spliced; Failure = $null }
 }
+
+function Test-CompletionFastMode {
+    <#
+    .SYNOPSIS
+        Returns $true when a checkpoint is a fast-mode epic child (issue #1246).
+    .DESCRIPTION
+        Pure predicate: Test-CompletionChildCiIntegrationOnly holds and fast_mode is the JSON
+        boolean true (ordinal key). A fast-mode child merges into its integration branch without a
+        pull request, so the completion-consistency hook does not require its pr_gate evidence.
+    #>
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory)]
+        [AllowNull()]
+        $Payload
+    )
+
+    if (-not (Test-CompletionChildCiIntegrationOnly -Payload $Payload)) {
+        return $false
+    }
+    if (@($Payload.PSObject.Properties.Name) -cnotcontains 'fast_mode') {
+        return $false
+    }
+    $fastMode = $Payload.fast_mode
+    return ($fastMode -is [bool] -and $fastMode)
+}

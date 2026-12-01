@@ -275,6 +275,13 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
 # `## Merge-on-Green Kickoff Parameter`, and a paragraph of
 # `## Epic-Level Checkpoint`. Only the skill digest moved; the agent digest is
 # unchanged and the pin stays live for both entries.
+#
+# RE-BASELINED by issue #1246. That change added one `Fast mode (issue #1246):`
+# paragraph to each of `## Epic Dependency Manifest`,
+# `## Merge-on-Green Kickoff Parameter`, `## Merge-Conflict Handling (Fan-In)`,
+# `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
+# epic skill. Only the skill digest moved; the agent digest is unchanged and the
+# pin stays live for both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
@@ -282,7 +289,7 @@ PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",
-        "6fa8f3d30ede95af7431741d434212d66beeefb83ab70185a8e31c3ff29b44ce",
+        "4903337a39afbf024eda99acac4cd2de86c3335b435800111da348f98d1d8740",
     ),
 )
 

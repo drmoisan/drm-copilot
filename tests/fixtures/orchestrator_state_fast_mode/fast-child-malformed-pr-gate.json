@@ -1,0 +1,37 @@
+{
+  "name": "fast-child-malformed-pr-gate",
+  "notes": "A present pr_gate is still shape-checked under fast mode.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": true,
+    "child_ci": "integration_only",
+    "fast_mode": true,
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      },
+      {
+        "agent_name": "feature-review"
+      }
+    ],
+    "pr_gate": {
+      "pr_number": 12
+    }
+  },
+  "expected_errors": [
+    "Checkpoint completion validation failed: pr_gate missing required fields: pr_url, head_branch, head_sha."
+  ]
+}

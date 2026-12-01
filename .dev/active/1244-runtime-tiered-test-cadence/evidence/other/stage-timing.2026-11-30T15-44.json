@@ -1,0 +1,47 @@
+{
+  "issue-num": "1244",
+  "stage_timing": [
+    {
+      "stage": "atomic_execution",
+      "attempt": 1,
+      "started_at": "2026-11-29T03:10:50Z",
+      "ended_at": "2026-11-30T14:41:00Z"
+    },
+    {
+      "stage": "feature_review",
+      "attempt": 1,
+      "started_at": "2026-11-30T14:41:00Z",
+      "ended_at": "2026-11-30T14:57:34Z"
+    },
+    {
+      "stage": "remediation_cycle_1",
+      "attempt": 1,
+      "started_at": "2026-11-30T14:57:34Z",
+      "ended_at": "2026-11-30T15:07:35Z"
+    },
+    {
+      "stage": "reaudit_cycle_1",
+      "attempt": 1,
+      "started_at": "2026-11-30T15:07:35Z",
+      "ended_at": "2026-11-30T15:14:45Z"
+    },
+    {
+      "stage": "pr_creation",
+      "attempt": 1,
+      "started_at": "2026-11-30T15:14:45Z",
+      "ended_at": "2026-11-30T15:19:41Z"
+    },
+    {
+      "stage": "ci_gate",
+      "attempt": 1,
+      "started_at": "2026-11-30T15:19:41Z",
+      "ended_at": "2026-11-30T15:44:23Z"
+    },
+    {
+      "stage": "ci_gate",
+      "attempt": 2,
+      "started_at": "2026-11-30T15:44:23Z",
+      "ended_at": null
+    }
+  ]
+}

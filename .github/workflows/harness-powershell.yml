@@ -19,6 +19,14 @@ on:
         description: Ref of the harness repository to load PoshQC from; required when poshqc is true.
         type: string
         default: ""
+      working_directory:
+        description: Directory, relative to the repository root, in which every run step runs.
+        type: string
+        default: .
+      artifact_name:
+        description: Name of the uploaded Pester report artifact.
+        type: string
+        default: powershell-coverage
 
 permissions:
   contents: read
@@ -27,6 +35,9 @@ jobs:
   powershell:
     name: PowerShell QC
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -62,10 +73,11 @@ jobs:
         if: ${{ inputs.poshqc }}
         shell: pwsh
         run: |
-          Import-Module ./.drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1 -Force
+          Import-Module (Join-Path $env:GITHUB_WORKSPACE '.drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1') -Force
           New-Item -ItemType Directory -Force -Path artifacts/pester | Out-Null
           $excluded = @('.git', '.venv', 'venv', 'node_modules', 'dist', 'build', '.pytest_cache', '__pycache__', '.mypy_cache', '.ruff_cache', '.vscode', '.idea', 'artifacts', '.vscode-test', '.drm-copilot-harness')
           Invoke-PoshQCTest -Root $PWD.Path -ExcludeDirs $excluded -TestResultPath artifacts/pester/pester-junit.xml -CoverageOutputPath artifacts/pester/powershell-coverage.xml
+          exit 0
 
       - name: Run Pester tests with coverage
         if: ${{ !inputs.poshqc }}
@@ -78,7 +90,7 @@ jobs:
           Import-Module Pester -RequiredVersion 6.2.0
           New-Item -ItemType Directory -Force -Path artifacts/pester | Out-Null
           $sources = @(Get-ChildItem -Path . -Recurse -File -Include '*.ps1', '*.psm1' |
-            Where-Object { $_.FullName -notmatch '[\\/](tests|artifacts|node_modules|\.git)[\\/]' -and $_.Name -notlike '*.Tests.ps1' } |
+            Where-Object { [System.IO.Path]::GetRelativePath($PWD.Path, $_.FullName) -notmatch '(^|[\\/])(tests|artifacts|node_modules|\.git)[\\/]' -and $_.Name -notlike '*.Tests.ps1' } |
             ForEach-Object { $_.FullName })
           $configuration = New-PesterConfiguration
           $configuration.Run.Path = 'tests'
@@ -91,11 +103,12 @@ jobs:
           $configuration.CodeCoverage.OutputFormat = 'JaCoCo'
           $configuration.CodeCoverage.OutputPath = 'artifacts/pester/powershell-coverage.xml'
           Invoke-Pester -Configuration $configuration
+          exit 0
 
       - name: Upload Pester reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: powershell-coverage
-          path: artifacts/pester/
+          name: ${{ inputs.artifact_name }}
+          path: ${{ inputs.working_directory }}/artifacts/pester/
           if-no-files-found: ignore

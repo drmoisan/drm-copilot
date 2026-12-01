@@ -132,11 +132,13 @@ Describe 'Invoke-EpicProgressReport' {
         # serial sum is 0 + 56 + 64 + 105 min, also 3 h 45 min. The first run's baseline task count is the current 3, so the
         # aggregate average is 0 over 0 intervals.
         $script:expectedTldr = @(
+            '2026-01-05 07:00 ET (EST)'
             '**TL;DR:** Epic #42 is at 3 of 10 tasks, 19 of 35 steps (54.3%). 1 of 3 features are done. #12345 is running (6 of 13 steps).'
             '**Elapsed:** 3 h 00 min; critical path about 3 h 45 min left (#12345 -> #77 -> tail, cap 4). **Weekly** quota is at 42.5%.'
             '**Now:** no step is in progress. 10 of 10 types use defaults.'
             '**Velocity:** sequential 12 tasks / hr per feature (default, median of 0, SD n/a); aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
             '**Estimated time remaining:** range n/a (fewer than 2 qualifying features and fewer than 3 intervals); serial sum 3 h 45 min (upper bound, no parallelism).'
+            '**Next:** #12345: P1-T1 a; P1-T2 b.'
         )
         $defaultLines = @(
             'research 13', 'spec 6', 'plan 11', 'preflight 10', 'execution 5', 'review 14', 'pr 3', 'ci 17', 'merge 5', 'integration-pr 45' | ForEach-Object {
@@ -145,9 +147,9 @@ Describe 'Invoke-EpicProgressReport' {
             })
         $script:expectedFull = @(
             ''
-            '## Epic #42 example-epic: status at 12:00 UTC, Jan 5'
+            '## Epic #42 example-epic: status at 07:00 ET (EST), Jan 5'
             ''
-            '**Elapsed:** 3 h 00 min since 09:00 UTC. **Progress:** 19 of 35 steps complete, **54.3%**.'
+            '**Elapsed:** 3 h 00 min since 04:00 ET (EST). **Progress:** 19 of 35 steps complete, **54.3%**.'
             ''
             '| State | Features |'
             '|---|---|'
@@ -155,6 +157,10 @@ Describe 'Invoke-EpicProgressReport' {
             '| Running | #12345 (wave 2, large): 6 of 13 steps (46%). Now at: Phase 1 - Build. PR #8 OPEN. |'
             '| Blocked | None |'
             '| Pending, wave 3 | #77 (11) |'
+            ''
+            '| Feature | Next step | Step after |'
+            '|---|---|---|'
+            '| #12345 | P1-T1 a | P1-T2 b |'
             ''
             '| Wave | Children | Steps | Done |'
             '|---|---|---|---|'
@@ -256,15 +262,16 @@ Describe 'Invoke-EpicProgressReport' {
             $script:stateWrites.Add([pscustomobject]@{ Path = $Path; Content = $Content })
         }
         Mock Get-EpicProgressUtcNow { return $script:fixedNow }
+        Mock Get-EpicProgressTimeZone { param([string] $Id) $null = $Id; return (New-EpicProgressEasternZone) }
         # The fetch exit code comes from the fixture, never from the ambient $LASTEXITCODE.
         $script:fetchExitCode = 0
         Mock Get-EpicProgressLastExitCode { return $script:fetchExitCode }
     }
 
     It 'prints the same TL;DR first line with a pending cross-epic edge, so external nodes add no steps (issue #1162)' {
-        $before = (Get-TestReportLine -Extra @{ Mode = 'TLDR' })[0]
+        $before = (Get-TestReportLine -Extra @{ Mode = 'TLDR' })[1]
         $script:fileText[$script:checkpointPath] = $script:checkpointJson.Replace('"merge_status":"in_progress"}', '"merge_status":"in_progress","cross_epic_depends_on":[{"epic":"provider-epic","integration_branch":"epic/provider-epic-integration","issue_num":1188,"status":"held"}]}')
-        (Get-TestReportLine -Extra @{ Mode = 'TLDR' })[0] | Should -BeExactly $before
+        (Get-TestReportLine -Extra @{ Mode = 'TLDR' })[1] | Should -BeExactly $before
     }
 
     It 'warns when git fetch fails' {
@@ -291,14 +298,14 @@ Describe 'Invoke-EpicProgressReport' {
     It 'prints the five TL;DR lines in TLDR mode' {
         $lines = Get-TestReportLine -Extra @{ Mode = 'TLDR' }
 
-        $lines.Count | Should -Be 5
+        $lines.Count | Should -Be 7
         ($lines -join "`n") | Should -Be ($script:expectedTldr -join "`n")
     }
 
     It 'prints the TL;DR block followed by the Full sections in Full mode' {
         $lines = Get-TestReportLine
 
-        $lines[5] | Should -Be ''
+        $lines[7] | Should -Be ''
         $lines.Count | Should -Be ($script:expectedTldr.Count + $script:expectedFull.Count)
         ($lines -join "`n") | Should -Be ((@($script:expectedTldr) + @($script:expectedFull)) -join "`n")
     }
@@ -306,14 +313,14 @@ Describe 'Invoke-EpicProgressReport' {
     It 'takes the epic issue from the kickoff when -EpicIssue is absent' {
         $lines = Get-TestReportLine -Extra @{ Mode = 'TLDR' }
 
-        $lines[0] | Should -BeLike '**TL;DR:** Epic #42 is at *'
+        $lines[1] | Should -BeLike '**TL;DR:** Epic #42 is at *'
     }
 
     It 'uses -EpicIssue over the kickoff marker' {
         $lines = Get-TestReportLine -Extra @{ EpicIssue = '900' }
 
-        $lines[0] | Should -BeLike '**TL;DR:** Epic #900 is at *'
-        $lines[6] | Should -Be '## Epic #900 example-epic: status at 12:00 UTC, Jan 5'
+        $lines[1] | Should -BeLike '**TL;DR:** Epic #900 is at *'
+        $lines[8] | Should -Be '## Epic #900 example-epic: status at 07:00 ET (EST), Jan 5'
     }
 
     It 'throws when no epic issue can be resolved' {
@@ -336,7 +343,7 @@ Describe 'Invoke-EpicProgressReport' {
         $lines = Get-TestReportLine
 
         Should -Invoke Invoke-CswapExe -Times 0 -Exactly
-        $lines[1] | Should -BeLike '* **Weekly** quota is at n/a.'
+        $lines[2] | Should -BeLike '* **Weekly** quota is at n/a.'
         $lines[-1] | Should -BeLike '**Weekly quota (active account):** n/a used, n/a points since the epic started. *'
     }
 
@@ -345,7 +352,7 @@ Describe 'Invoke-EpicProgressReport' {
 
         $lines = Get-TestReportLine
 
-        $lines[1] | Should -BeLike '* **Weekly** quota is at n/a.'
+        $lines[2] | Should -BeLike '* **Weekly** quota is at n/a.'
     }
 
     It 'leaves the PR state empty when gh is not installed' {
