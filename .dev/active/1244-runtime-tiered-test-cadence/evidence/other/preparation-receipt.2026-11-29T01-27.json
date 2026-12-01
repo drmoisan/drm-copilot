@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "issue_num": 1244,
+  "closes": [1244, 1095],
+  "branch": "feature/runtime-tiered-test-cadence-1244",
+  "research_path": ".dev/active/1244-runtime-tiered-test-cadence/research/2026-11-28T23-01-runtime-tiered-test-cadence-research.md",
+  "spec_path": ".dev/active/1244-runtime-tiered-test-cadence/spec.md",
+  "user_story_path": ".dev/active/1244-runtime-tiered-test-cadence/user-story.md",
+  "plan_path": ".dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T19-07.md",
+  "supersedes_receipt": ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preparation-receipt.2026-11-29T01-12.json",
+  "plan_hash": {
+    "git_blob_sha1": "d22753bfb621c5f6097f9178bc3e8695cce7d3d5",
+    "sha256": "7766c388884103bfcb9c9338edf4cc3c4e4527b11979aafac707fa03e273c402"
+  },
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "ALL_CLEAR",
+  "preflight_rounds": [
+    { "round": 1, "signal": "PREFLIGHT: ALL CLEAR", "convergence": "CONVERGENCE: NO FURTHER ROUNDS EXPECTED", "fix_record": ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preflight-fixes.2026-11-29T01-26.md", "substantive_defects": 0 }
+  ],
+  "orchestrator_post_commit_checks": [
+    "LG-8: every commit subject touching .dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md contains reduction: 0016",
+    "AC-29: no commit in the merge-base range modifies or deletes a file under the feature evidence folder"
+  ],
+  "blocked_reason": "none",
+  "recorded_at": "2026-11-29T01:27:00Z"
+}

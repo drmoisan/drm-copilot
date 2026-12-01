@@ -1,0 +1,14 @@
+# Phase Gate: Phase 10 (P10-T2)
+
+Timestamp: 2026-11-29T19-11
+Command: sh SCRATCH/issue-1244-gate-static2.sh (stages 1 to 3 and 6); sh SCRATCH/issue-1244-p10-unit.sh p10t2 (launcher pester -TestPath, launcher pytest, launcher jest-extension over the union)
+EXIT_CODE: 0
+Output Summary:
+- Stage 1 format: PowerShell non-writing format 0 Formatted: lines (1961 already formatted); Black --check 1072 files unchanged; extension and root Prettier checks clean.
+- Stage 2 lint: Invoke-ScriptAnalyzer whole root 1951 files, 0 findings; Invoke-PoshQCLeakScan 949 files, 0 failures; Ruff clean; extension and root ESLint exit 0.
+- Stage 3 type check: Pyright 0 errors; extension typecheck exit 0.
+- Stage 4 architecture-boundary tests: not configured in this repository; not applicable.
+- Stage 6 contract checks: harness generation -Check no drift; Codex generator --check exit 0.
+- Stage 5 unit, union rule: every test file under `tests/` and `extensions/drm-copilot/test/` that names `.github/workflows/README.md` or `extensions/drm-copilot/CHANGELOG.md` (found by a content search restricted to `*.Tests.ps1`, `test_*.py`, and `*.test.ts`), and the five ledger tests. Jest: `blast-radius-derive-tolerance-keys.test.ts`, `claude-blast-radius-overlay-demote.test.ts`, `claude-customizations-release-allowance.test.ts`, `integration-detect.test.ts`. Pester: `enforce-epic-merge-gate-release.Ci.Tests.ps1`, `enforce-epic-merge-gate-release.Tests.ps1`, `enforce-orchestration-preimplementation-gate.ReleaseAllowance.Tests.ps1`, `enforce-orchestration-preimplementation-gate-release.Tests.ps1`, `hook-release-allowance-context.Tests.ps1`, `hook-release-pull-request-context.Tests.ps1`, `BlastRadius.HistoricalRuns.Tests.ps1`, `BlastRadiusAccess.Tests.ps1`, `BlastRadiusCombination.Tests.ps1`, `BlastRadiusScheduling.ContractWeight.Tests.ps1`, `BlastRadiusScheduling.PairCost.Tests.ps1`, `BlastRadiusScheduling.Tests.ps1`, `Invoke-ParallelAdmission.PrecedenceGate.Tests.ps1`, `ParallelAdmissionPrecedenceGate.Tests.ps1`, `copilot-layer-retirement.Tests.ps1`, the Codex `enforce-orchestration-preimplementation-gate-release-allowance.Tests.ps1`, and the five ledger tests. pytest: `test_blast_radius_access_weights.py`, `test_blast_radius_aggregate_properties.py`, `test_blast_radius_combination.py`, `test_blast_radius_combination_threshold.py`, `test_blast_radius_config_tolerance_keys.py`, `test_blast_radius_contract_weight.py`, `test_blast_radius_historical_runs.py`, `test_blast_radius_scheduling.py`, `test_blast_radius_scheduling_properties.py`, `test_parallel_drift_scheduling.py`, `test_push_down_claude_blast_radius_overlay_demote.py`.
+- Results: Pester 21 files, 1067 tests, 0 failures (exit 0); pytest 241 passed (exit 0); Jest 57 passed (exit 0).
+- One clean pass. The phase gate measures no coverage.

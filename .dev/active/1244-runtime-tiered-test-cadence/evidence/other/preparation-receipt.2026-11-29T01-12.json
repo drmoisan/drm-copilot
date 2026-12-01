@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "issue_num": 1244,
+  "closes": [1244, 1095],
+  "branch": "feature/runtime-tiered-test-cadence-1244",
+  "research_path": ".dev/active/1244-runtime-tiered-test-cadence/research/2026-11-28T23-01-runtime-tiered-test-cadence-research.md",
+  "spec_path": ".dev/active/1244-runtime-tiered-test-cadence/spec.md",
+  "user_story_path": ".dev/active/1244-runtime-tiered-test-cadence/user-story.md",
+  "plan_path": ".dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T19-07.md",
+  "supersedes_plan_path": ".dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T17-43.md",
+  "plan_hash": {
+    "git_blob_sha1": "70b662380297c1dcdd5088ab0e319be14b00f97c",
+    "sha256": "3655916fadf9e841c08a9d453c615f66b5f90e946354c8767864eddb6cb6cb89"
+  },
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "REVISIONS_REQUIRED_REPLAN_HALTED",
+  "preflight_rounds": [
+    { "round": 1, "signal": "PREFLIGHT: REVISIONS REQUIRED", "fix_record": ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preflight-fixes.2026-11-29T00-57.md", "substantive_defects": 4 },
+    { "round": 2, "signal": "PREFLIGHT: REVISIONS REQUIRED", "fix_record": ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preflight-fixes.2026-11-29T01-11.md", "substantive_defects": 1 }
+  ],
+  "blocked_reason": "validator_failed",
+  "recorded_at": "2026-11-29T01:12:51Z"
+}

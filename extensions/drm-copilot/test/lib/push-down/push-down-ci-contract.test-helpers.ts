@@ -286,6 +286,7 @@ function findPowerShellHarnessViolations(body: string): string[] {
       "powershell: copy-mode Pester step does not fail when tests is absent",
     );
   }
+  violations.push(...findPowerShellTestStepViolations(steps, pester));
   for (const token of [
     "artifacts/pester/powershell-coverage.xml",
     "artifacts/pester/pester-junit.xml",
@@ -293,6 +294,55 @@ function findPowerShellHarnessViolations(body: string): string[] {
     if (!body.includes(token)) {
       violations.push(`powershell: missing ${token}`);
     }
+  }
+  return violations;
+}
+
+/**
+ * Check the two PowerShell test steps (issue #1247, D15): the copy-mode
+ * exclusion regex is matched against the working-directory relative path,
+ * each test step ends with an explicit exit, and copy mode sets Run.Exit.
+ *
+ * @param steps Workflow steps.
+ * @param pester The copy-mode Pester step, when present.
+ * @returns Violations.
+ */
+function findPowerShellTestStepViolations(
+  steps: ReadonlyArray<string>,
+  pester: string | undefined,
+): string[] {
+  const violations: string[] = [];
+  if (
+    pester !== undefined &&
+    (!pester.includes(
+      "[System.IO.Path]::GetRelativePath($PWD.Path, $_.FullName)",
+    ) ||
+      !pester.includes(
+        "'(^|[\\\\/])(tests|artifacts|node_modules|\\.git)[\\\\/]'",
+      ))
+  ) {
+    violations.push(
+      "powershell: copy-mode exclusion regex is not anchored to the working-directory relative path",
+    );
+  }
+  const testSteps = steps.filter(
+    (step) =>
+      step.includes("name: Run PoshQC tests with coverage") ||
+      step.includes("name: Run Pester tests with coverage"),
+  );
+  for (const step of testSteps) {
+    const lines = step.split("\n").filter((line) => line.trim() !== "");
+    if (!/^exit \d+$/.test((lines[lines.length - 1] ?? "").trim())) {
+      violations.push(
+        "powershell: test step does not end with an explicit exit",
+      );
+    }
+  }
+  if (
+    pester !== undefined &&
+    !pester.includes("$configuration.Run.Exit = $true")
+  ) {
+    violations.push("powershell: copy-mode Pester step does not set Run.Exit");
   }
   return violations;
 }

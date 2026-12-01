@@ -1,0 +1,227 @@
+{
+  "table": "Normative Refresh Run-Selection Table",
+  "runs": {
+    "A": {
+      "databaseId": 200,
+      "createdAt": "2026-11-28T10:00:00Z",
+      "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "B": {
+      "databaseId": 100,
+      "createdAt": "2026-11-27T10:00:00Z",
+      "headSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "artifacts": ["poshqc-test-results", "python-coverage"],
+  "cases": [
+    {
+      "id": "TRN-01",
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-02",
+      "exit": 0,
+      "order": ["B", "A"],
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-03",
+      "change_a": {
+        "full_run": "skipped"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-04",
+      "change_a": {
+        "full_run": "absent"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-05",
+      "change_a": {
+        "event": "pull_request"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-06",
+      "change_a": {
+        "headBranch": "release"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-07",
+      "change_a": {
+        "conclusion": "failure"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-08",
+      "change_a": {
+        "status": "in_progress"
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-09",
+      "change_a": {
+        "remove_prefix": "poshqc / PowerShell QC shard "
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-10",
+      "change_a": {
+        "job_conclusion": {
+          "poshqc / PowerShell QC shard 3": "cancelled"
+        }
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-11",
+      "change_b": {
+        "createdAt": "2026-11-28T10:00:00Z",
+        "databaseId": 300
+      },
+      "exit": 0,
+      "reason": "REFRESH_OK",
+      "selection": "B",
+      "writes": 1
+    },
+    {
+      "id": "TRN-12",
+      "change_a": {
+        "event": "pull_request"
+      },
+      "change_b": {
+        "event": "pull_request"
+      },
+      "existing_record": true,
+      "exit": 3,
+      "reason": "REFRESH_NO_QUALIFYING_RUN",
+      "selection": null,
+      "writes": 0
+    },
+    {
+      "id": "TRN-13",
+      "change_a": {
+        "event": "pull_request"
+      },
+      "change_b": {
+        "event": "pull_request"
+      },
+      "existing_record": false,
+      "exit": 3,
+      "reason": "REFRESH_NO_QUALIFYING_RUN",
+      "selection": null,
+      "writes": 0
+    },
+    {
+      "id": "TRN-14",
+      "existing_record": true,
+      "exit": 3,
+      "list_exit": 1,
+      "reason": "REFRESH_GH_FAILED",
+      "selection": null,
+      "writes": 0
+    },
+    {
+      "id": "TRN-15",
+      "existing_record": true,
+      "exit": 3,
+      "reason": "REFRESH_GH_FAILED",
+      "selection": null,
+      "view_exit_a": 1,
+      "writes": 0
+    },
+    {
+      "id": "TRN-16",
+      "exit": 0,
+      "per_file": {
+        "pester": true
+      },
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-17",
+      "change_a": {
+        "artifact_expired": "poshqc-test-results"
+      },
+      "exit": 0,
+      "per_file": {
+        "pester": false
+      },
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-18",
+      "change_a": {
+        "artifact_absent": "python-coverage"
+      },
+      "exit": 0,
+      "per_file": {
+        "pytest": false
+      },
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-19",
+      "exit": 0,
+      "per_file": {
+        "jest": false,
+        "jest-extension": false
+      },
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    },
+    {
+      "id": "TRN-20",
+      "exit": 0,
+      "read_back": "present-fresh",
+      "reason": "REFRESH_OK",
+      "selection": "A",
+      "writes": 1
+    }
+  ]
+}

@@ -55,6 +55,7 @@ Use these semantic MCP tools when the corresponding operation is required:
 - `transition_prepared_orchestration`
 - `detect_push_down_integration`
 - `validate_push_down_integration`
+- `resolve_additive_index_conflicts`
 
 ## Independent Expected Context for Portable Handoff Tools
 

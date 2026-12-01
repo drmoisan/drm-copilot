@@ -75,7 +75,7 @@ Describe 'Five-line TL;DR, critical-path section and push text (issue #1153)' {
             $script:tldr[$index].StartsWith($prefixes[$index]) | Should -BeTrue -Because "line $index starts with $($prefixes[$index])"
             $fullMode[$index] | Should -Be $script:tldr[$index]
         }
-        $fullMode[6] | Should -BeLike '## Epic #42: status at 12:10 UTC*'
+        $fullMode[6] | Should -BeLike '## Epic #42: status at 07:10 ET (EST)*'
     }
 
     It 'states tasks first and steps second with the step percentage (AC-02)' {
@@ -160,7 +160,8 @@ Describe 'Five-line TL;DR, critical-path section and push text (issue #1153)' {
 
         It 'keeps the running sentence at 199 characters' {
             $summary = Get-TestPushSummary -EpicIssue ('1' + ('0' * (199 - $script:baseLength)))
-            $stripped = (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
+            # The whole push text, timestamp included (issue #1245, D10).
+            $stripped = '2026-01-05 07:10 ET (EST) ' + (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
 
             $push = Get-EpicProgressPushText -Summary $summary
 
@@ -171,7 +172,8 @@ Describe 'Five-line TL;DR, critical-path section and push text (issue #1153)' {
 
         It 'drops the running sentence at 200 characters' {
             $summary = Get-TestPushSummary -EpicIssue ('1' + ('0' * (200 - $script:baseLength)))
-            $stripped = (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
+            # The whole push text, timestamp included (issue #1245, D10).
+            $stripped = '2026-01-05 07:10 ET (EST) ' + (Get-EpicProgressTldrLine -Summary $summary)[0].Replace('**', '')
 
             $push = Get-EpicProgressPushText -Summary $summary
 
@@ -188,7 +190,7 @@ Describe 'Five-line TL;DR, critical-path section and push text (issue #1153)' {
 
             $push.Length | Should -BeLessThan 200
             $push | Should -Not -Match 'are running'
-            $push | Should -BeLike 'TL;DR: Epic #42 is at 98760 of 434568 tasks, *'
+            $push | Should -BeLike '2026-01-05 07:10 ET (EST) TL;DR: Epic #42 is at 98760 of 434568 tasks, *'
         }
     }
 

@@ -26,6 +26,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
 - Phase 0: baseline capture (language-specific static tool baselines and one parallel test-suite baseline run per gate, the `Phase 0 baseline`)
 - Phase gates: every phase between Phase 0 and the final QA phase ends with a `[phase-gate]` task, placed after the task ID. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks. A phase that ends with `[expect-fail]` tests keeps its `[phase-gate]` task, whose unit stage accepts only those named expected failures; a no-change phase, one that changes no tracked file, needs no gate task.
 - Final phase: full QA loop for each applicable language, with one final-QC static artifact per language for the format, lint, and type-check steps, ending with the self-review task that writes `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`
+- Runtime tiers: the test tasks of each suite follow the cadence that the Runtime tiers: line of the planner prompt names for that suite, as `### Runtime Tiers` in the `atomic-plan-contract` skill states.
 
 Every plan is design-level per `## Design-Level Plan Contract (Mandatory)` in the `atomic-plan-contract` skill: tasks name files, symbols, behavior, tests, and acceptance; anchors are symbols, headings, or test names, never line numbers or commit SHAs; literals appear only where they are the asserted value; tool routes and launchers are not restated because the `execution-environment` skill owns them; and a plan above the G13 guideline of 20 tasks and 250 lines (40 and 400 for a plan file stamped before `PLAN_GUIDELINE_CUTOFF`) carries a `## Size Justification` section. Every plan carries a `## Pre-Mortem` section with one bullet for each of `Review checklists`, `Coverage`, `Mirror parity`, `File size`, `Test isolation`, `CI-only behavior`, and `Evidence`; the planner SubagentStop hook blocks a plan without it.
 
@@ -37,6 +38,8 @@ Every plan is design-level per `## Design-Level Plan Contract (Mandatory)` in th
 3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
 4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
 5. Do not execute implementation; produce the plan only.
+
+The tier of each suite comes from the Runtime tiers: line of the planner prompt, and a planner prompt without that line means CURRENT for every suite. A plan with a suite at the T4 tier carries a final-QA task for one full confirmation pass after the scoped passes, as `### Runtime Tiers` in the `atomic-plan-contract` skill states.
 
 <!-- harness-section: scratch-location -->
 ## Scratch Location
@@ -133,6 +136,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
 - Sequential task numbering within each phase
 - Phase 0: baseline capture (language-specific static tool baselines and one parallel test-suite baseline run per gate, the `Phase 0 baseline`)
 - Final phase: full QA loop for each applicable language, with one final-QC static artifact per language for the format, lint, and type-check steps
+- Runtime tiers: the test tasks of each suite follow the cadence that the Runtime tiers: line of the planner prompt names for that suite, as `### Runtime Tiers` in the `atomic-plan-contract` skill states.
 
 <!-- harness-section: requirements-2 -->
 ## Requirements
@@ -143,6 +147,8 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
 4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
 5. Do not execute implementation; produce the plan only.
 6. In every plan, every phase between Phase 0 and the final QA phase ends with a `[phase-gate]` task, placed after the task ID. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks. A phase that ends with `[expect-fail]` tests keeps its `[phase-gate]` task, whose unit stage accepts only those named expected failures; a no-change phase, one that changes no tracked file, needs no gate task.
+
+The tier of each suite comes from the Runtime tiers: line of the planner prompt, and a planner prompt without that line means CURRENT for every suite. A plan with a suite at the T4 tier carries a final-QA task for one full confirmation pass after the scoped passes, as `### Runtime Tiers` in the `atomic-plan-contract` skill states.
 
 <!-- harness-section: preflight-validation-2 -->
 ## Preflight Validation

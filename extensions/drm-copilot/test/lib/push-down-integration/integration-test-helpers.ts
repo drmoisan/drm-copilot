@@ -7,8 +7,7 @@
  * `resources/ci-workflows/` folder. Nothing touches the disk otherwise.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readCiBundleResource } from "../push-down/ci-bundle-resource.test-helpers";
 
 import { type PushDownFileSystem } from "../../../src/lib/push-down/filesystem-adapter";
 import {
@@ -88,11 +87,9 @@ export function destination(
   return fs;
 }
 
-const RESOURCES = join(__dirname, "..", "..", "..", "resources");
-
 /** Read one tracked bundle file by its resources-relative path. */
 export function bundledResource(path: string): string {
-  return readFileSync(join(RESOURCES, ...path.split("/")), "utf8");
+  return readCiBundleResource(path);
 }
 
 /** Seed the four bundled harness workflows under {@link EXT}. */

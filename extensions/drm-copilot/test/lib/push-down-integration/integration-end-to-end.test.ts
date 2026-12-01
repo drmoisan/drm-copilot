@@ -7,8 +7,7 @@
  * `resources/ci-workflows/` folder.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readCiBundleResource } from "../push-down/ci-bundle-resource.test-helpers";
 
 import { pushDownHarness } from "../../../src/lib/push-down/push-down-harness";
 import { detectPushDownIntegration } from "../../../src/lib/push-down-integration/integration-detect";
@@ -19,7 +18,6 @@ import {
   seedThreeBundles,
 } from "../push-down/push-down-pipeline.test-helpers";
 
-const RESOURCES = join(__dirname, "..", "..", "..", "resources");
 const CI_FILES = [
   "ci-workflows/caller/drm-copilot-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
@@ -35,7 +33,7 @@ function seed(): InMemoryPushDownFileSystem {
   for (const path of CI_FILES) {
     fs.seedFile(
       `${SEED_EXTENSION_ROOT}/resources/${path}`,
-      readFileSync(join(RESOURCES, ...path.split("/")), "utf8"),
+      readCiBundleResource(path),
     );
   }
   return fs;

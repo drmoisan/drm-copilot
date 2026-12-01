@@ -95,8 +95,8 @@
     ledger is not limited by it.
 
 .PARAMETER Mode
-    TLDR prints the five-line TL;DR block only; Full prints the TL;DR block followed by
-    the full report. Default: Full.
+    TLDR prints the US Eastern timestamp line, the five-line TL;DR block, and the Next line
+    (issue #1245); Full prints the same seven lines followed by the full report. Default: Full.
 
 .PARAMETER ResetBaseline
     Discards every stored check-in sample and blocked span, sets the start to now (unless
@@ -314,6 +314,20 @@ function Get-EpicProgressUtcNow {
     return [datetime]::UtcNow
 }
 
+function Get-EpicProgressTimeZone {
+    <#
+    .SYNOPSIS
+        Return the system time zone with the given id; the only host zone lookup (issue #1245, decision D3).
+    .PARAMETER Id
+        The zone id, for example America/New_York.
+    #>
+    [CmdletBinding()]
+    [OutputType([System.TimeZoneInfo])]
+    param([Parameter(Mandatory = $true)] [string] $Id)
+
+    return [System.TimeZoneInfo]::FindSystemTimeZoneById($Id)
+}
+
 function Get-EpicProgressLastExitCode {
     <#
     .SYNOPSIS
@@ -338,8 +352,8 @@ function Invoke-EpicProgressReport {
         is a warning), 'worktree list --porcelain', and 'show', gh and cswap only when installed,
         gathers through the Gather functions, computes the velocity and the critical path, and
         writes the state only when the samples, the ledger, or the anchors changed, a pause span
-        was appended, or on ResetBaseline or PairSamples. Returns the TL;DR
-        lines, followed by the Full lines unless Mode is TLDR.
+        was appended, or on ResetBaseline or PairSamples. Resolves the US Eastern zone once
+        through Get-EpicProgressTimeZone and returns Get-EpicProgressReportLine for the Mode.
     .PARAMETER EpicFolder
         The epic folder name (Epic set).
     .PARAMETER Issue
@@ -513,11 +527,11 @@ function Invoke-EpicProgressReport {
     $subject = 'Epic'
     $epicName = $EpicFolder
     if ($itemMode) { $subject = 'Item'; $epicName = '' }
-    $summary = Get-EpicProgressSummary -Feature $report.Feature -EpicStep $report.EpicStep -Estimate $report.Estimate -CriticalPath $criticalPath -Aggregate $aggregate -Unmapped $report.Unmapped -Subject $subject -StartUtc $baseline.StartUtc -NowUtc $nowUtc -WeeklyPct $weeklyPct -BaselineWeeklyPct $baseline.BaselineWeeklyPct -EpicIssue $epicIssueText -EpicName $epicName
-    $lines = [System.Collections.Generic.List[string]]::new()
-    $lines.AddRange([string[]] @(Get-EpicProgressTldrLine -Summary $summary))
-    if ($Mode -ne 'TLDR') { $lines.AddRange([string[]] @(Get-EpicProgressFullLine -Summary $summary)) }
-    return $lines.ToArray()
+    # Issue #1245: one zone resolution per run through the single seam, and the next steps of each running feature.
+    $easternZone = Resolve-EpicProgressEasternZone -ZoneResolver { param([string] $Id) Get-EpicProgressTimeZone -Id $Id }
+    $nextStep = Get-EpicProgressNextStepMap -Item $items.ToArray() -Feature @($report.Feature)
+    $summary = Get-EpicProgressSummary -Feature $report.Feature -EpicStep $report.EpicStep -Estimate $report.Estimate -CriticalPath $criticalPath -Aggregate $aggregate -Unmapped $report.Unmapped -Subject $subject -StartUtc $baseline.StartUtc -NowUtc $nowUtc -WeeklyPct $weeklyPct -BaselineWeeklyPct $baseline.BaselineWeeklyPct -EpicIssue $epicIssueText -EpicName $epicName -EasternZone $easternZone -NextStep $nextStep
+    return [string[]] @(Get-EpicProgressReportLine -Summary $summary -Mode $Mode)
 }
 
 # Entry point: skipped when the script is dot-sourced for testing. Git runs in the
