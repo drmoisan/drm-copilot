@@ -63,6 +63,30 @@ export const SHARED_LAYER_ECOSYSTEM_EXCEPTIONS: ReadonlyArray<SharedLayerEcosyst
       layer: "codex",
       reason: "runs the sibling Invoke-TestSuite.ps1",
     }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+      layer: "codex",
+      reason:
+        "reads config/test-cadence.json and imports the three sibling test-cadence modules, none of which is in the shared set",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+      layer: "codex",
+      reason:
+        "is imported only by the sibling Invoke-TestCadence.ps1, an ecosystem-layer script",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+      layer: "codex",
+      reason:
+        "dot-sources test-execution-policy.ps1 from .claude/hooks or .codex/hooks, none of which is in the shared set",
+    }),
+    Object.freeze({
+      path: ".agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+      layer: "codex",
+      reason:
+        "is imported only by the sibling Invoke-TestCadence.ps1, an ecosystem-layer script",
+    }),
   ] as const);
 
 /** Root folders of the shared layer. */

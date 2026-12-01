@@ -188,6 +188,7 @@ Describe 'issue #962 change-scope workflow gating' {
         It 'skips <Caller> at job level when code is false (AC-19)' -ForEach @(
             @{ Caller = 'root-typescript-tests' }
             @{ Caller = 'npm-audit-gate' }
+            @{ Caller = 'harness-self-test' }
         ) {
             $job = Get-TestJobLine -FileName 'ci.yml' -JobId $Caller
 

@@ -1,0 +1,111 @@
+# Phase Gate P3 (issue #1248)
+
+Timestamp: 2026-11-29T05-27
+Command: artifacts/issue-1248-draft/issue-1248-gate-p3.sh: issue-1248-gate.sh gate-p3 (TypeScript prettier --check, eslint src test, tsc src and tests; Python black --check, ruff, pyright; python -m scripts.dev_tools.generate_codex_agent_variants --check; Jest union through the jest-extension launcher suite); pwsh -NoProfile -File scripts/harness-generation/Invoke-HarnessGeneration.ps1 -Check; env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest <36 files>; sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath <37 paths>
+EXIT_CODE: 0
+Rule: the union of the P3-T1 to P3-T5 task selections: every test file under tests/ and extensions/drm-copilot/test/ that names a path Phase 3 changed (the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills, the parallel-orchestrator agent, the execution-environment brief, a Codex config.toml, the repo-automation-adapter skill, mcp-servers.json, and the two expectation support modules), plus the lists named in P3-T6. The integration-lane file tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1 is excluded locally (CI evidence; evidence/other/deviation-integration-lane.*.md).
+Union (Jest, 20 files):
+- test/codex-worktree-session.test.ts
+- test/codex-worktree-session-command.test.ts
+- test/lib/codex-native-converter/mapping.test.ts
+- test/lib/codex-native-converter/rewrites.test.ts
+- test/lib/codex-native-converter/validation.test.ts
+- test/lib/push-down/codex-agents-customizations.test.ts
+- test/lib/push-down/codex-pack-selection.test.ts
+- test/lib/push-down/push-down-ci-contract.test.ts
+- test/lib/push-down/push-down-harness.real-bundle.test.ts
+- test/lib/push-down/push-down-service-call.test.ts
+- test/lib/push-down-integration/integration-ecosystems.test.ts
+- test/lib/validate/orchestrator-state-preparation-route.test.ts
+- test/lib/validate/orchestrator-state-routing.promotion-type.test.ts
+- test/lib/validate/orchestrator-state-routing.test.ts
+- test/packaging/additive-index-wiring.test.ts
+- test/packaging/discovery-resources.test.ts
+- test/packaging/mcp-server-prepack.test.ts
+- test/packaging/push-down-integration-brief.test.ts
+- test/packaging/push-down-integration-exposure.test.ts
+- test/repo-automation-service.push-down-codex.test.ts
+Union (pytest, 36 files):
+- tests/scripts/dev_tools/codex_native_converter/test_end_to_end.py
+- tests/scripts/dev_tools/codex_native_converter/test_mapping.py
+- tests/scripts/dev_tools/codex_native_converter/test_rewrites.py
+- tests/scripts/dev_tools/codex_native_converter/test_validation.py
+- tests/scripts/dev_tools/test_bash_command_shape_surfaces.py
+- tests/scripts/dev_tools/test_ci_gate_all_checks_contracts.py
+- tests/scripts/dev_tools/test_ci_gate_epic_child_contracts.py
+- tests/scripts/dev_tools/test_claude_rules_frontmatter.py
+- tests/scripts/dev_tools/test_codex_agent_wrapper_contracts.py
+- tests/scripts/dev_tools/test_codex_core_manifest_closure.py
+- tests/scripts/dev_tools/test_completion_gate_documentation_contracts.py
+- tests/scripts/dev_tools/test_discovery_documentation_contracts.py
+- tests/scripts/dev_tools/test_discovery_publication_contracts.py
+- tests/scripts/dev_tools/test_epic_bounded_child_return_contract.py
+- tests/scripts/dev_tools/test_execution_environment_brief_contracts.py
+- tests/scripts/dev_tools/test_orchestration_guardrail_contracts.py
+- tests/scripts/dev_tools/test_orchestrator_state_remediation_docs.py
+- tests/scripts/dev_tools/test_orchestrator_state_required_keys_docs.py
+- tests/scripts/dev_tools/test_parallel_complexity_routing_contracts.py
+- tests/scripts/dev_tools/test_parallel_issue_adoption_skill_contracts.py
+- tests/scripts/dev_tools/test_parallel_issue_combination_contracts.py
+- tests/scripts/dev_tools/test_parallel_mutation_admission.py
+- tests/scripts/dev_tools/test_parallel_orchestrator_permission_contracts.py
+- tests/scripts/dev_tools/test_parallel_orchestrator_surface_contracts.py
+- tests/scripts/dev_tools/test_push_down_claude_resource_contracts.py
+- tests/scripts/dev_tools/test_push_down_codex_and_agents_customizations.py
+- tests/scripts/dev_tools/test_push_down_codex_and_agents_resource_contracts.py
+- tests/scripts/dev_tools/test_push_down_codex_and_agents_variant_packs.py
+- tests/scripts/dev_tools/test_push_down_codex_and_agents_virtual_paths.py
+- tests/scripts/dev_tools/test_push_down_codex_pack_selection.py
+- tests/scripts/dev_tools/test_push_down_issue_824_follow_ups.py
+- tests/scripts/dev_tools/test_push_down_pack_manifest_dependency_closure.py
+- tests/scripts/dev_tools/test_single_pass_preflight_contracts.py
+- tests/scripts/dev_tools/test_skill_bundle_contract_repo.py
+- tests/scripts/dev_tools/test_typescript_toolchain_instruction_contracts.py
+- tests/scripts/dev_tools/test_validate_orchestrator_state_routing_contract.py
+Union (Pester, 37 paths; the folders tests/scripts/claude-runtime and tests/scripts/harness-generation are passed whole):
+- tests/scripts/claude-hooks/cleanup-merged-worktrees.SkillText.Tests.ps1
+- tests/scripts/claude-hooks/enforce-orchestration-preimplementation-gate-classify.Parity.Tests.ps1
+- tests/scripts/claude-hooks/enforce-orchestration-preimplementation-gate-operands.Parity.Tests.ps1
+- tests/scripts/claude-hooks/enforce-parallel-drift-gate.Tests.ps1
+- tests/scripts/claude-hooks/enforce-worktree-poetry-venv.Tests.ps1
+- tests/scripts/claude-hooks/hook-cleanup-context.Tests.ps1
+- tests/scripts/claude-hooks/hook-release-allowance-context.Parity.Tests.ps1
+- tests/scripts/claude-hooks/PreToolUseDispatch.Parity.Tests.ps1
+- tests/scripts/claude-hooks/release-merge.Parity.Tests.ps1
+- tests/scripts/claude-hooks/release-pull-request.Parity.Tests.ps1
+- tests/scripts/claude-hooks/test-execution-policy.Registration.Tests.ps1
+- tests/scripts/claude-hooks/validate-feature-review-coverage.RunScope.Tests.ps1
+- tests/scripts/claude-hooks/validate-orchestrator-output-resolution.Tests.ps1
+- tests/scripts/claude-lib/discovery-validation/DiscoveryCapability.Tests.ps1
+- tests/scripts/claude-lib/orchestrator-state/OrchestratorStateCompletion.Tests.ps1
+- tests/scripts/claude-runtime
+- tests/scripts/codex-hooks/codex-bundle-hook-probe.Tests.ps1
+- tests/scripts/codex-hooks/codex-epic-runtime-contracts.Tests.ps1
+- tests/scripts/codex-hooks/codex-validate-pr-author-output.Tests.ps1
+- tests/scripts/codex-hooks/codex-worktree-binding-hook.Tests.ps1
+- tests/scripts/codex-hooks/discovery-capability.Tests.ps1
+- tests/scripts/codex-hooks/enforce-orchestration-preimplementation-gate-mode-resolution.Tests.ps1
+- tests/scripts/codex-hooks/epic-child-worktree-launcher.Tests.ps1
+- tests/scripts/codex-hooks/hook-dependency-failure.Codex.Tests.ps1
+- tests/scripts/dev-tools/HookProcessCost.Tests.ps1
+- tests/scripts/dev-tools/Invoke-FullRelease.Tests.ps1
+- tests/scripts/dev-tools/Invoke-ReleaseTagPush.Tests.ps1
+- tests/scripts/dev-tools/Measure-HookProcessCost.Tests.ps1
+- tests/scripts/dev-tools/post-codex-worktree-session.Tests.ps1
+- tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1
+- tests/scripts/dev-tools/ProcessReductionLedger.Replay.Tests.ps1
+- tests/scripts/dev-tools/StageTimingDocumentation.Tests.ps1
+- tests/scripts/harness/HarnessInventory.Tests.ps1
+- tests/scripts/harness/HarnessParityMatrix.Tests.ps1
+- tests/scripts/harness/HarnessSkillContract.Tests.ps1
+- tests/scripts/harness-generation
+- tests/scripts/powershell/PoshQC/PoshQC.VendoredCoverage.RepoGate.Tests.ps1
+Output Summary:
+- Stage 1 format: prettier --check EXIT_CODE 0; black --check EXIT_CODE 0.
+- Stage 2 lint: eslint src test EXIT_CODE 0, 0 findings; ruff EXIT_CODE 0.
+- Stage 3 type check: tsc (src and tests) EXIT_CODE 0; pyright EXIT_CODE 0, 0 errors.
+- Stage 4 architecture boundaries: no boundary tool is configured for extensions/drm-copilot; the no-vscode rule is asserted by additive-index-wiring.test.ts.
+- Stage 5 unit: Jest EXIT_CODE 0, 20 suites, 232 passed, 0 failed; pytest EXIT_CODE 0, 655 passed; Pester EXIT_CODE 0, Invoke-PoshQCParallelTest workers=8, merged JUnit tests=4171, failures=0, errors=0, disabled=10 (pre-existing skip conditions), 85 files.
+- Stage 6 contract: Codex generator --check EXIT_CODE 0; Invoke-HarnessGeneration.ps1 -Check EXIT_CODE 0 ("harness-generation: no drift").
+- AC-51: the four hand-edited files equal their bundle copies (wiring test and test_push_down_claude_resource_contracts.py). AC-53: the merge-base diff and porcelain status of .claude/skills/epic-orchestrate/SKILL.md and .claude/agents/epic-orchestrator.md are empty (diff=0, status=0), and test_parallel_orchestrator_surface_contracts.py (PINNED_FROZEN_SURFACE_HASHES) passes.
+- One clean pass; no step failed or rewrote a file.

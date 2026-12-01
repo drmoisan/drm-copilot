@@ -13,19 +13,27 @@ from scripts.dev_tools._orchestrator_state_promotion_tools import (
     _resolve_promotion_entry_tools,
 )
 from scripts.dev_tools._orchestrator_state_route_gates import (
+    FAST_MODE_CHILD_CI_ERROR,
     MANDATORY_ROUTE_PHASES,
     PR_GATE_KEYS,
     ROUTING_MATRIX_PATH,
     _missing_pr_gate_keys,
     _selected_route_id,
     _string_list,
+    is_child_fast_mode,
     load_routing_matrix,
     route_requires_ci_gate,
     route_requires_pr_gate,
     validate_completion_pr_gate,
+    validate_fast_mode_child_ci,
     validate_phase_completeness,
     validate_route_membership,
 )
+
+# Epic fast mode (issue #1246): the only agent receipt a fast-mode child may omit,
+# and the error prefix the fast-mode corpus reader keeps from the routing errors.
+FAST_MODE_WAIVED_AGENT = "pr-author"
+AGENT_RECEIPT_ERROR_PREFIX = "Checkpoint missing required agent receipt: "
 
 # Declare the module's exported surface. The route-gate and promotion-tool names
 # are re-exported from their defining modules so existing callers keep importing
@@ -55,6 +63,10 @@ __all__ = [
     "_validate_empty_list_field",
     "_validate_lifecycle_operations",
     "validate_routing_contract",
+    "FAST_MODE_CHILD_CI_ERROR",
+    "is_child_fast_mode",
+    "validate_fast_mode_child_ci",
+    "collect_fast_mode_completion_errors",
 ]
 
 
@@ -234,7 +246,12 @@ def validate_routing_contract(
         )
 
     actual_agents = _receipt_agents(state)
+    fast_child = is_child_fast_mode(state)
+    # A fast-mode epic child opens no pull request (issue #1246), so only its
+    # pr-author receipt is waived; every other agent receipt is still required.
     for agent in required_agents:
+        if fast_child and agent == FAST_MODE_WAIVED_AGENT:
+            continue
         if agent not in actual_agents:
             errors.append(f"Checkpoint missing required agent receipt: {agent}.")
 
@@ -262,4 +279,41 @@ def validate_routing_contract(
     errors.extend(_validate_empty_list_field(state, "local_execution_overrides"))
     errors.extend(_validate_empty_list_field(state, "delegation_bypasses"))
     errors.extend(_validate_lifecycle_operations(state))
+    return errors
+
+
+def collect_fast_mode_completion_errors(
+    state: dict[str, Any], *, routing_matrix: dict[str, Any] | None = None
+) -> list[str]:
+    """Return the completion errors the fast-mode corpus pins (issue #1246).
+
+    Purpose:
+        Give the shared corpus `tests/fixtures/orchestrator_state_fast_mode/` one
+        entry point whose output the TypeScript and PowerShell readers reproduce
+        byte for byte.
+
+    Args:
+        state (dict[str, Any]): Parsed checkpoint state.
+        routing_matrix (dict[str, Any] | None): Optional pre-loaded routing
+            matrix forwarded to the PR-gate and routing checks.
+
+    Returns:
+        list[str]: The `pr_gate` errors, then the agent-receipt errors of the
+        routing contract, then the fast-mode `child_ci` error, in that order.
+
+    Raises:
+        None.
+
+    Side Effects:
+        Reads the routing matrix from disk when `routing_matrix` is None.
+    """
+    errors = validate_completion_pr_gate(state, routing_matrix=routing_matrix)
+    # Keep only the agent-receipt errors of the routing contract: the corpus pins
+    # the pr-author waiver, not the skill, MCP, or list-field requirements.
+    errors.extend(
+        error
+        for error in validate_routing_contract(state, routing_matrix=routing_matrix)
+        if error.startswith(AGENT_RECEIPT_ERROR_PREFIX)
+    )
+    errors.extend(validate_fast_mode_child_ci(state))
     return errors

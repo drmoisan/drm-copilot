@@ -45,6 +45,8 @@ Set `cwd` to the absolute path of the workspace root that the MCP server tools s
 
 The server exposes the drm-copilot repo-automation MCP tools defined in the `extensions/drm-copilot` source. See the extension README for the full tool listing.
 
+`resolve_additive_index_conflicts` (issue #1248) resolves purely additive merge conflicts in index files such as `MEMORY.md` for the worktree named by `workspace_root`, stages each resolved path, and creates no commit. Installed MCP clients get `resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed.
+
 ## Development Docs Migration
 
 The package bin also runs the `migrate_development_docs` tool (issue #1016) as a subcommand, without the VS Code extension:

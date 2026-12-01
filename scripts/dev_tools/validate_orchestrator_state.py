@@ -44,6 +44,7 @@ from scripts.dev_tools._orchestrator_state_remediation_loop import (
 from scripts.dev_tools._orchestrator_state_routing import (
     route_requires_ci_gate,
     validate_completion_pr_gate,
+    validate_fast_mode_child_ci,
     validate_phase_completeness,
     validate_route_membership,
     validate_routing_contract,
@@ -508,6 +509,8 @@ def validate_orchestrator_state_text(
         # flag keeps the gate required, preserving prior behavior.
         if route_requires_ci_gate(state_map):
             errors.extend(validate_completion_gate_evidence(state_map))
+        # Epic fast mode (issue #1246) requires the child CI opt-out.
+        errors.extend(validate_fast_mode_child_ci(state_map))
         errors.extend(validate_phase_completeness(state_map))
         errors.extend(validate_routing_contract(state_map))
         errors.extend(validate_preparation_terminal_contract(state_map))

@@ -248,7 +248,7 @@ function Get-MissingCompletionEvidence {
     if ($PSBoundParameters.ContainsKey('RoutingMatrixReader') -and $null -ne $RoutingMatrixReader) {
         $prGateArgs['RoutingMatrixReader'] = $RoutingMatrixReader
     }
-    if (Test-RouteRequiresPrGate @prGateArgs) {
+    if ((Test-RouteRequiresPrGate @prGateArgs) -and -not (Test-CompletionFastMode -Payload $Payload)) {
         $prGate = $null
         if ($null -ne $Payload -and ($Payload.PSObject.Properties.Name -contains 'pr_gate')) {
             $prGate = $Payload.pr_gate

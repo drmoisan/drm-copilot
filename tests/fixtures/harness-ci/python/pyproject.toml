@@ -1,0 +1,27 @@
+[project]
+name = "harness-fixture-python"
+version = "0.1.0"
+description = "Harness self-test fixture for harness-python.yml (issue #1247)."
+requires-python = ">=3.13,<3.14"
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+black = "26.1.0"
+ruff = "0.15.12"
+pyright = "1.1.409"
+pytest = "9.0.2"
+pytest-cov = "7.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["check_*.py"]
+python_functions = ["check_*"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["tests"]
+
+[tool.coverage.run]
+source = ["tests"]

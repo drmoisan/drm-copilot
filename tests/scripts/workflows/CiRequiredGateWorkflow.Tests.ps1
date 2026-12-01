@@ -104,7 +104,7 @@ Describe 'ci.yml CI Required Gate job invariants' {
     It 'WG02-GATE-NEEDS-EVERY-OTHER-JOB needs exactly every other top-level ci.yml job (AC-02)' {
         $needs = @(& $script:GetNeedsList $script:JobText[$script:GateJobId])
 
-        $script:OtherJobIds.Count | Should -Be 11 -Because 'ci.yml has eleven jobs besides the gate'
+        $script:OtherJobIds.Count | Should -Be 12 -Because 'ci.yml has twelve jobs besides the gate'
         (@($needs | Sort-Object) -join ',') | Should -BeExactly ($script:OtherJobIds -join ',') -Because 'a job missing from needs would not be enforced by the gate'
         @($needs | Select-Object -Unique).Count | Should -Be $needs.Count -Because 'needs lists each job once'
     }
@@ -119,7 +119,7 @@ Describe 'ci.yml CI Required Gate job invariants' {
 
         $constant = @(Get-CiRequiredGateSkippableJob)
 
-        (@($skippedAtJobLevel | Sort-Object) -join ',') | Should -BeExactly 'full-run-marker,npm-audit-gate,root-typescript-tests'
+        (@($skippedAtJobLevel | Sort-Object) -join ',') | Should -BeExactly 'full-run-marker,harness-self-test,npm-audit-gate,root-typescript-tests'
         ($constant -join ',') | Should -BeExactly (@($skippedAtJobLevel | Sort-Object) -join ',') -Because 'only jobs skipped by the change scope may report skipped on a docs-only run'
     }
 

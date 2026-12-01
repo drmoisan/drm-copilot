@@ -1,0 +1,164 @@
+# Harness self-test (issue #1247): calls each destination harness workflow against a fixture under
+# tests/fixtures/harness-ci/, so an action bump in a harness workflow runs in this repository's CI.
+# Job select chooses the stems from the merge-base diff of a pull request; every other event, the
+# select-all input, and a diff that cannot be computed select every stem. Job verify checks each
+# selected job's result and artifact.
+name: Harness Self-Test
+
+on:
+  workflow_call:
+    inputs:
+      select-all:
+        description: Run every harness job regardless of the changed paths.
+        type: boolean
+        default: false
+        required: false
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      dotnet: ${{ steps.select.outputs.dotnet }}
+      powershell: ${{ steps.select.outputs.powershell }}
+      python: ${{ steps.select.outputs.python }}
+      typescript: ${{ steps.select.outputs.typescript }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select stems
+        id: select
+        shell: pwsh
+        env:
+          SELECT_ALL: ${{ inputs.select-all == true }}
+        run: |
+          ./scripts/ci/Invoke-HarnessSelfTest.ps1 -Mode Select -SelectAll:($env:SELECT_ALL -eq 'true')
+          exit $LASTEXITCODE
+
+  dotnet-modern:
+    needs: select
+    if: ${{ needs.select.outputs.dotnet == 'true' }}
+    uses: ./.github/workflows/harness-dotnet.yml
+    with:
+      variant: modern
+      working_directory: tests/fixtures/harness-ci/dotnet-modern
+      artifact_name: dotnet-coverage
+
+  dotnet-legacy:
+    needs: select
+    if: ${{ needs.select.outputs.dotnet == 'true' }}
+    uses: ./.github/workflows/harness-dotnet.yml
+    with:
+      variant: legacy
+      working_directory: tests/fixtures/harness-ci/dotnet-legacy
+      artifact_name: dotnet-coverage-legacy
+
+  python:
+    needs: select
+    if: ${{ needs.select.outputs.python == 'true' }}
+    uses: ./.github/workflows/harness-python.yml
+    with:
+      working_directory: tests/fixtures/harness-ci/python
+      artifact_name: python-coverage-self-test
+
+  typescript:
+    needs: select
+    if: ${{ needs.select.outputs.typescript == 'true' }}
+    uses: ./.github/workflows/harness-typescript.yml
+    with:
+      working_directory: tests/fixtures/harness-ci/typescript
+
+  powershell-reference:
+    needs: select
+    if: ${{ needs.select.outputs.powershell == 'true' }}
+    uses: ./.github/workflows/harness-powershell.yml
+    with:
+      poshqc: true
+      harness_repository: ${{ github.repository }}
+      harness_ref: ${{ github.sha }}
+      working_directory: tests/fixtures/harness-ci/powershell
+      artifact_name: powershell-coverage
+
+  powershell-copy:
+    needs: select
+    if: ${{ needs.select.outputs.powershell == 'true' }}
+    uses: ./.github/workflows/harness-powershell.yml
+    with:
+      poshqc: false
+      working_directory: tests/fixtures/harness-ci/powershell
+      artifact_name: powershell-coverage-copy
+
+  verify:
+    needs: [select, dotnet-modern, dotnet-legacy, python, typescript, powershell-reference, powershell-copy]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download dotnet-coverage
+        if: ${{ needs.dotnet-modern.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: dotnet-coverage
+          path: artifacts/harness-self-test/dotnet-coverage
+
+      - name: Download dotnet-coverage-legacy
+        if: ${{ needs.dotnet-legacy.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: dotnet-coverage-legacy
+          path: artifacts/harness-self-test/dotnet-coverage-legacy
+
+      - name: Download python-coverage-self-test
+        if: ${{ needs.python.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: python-coverage-self-test
+          path: artifacts/harness-self-test/python-coverage-self-test
+
+      - name: Download typescript-coverage
+        if: ${{ needs.typescript.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: typescript-coverage
+          path: artifacts/harness-self-test/typescript-coverage
+
+      - name: Download powershell-coverage
+        if: ${{ needs.powershell-reference.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: powershell-coverage
+          path: artifacts/harness-self-test/powershell-coverage
+
+      - name: Download powershell-coverage-copy
+        if: ${{ needs.powershell-copy.result == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: powershell-coverage-copy
+          path: artifacts/harness-self-test/powershell-coverage-copy
+
+      - name: Verify self-test artifacts
+        shell: pwsh
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          ./scripts/ci/Invoke-HarnessSelfTest.ps1 -Mode VerifyArtifacts -NeedsJson $env:NEEDS_JSON -ArtifactRoot artifacts/harness-self-test
+          exit $LASTEXITCODE
