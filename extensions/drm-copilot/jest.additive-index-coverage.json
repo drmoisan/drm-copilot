@@ -1,0 +1,46 @@
+{
+  "./src/lib/additive-index/additive-index-lines.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/additive-index-union.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/additive-index-git.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/additive-index-config.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/resolve-additive-index-conflicts.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/additive-index-scm-context-key.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/lib/additive-index/additive-index-command-target.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/mcp-additive-index-tool-definitions.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/mcp-handlers/additive-index-handlers.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/additive-index-scm-context.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/additive-index-command-registration.ts": {
+    "lines": 85,
+    "branches": 75
+  }
+}

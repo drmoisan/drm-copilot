@@ -6,8 +6,7 @@
  * `resources/ci-workflows/` folder. No test writes to disk.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readCiBundleResource } from "./ci-bundle-resource.test-helpers";
 
 import {
   hashPayloadText,
@@ -25,7 +24,6 @@ import {
   snapshotTree,
 } from "./push-down-pipeline.test-helpers";
 
-const RESOURCES = join(__dirname, "..", "..", "..", "resources");
 const CI_BUNDLE_FILES = [
   "ci-workflows/caller/drm-copilot-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
@@ -40,10 +38,7 @@ const CI_BUNDLE_FILES = [
   "ci-workflows/workflows/harness-dotnet.yml",
 ] as const;
 const CI_BUNDLE_TEXT: ReadonlyMap<string, string> = new Map(
-  CI_BUNDLE_FILES.map((path) => [
-    path,
-    readFileSync(join(RESOURCES, ...path.split("/")), "utf8"),
-  ]),
+  CI_BUNDLE_FILES.map((path) => [path, readCiBundleResource(path)]),
 );
 
 const CALLER = ".github/workflows/drm-copilot-ci.yml";

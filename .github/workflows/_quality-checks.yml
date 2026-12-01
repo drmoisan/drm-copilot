@@ -331,6 +331,18 @@ jobs:
           poetry run coverage xml -o coverage.xml
           poetry run coverage json -o artifacts/python/coverage.json
 
+      # Issue #1244 (rule BL-6): the combined report carries repository-relative paths, so the
+      # runtime-tier CI baseline and the PR-head coverage gate read per-file coverage from it.
+      - name: Upload combined Python coverage
+        if: ${{ inputs.run-heavy }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-coverage
+          path: |
+            coverage.xml
+            artifacts/python/coverage.json
+          if-no-files-found: error
+
       - name: Enforce Python coverage thresholds
         if: ${{ inputs.run-heavy }}
         run: |

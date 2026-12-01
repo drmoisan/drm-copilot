@@ -262,3 +262,260 @@ function Get-EpicProgressFeatureState {
     if ($Done -gt 0 -or $MergeStatus -ne 'not_started' -or $PrState) { return 'Running' }
     return 'Pending'
 }
+
+function New-EpicProgressEasternZone {
+    <#
+    .SYNOPSIS
+        Return the built-in US Eastern zone (issue #1245, decision D2).
+    .DESCRIPTION
+        Base offset -05:00; daylight time from the second Sunday of March at 02:00 local to the
+        first Sunday of November at 02:00 local, delta one hour, effective from 2007-01-01.
+        Pure: it builds the zone in memory and reads no host zone data.
+    #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Pure in-memory factory that changes no system state; the name is fixed by the issue #1245 spec.')]
+    [CmdletBinding()]
+    [OutputType([System.TimeZoneInfo])]
+    param()
+
+    $twoAm = [datetime]::new(1, 1, 1, 2, 0, 0)
+    $start = [System.TimeZoneInfo+TransitionTime]::CreateFloatingDateRule($twoAm, 3, 2, [System.DayOfWeek]::Sunday)
+    $end = [System.TimeZoneInfo+TransitionTime]::CreateFloatingDateRule($twoAm, 11, 1, [System.DayOfWeek]::Sunday)
+    $rule = [System.TimeZoneInfo+AdjustmentRule]::CreateAdjustmentRule([datetime]::new(2007, 1, 1), [datetime]::MaxValue.Date, [timespan]::FromHours(1), $start, $end)
+    return [System.TimeZoneInfo]::CreateCustomTimeZone('US Eastern (built-in)', [timespan]::FromHours(-5), 'US Eastern (built-in)', 'EST', 'EDT', [System.TimeZoneInfo+AdjustmentRule[]] @($rule))
+}
+
+function Resolve-EpicProgressEasternZone {
+    <#
+    .SYNOPSIS
+        Return the US Eastern zone: the resolver's America/New_York, else its Eastern Standard Time, else the built-in zone (decision D2).
+    .DESCRIPTION
+        A TimeZoneNotFoundException or an InvalidTimeZoneException, also when wrapped in a
+        method-invocation exception, and a null result move to the next id. Any other exception
+        propagates unchanged, so the function never throws for a missing zone only.
+    .PARAMETER ZoneResolver
+        A scriptblock that takes a zone id and returns a TimeZoneInfo.
+    #>
+    [CmdletBinding()]
+    [OutputType([System.TimeZoneInfo])]
+    param([Parameter(Mandatory = $true)] [scriptblock] $ZoneResolver)
+
+    foreach ($id in @('America/New_York', 'Eastern Standard Time')) {
+        $zone = $null
+        try {
+            $zone = & $ZoneResolver $id
+        } catch [System.TimeZoneNotFoundException], [System.InvalidTimeZoneException] {
+            # The typed catch also matches these exceptions when a method-invocation exception wraps them.
+            $zone = $null
+        }
+        if ($null -ne $zone) { return [System.TimeZoneInfo] $zone }
+    }
+    return New-EpicProgressEasternZone
+}
+
+function ConvertTo-EpicProgressUtcInstant {
+    <#
+    .SYNOPSIS
+        Return the zero-offset DateTimeOffset of a UTC instant (decision D5).
+    .DESCRIPTION
+        Kind Utc is used as is and kind Unspecified is read as UTC. Kind Local throws an
+        ArgumentException, because converting a local value would read the host zone.
+    .PARAMETER Value
+        The instant, of kind Utc or Unspecified.
+    #>
+    [CmdletBinding()]
+    [OutputType([DateTimeOffset])]
+    param([Parameter(Mandatory = $true)] [datetime] $Value)
+
+    if ($Value.Kind -eq [System.DateTimeKind]::Local) {
+        throw [System.ArgumentException]::new('The Value parameter has kind Local; pass a value of kind Utc or Unspecified, because converting a Local value would read the host time zone.', 'Value')
+    }
+    return [DateTimeOffset]::new([datetime]::SpecifyKind($Value, [System.DateTimeKind]::Utc))
+}
+
+function ConvertTo-EpicProgressEasternTime {
+    <#
+    .SYNOPSIS
+        Return the US Eastern record (Local, Label, Stamp, Clock, Day) of a UTC instant (decision D4).
+    .DESCRIPTION
+        Local is the converted DateTimeOffset; Label is EDT when the instant is in daylight
+        time, else EST; Stamp is 'yyyy-MM-dd HH:mm ET (EST)', Clock 'HH:mm ET (EST)', and Day
+        'MMM d', all formatted with the invariant culture.
+    .PARAMETER UtcInstant
+        The instant, from ConvertTo-EpicProgressUtcInstant.
+    .PARAMETER Zone
+        The US Eastern zone, from Resolve-EpicProgressEasternZone or New-EpicProgressEasternZone.
+    #>
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param(
+        [Parameter(Mandatory = $true)] [DateTimeOffset] $UtcInstant,
+        [Parameter(Mandatory = $true)] [System.TimeZoneInfo] $Zone
+    )
+
+    $culture = [cultureinfo]::InvariantCulture
+    $local = [System.TimeZoneInfo]::ConvertTime($UtcInstant, $Zone)
+    $label = 'EST'
+    if ($Zone.IsDaylightSavingTime($UtcInstant)) { $label = 'EDT' }
+    $clock = "$($local.ToString('HH:mm', $culture)) ET ($label)"
+    return [pscustomobject]@{
+        Local = $local
+        Label = $label
+        Stamp = "$($local.ToString('yyyy-MM-dd', $culture)) $clock"
+        Clock = $clock
+        Day   = $local.ToString('MMM d', $culture)
+    }
+}
+
+function ConvertTo-EpicProgressTaskTitle {
+    <#
+    .SYNOPSIS
+        Return the short report title of a plan task text (issue #1245, decision D9).
+    .DESCRIPTION
+        In order: removes carriage returns and backticks, replaces every '|' with '/', collapses
+        each whitespace run to one space and trims, cuts at the first '. ', removes one trailing
+        '.', and keeps the first MaxLength - 3 characters followed by '...' when the result is
+        longer than MaxLength. Leading tags such as '[phase-gate]' are kept.
+    .PARAMETER Text
+        The task text after the '[P#-T#]' identifier.
+    .PARAMETER MaxLength
+        The longest title kept unchanged; default 60.
+    #>
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)] [AllowEmptyString()] [string] $Text,
+        [ValidateRange(4, 1000)] [int] $MaxLength = 60
+    )
+
+    $title = $Text.Replace("`r", '').Replace('`', '').Replace('|', '/')
+    $title = ($title -replace '\s+', ' ').Trim()
+    $sentenceEnd = $title.IndexOf('. ')
+    if ($sentenceEnd -ge 0) { $title = $title.Substring(0, $sentenceEnd) }
+    if ($title.EndsWith('.')) { $title = $title.Substring(0, $title.Length - 1) }
+    if ($title.Length -gt $MaxLength) { $title = $title.Substring(0, $MaxLength - 3) + '...' }
+    return $title
+}
+
+function Get-EpicProgressPlanTaskTitle {
+    <#
+    .SYNOPSIS
+        Return a hashtable from task id to the short title of each '- [ ] [P#-T#]' or '- [x] [P#-T#]' plan line (decision D9).
+    .DESCRIPTION
+        The first occurrence of a duplicated task id wins. Blank or null plan text returns an
+        empty hashtable.
+    .PARAMETER PlanText
+        The full plan text.
+    #>
+    [CmdletBinding()]
+    [OutputType([hashtable])]
+    param([Parameter(Mandatory = $true)] [AllowEmptyString()] [AllowNull()] [string] $PlanText)
+
+    $titles = @{}
+    if ([string]::IsNullOrEmpty($PlanText)) { return $titles }
+    foreach ($taskMatch in [regex]::Matches($PlanText, '(?m)^\s*- \[( |x)\] \[(P\d+-T\d+)\][ \t]*([^\r\n]*)')) {
+        $id = $taskMatch.Groups[2].Value
+        if (-not $titles.ContainsKey($id)) { $titles[$id] = ConvertTo-EpicProgressTaskTitle -Text $taskMatch.Groups[3].Value }
+    }
+    return $titles
+}
+
+function Get-EpicProgressNextStep {
+    <#
+    .SYNOPSIS
+        Return the next steps (Type, Cycle, TaskId, Title, Label) of one feature's step list (issue #1245, decisions D7 and D8).
+    .DESCRIPTION
+        Candidates are steps with Status in_progress or remaining. Rank 0 holds cycle-0 research,
+        spec, plan, preflight, execution, and review steps; rank 1 the remediation-cycle steps;
+        rank 2 the cycle-0 pr, ci, and merge steps. Candidates sort by rank, cycle, and list
+        index (an explicit key, so no sort stability is assumed), and the first Count are
+        returned. An execution step is labelled '<task id> <title>' from the third and fourth
+        '|' segments of its key and TitleOf['<plan file>|<task id>'], or its task id alone
+        without a title; any other step is labelled with its type. A cycle step appends
+        ' (cycle <n>)'.
+    .PARAMETER Step
+        The step records of one feature, in Get-EpicProgressItemStep order.
+    .PARAMETER TitleOf
+        The task titles keyed by '<plan file>|<task id>'.
+    .PARAMETER Count
+        The number of steps returned; default 2.
+    #>
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param(
+        [Parameter(Mandatory = $true)] [AllowEmptyCollection()] [object[]] $Step,
+        [hashtable] $TitleOf = @{},
+        [ValidateRange(1, 1000)] [int] $Count = 2
+    )
+
+    $early = @('research', 'spec', 'plan', 'preflight', 'execution', 'review')
+    $candidates = [System.Collections.Generic.List[object]]::new()
+    for ($index = 0; $index -lt $Step.Count; $index++) {
+        $record = $Step[$index]
+        if ($null -eq $record -or [string] $record.Status -notin @('in_progress', 'remaining')) { continue }
+        $cycle = [int] $record.Cycle
+        $rank = 2
+        if ($cycle -gt 0) { $rank = 1 } elseif ([string] $record.Type -in $early) { $rank = 0 }
+        $candidates.Add([pscustomobject]@{ Rank = $rank; Cycle = $cycle; Index = $index; Step = $record })
+    }
+    foreach ($candidate in @($candidates | Sort-Object -Property Rank, Cycle, Index | Select-Object -First $Count)) {
+        $record = $candidate.Step
+        $label = [string] $record.Type
+        $taskId = ''
+        $title = ''
+        $parts = @(([string] $record.Key) -split '\|')
+        if ($record.Type -eq 'execution' -and $parts.Count -ge 4) {
+            $taskId = $parts[3]
+            if ($TitleOf.ContainsKey("$($parts[2])|$taskId")) { $title = [string] $TitleOf["$($parts[2])|$taskId"] }
+            $label = (@($taskId, $title) | Where-Object { $_ }) -join ' '
+        }
+        if ($candidate.Cycle -gt 0) { $label = "$label (cycle $($candidate.Cycle))" }
+        [pscustomobject]@{ Type = [string] $record.Type; Cycle = $candidate.Cycle; TaskId = $taskId; Title = $title; Label = $label }
+    }
+}
+
+function Get-EpicProgressNextStepMap {
+    <#
+    .SYNOPSIS
+        Return a hashtable from issue to the next-step records of each running feature (issue #1245, decision D6).
+    .DESCRIPTION
+        Only features whose State is Running get an entry; each is matched to its item record by
+        Issue. The title map is built per item from its PlanFile and PlanText and from the
+        basename of each CycleText key, so titles of different items never mix.
+    .PARAMETER Item
+        The item records (Issue, PlanFile, PlanText, CycleText).
+    .PARAMETER Feature
+        The feature records (Issue, State, Step) from Get-EpicProgressStepReport.
+    .PARAMETER Count
+        The number of steps per feature; default 2.
+    #>
+    [CmdletBinding()]
+    [OutputType([hashtable])]
+    param(
+        [Parameter(Mandatory = $true)] [AllowEmptyCollection()] [object[]] $Item,
+        [Parameter(Mandatory = $true)] [AllowEmptyCollection()] [object[]] $Feature,
+        [ValidateRange(1, 1000)] [int] $Count = 2
+    )
+
+    $itemOf = @{}
+    foreach ($record in @($Item | Where-Object { $null -ne $_ })) { $itemOf[[string] $record.Issue] = $record }
+    $map = @{}
+    foreach ($record in @($Feature | Where-Object { $null -ne $_ -and [string] $_.State -eq 'Running' })) {
+        $issue = [string] $record.Issue
+        $titleOf = @{}
+        $source = $itemOf[$issue]
+        if ($null -ne $source) {
+            $texts = @(, @([string] $source.PlanFile, [string] $source.PlanText))
+            if ($source.CycleText -is [hashtable]) {
+                foreach ($path in $source.CycleText.Keys) { $texts += , @((([string] $path) -split '[\\/]')[-1], [string] $source.CycleText[$path]) }
+            }
+            foreach ($pair in $texts) {
+                $titles = Get-EpicProgressPlanTaskTitle -PlanText $pair[1]
+                foreach ($id in $titles.Keys) {
+                    if (-not $titleOf.ContainsKey("$($pair[0])|$id")) { $titleOf["$($pair[0])|$id"] = $titles[$id] }
+                }
+            }
+        }
+        $map[$issue] = [object[]] @(Get-EpicProgressNextStep -Step @($record.Step | Where-Object { $null -ne $_ }) -TitleOf $titleOf -Count $Count)
+    }
+    return $map
+}

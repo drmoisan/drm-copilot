@@ -1,0 +1,65 @@
+{
+  "issue-num": "1248",
+  "stage_timing": [
+    {
+      "stage": "S2_research",
+      "attempt": 1,
+      "started_at": "2026-11-29T01:00:39Z",
+      "ended_at": "2026-11-29T01:23:36Z"
+    },
+    {
+      "ended_at": "2026-11-29T01:28:51Z",
+      "started_at": "2026-11-29T01:23:36Z",
+      "attempt": 1,
+      "stage": "S4_feature_documents"
+    },
+    {
+      "ended_at": "2026-11-29T03:13:44Z",
+      "attempt": 1,
+      "stage": "S4_atomic_planning",
+      "started_at": "2026-11-29T01:28:51Z"
+    },
+    {
+      "started_at": "2026-11-29T03:13:44Z",
+      "ended_at": "2026-11-29T06:11:42Z",
+      "stage": "S5_atomic_execution",
+      "attempt": 1
+    },
+    {
+      "stage": "S6_pre_review_commit",
+      "attempt": 1,
+      "ended_at": "2026-11-29T06:15:03Z",
+      "started_at": "2026-11-29T06:11:42Z"
+    },
+    {
+      "stage": "S8_create_pr",
+      "attempt": 1,
+      "ended_at": "2026-11-29T06:19:16Z",
+      "started_at": "2026-11-29T06:15:03Z"
+    },
+    {
+      "ended_at": "2026-11-29T06:41:09Z",
+      "attempt": 1,
+      "started_at": "2026-11-29T06:18:44Z",
+      "stage": "S7_feature_review"
+    },
+    {
+      "stage": "S9_ci_green",
+      "attempt": 1,
+      "ended_at": "2026-11-29T13:27:23Z",
+      "started_at": "2026-11-29T06:19:16Z"
+    },
+    {
+      "started_at": "2026-11-29T06:41:09Z",
+      "attempt": 1,
+      "ended_at": "2026-11-29T13:27:23Z",
+      "stage": "remediation.cycle_1"
+    },
+    {
+      "attempt": 2,
+      "stage": "S7_feature_review",
+      "started_at": "2026-11-29T06:49:21Z",
+      "ended_at": "2026-11-29T06:59:35Z"
+    }
+  ]
+}

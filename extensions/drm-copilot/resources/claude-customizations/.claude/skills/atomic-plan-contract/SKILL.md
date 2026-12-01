@@ -157,8 +157,27 @@ This section defines when the toolchain runs during plan execution. Other plan-e
 - **No-change phase.** A phase that changes no tracked file, such as an investigation or reproduction phase that only writes evidence, is a no-change phase and needs no `[phase-gate]` task; the next gate covers it.
 - **Remediation gate.** A remediation cycle runs a task check after each of its tasks and ends with one remediation gate in phase-gate form: stages 1 to 6 across the repository, with the unit stage over the union of the test selections of the cycle's tasks, run in coverage mode for each changed language so that the per-file coverage of the files the cycle changed is recorded. The remediation plan's Phase 0 captures static baselines only and cites the orchestration's `Phase 0 baseline` artifact instead of running the test suite again. A light remediation cycle runs task checks only.
 - **Sync check.** After a main sync, an integration sync, an early-start sync, or the regenerate path of a merge conflict, the local gate is the phase-gate form whose unit stage runs the test selection of the paths the merge changed on either side since the merge base. A step that re-runs the local gate after a merge runs this form.
-- **Final QA loop (unchanged).** The final QA loop in the next section remains a full run with coverage compared with the `Phase 0 baseline`, and the no-SKIPPED rule is unchanged.
+- **Final QA loop (by runtime tier).** At the CURRENT and T4 cadences the final QA loop in the next section remains a full run with coverage compared with the `Phase 0 baseline`; for a suite at the T6 cadence the full run of the final QA loop is the CI run on the PR head, as `### Runtime Tiers` states. The no-SKIPPED rule is unchanged.
 - **CI-only suites.** Integration and golden suites run in CI only.
+
+### Runtime Tiers
+
+Each test suite runs at one effective cadence, resolved per suite from the wall-clock time of its CI unit-test shard jobs on the newest green `CI` push run on `main` (issue #1244). The orchestrator runs `Invoke-TestCadence.ps1 resolve` before delegating the planner and passes one line Runtime tiers: followed by the suite=cadence pairs in the planner prompt; the tier is binding for that plan, the executor does not re-resolve it, and a planner prompt without that line means CURRENT for every suite. The tier evidence is the feature folder's `evidence/baseline/` file whose name starts with test-cadence-tier.
+
+| Measured CI runtime of the suite | Measured tier | Effective cadence |
+|---|---|---|
+| 120 seconds or less | T0 | CURRENT |
+| 121 to 239 seconds | T2 | CURRENT |
+| 240 to 359 seconds | T4 | T4 |
+| 360 seconds or more | T6 | T6 |
+
+- **Diagnostic.** A suite at or above 180 seconds is diagnosed against the artifacts of the same CI run: its tests run in parallel shards, its unit jobs run no integration or golden lane file, and no test file is an outlier. A suite whose diagnostic fails or cannot run stays at CURRENT.
+- **Caps.** A suite at T6 whose diagnostic passes is capped at T4 when any of these applies, listed in this order: CAP_CODEX_RUNTIME (a Codex run, which has no S9 coverage gate), CAP_CHILD_CI_INTEGRATION_ONLY (an epic child with child_ci integration_only), CAP_FAST_MODE (a fast-mode epic child, which has no child pull request), and CAP_NO_CI_PER_FILE_COVERAGE (the CI run publishes no per-file coverage for the suite).
+- **CURRENT.** The cadence of this section applies unchanged.
+- **T4 (the 4-minute tier).** The `Phase 0 baseline` of the suite is the green CI run on the merge base of `origin/main` and `HEAD`, read by `Invoke-TestCadence.ps1 baseline` and recorded in the feature folder's `evidence/baseline/` file whose name starts with ci-baseline. When that run or its artifacts are unavailable, one local `Phase 0 baseline` run of the suite is the fallback. The first final-QA pass is a full pass. After a failure or an auto-fix, the restart is a scoped pass, which measures no coverage: format and lint on the changed files, type check, then the failed tests plus the task-check selection of the files changed since the last full pass. At the 4-minute tier, before each scoped pass the executor calls restart-decision and a full decision replaces the scoped pass with a full pass. After the scoped passes are clean, one full confirmation pass runs on the tree that goes to review, and coverage thresholds and the baseline comparison are evaluated only in the confirmation pass; a failure in the confirmation pass restarts the cycle (fix, scoped passes, confirmation pass). A change to any file outside the feature folder's `evidence/` directory after the confirmation pass requires a new confirmation pass.
+- **T6 (the 6-minute tier).** The `Phase 0 baseline` follows the T4 rule. At T6 there is no local full run in the final QA loop: the local test step runs the selection of changed code in coverage mode, and the CI run on the PR head is the full run and the coverage gate, compared at S9 by `Invoke-TestCadence.ps1 compare` and recorded in the feature folder's `evidence/qa-gates/` file whose name starts with ci-coverage-gate.
+- **Evidence fields.** Each final-QA test artifact records Pass type: (full, scoped, confirmation, or selection), Tier: (the effective cadence), Restart reason: (the failure or rewrite that caused the pass, or none), Trigger files: (the restart-decision trigger files, or none), and Duration seconds: (whole seconds from the clock).
+- **Precedence.** For a suite at T4 or T6, this subsection takes precedence over ## Phase 0 Requirements, ## Short-Path Minimal Plan Contract, ## Coverage Evidence Contract (Mandatory when policy requires coverage), and ## Final QA Loop (Required for Code/Test Changes) wherever they state the local test runs of that suite. Static stages are unchanged at every tier.
 
 ## Final QA Loop (Required for Code/Test Changes)
 
@@ -173,6 +192,8 @@ A launcher exit 75 means the machine test-suite lock was busy: the gate is re-ru
 For languages with mandatory coverage policy, step 4 must use coverage-enabled test commands and persist numeric coverage evidence.
 
 If any step fails or changes files, restart the loop from step 1 until a clean pass completes.
+
+For a suite at the 4-minute tier (T4), a restart is a scoped pass followed by one full confirmation pass, and coverage thresholds and the baseline comparison are evaluated only in the confirmation pass, as `### Runtime Tiers` states; for a suite at the 6-minute tier (T6), the full run of the final QA loop is the CI run on the PR head.
 
 The format, lint, and type-check results of each language are recorded in one final-QC static artifact per language, with each step's command, exit code, and finding count; reviewers read that artifact and do not re-run format, lint, or type checks.
 

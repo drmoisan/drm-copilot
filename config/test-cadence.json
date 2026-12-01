@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "boundaries": {
+    "t0MaxSeconds": 120,
+    "diagnosticMinSeconds": 180,
+    "t4MinSeconds": 240,
+    "t6MinSeconds": 360
+  },
+  "maxRuntimeSeconds": 86400,
+  "staleAfterSeconds": 604800,
+  "outlier": {
+    "medianMultiplier": 10,
+    "floorSeconds": 60
+  },
+  "scopedRestart": {
+    "maxChangedFiles": 10,
+    "fullPassTriggers": {
+      "SHARED_TEST_SUPPORT": [
+        "under:tests/fixtures/",
+        "under:src/test-support/",
+        "name:conftest.py"
+      ],
+      "MANIFEST": [
+        "name:pyproject.toml",
+        "name:package.json",
+        "extension:.psd1"
+      ],
+      "LOCKFILE": ["name:poetry.lock", "name:package-lock.json"],
+      "TOOL_CONFIG": [
+        "json-in:config/",
+        "name:jest.config.cjs",
+        "prefix:scripts/powershell/PoshQC/settings/"
+      ],
+      "WORKFLOW": ["prefix:.github/workflows/"]
+    },
+    "languageExtensions": {
+      "powershell": [".ps1", ".psm1", ".psd1"],
+      "python": [".py"],
+      "typescript": [".ts", ".tsx", ".mts", ".cts"]
+    }
+  },
+  "suites": {
+    "pester": {
+      "jobNamePrefixes": ["poshqc / PowerShell QC shard "],
+      "junitArtifacts": [
+        "poshqc-test-results-shard-1",
+        "poshqc-test-results-shard-2",
+        "poshqc-test-results-shard-3",
+        "poshqc-test-results-shard-4",
+        "poshqc-test-results-shard-5",
+        "poshqc-test-results-shard-6"
+      ],
+      "perFileCoverageArtifact": "poshqc-test-results"
+    },
+    "pytest": {
+      "jobNamePrefixes": ["quality-checks7 / Python 3.13 coverage shard "],
+      "junitArtifacts": ["python-coverage-shard-1", "python-coverage-shard-2"],
+      "perFileCoverageArtifact": "python-coverage"
+    },
+    "jest": {
+      "jobNamePrefixes": ["root-typescript-tests / Root TypeScript Tests ("],
+      "junitArtifacts": [],
+      "perFileCoverageArtifact": null
+    },
+    "jest-extension": {
+      "jobNamePrefixes": [
+        "drm-copilot-extension-tests / drm-copilot Extension Tests ("
+      ],
+      "junitArtifacts": [],
+      "perFileCoverageArtifact": null
+    }
+  }
+}

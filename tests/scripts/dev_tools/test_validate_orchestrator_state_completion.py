@@ -8,6 +8,7 @@ from typing import Any, cast
 
 import pytest
 
+import scripts.dev_tools._orchestrator_state_routing as routing
 import scripts.dev_tools.validate_orchestrator_state as state_validator
 from tests.scripts.dev_tools.validate_orchestrator_state_test_support import (
     build_complete_small_state,
@@ -30,6 +31,12 @@ CI_GATE_SHAPE_ERROR = (
     "Checkpoint completion validation failed: ci_gate must be an object with keys: "
     "conclusion, head_sha, verified_at."
 )
+
+FAST_MODE_CORPUS_DIR = CHILD_CI_CORPUS_DIR.parent / "orchestrator_state_fast_mode"
+# The committed fast-mode corpus size (issue #1246); the TypeScript and PowerShell
+# readers pin the same count, so a missing or extra case fails in every runtime.
+FAST_MODE_CORPUS_COUNT = 10
+FAST_MODE_CORPUS_PATHS = tuple(sorted(FAST_MODE_CORPUS_DIR.glob("*.json")))
 
 
 def test_require_complete_rejects_missing_ci_gate() -> None:
@@ -265,3 +272,72 @@ def test_require_complete_reports_ci_gate_error_without_opt_out() -> None:
 
     # Assert
     assert _child_ci_gate_errors(errors) == [CI_GATE_SHAPE_ERROR]
+
+
+@pytest.mark.parametrize(
+    "path", FAST_MODE_CORPUS_PATHS, ids=[path.stem for path in FAST_MODE_CORPUS_PATHS]
+)
+def test_fast_mode_corpus_matches_expected_errors(path: Path) -> None:
+    """Assert the fast-mode completion errors equal the ordered corpus errors.
+
+    Args:
+        path (Path): One fast-mode corpus file (issue #1246).
+    """
+    # Arrange
+    fixture = _load_child_ci_fixture(path)
+
+    # Act
+    observed = routing.collect_fast_mode_completion_errors(fixture["checkpoint"])
+
+    # Assert
+    assert fixture["name"] == path.stem
+    assert observed == fixture["expected_errors"]
+
+
+def test_fast_mode_corpus_count_equals_committed_count() -> None:
+    """Pin the fast-mode corpus to its committed case count."""
+
+    # Arrange and act
+    discovered = len(FAST_MODE_CORPUS_PATHS)
+
+    # Assert
+    assert discovered == FAST_MODE_CORPUS_COUNT
+
+
+def test_require_complete_reports_fast_mode_child_ci_error() -> None:
+    """Report the fast-mode error after the gate evidence in full validation."""
+
+    # Arrange
+    state = _build_opted_out_complete_state()
+    state["fast_mode"] = True
+    state["child_ci"] = "per_child"
+
+    # Act
+    errors = state_validator.validate_orchestrator_state_text(
+        json.dumps(state), require_complete=True
+    )
+
+    # Assert
+    assert routing.FAST_MODE_CHILD_CI_ERROR in errors
+    assert errors.index(routing.FAST_MODE_CHILD_CI_ERROR) > errors.index(
+        CI_GATE_SHAPE_ERROR
+    )
+
+
+def test_require_complete_waives_pr_gate_for_fast_child() -> None:
+    """Report no pr_gate error for a fast-mode child that has no pr_gate."""
+
+    # Arrange
+    state = _build_opted_out_complete_state()
+    state["route_id"] = "large"
+    state["fast_mode"] = True
+    state.pop("pr_gate", None)
+
+    # Act
+    errors = state_validator.validate_orchestrator_state_text(
+        json.dumps(state), require_complete=True
+    )
+
+    # Assert
+    assert not [error for error in errors if "pr_gate" in error]
+    assert routing.FAST_MODE_CHILD_CI_ERROR not in errors

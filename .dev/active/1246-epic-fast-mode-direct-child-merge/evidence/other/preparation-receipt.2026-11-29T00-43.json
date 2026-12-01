@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "research_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/research/2026-11-28-epic-fast-mode-research.md",
+  "spec_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/spec.md",
+  "plan_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/plan.2026-11-28T19-24.md",
+  "plan_hash": "cfbb5eb4cc35ce4447490ce2db508031fd95fc64",
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "REVISIONS REQUIRED (round 3, after the one coordinator-authorized revision; one substantive defect: the ## Row-Set Derivation sweep lacks three spec-listed alternatives (stage T Indeterminate match with an unreadable selector, stage T literal -C root with no listed entry, DEC-5 bare git merge); required change adds SW-33 to SW-35 and changes the counts 32 to 35 and 229 to 232; two trivial fixes recorded in evidence/other/preflight-fixes.2026-11-29T00-40.md)",
+  "recorded_at": "2026-11-29T00:43:01Z"
+}

@@ -120,6 +120,34 @@ export function ciWorkflowSource(stem: CiStem): string {
 }
 
 /**
+ * Return the repository-relative source of a reusable harness workflow.
+ *
+ * @param stem Workflow stem.
+ * @returns `.github/workflows/harness-<stem>.yml`.
+ */
+export function ciWorkflowRepositorySource(stem: CiStem): string {
+  return `.github/workflows/harness-${stem}.yml`;
+}
+
+/** One bundle file derived from a repository source at build time. */
+export interface CiDerivedBundleFile {
+  /** Resources-relative bundle path, equal to {@link ciWorkflowSource}. */
+  readonly bundlePath: string;
+  /** Repository-relative source path, equal to {@link ciWorkflowRepositorySource}. */
+  readonly sourcePath: string;
+}
+
+/**
+ * Bundle files derived from their repository sources at build and packaging
+ * time (issue #1247), one per {@link CI_STEMS} entry in that order.
+ */
+export const CI_DERIVED_BUNDLE_FILES: ReadonlyArray<CiDerivedBundleFile> =
+  CI_STEMS.map((stem) => ({
+    bundlePath: ciWorkflowSource(stem),
+    sourcePath: ciWorkflowRepositorySource(stem),
+  }));
+
+/**
  * Return the resources-relative source of a caller job fragment.
  *
  * @param stem Workflow stem.

@@ -2,6 +2,10 @@ import type { FileSystem } from "../file-system";
 import { toPosixPath } from "../file-system";
 import { resolvePromotionEntryTools } from "./orchestrator-state-promotion-tools";
 import { resolveIssueAdoption } from "./orchestrator-state-issue-adoption";
+import { isChildFastMode } from "./orchestrator-state-fast-mode";
+
+/** The only agent receipt a fast-mode epic child may omit (issue #1246). */
+const FAST_MODE_WAIVED_AGENT = "pr-author";
 
 /**
  * Routing and mandatory-handoff invariants for orchestrator checkpoints.
@@ -429,7 +433,13 @@ export function validateRoutingContract(
   }
 
   const actualAgents = receiptAgents(state);
+  const fastChild = isChildFastMode(state);
+  // A fast-mode epic child opens no pull request (issue #1246), so only its
+  // pr-author receipt is waived; every other agent receipt is still required.
   for (const agent of requiredAgents) {
+    if (fastChild && agent === FAST_MODE_WAIVED_AGENT) {
+      continue;
+    }
     if (!actualAgents.has(agent)) {
       errors.push(`Checkpoint missing required agent receipt: ${agent}.`);
     }

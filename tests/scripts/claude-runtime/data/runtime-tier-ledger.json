@@ -1,0 +1,891 @@
+{
+  "description": "Mirror of the LK key table and the LI index-row insertion table of rule LG-8 of issue #1244; asserted by runtime-tier-ledger.Tests.ps1.",
+  "entry": ".dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md",
+  "readme": ".dev/engineering/process-reductions/README.md",
+  "row": "| [0016](0016-runtime-tiered-test-cadence.md) | Runtime-tiered test cadence | 2026-11-28 | #1244 | Active |",
+  "lk": [
+    {
+      "id": "LK-01",
+      "paths": [
+        {
+          "path": ".claude/skills/atomic-plan-contract/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".claude/skills/atomic-plan-contract/SKILL.md",
+      "blocks": 3,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-02",
+      "paths": [
+        {
+          "path": ".agents/skills/atomic-plan-contract/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".agents/skills/atomic-plan-contract/SKILL.md",
+      "blocks": 3,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-03",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-04",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-05",
+      "paths": [
+        {
+          "path": "scripts/harness-generation/sources/rules/general-code-change.md",
+          "kind": "source"
+        }
+      ],
+      "key": "scripts/harness-generation/sources/rules/general-code-change.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-06",
+      "paths": [
+        {
+          "path": ".claude/rules/general-code-change.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/rules/general-code-change.md",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-07",
+      "paths": [
+        {
+          "path": ".agents/skills/general-code-change/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".agents/skills/general-code-change/SKILL.md",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-08",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-09",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-10",
+      "paths": [
+        {
+          "path": ".github/instructions/general-code-change.instructions.md",
+          "kind": "unchanged"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md",
+          "kind": "unchanged"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-11",
+      "paths": [
+        {
+          "path": "AGENTS.md",
+          "kind": "source"
+        }
+      ],
+      "key": "AGENTS.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-12",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-13",
+      "paths": [
+        {
+          "path": "scripts/harness-generation/sources/agents/atomic-executor.md",
+          "kind": "source"
+        }
+      ],
+      "key": "scripts/harness-generation/sources/agents/atomic-executor.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-14",
+      "paths": [
+        {
+          "path": ".claude/agents/atomic-executor.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/agents/atomic-executor.md",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-15",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-16",
+      "paths": [
+        {
+          "path": ".codex/agents/atomic-executor.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": ".codex/agents/atomic-executor.toml",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-17",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-18",
+      "paths": [
+        {
+          "path": ".codex/agents/atomic-executor-c1.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-executor-c2.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-executor-c3.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-executor-c3-elevated.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-executor-c4.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-19",
+      "paths": [
+        {
+          "path": "scripts/harness-generation/sources/agents/atomic-planner.md",
+          "kind": "source"
+        }
+      ],
+      "key": "scripts/harness-generation/sources/agents/atomic-planner.md",
+      "blocks": 4,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-20",
+      "paths": [
+        {
+          "path": ".claude/agents/atomic-planner.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/agents/atomic-planner.md",
+      "blocks": 2,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-21",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-22",
+      "paths": [
+        {
+          "path": ".codex/agents/atomic-planner.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": ".codex/agents/atomic-planner.toml",
+      "blocks": 2,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-23",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-24",
+      "paths": [
+        {
+          "path": ".codex/agents/atomic-planner-c1.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-planner-c2.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-planner-c3.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-planner-c3-elevated.toml",
+          "kind": "generated"
+        },
+        {
+          "path": ".codex/agents/atomic-planner-c4.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-25",
+      "paths": [
+        {
+          "path": ".agents/skills/execution-environment/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-26",
+      "paths": [
+        {
+          "path": ".claude/skills/execution-environment/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/skills/execution-environment/SKILL.md",
+      "blocks": 3,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-27",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-28",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-29",
+      "paths": [
+        {
+          "path": ".agents/skills/test-execution-policy/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-30",
+      "paths": [
+        {
+          "path": ".claude/skills/test-execution-policy/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/skills/test-execution-policy/SKILL.md",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-31",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-32",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-33",
+      "paths": [
+        {
+          "path": ".agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-34",
+      "paths": [
+        {
+          "path": ".claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": ".claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-35",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "kind": "generated"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-36",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-37",
+      "paths": [
+        {
+          "path": ".claude/skills/orchestrate/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".claude/skills/orchestrate/SKILL.md",
+      "blocks": 2,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-38",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-39",
+      "paths": [
+        {
+          "path": ".claude/skills/feature-review-workflow/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".claude/skills/feature-review-workflow/SKILL.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-40",
+      "paths": [
+        {
+          "path": ".agents/skills/feature-review-workflow/SKILL.md",
+          "kind": "source"
+        }
+      ],
+      "key": ".agents/skills/feature-review-workflow/SKILL.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-41",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-42",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-43",
+      "paths": [
+        {
+          "path": ".dev/templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "source"
+        }
+      ],
+      "key": "docs/features/templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-44",
+      "paths": [
+        {
+          "path": ".dev/templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "source"
+        }
+      ],
+      "key": "docs/features/templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-45",
+      "paths": [
+        {
+          "path": ".dev/templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "source"
+        }
+      ],
+      "key": "docs/features/templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-46",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-47",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-48",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+          "kind": "byte-identical copy"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-49",
+      "paths": [
+        {
+          "path": ".github/workflows/_quality-checks.yml",
+          "kind": "source"
+        }
+      ],
+      "key": ".github/workflows/_quality-checks.yml",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-50",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+          "kind": "source"
+        }
+      ],
+      "key": "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-51",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json",
+          "kind": "source"
+        }
+      ],
+      "key": "extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json",
+      "blocks": 1,
+      "recorded": "before"
+    },
+    {
+      "id": "LK-52",
+      "paths": [
+        {
+          "path": ".dev/engineering/process-reductions/README.md",
+          "kind": "source"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-53",
+      "paths": [
+        {
+          "path": "config/test-cadence.json",
+          "kind": "source"
+        },
+        {
+          "path": ".agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "kind": "source"
+        },
+        {
+          "path": ".agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "kind": "source"
+        },
+        {
+          "path": ".agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "kind": "source"
+        },
+        {
+          "path": ".agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "kind": "source"
+        },
+        {
+          "path": ".claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": ".claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": ".claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": ".claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "kind": "generated"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "kind": "byte-identical copy"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "kind": "byte-identical copy"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "kind": "byte-identical copy"
+        },
+        {
+          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "kind": "byte-identical copy"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/TestCadenceTier.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/TestCadenceDiagnostic.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/TestCadenceCoverage.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/Invoke-TestCadence.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-runtime/runtime-tier-wording.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-runtime/runtime-tier-ledger.Tests.ps1",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/data/timing-record-fields.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/data/tier-resolution.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/data/refresh-job-mapping.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/data/refresh-run-selection.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-skills/test-execution-policy/data/restart-path-normalization.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-runtime/data/runtime-tier-wording.json",
+          "kind": "source"
+        },
+        {
+          "path": "tests/scripts/claude-runtime/data/runtime-tier-ledger.json",
+          "kind": "source"
+        },
+        {
+          "path": ".dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md",
+          "kind": "source"
+        },
+        {
+          "path": ".dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md",
+          "kind": "source"
+        }
+      ],
+      "key": null,
+      "blocks": 0,
+      "recorded": null
+    },
+    {
+      "id": "LK-54",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts",
+          "kind": "source"
+        }
+      ],
+      "key": "extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts",
+      "blocks": 1,
+      "recorded": "after"
+    },
+    {
+      "id": "LK-55",
+      "paths": [
+        {
+          "path": "extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts",
+          "kind": "source"
+        }
+      ],
+      "key": "extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts",
+      "blocks": 1,
+      "recorded": "after"
+    }
+  ],
+  "li": [
+    {
+      "id": "LI-01",
+      "state": "the last data row is the 0015 row",
+      "before": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n\nA data row's ID cell is a link.",
+      "theirs": null,
+      "expected": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0016](0016-runtime-tiered-test-cadence.md) | Runtime-tiered test cadence | 2026-11-28 | #1244 | Active |\n\nA data row's ID cell is a link."
+    },
+    {
+      "id": "LI-02",
+      "state": "a 0017 row directly follows the 0015 row",
+      "before": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0017](0017-epic-fast-mode.md) | Epic fast mode | 2026-11-28 | #1246 | Active |\n\nA data row's ID cell is a link.",
+      "theirs": null,
+      "expected": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0016](0016-runtime-tiered-test-cadence.md) | Runtime-tiered test cadence | 2026-11-28 | #1244 | Active |\n| [0017](0017-epic-fast-mode.md) | Epic fast mode | 2026-11-28 | #1246 | Active |\n\nA data row's ID cell is a link."
+    },
+    {
+      "id": "LI-03",
+      "state": "a merge of main conflicts on the index rows",
+      "before": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0016](0016-runtime-tiered-test-cadence.md) | Runtime-tiered test cadence | 2026-11-28 | #1244 | Active |\n\nA data row's ID cell is a link.",
+      "theirs": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0017](0017-epic-fast-mode.md) | Epic fast mode | 2026-11-28 | #1246 | Active |\n\nA data row's ID cell is a link.",
+      "expected": "# Process Reductions\n\n## Index\n\n| ID | Title | Date | Issue | Status |\n| --- | --- | --- | --- | --- |\n| [0014](0014-targeted-test-cadence.md) | Targeted test cadence | 2026-11-24 | #1228 | Active |\n| [0015](0015-epic-child-ci-opt-out.md) | Epic child CI opt-out | 2026-11-24 | #1233 | Active |\n| [0016](0016-runtime-tiered-test-cadence.md) | Runtime-tiered test cadence | 2026-11-28 | #1244 | Active |\n| [0017](0017-epic-fast-mode.md) | Epic fast mode | 2026-11-28 | #1246 | Active |\n\nA data row's ID cell is a link."
+    }
+  ]
+}

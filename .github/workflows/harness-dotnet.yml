@@ -11,6 +11,14 @@ on:
         description: C# toolchain variant, modern or legacy.
         type: string
         default: modern
+      working_directory:
+        description: Directory, relative to the repository root, in which every run step runs.
+        type: string
+        default: .
+      artifact_name:
+        description: Name of the uploaded coverage artifact.
+        type: string
+        default: dotnet-coverage
 
 permissions:
   contents: read
@@ -20,6 +28,9 @@ jobs:
     name: .NET QC (modern)
     if: ${{ inputs.variant == 'modern' }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -71,14 +82,17 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: dotnet-coverage
-          path: artifacts/csharp/coverage.xml
+          name: ${{ inputs.artifact_name }}
+          path: ${{ inputs.working_directory }}/artifacts/csharp/coverage.xml
           if-no-files-found: ignore
 
   dotnet-legacy:
     name: .NET QC (legacy)
     if: ${{ inputs.variant == 'legacy' }}
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -134,6 +148,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: dotnet-coverage
-          path: artifacts/csharp/coverage.xml
+          name: ${{ inputs.artifact_name }}
+          path: ${{ inputs.working_directory }}/artifacts/csharp/coverage.xml
           if-no-files-found: ignore

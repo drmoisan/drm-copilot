@@ -29,6 +29,8 @@ Run the toolchain of each language in scope in a fixed order: formatting, lintin
 
 **Restart from step 1** whenever a step fails or rewrites a file, and finish only after one clean pass of every step.
 
+At the 4-minute runtime tier of a suite (`### Runtime Tiers` in the `atomic-plan-contract` skill), a restart of the final QA loop is a scoped pass, and one full confirmation pass on the tree that goes to review evaluates coverage and the baseline comparison.
+
 This loop is the phase-gate and final-QA requirement; integration tests run in CI for phase gates and the final QA loop. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
 
 ## File Size Limit
