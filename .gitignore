@@ -69,3 +69,10 @@ extensions/drm-copilot/coverage
 .claude/state/
 .codex/state/
 
+
+# Issue #1247: harness workflows are derived into the extension bundle at build time,
+# and the harness self-test fixtures write build and coverage output.
+/extensions/drm-copilot/resources/ci-workflows/workflows/
+/tests/fixtures/harness-ci/**/bin/
+/tests/fixtures/harness-ci/**/obj/
+/tests/fixtures/harness-ci/**/artifacts/

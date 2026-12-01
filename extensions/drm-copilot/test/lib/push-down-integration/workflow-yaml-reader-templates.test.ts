@@ -7,8 +7,7 @@
  * tracked files only and asserts no `job.workflow_*` expression value.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readCiBundleResource } from "../push-down/ci-bundle-resource.test-helpers";
 
 import {
   CI_CALLER_TEMPLATE_SOURCE,
@@ -21,11 +20,9 @@ import {
 } from "../../../src/lib/push-down/push-down-ci-workflows";
 import { readWorkflowText } from "../../../src/lib/push-down-integration/workflow-yaml-reader";
 
-const RESOURCES = join(__dirname, "..", "..", "..", "resources");
-
 /** Read one tracked bundle file by its resources-relative path. */
 function resource(path: string): string {
-  return readFileSync(join(RESOURCES, ...path.split("/")), "utf8");
+  return readCiBundleResource(path);
 }
 
 /** Render the caller for every language pack in one mode. */

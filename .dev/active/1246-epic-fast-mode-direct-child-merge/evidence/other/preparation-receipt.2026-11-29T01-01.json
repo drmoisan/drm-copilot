@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "research_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/research/2026-11-28-epic-fast-mode-research.md",
+  "spec_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/spec.md",
+  "plan_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/plan.2026-11-28T19-46.md",
+  "plan_hash": "c66428e2841f78f790e126c1835f7c9275634b95",
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "ALL CLEAR (round 4, after the second coordinator-authorized revision; SW-33 to SW-39 added, sweep 39, total 236; one trivial fix recorded in evidence/other/preflight-fixes.2026-11-29T00-59.md; CONVERGENCE: NO FURTHER ROUNDS EXPECTED)",
+  "recorded_at": "2026-11-29T01:01:58Z"
+}

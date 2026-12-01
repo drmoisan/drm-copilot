@@ -2,16 +2,16 @@ Set-StrictMode -Version Latest
 
 # Unit suite for the pure CI Required Gate decision module scripts/ci/CiRequiredGate.psm1 (issue #1074).
 #
-# Every case builds a NEEDS_JSON string in memory with Get-TestNeedsJson, which starts from all eleven
+# Every case builds a NEEDS_JSON string in memory with Get-TestNeedsJson, which starts from all twelve
 # needed jobs reporting 'success' and applies per-case overrides. No file other than the module text,
 # no process, no environment variable, and no network call is used.
 
 BeforeDiscovery {
     $script:DiscoveryAllJobs = @(
-        'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'npm-audit-gate',
+        'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
         'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage'
     )
-    $script:DiscoverySkippable = @('full-run-marker', 'npm-audit-gate', 'root-typescript-tests')
+    $script:DiscoverySkippable = @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests')
     $script:DiscoveryNonSkippable = @($script:DiscoveryAllJobs | Where-Object { $script:DiscoverySkippable -cnotcontains $_ })
     $script:DiscoveryJobScopeCases = @(
         foreach ($job in $script:DiscoveryAllJobs) {
@@ -26,10 +26,10 @@ Describe 'CiRequiredGate.psm1 decision module' {
         $script:ModulePath = Join-Path -Path $PSScriptRoot -ChildPath '../../../scripts/ci/CiRequiredGate.psm1'
         Import-Module -Name $script:ModulePath -Force
         $script:AllJobs = @(
-            'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'npm-audit-gate',
+            'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
             'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage'
         )
-        $script:SkippableJobs = @('full-run-marker', 'npm-audit-gate', 'root-typescript-tests')
+        $script:SkippableJobs = @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests')
 
         # Builds the text of toJSON(needs). Every job reports 'success' unless -Results overrides it; the
         # changes job carries outputs.code = -Code unless -OmitCode or -OmitOutputs is set. -Omit drops
@@ -69,7 +69,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
 
     Context 'RG01 docs-only scope passes with accepted results (AC-06)' {
         It 'RG01-DOCS-ONLY-PASSES passes when the skippable jobs are <Label>' -ForEach @(
-            @{ Label = 'all skipped'; Skipped = @('full-run-marker', 'npm-audit-gate', 'root-typescript-tests') }
+            @{ Label = 'all skipped'; Skipped = @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests') }
             @{ Label = 'all success'; Skipped = @() }
             @{ Label = 'mixed'; Skipped = @('full-run-marker') }
         ) {
@@ -80,7 +80,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
 
             $decision.Scope | Should -BeExactly 'docs-only'
             $decision.Passed | Should -BeTrue -Because 'every non-skippable job is success and each skippable job is success or skipped'
-            @($decision.Rows).Count | Should -Be 11 -Because 'the summary has one row per needed job'
+            @($decision.Rows).Count | Should -Be 12 -Because 'the summary has one row per needed job'
         }
     }
 
@@ -210,6 +210,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
             @{ Label = 'missing changes'; Json = $null; Omit = 'changes'; Detail = 'missing job: changes' }
             @{ Label = 'missing docs-validation'; Json = $null; Omit = 'docs-validation'; Detail = 'missing job: docs-validation' }
             @{ Label = 'missing full-run-marker'; Json = $null; Omit = 'full-run-marker'; Detail = 'missing job: full-run-marker' }
+            @{ Label = 'missing harness-self-test'; Json = $null; Omit = 'harness-self-test'; Detail = 'missing job: harness-self-test' }
             @{ Label = 'missing npm-audit-gate'; Json = $null; Omit = 'npm-audit-gate'; Detail = 'missing job: npm-audit-gate' }
             @{ Label = 'missing root-typescript-tests'; Json = $null; Omit = 'root-typescript-tests'; Detail = 'missing job: root-typescript-tests' }
         ) {
@@ -251,6 +252,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
                 '| docs-validation | success | success | ok |'
                 '| drm-copilot-extension-tests | success | success | ok |'
                 '| full-run-marker | skipped | success, skipped | ok |'
+                '| harness-self-test | skipped | success, skipped | ok |'
                 '| npm-audit-gate | skipped | success, skipped | ok |'
                 '| poshqc | success | success | ok |'
                 '| quality-checks7 | success | success | ok |'
@@ -277,6 +279,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
                 '| docs-validation | failure | success | fail |'
                 '| drm-copilot-extension-tests | success | success | ok |'
                 '| full-run-marker | success | success | ok |'
+                '| harness-self-test | success | success | ok |'
                 '| npm-audit-gate | success | success | ok |'
                 '| poshqc | (null) | success | fail |'
                 '| quality-checks7 | success | success | ok |'
@@ -294,13 +297,13 @@ Describe 'CiRequiredGate.psm1 decision module' {
     }
 
     Context 'RG12 and RG13 module surface (AC-05)' {
-        It 'RG12-SKIPPABLE-SET returns exactly the three skippable jobs in ordinal order as a fresh copy' {
+        It 'RG12-SKIPPABLE-SET returns exactly the four skippable jobs in ordinal order as a fresh copy' {
             $first = @(Get-CiRequiredGateSkippableJob)
             $first[0] = 'mutated'
 
             $second = @(Get-CiRequiredGateSkippableJob)
 
-            ($second -join ',') | Should -BeExactly 'full-run-marker,npm-audit-gate,root-typescript-tests' -Because 'a caller change to a returned copy must not reach the module constant'
+            ($second -join ',') | Should -BeExactly 'full-run-marker,harness-self-test,npm-audit-gate,root-typescript-tests' -Because 'a caller change to a returned copy must not reach the module constant'
         }
 
         It 'RG13-NO-IO-AND-EXPORTS exports only the two functions and contains no I/O call' {

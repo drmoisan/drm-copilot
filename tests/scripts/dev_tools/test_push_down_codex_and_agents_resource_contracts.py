@@ -86,6 +86,7 @@ EXPECTED_DRM_COPILOT_TOOLS = (
     "validate_orchestration_artifacts",
     "detect_push_down_integration",
     "validate_push_down_integration",
+    "resolve_additive_index_conflicts",
 )
 APPROVED_DRM_COPILOT_TOOLS = tuple(
     tool
@@ -98,6 +99,7 @@ APPROVED_DRM_COPILOT_TOOLS = tuple(
         "push_down_claude_customizations",
         "detect_push_down_integration",
         "validate_push_down_integration",
+        "resolve_additive_index_conflicts",
     }
 )
 

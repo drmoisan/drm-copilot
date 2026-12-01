@@ -313,6 +313,32 @@ Describe 'hook-epic-fan-in.ps1 <Surface> copy (issue #1136)' -ForEach @(
             @(Get-EpicMergedFeatureRoots -Checkpoint (Get-RootsCheckpoint -Feature $Feature -Remove $Remove)).Count | Should -Be 0 -Because $Case
         }
 
+        It 'qualifies the PR-less fast-mode form with a <Length>-character direct_merge.head_sha (issue #1246)' -ForEach @(
+            @{ Length = 40; Head = ('ab12' * 10) }
+            @{ Length = 64; Head = ('cd34' * 16) }
+        ) {
+            $json = '{"route_id":"epic","epic_feature_folder":"sample-epic","features":[{"feature_folder":"child-d","merge_status":"merged","merge_commit_sha":"' + ('ef56' * 10) + '","pr_number":null,"direct_merge":{"head_sha":"' + $Head + '"}}]}'
+            @(Get-EpicMergedFeatureRoots -Checkpoint ($json | ConvertFrom-Json)) | Should -Be @('docs/features/active/child-d/', 'docs/features/completed/child-d/', 'docs/features/epics/sample-epic/epic-status.md')
+        }
+
+        It 'rejects the PR-less form when <Case> (issue #1246)' -ForEach @(
+            @{ Case = 'direct_merge is absent'; Tail = '' }
+            @{ Case = 'direct_merge is null'; Tail = ',"direct_merge":null' }
+            @{ Case = 'direct_merge.head_sha is absent'; Tail = ',"direct_merge":{}' }
+            @{ Case = 'direct_merge.head_sha is uppercase hex'; Tail = (',"direct_merge":{"head_sha":"' + ('AB12' * 10) + '"}') }
+            @{ Case = 'direct_merge.head_sha has 39 characters'; Tail = (',"direct_merge":{"head_sha":"' + ('a' * 39) + '"}') }
+            @{ Case = 'direct_merge.head_sha is not a string'; Tail = ',"direct_merge":{"head_sha":12345}' }
+            @{ Case = 'direct_merge is a string'; Tail = (',"direct_merge":"' + ('ab12' * 10) + '"') }
+        ) {
+            $json = '{"route_id":"epic","epic_feature_folder":"sample-epic","features":[{"feature_folder":"child-d","merge_status":"merged","merge_commit_sha":"' + ('ef56' * 10) + '","pr_number":null' + $Tail + '}]}'
+            @(Get-EpicMergedFeatureRoots -Checkpoint ($json | ConvertFrom-Json)).Count | Should -Be 0 -Because $Case
+        }
+
+        It 'rejects a PR-less fast-mode feature whose merge_commit_sha is invalid (issue #1246)' {
+            $json = '{"route_id":"epic","epic_feature_folder":"sample-epic","features":[{"feature_folder":"child-d","merge_status":"merged","merge_commit_sha":"not-a-sha","pr_number":null,"direct_merge":{"head_sha":"' + ('ab12' * 10) + '"}}]}'
+            @(Get-EpicMergedFeatureRoots -Checkpoint ($json | ConvertFrom-Json)).Count | Should -Be 0
+        }
+
         It 'returns no root for a null checkpoint, absent features, or a null feature entry' {
             @(Get-EpicMergedFeatureRoots -Checkpoint $null).Count | Should -Be 0
             @(Get-EpicMergedFeatureRoots -Checkpoint (Get-FanInCheckpoint -Override @{ features = $null })).Count | Should -Be 0

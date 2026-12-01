@@ -1,0 +1,13 @@
+# Preflight Fixes (round 2)
+
+Timestamp: 2026-11-29T00-00
+Plan: .dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T17-43.md
+
+## Fixes
+
+1. `## Standing Constraints` | validator-blind task-ordering expectation | The plan listed only the four ledger chain tests as expected failures. Between the first `.agents` script (P1-T2) or source edit and the P1-T13 generator run or P1-T14 copy, the generator drift test, the push-down resource contract tests, the pack-manifest completeness and dependency-closure tests, `test_brief_copies_are_byte_identical`, and `TCW-BUNDLE-*` also fail in task checks. A new `Derivation window:` bullet names them as expected task-check failures. The P1-T16 phase gate still requires every one to pass. The preamble of `## Asserting Tests of Changed Surfaces` now refers to that bullet.
+2. [P1-T13] | incorrect generated-output set | `scripts/harness-generation/sources/rules/general-code-change.json` gives the copilot target `.github/instructions/general-code-change.instructions.md` its own sections, with no `mandatory-toolchain-loop`. The P1-T8 sentence does not reach that file or its bundle copy, so the acceptance clause requiring them in `git status --porcelain` could not be met. The acceptance now excludes the two copies and requires a spec `## Decisions` line that records the correction of SF-4 and LG-4.
+3. [P1-T15] | incomplete and incorrect path list | The list dropped `.github/instructions/general-code-change.instructions.md`, which does not change (fix 2). It now names the P1-T7 `.agents` sources that differ from their `.claude` twin. `.agents/skills/evidence-and-timestamp-conventions/SKILL.md` differs because its substitutions file removes a paragraph, so the chain treats it as non-derived. Stored patch 0006 has a hunk in the `### Baseline Evidence Output Summary (Required)` section that P1-T7 edits, so without a block `PRC-LEDGER-CHAIN-HOLDS` could not pass. This follows the spec LG-4 rule that every changed non-derived path gets a block. The acceptance is unchanged.
+4. [P1-T15] | glob path token | Replaced `0017-*.md` with "a committed ledger entry numbered 0017".
+5. `## Asserted Wording Tokens`, row W-D | incorrect copy set | "six generated copies" became the four copies that render `## Mandatory Toolchain Loop`, with each one named (fix 2).
+6. `## Asserted Wording Tokens`, row W-I | assertion unable to fail | The existing `Combine Python shard coverage`, `Enforce Python coverage thresholds`, and `Upload coverage to Codecov` steps of `python-coverage-combine` already hold `coverage.xml`, `artifacts/python/coverage.json`, and `inputs.run-heavy`, so a job-scoped search passed with no new step. The scope is now step `Upload combined Python coverage`. The meaning is AC-14 unchanged.

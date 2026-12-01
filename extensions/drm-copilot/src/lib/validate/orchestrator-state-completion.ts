@@ -16,6 +16,7 @@ import {
   routeRequiresPrGate,
   type ValidateRoutingContractOptions,
 } from "./orchestrator-state-routing";
+import { isChildFastMode } from "./orchestrator-state-fast-mode";
 
 /** Keys required on the completion PR gate. */
 export const PR_GATE_KEYS = [
@@ -94,6 +95,11 @@ export function validateCompletionPrGate(
     return [];
   }
   const prGate = state["pr_gate"];
+  // A fast-mode epic child opens no pull request (issue #1246), so an absent
+  // pr_gate is not an error for it; a present pr_gate is still shape-checked.
+  if ((prGate === undefined || prGate === null) && isChildFastMode(state)) {
+    return [];
+  }
   const missing = missingObjectKeys(prGate, PR_GATE_KEYS);
   if (!isObject(prGate)) {
     return [

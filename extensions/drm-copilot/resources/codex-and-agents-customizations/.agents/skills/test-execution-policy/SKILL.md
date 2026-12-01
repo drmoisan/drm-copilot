@@ -113,3 +113,18 @@ The hook does not queue: a launcher command is allowed while the lock is busy, a
 ## MCP Gap
 
 `mcp__drm-copilot__run_poshqc_test` and `mcp__drm-copilot__run_poshqc_suite` are denied while the lock is busy, naming the holder. The MCP templates hold the lock and pass the lane exclusions only after the extension release that carries them is installed; until then an MCP Pester run does not itself hold the lock. An MCP result carries no exit code, so a template exit 75 is not visible in it, and an MCP Pester run is not gate evidence.
+
+## Runtime Tier Commands
+
+The entry script Invoke-TestCadence.ps1 in the `scripts/` folder of this skill implements the runtime-tiered test cadence of issue #1244, which `### Runtime Tiers` of the `atomic-plan-contract` skill states. It runs no test suite and does not take the machine test-suite lock. A Claude agent runs it through a `.sh` file under `SCRATCH` that invokes `pwsh -NoProfile -File .claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1` followed by the command name; Codex and humans may run that `pwsh -NoProfile -File` form directly, with the `.agents/skills/test-execution-policy/scripts/` copy in a Codex-only destination. The command name is the first argument, every path parameter is repository-relative, and each command prints one JSON object, or with `-Format evidence` the evidence body, and exits 0 (success), 1 (a check failed), 2 (invalid input), or 3 (fallback).
+
+| Command | Purpose |
+|---|---|
+| refresh | Write the uncommitted timing record `artifacts/test-cadence/ci-timings.json` from the newest green CI push run on main whose CI full run job succeeded. |
+| resolve | Return the measured tier, diagnostic result, caps, and effective cadence of each requested suite. |
+| diagnose | Run the parallel, lanes, and outliers checks against the artifacts of one CI run. |
+| baseline | Read the CI merge-base baseline of each suite, or report the local fallback. |
+| compare | Compare head results (a CI run or local coverage outputs) with the baseline evidence. |
+| restart-decision | Return scoped or full for a final-QA restart at the 4-minute tier. |
+
+`config/test-cadence.json` holds the boundaries, caps inputs, restart triggers, and the CI job mapping of each mapped suite. It is repository-local and is not pushed down; a repository without it resolves every suite to CURRENT with reason TIER_CONFIG_MISSING.
