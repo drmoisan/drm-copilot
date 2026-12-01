@@ -49,6 +49,10 @@ function Get-EpicProgressSummary {
         The epic (or item) issue number printed in the report.
     .PARAMETER EpicName
         The epic name printed in the status heading; blank in item mode.
+    .PARAMETER EasternZone
+        The US Eastern zone (issue #1245, decision D14); null selects New-EpicProgressEasternZone.
+    .PARAMETER NextStep
+        The map from Get-EpicProgressNextStepMap; empty for none.
     #>
     [CmdletBinding()]
     [OutputType([pscustomobject])]
@@ -65,9 +69,12 @@ function Get-EpicProgressSummary {
         [Parameter(Mandatory = $true)] [double] $WeeklyPct,
         [Parameter(Mandatory = $true)] [double] $BaselineWeeklyPct,
         [Parameter(Mandatory = $true)] [string] $EpicIssue,
-        [AllowEmptyString()] [string] $EpicName = ''
+        [AllowEmptyString()] [string] $EpicName = '',
+        [AllowNull()] [System.TimeZoneInfo] $EasternZone = $null,
+        [hashtable] $NextStep = @{}
     )
 
+    if ($null -eq $EasternZone) { $EasternZone = New-EpicProgressEasternZone }
     $total = $EpicStep.Count
     $done = @($EpicStep | Where-Object { $_.Status -eq 'done' }).Count
     $tasksTotal = 0
@@ -103,6 +110,9 @@ function Get-EpicProgressSummary {
         Percent          = 100.0 * $done / [math]::Max(1, $total)
         StartUtc         = $StartUtc
         NowUtc           = $NowUtc
+        Timestamp        = ConvertTo-EpicProgressEasternTime -UtcInstant (ConvertTo-EpicProgressUtcInstant -Value $NowUtc) -Zone $EasternZone
+        StartEastern     = ConvertTo-EpicProgressEasternTime -UtcInstant (ConvertTo-EpicProgressUtcInstant -Value $StartUtc) -Zone $EasternZone
+        NextStep         = $NextStep
         ElapsedHours     = [math]::Max(0.0, ($NowUtc - $StartUtc).TotalHours)
         Estimate         = $Estimate
         CriticalPath     = $CriticalPath
@@ -266,7 +276,7 @@ function Get-EpicProgressTldrLine {
 function Get-EpicProgressPushText {
     <#
     .SYNOPSIS
-        Return the push-notification text: the first TL;DR line with every '**' removed, without the running sentence when it is 200 characters or longer.
+        Return the push-notification text: the Eastern timestamp, one space, and the TL;DR head line with every '**' removed, without the running sentence when the whole text is 200 characters or longer (issue #1245, D10).
     .PARAMETER Summary
         The record from Get-EpicProgressSummary.
     #>
@@ -275,9 +285,67 @@ function Get-EpicProgressPushText {
     param([Parameter(Mandatory = $true)] [pscustomobject] $Summary)
 
     $head = Get-EpicProgressTldrHead -Summary $Summary
-    $text = ((@($head.Head, $head.DoneSentence, $head.Running) | Where-Object { $_ }) -join ' ').Replace('**', '')
+    $stamp = [string] $Summary.Timestamp.Stamp
+    $text = ("$stamp " + ((@($head.Head, $head.DoneSentence, $head.Running) | Where-Object { $_ }) -join ' ')).Replace('**', '')
     if ($text.Length -lt 200) { return $text }
-    return ("$($head.Head) $($head.DoneSentence)").Replace('**', '')
+    return ("$stamp $($head.Head) $($head.DoneSentence)").Replace('**', '')
+}
+
+function Get-EpicProgressNextQualified {
+    <#
+    .SYNOPSIS
+        Return one record (Issue, Step) per running feature, in kickoff order, that has a non-empty entry in Summary.NextStep (decision D18).
+    .PARAMETER Summary
+        The record from Get-EpicProgressSummary.
+    #>
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param([Parameter(Mandatory = $true)] [pscustomobject] $Summary)
+
+    foreach ($record in @($Summary.Running)) {
+        $steps = @($Summary.NextStep[[string] $record.Issue] | Where-Object { $null -ne $_ })
+        if ($steps.Count -gt 0) { [pscustomobject]@{ Issue = [string] $record.Issue; Step = [object[]] $steps } }
+    }
+}
+
+function Get-EpicProgressNextLine {
+    <#
+    .SYNOPSIS
+        Return the '**Next:**' line: '#<i>: <step>; <step>.' per running feature with a next step, or 'no feature is running.' (issue #1245, D8 and D18).
+    .PARAMETER Summary
+        The record from Get-EpicProgressSummary.
+    #>
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([Parameter(Mandatory = $true)] [pscustomobject] $Summary)
+
+    $parts = @(Get-EpicProgressNextQualified -Summary $Summary | ForEach-Object { "#$($_.Issue): $((@($_.Step | ForEach-Object { $_.Label })) -join '; ')." })
+    if ($parts.Count -eq 0) { return '**Next:** no feature is running.' }
+    return "**Next:** $($parts -join ' ')"
+}
+
+function Get-EpicProgressReportLine {
+    <#
+    .SYNOPSIS
+        Return the composed report: the Eastern timestamp, the five TL;DR lines, the Next line, then the Full lines in Full mode (issue #1245, D13).
+    .PARAMETER Summary
+        The record from Get-EpicProgressSummary.
+    .PARAMETER Mode
+        TLDR or Full.
+    #>
+    [CmdletBinding()]
+    [OutputType([string[]])]
+    param(
+        [Parameter(Mandatory = $true)] [pscustomobject] $Summary,
+        [Parameter(Mandatory = $true)] [ValidateSet('TLDR', 'Full')] [string] $Mode
+    )
+
+    $lines = [System.Collections.Generic.List[string]]::new()
+    $lines.Add([string] $Summary.Timestamp.Stamp)
+    $lines.AddRange([string[]] @(Get-EpicProgressTldrLine -Summary $Summary))
+    $lines.Add((Get-EpicProgressNextLine -Summary $Summary))
+    if ($Mode -eq 'Full') { $lines.AddRange([string[]] @(Get-EpicProgressFullLine -Summary $Summary)) }
+    return $lines.ToArray()
 }
 
 function Get-EpicProgressCriticalPathLine {
@@ -361,7 +429,6 @@ function Get-EpicProgressFullLine {
     [OutputType([string[]])]
     param([Parameter(Mandatory = $true)] [pscustomobject] $Summary)
 
-    $culture = [cultureinfo]::InvariantCulture
     $isItem = $Summary.Subject -eq 'Item'
     $percent = Format-EpicProgressNumber -Value $Summary.Percent -Digits 1
     $hourText = { param([double] $Seconds) Format-EpicProgressHour -Hours ($Seconds / 3600.0) }
@@ -369,9 +436,10 @@ function Get-EpicProgressFullLine {
     $title = "$($Summary.Subject) #$($Summary.EpicIssue)"
     if ($Summary.EpicName) { $title = "$title $($Summary.EpicName)" }
     $lines.Add('')
-    $lines.Add("## $($title): status at $($Summary.NowUtc.ToString('HH:mm', $culture)) UTC, $($Summary.NowUtc.ToString('MMM d', $culture))")
+    # Issue #1245 (decision D1): the heading and the elapsed start print US Eastern time, each with its own label.
+    $lines.Add("## $($title): status at $($Summary.Timestamp.Clock), $($Summary.Timestamp.Day)")
     $lines.Add('')
-    $lines.Add("**Elapsed:** $(Format-EpicProgressHour -Hours $Summary.ElapsedHours) since $($Summary.StartUtc.ToString('HH:mm', $culture)) UTC. **Progress:** $($Summary.Done) of $($Summary.Total) steps complete, **$percent%**.")
+    $lines.Add("**Elapsed:** $(Format-EpicProgressHour -Hours $Summary.ElapsedHours) since $($Summary.StartEastern.Clock). **Progress:** $($Summary.Done) of $($Summary.Total) steps complete, **$percent%**.")
     $lines.Add('')
     $lines.Add($(if ($isItem) { '| State | Item |' } else { '| State | Features |' }))
     $lines.Add('|---|---|')
@@ -398,6 +466,16 @@ function Get-EpicProgressFullLine {
         $label = "Pending, wave $($group.Name)"
         if ($isItem) { $label = 'Pending' }
         $lines.Add("| $label | " + (($group.Group | ForEach-Object { "#$($_.Issue) ($($_.Total))" }) -join ', ') + ' |')
+    }
+    # Issue #1245 (decision D18): the next-steps table follows the State table when a running feature has a next step.
+    $qualified = @(Get-EpicProgressNextQualified -Summary $Summary)
+    if ($qualified.Count -gt 0) {
+        $lines.AddRange([string[]] @('', '| Feature | Next step | Step after |', '|---|---|---|'))
+        foreach ($entry in $qualified) {
+            $after = 'none'
+            if ($entry.Step.Count -gt 1) { $after = $entry.Step[1].Label }
+            $lines.Add("| #$($entry.Issue) | $($entry.Step[0].Label) | $after |")
+        }
     }
     $lines.Add('')
     $lines.Add('| Wave | Children | Steps | Done |')

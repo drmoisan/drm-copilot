@@ -178,6 +178,8 @@ If the branch diff modifies any path matching `.github/workflows/**`, `scripts/b
      - `REMEDIATION_INPUTS: <path-or-NONE>`
      - `REMEDIATION_PLAN: <path-or-NONE>`
 
+Runtime-tier coverage source (issue #1244): for a suite at the T6 runtime tier, repository-wide coverage totals come from the ci-coverage-gate evidence of the feature folder, and a local selection coverage file supplies per-file figures only.
+
 ## Required Artifact Shapes
 
 - `policy-audit.<timestamp>.md`

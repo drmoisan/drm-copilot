@@ -12,14 +12,38 @@ import { afterAll, describe, expect, it, jest } from "@jest/globals";
 import type * as NodeFs from "node:fs";
 import * as path from "node:path";
 
+import { CI_DERIVED_BUNDLE_FILES } from "../../src/lib/push-down/push-down-ci-workflows";
+
+/** Seams of `copyDerivedFiles`. */
+interface DerivedCopySeams {
+  readonly exists: (path: string) => boolean;
+  readonly readFile: (path: string) => Uint8Array;
+  readonly writeFile: (path: string, bytes: Uint8Array) => void;
+  readonly mkdir: (path: string) => void;
+}
+
 interface PrepackModule {
   readonly SOURCE_DIR: string;
+  readonly DESTINATION_DIR: string;
+  readonly DERIVED_FILES: ReadonlyArray<{
+    readonly bundlePath: string;
+    readonly sourcePath: string;
+  }>;
   readonly shouldCopy: (source: string) => boolean;
+  readonly copyDerivedFiles: (seams: DerivedCopySeams) => void;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- the spy must patch the shared CommonJS node:fs object that prepack.cjs destructures at load; an ES namespace import yields an interop copy the spy would not reach
 const nodeFs = require("node:fs") as typeof NodeFs;
 const cpSyncSpy = jest.spyOn(nodeFs, "cpSync").mockImplementation(() => {
+  return undefined;
+});
+const writeFileSyncSpy = jest
+  .spyOn(nodeFs, "writeFileSync")
+  .mockImplementation(() => {
+    return undefined;
+  });
+const mkdirSyncSpy = jest.spyOn(nodeFs, "mkdirSync").mockImplementation(() => {
   return undefined;
 });
 const PREPACK_PATH = "../../../../packages/mcp-server/prepack.cjs";
@@ -33,13 +57,104 @@ function resource(relative: string): string {
 
 afterAll(() => {
   cpSyncSpy.mockRestore();
+  writeFileSyncSpy.mockRestore();
+  mkdirSyncSpy.mockRestore();
 });
+
+/** Seams over an in-memory source map that record each write and directory. */
+function memorySeams(sources: ReadonlyMap<string, Uint8Array>): {
+  seams: DerivedCopySeams;
+  writes: Map<string, Uint8Array>;
+  directories: string[];
+} {
+  const writes = new Map<string, Uint8Array>();
+  const directories: string[] = [];
+  return {
+    seams: {
+      exists: (source) => sources.has(source),
+      readFile: (source) => sources.get(source) ?? new Uint8Array(),
+      writeFile: (destination, bytes) => {
+        writes.set(destination, bytes);
+      },
+      mkdir: (directory) => {
+        directories.push(directory);
+      },
+    },
+    writes,
+    directories,
+  };
+}
+
+const REPOSITORY_ROOT = path.join(prepack.SOURCE_DIR, "..", "..", "..");
+
+/** Absolute source path of a derived file. */
+function sourceOf(sourcePath: string): string {
+  return path.join(REPOSITORY_ROOT, ...sourcePath.split("/"));
+}
 
 describe("mcp-server prepack", () => {
   it("exports shouldCopy and performs no copy when required", () => {
-    // Assert: loading the module is side-effect free.
+    // Assert: loading the module is side-effect free, including the derived copy.
     expect(cpSyncSpy).not.toHaveBeenCalled();
+    expect(writeFileSyncSpy).not.toHaveBeenCalled();
+    expect(mkdirSyncSpy).not.toHaveBeenCalled();
     expect(typeof prepack.shouldCopy).toBe("function");
+    expect(typeof prepack.copyDerivedFiles).toBe("function");
+  });
+
+  it("lists the same derived files as CI_DERIVED_BUNDLE_FILES", () => {
+    expect(prepack.DERIVED_FILES).toEqual(CI_DERIVED_BUNDLE_FILES);
+  });
+
+  it("copyDerivedFiles writes each derived file byte-for-byte under resources/ci-workflows/workflows", () => {
+    // Arrange: distinct bytes per entry, with CRLF and non-ASCII bytes.
+    const sources = new Map(
+      prepack.DERIVED_FILES.map((file, index) => [
+        sourceOf(file.sourcePath),
+        Uint8Array.from([0x6e, 0x0d, 0x0a, 0xc3, 0xa9, index]),
+      ]),
+    );
+    const { seams, writes, directories } = memorySeams(sources);
+    const folder = path.join(
+      prepack.DESTINATION_DIR,
+      "ci-workflows",
+      "workflows",
+    );
+
+    // Act
+    prepack.copyDerivedFiles(seams);
+
+    // Assert
+    expect(writes.size).toBe(4);
+    for (const file of prepack.DERIVED_FILES) {
+      const destination = path.join(
+        prepack.DESTINATION_DIR,
+        ...file.bundlePath.split("/"),
+      );
+      expect(path.dirname(destination)).toBe(folder);
+      expect(writes.get(destination)).toEqual(
+        sources.get(sourceOf(file.sourcePath)),
+      );
+    }
+    expect(directories).toContain(folder);
+  });
+
+  it("copyDerivedFiles throws an error naming a missing source and writes nothing", () => {
+    // Arrange
+    const missing = prepack.DERIVED_FILES[2];
+    const sources = new Map(
+      prepack.DERIVED_FILES.filter((file) => file !== missing).map((file) => [
+        sourceOf(file.sourcePath),
+        new Uint8Array([1]),
+      ]),
+    );
+    const { seams, writes } = memorySeams(sources);
+
+    // Act and Assert
+    expect(() => {
+      prepack.copyDerivedFiles(seams);
+    }).toThrow(missing?.sourcePath ?? "missing");
+    expect(writes.size).toBe(0);
   });
 
   it("copies the codex resolver wrappers and epic-child scripts", () => {

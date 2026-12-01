@@ -53,3 +53,14 @@ requirement is replaced by verified local final-QC evidence and a current concur
 the `Child CI opt-out (issue #1233)` paragraphs of `## Fan-In and Conflict Handling` in the
 `epic-orchestrate` skill state, and the final integration PR into `main` still requires a green
 `CI` run.
+
+Fast mode (issue #1246): the invoking request supplies exactly `<epic-slug>` and an optional
+`--fast`, in either order; any other token that begins with `--` is a usage stop before
+delegation. The effective fast-mode value is on when the manifest records `fast_mode: true` or the
+request carries `--fast`; `--fast` on a manifest that records `fast_mode: false` turns it on, and
+the epic checkpoint then records `fast_mode_source: "argument"` (otherwise `"manifest"` or
+`"default"`). There is no `--no-fast`. On a resume, an effective value that differs from the value
+the epic checkpoint records after any child has launched stops with a synthetic Blocking finding,
+so the toggle never changes mid-run. Under fast mode each child delegation carries the kickoff
+line `Fast mode: true.` directly after `Child CI: integration_only.`, and the `Fast mode (issue
+#1246)` units of the `epic-orchestrate` skill govern the direct child merge.

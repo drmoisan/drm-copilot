@@ -29,6 +29,9 @@ The extension continues to contribute these stable command IDs:
 - `drmCopilotExtension.listMcpTools`
 - `drmCopilotExtension.newClaudeWorktreeSession`
 - `drmCopilotExtension.removeSecondaryWorktrees`
+- `drmCopilotExtension.resolveAdditiveIndexConflicts`
+
+`drm-copilot: Resolve Additive Index Conflicts` (`drmCopilotExtension.resolveAdditiveIndexConflicts`, issue #1248) resolves purely additive merge conflicts in index files such as `MEMORY.md` and stages each resolved path without committing. It is available from the Command Palette, from the merge-changes group context menu in the Source Control view (`scm/resourceGroup/context`), and from the Source Control title bar (`scm/title`). The two Source Control entries appear only for Git repositories with unmerged paths: the context-menu entry belongs to the Git extension's merge-changes group, and the title-bar entry is shown while the context key `drmCopilot.additiveIndexConflictsPresent` is true. The command writes the JSON result to the `drm-copilot` output channel and shows a warning when any path was refused.
 
 The interactive VS Code flows keep their current prompts and branch/file pickers, but now delegate through the shared repo-automation service used by the MCP bridge.
 
@@ -129,12 +132,15 @@ Downstream Codex skills should depend on the MCP server name `drmCopilotExtensio
 - `validate_docs_artifacts`
 - `detect_push_down_integration`
 - `validate_push_down_integration`
+- `resolve_additive_index_conflicts`
 
 The six docs tools run the workspace's `.claude/lib/docs/Invoke-DocsCommand.ps1` with `pwsh -NoProfile -File <script> -Command <subcommand> -Json`, with the workspace root as working directory. They require PowerShell 7.4 or later on `PATH` (there is no fallback to Windows PowerShell) and the pushed-down `.claude/lib/docs/` library in the target workspace; run `push_down_claude_customizations` first when it is missing. Only `update_docs_ledger` can change files, and only when `write` is `true`; every other docs tool is read-only.
 
 `migrate_development_docs` (issue #1016) plans or applies the move of development records from `docs/` to `.dev/`. The dry run writes nothing outside `report_directory` and reports the planned moves, folder renames, held items, reference rewrites, excluded files, retained production documentation and a `decision_skeleton`. Apply mode moves with `git mv`, renames feature folders, rewrites references and never commits; it refuses without a decision file when the dry run reports held items or open global choices. The same tool runs from the standalone package as `npx -y @danmoisan/drm-copilot-mcp migrate-development-docs`; see `packages/mcp-server/README.md`.
 
 The two push-down integration tools are read-only and deterministic, and neither calls a model. `detect_push_down_integration` reports a destination's harness ecosystems and language packs, its `.github/workflows/` files with their jobs, the structured integration conflicts, and a summary of `.push-down-integration-needed.json`, which an apply-mode push-down writes when it meets a decision it cannot make mechanically. `validate_push_down_integration` returns a `pass` or `fail` verdict over rules V1 to V5 and the fixed `not_checked` list; a completed run is `ok: true` even when the verdict is `fail`. The `push-down-integration` skill describes the read, resolve and validate loop.
+
+`resolve_additive_index_conflicts` (issue #1248) takes only `workspace_root`. It unions purely additive conflicts in the index files that match `additive_index_paths` of `config/blast-radius.json` (default `**/MEMORY.md`), writes and stages each resolved path with `git add`, leaves refused and non-matching paths conflicted, and creates no commit. It returns `additive_index` with the operation, the globs in effect, and the `resolved`, `refused`, and `untouched` paths. The orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills call it before any manual conflict resolution. Installed MCP clients get `resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed; until then those skills run their existing procedure unchanged.
 
 ### MCP Runtime Expectations
 

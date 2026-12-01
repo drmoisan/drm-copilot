@@ -59,6 +59,7 @@ $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateCheckpointValue.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateRoutingMatrix.psm1') -Force -ErrorAction Stop
 Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateIssueAdoption.psm1') -Force -ErrorAction Stop
+Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateFastMode.psm1') -Force -ErrorAction Stop
 
 # The promotion-entry MCP tools and the promotion type that triggers substitution.
 $script:FEATURE_PROMOTION_ENTRY_TOOL = 'new_potential_entry'
@@ -399,7 +400,11 @@ function Get-OrchestratorStateRoutingContractError {
     # C6.7 to C6.9: every required agent, skill, and MCP tool must be evidenced by
     # a receipt, in matrix order so the report is deterministic.
     $actualAgents = @(Get-CheckpointReceiptAgentName -State $State)
+    # A fast-mode epic child opens no pull request (issue #1246), so only its
+    # pr-author receipt is waived; every other agent receipt is still required.
+    $fastChild = Test-OrchestratorStateChildFastMode -State $State
     foreach ($agent in $requiredAgents) {
+        if ($fastChild -and $agent -ceq 'pr-author') { continue }
         if ($actualAgents -cnotcontains $agent) {
             $errors.Add("Checkpoint missing required agent receipt: $agent.")
         }

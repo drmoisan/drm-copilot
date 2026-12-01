@@ -11,7 +11,7 @@ Set-StrictMode -Version Latest
 # The ci.yml jobs whose job-level if: contains needs.changes.outputs.code != 'false'. Only these may
 # report 'skipped' on a docs-only run; tests/scripts/workflows/CiRequiredGateWorkflow.Tests.ps1 pins
 # this list against ci.yml.
-$script:CiRequiredGateSkippableJobs = [string[]] @('full-run-marker', 'npm-audit-gate', 'root-typescript-tests')
+$script:CiRequiredGateSkippableJobs = [string[]] @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests')
 
 # The jobs that must be present and 'success' on a docs-only run.
 $script:CiRequiredGateDocsOnlyRequiredJobs = [string[]] @(

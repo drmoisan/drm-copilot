@@ -55,6 +55,13 @@ Child CI opt-out (issue #1233): the optional epic-level key `child_ci` takes the
 `per_child` or `integration_only`, and an absent key means `per_child`. Any other value is a
 malformed manifest and is rejected before kickoff as a synthetic Blocking finding.
 
+Fast mode (issue #1246): the optional manifest key `fast_mode` is off when absent and takes a YAML
+boolean `true` or `false` as written; any other present value (`"true"`, `1`, `yes`, `null`, a
+list, or a map) is a malformed manifest and a synthetic Blocking finding before kickoff, as for
+`child_ci`. `fast_mode: true` implies the child CI opt-out: with `child_ci` absent the epic
+checkpoint records `child_ci: "integration_only"` at kickoff, and `fast_mode: true` with
+`child_ci: per_child` or any other value is a malformed manifest.
+
 ## Wave Computation
 
 Use longest-path layering:
@@ -234,6 +241,11 @@ checks of `## Wave Barrier`.
   basename or issue number, so the hook fails closed for it; record the dependency's
   `issue_num`.
 
+Fast mode (issue #1246): under fast mode the early-start procedure of this section does not run,
+because its wait step reads a merged child pull request that does not exist. A dependent feature
+launches only after the `features[]` entry of its dependency records `merge_status` `merged` or
+`worktree_removed`.
+
 ## Cross-Epic Dependencies (cross_epic_depends_on)
 
 This section applies only when a feature of the manifest carries `cross_epic_depends_on` (issue
@@ -354,6 +366,27 @@ committed local final-QC evidence and a current concurrent review, which the sam
 `merged` and is never recorded as `ci_green`. A child pull request still starts the automatic
 `CI` run that the repository workflow triggers on `epic/**`; that run is not a merge condition.
 
+Fast mode (issue #1246): a fast-mode child opens no pull request, so after it returns with
+`step9_status: "passed"` and a pushed head the epic orchestrator merges it directly into the
+integration branch in seven steps. (1) Fetch the child branch and write `direct_merge: { head_sha,
+requested_at }` to the child's `features[]` entry, where `head_sha` equals
+`refs/remotes/origin/<branch_name>`. (2) Run `git -C <integration worktree> merge --no-ff --no-edit
+<head_sha>` as its own Bash call; the direct-merge leg of the merge gate verifies it and denies
+every other form with `EPIC_FAST_MERGE_NOT_VERIFIED`. (3) Confirm the merge commit with
+`git rev-parse HEAD` and that its second parent equals `direct_merge.head_sha`. (4) Push the
+integration branch, then record `merge_status: "merged"`, `merge_confirmed_at`, `merge_commit_sha`,
+`direct_merge.merged_at`, and `pr_number`, `pr_url`, and `pr_opened_at` as JSON `null`; worktree
+removal is unchanged. (5) Write `none (fast mode direct merge)` in the PR column of
+`epic-status.md`. (6) On a conflict, follow the fast-mode conflict unit; dependents follow the
+fast-mode unit of `## Early Dependent Starts (early_start)`. (7) Integration-tip regeneration is
+unchanged. The integration pull request into `main` still requires a green `CI` run.
+
+Fast mode (issue #1246): a conflicting direct merge is never resolved on the integration branch.
+The epic orchestrator runs `git merge --abort` in the integration worktree, records
+`merge_status: "merge_conflict"` for the child, and resumes the child at S9 with the conflict as a
+synthetic Blocking finding; after the child syncs, its concurrent review and `local_qc_gate` are
+re-established at the new head before the direct merge is retried.
+
 ## Worktree Cleanup
 
 After the child merge SHA is recorded and the epic checkpoint mirrors `merge_status: "merged"`,
@@ -420,6 +453,13 @@ top level of the epic checkpoint at kickoff; an absent manifest key records noth
 
 On resume, reconcile the checkpoint against `git worktree list --porcelain`, branch state, and
 `gh pr view --json state,mergedAt,headRefOid` before continuing.
+
+Fast mode (issue #1246): at kickoff the epic checkpoint always records the top-level keys
+`fast_mode` (JSON boolean) and `fast_mode_source` (`"manifest"`, `"argument"`, or `"default"`); an
+epic checkpoint without the key is off. Under fast mode a child's `features[]` entry carries the
+tolerated object `direct_merge` with `head_sha`, `requested_at`, and, after the merge, `merged_at`;
+no new `merge_status` value is used. A child checkpoint records `fast_mode: true` only when fast
+mode is on.
 
 ## Final Integration PR
 

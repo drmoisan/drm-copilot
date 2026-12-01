@@ -1,7 +1,7 @@
 ---
 name: epic-run
 description: Execute a previously planned epic by replaying the committed epic-kickoff artifact through the epic-orchestrator agent. Use after /epic-plan has prepared the epic (issues, folders, research, specs, atomic plans, preflight clearance) and the user is ready to execute end-to-end.
-argument-hint: "[epic-slug]"
+argument-hint: "[epic-slug] [--fast]"
 context: fork
 agent: epic-orchestrator
 ---
@@ -48,6 +48,17 @@ $ARGUMENTS
 4. Honor existing checkpoint state: if `artifacts/orchestration/epic-orchestrator-state.json`
    already tracks this epic, resume per the `epic-orchestrate` skill's resume procedure instead
    of restarting.
+
+Fast mode (issue #1246): the arguments are exactly `<epic-slug>` and an optional `--fast`, in
+either order; any other token that begins with `--` is a usage stop before delegation. The
+effective fast-mode value is on when the manifest records `fast_mode: true` or the invocation
+carries `--fast`; `--fast` on a manifest that records `fast_mode: false` turns it on, and the epic
+checkpoint then records `fast_mode_source: "argument"` (otherwise `"manifest"` or `"default"`).
+There is no `--no-fast`. On a resume, an effective value that differs from the value the epic
+checkpoint records after any child has launched stops with a synthetic Blocking finding, so the
+toggle never changes mid-run. Under fast mode each child delegation carries the kickoff line
+`Fast mode: true.` directly after `Child CI: integration_only.`, and the `Fast mode (issue #1246)`
+units of the `epic-orchestrate` skill govern the direct child merge.
 
 ## Scope
 

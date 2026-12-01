@@ -585,4 +585,68 @@ Describe 'enforce-completion-consistency.ps1' {
             $reason | Should -BeExactly $script:preChangeReason
         }
     }
+
+    Context 'epic fast mode (issue #1246)' {
+        BeforeAll {
+            $script:fastPrGateMatrix = {
+                [pscustomobject]@{ routes = [pscustomobject]@{ large = [pscustomobject]@{ requires_pr_gate = $true } } }
+            }
+
+            # Builds a fast-mode large-route child completion payload with no pr_gate; RemoveGate drops local_qc_gate.
+            function ConvertTo-FastModeCompletionPayload {
+                param([switch] $RemoveGate)
+
+                $payload = @{
+                    next_step        = 'complete'
+                    'issue-num'      = '1246'
+                    'feature-folder' = 'docs/features/active/feature-1246'
+                    path_selected    = 'large'
+                    epic_mode        = $true
+                    child_ci         = 'integration_only'
+                    fast_mode        = $true
+                    local_qc_gate    = @{ conclusion = 'success'; head_sha = '3f2a9c1e5b7d4a6f8e0c2b4d6a8f0e1c3b5d7a9f'; evidence_path = 'docs/features/active/feature-1246/evidence/qa-gates/local-qc-gate.2026-11-28T10-00.md'; verified_at = '2026-11-28T10:00:00Z' }
+                }
+                if ($RemoveGate) { $payload.Remove('local_qc_gate') }
+                return $payload
+            }
+        }
+
+        It 'allows DONE for a fast-mode large-route child without pr_gate' {
+            # Arrange
+            $json = ConvertTo-CheckpointToolInput -Payload (ConvertTo-FastModeCompletionPayload)
+
+            # Act
+            $decision = Invoke-CompletionConsistencyDecision -ToolInputRaw $json -FolderExistsCheck { param($p) $true } -RoutingMatrixReader $script:fastPrGateMatrix
+
+            # Assert
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because ([string]$decision.hookSpecificOutput.permissionDecisionReason)
+        }
+
+        It 'denies DONE for a fast-mode child that lacks local_qc_gate' {
+            # Arrange
+            $json = ConvertTo-CheckpointToolInput -Payload (ConvertTo-FastModeCompletionPayload -RemoveGate)
+
+            # Act
+            $decision = Invoke-CompletionConsistencyDecision -ToolInputRaw $json -FolderExistsCheck { param($p) $true } -RoutingMatrixReader $script:fastPrGateMatrix
+
+            # Assert
+            $reason = [string]$decision.hookSpecificOutput.permissionDecisionReason
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $reason.Contains('local_qc_gate (object with') | Should -BeTrue -Because $reason
+            $reason.Contains('pr_gate (object with') | Should -BeFalse -Because 'the fast-mode child needs no pr_gate'
+        }
+
+        It 'still requires pr_gate when fast_mode is not the JSON boolean true' {
+            # Arrange
+            $payload = ConvertTo-FastModeCompletionPayload
+            $payload['fast_mode'] = 'true'
+            $json = ConvertTo-CheckpointToolInput -Payload $payload
+
+            # Act
+            $reason = [string](Invoke-CompletionConsistencyDecision -ToolInputRaw $json -FolderExistsCheck { param($p) $true } -RoutingMatrixReader $script:fastPrGateMatrix).hookSpecificOutput.permissionDecisionReason
+
+            # Assert
+            $reason.Contains('pr_gate (object with') | Should -BeTrue -Because $reason
+        }
+    }
 }
