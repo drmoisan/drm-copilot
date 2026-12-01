@@ -26,12 +26,42 @@ import {
   validateRoutingContract,
 } from "./orchestrator-state-routing";
 import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
+import { validateFastModeChildCi } from "./orchestrator-state-fast-mode";
 
 // Re-export the completion-gate constants the core ports historically carried so
 // callers and tests can continue to import them from this module.
 export { CI_GATE_KEYS, PR_GATE_KEYS } from "./orchestrator-state-completion";
 export { PROMOTION_RECEIPT_KEYS, PROMOTION_RECEIPT_NAMESPACE_KEY };
 export { VALID_BLOCKED_REASONS };
+
+/** Error prefix of the routing contract's agent-receipt errors. */
+const AGENT_RECEIPT_ERROR_PREFIX =
+  "Checkpoint missing required agent receipt: ";
+
+/**
+ * Return the completion errors the fast-mode corpus pins (issue #1246).
+ *
+ * Mirrors Python `collect_fast_mode_completion_errors`: the `pr_gate` errors,
+ * then the agent-receipt errors of the routing contract, then the fast-mode
+ * `child_ci` error, in that order, byte-identical to the corpus
+ * `tests/fixtures/orchestrator_state_fast_mode/`.
+ *
+ * @param state Checkpoint state object.
+ * @param routingMatrix The routing matrix, as {@link loadRoutingMatrix} returns it.
+ * @returns The ordered fast-mode completion errors.
+ */
+export function collectFastModeCompletionErrors(
+  state: Record<string, unknown>,
+  routingMatrix: unknown,
+): string[] {
+  return [
+    ...validateCompletionPrGate(state, { routingMatrix }),
+    ...validateRoutingContract(state, { routingMatrix }).filter((error) =>
+      error.startsWith(AGENT_RECEIPT_ERROR_PREFIX),
+    ),
+    ...validateFastModeChildCi(state),
+  ];
+}
 
 /**
  * Core orchestrator-state checkpoint validator.
@@ -428,6 +458,8 @@ export function validateOrchestratorStateText(
     if (routeRequiresCiGate(stateMap, { routingMatrix })) {
       errors.push(...validateCompletionGateEvidence(stateMap));
     }
+    // Epic fast mode (issue #1246) requires the child CI opt-out.
+    errors.push(...validateFastModeChildCi(stateMap));
     errors.push(...validatePhaseCompleteness(stateMap));
     errors.push(...validatePreparationTerminalContract(stateMap));
     errors.push(

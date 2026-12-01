@@ -11,6 +11,8 @@
 
 **Evidence accounting rule:** Record the expected artifact path or location in each evidence-producing task. Do not mark evidence-backed work complete without the artifact.
 
+**Runtime tier rule:** the test tasks of each suite follow the cadence that the Runtime tiers: line of the planner prompt names for that suite, and CURRENT when the line is absent, as `### Runtime Tiers` in the `atomic-plan-contract` skill states. A suite at the T4 tier gets a final-QA task for one full confirmation pass after the scoped passes; a suite at the T6 tier runs the selection of changed code locally, and the CI run on the PR head is its full run.
+
 ## Pre-Mortem
 
 <!-- One bullet per label; state how the next review or CI run could fail on that dimension and the mitigation, or "not applicable" with the reason. -->

@@ -1,0 +1,115 @@
+# Files Changed Confirmation of Entry 0016 (P6-T4)
+
+Timestamp: 2026-11-29T16-33
+Command: sh SCRATCH/issue-1244-p6t4.sh (git merge-base origin/main HEAD; git diff --name-only --no-renames <merge base>; git status --porcelain --untracked-files=all; set comparison with the `## Files Changed` lists of entries 0016 and 0017)
+EXIT_CODE: 0
+Output Summary:
+- Branch path set: 283 tracked changes against the merge base plus 10 untracked paths.
+- Exclusions (CD-5): the ledger folder, the three feature folders, the promotion records under `.dev/potential/promoted/`, and the 82 paths that the 0017 `## Files Changed` list names and the 0016 list does not; the two ledger-folder paths of rows LK-52 and LK-53 are added back.
+- Derived set: 101 paths. 0016 `## Files Changed` list: 101 paths, 101 distinct.
+- Paths derived but not listed: none. Paths listed but not derived: none.
+- RESULT=EQUAL; no decision line and no data-file change are needed (DEC-61, ND-5).
+
+## Derived Set (equal to the 0016 list as a set)
+
+- .agents/skills/atomic-plan-contract/SKILL.md
+- .agents/skills/evidence-and-timestamp-conventions/SKILL.md
+- .agents/skills/execution-environment/SKILL.md
+- .agents/skills/feature-review-workflow/SKILL.md
+- .agents/skills/general-code-change/SKILL.md
+- .agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1
+- .agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1
+- .agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1
+- .agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1
+- .agents/skills/test-execution-policy/SKILL.md
+- .claude/agents/atomic-executor.md
+- .claude/agents/atomic-planner.md
+- .claude/rules/general-code-change.md
+- .claude/skills/atomic-plan-contract/SKILL.md
+- .claude/skills/evidence-and-timestamp-conventions/SKILL.md
+- .claude/skills/execution-environment/SKILL.md
+- .claude/skills/feature-review-workflow/SKILL.md
+- .claude/skills/orchestrate/SKILL.md
+- .claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1
+- .claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1
+- .claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1
+- .claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1
+- .claude/skills/test-execution-policy/SKILL.md
+- .codex/agents/atomic-executor-c1.toml
+- .codex/agents/atomic-executor-c2.toml
+- .codex/agents/atomic-executor-c3-elevated.toml
+- .codex/agents/atomic-executor-c3.toml
+- .codex/agents/atomic-executor-c4.toml
+- .codex/agents/atomic-executor.toml
+- .codex/agents/atomic-planner-c1.toml
+- .codex/agents/atomic-planner-c2.toml
+- .codex/agents/atomic-planner-c3-elevated.toml
+- .codex/agents/atomic-planner-c3.toml
+- .codex/agents/atomic-planner-c4.toml
+- .codex/agents/atomic-planner.toml
+- .dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md
+- .dev/engineering/process-reductions/README.md
+- .dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md
+- .dev/templates/bug/plan.yyyy-MM-ddTHH-mm.md
+- .dev/templates/feature/plan.yyyy-MM-ddTHH-mm.md
+- .dev/templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+- .github/workflows/_quality-checks.yml
+- AGENTS.md
+- config/test-cadence.json
+- extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1
+- extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
+- extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+- extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md
+- extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
+- extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
+- extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
+- extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+- scripts/harness-generation/sources/agents/atomic-executor.md
+- scripts/harness-generation/sources/agents/atomic-planner.md
+- scripts/harness-generation/sources/rules/general-code-change.md
+- tests/scripts/claude-runtime/data/runtime-tier-ledger.json
+- tests/scripts/claude-runtime/data/runtime-tier-wording.json
+- tests/scripts/claude-runtime/runtime-tier-ledger.Tests.ps1
+- tests/scripts/claude-runtime/runtime-tier-wording.Tests.ps1
+- tests/scripts/claude-skills/test-execution-policy/data/refresh-job-mapping.json
+- tests/scripts/claude-skills/test-execution-policy/data/refresh-run-selection.json
+- tests/scripts/claude-skills/test-execution-policy/data/restart-path-normalization.json
+- tests/scripts/claude-skills/test-execution-policy/data/tier-resolution.json
+- tests/scripts/claude-skills/test-execution-policy/data/timing-record-fields.json
+- tests/scripts/claude-skills/test-execution-policy/Invoke-TestCadence.Tests.ps1
+- tests/scripts/claude-skills/test-execution-policy/TestCadenceCoverage.Tests.ps1
+- tests/scripts/claude-skills/test-execution-policy/TestCadenceDiagnostic.Tests.ps1
+- tests/scripts/claude-skills/test-execution-policy/TestCadenceTier.Tests.ps1

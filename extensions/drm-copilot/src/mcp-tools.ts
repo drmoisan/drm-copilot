@@ -80,6 +80,8 @@ import type { PushDownReport } from "./lib/push-down/push-down-report";
 import { handlePushDownIntegrationTool } from "./mcp-handlers/push-down-integration-handlers";
 import type { DetectIntegrationResult } from "./lib/push-down-integration/integration-detect";
 import type { ValidateIntegrationResult } from "./lib/push-down-integration/integration-validate";
+import { handleResolveAdditiveIndexConflicts } from "./mcp-handlers/additive-index-handlers";
+import type { AdditiveIndexResolution } from "./lib/additive-index/resolve-additive-index-conflicts";
 
 export { DEFAULT_HARD_LOCK_PROMPT_OUTPUT_PATH } from "./mcp-handlers/resolve-execute-hard-lock-prompt-handler";
 
@@ -120,6 +122,8 @@ export interface RepoAutomationMcpToolResult extends Record<string, unknown> {
   readonly push_down_report?: PushDownReport;
   /** Detect facts or validate verdict of the push-down integration tools. */
   readonly integration?: DetectIntegrationResult | ValidateIntegrationResult;
+  /** Result of the additive index resolver (issue #1248). */
+  readonly additive_index?: AdditiveIndexResolution;
 }
 
 function inferWorkspaceRoot(rawInput: unknown): string {
@@ -134,7 +138,13 @@ function inferWorkspaceRoot(rawInput: unknown): string {
   const workspaceRoot = (rawInput as Readonly<Record<string, unknown>>)[
     "workspace_root"
   ];
-  return normalizeWorkspaceRoot(workspaceRoot, process.cwd());
+  // The envelope root must not throw: an invalid value is reported by the
+  // tool's own input check inside the dispatcher's failure envelope (#1248).
+  try {
+    return normalizeWorkspaceRoot(workspaceRoot, process.cwd());
+  } catch {
+    return process.cwd();
+  }
 }
 
 function toMcpToolResult(
@@ -363,6 +373,10 @@ export async function dispatchRepoAutomationTool(
       case "detect_push_down_integration":
       case "validate_push_down_integration": {
         return await handlePushDownIntegrationTool(toolName, rawInput, service);
+      }
+
+      case "resolve_additive_index_conflicts": {
+        return await handleResolveAdditiveIndexConflicts(rawInput, service);
       }
 
       case "validate_discovery_artifacts": {

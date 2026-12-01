@@ -1,7 +1,7 @@
 ---
 name: epic-plan
 description: Scope and prepare a multi-feature epic end-to-end before execution for the epic-planner agent - epic-worthiness gate, decomposition, dependency-wave design, complexity assessment, preparation-mode child orchestrator delegations, integration-branch fan-in, and the epic-orchestrator kickoff prompt artifact.
-argument-hint: "[epic objective or epic-manifest-path]"
+argument-hint: "[--fast] [epic objective or epic-manifest-path]"
 context: fork
 agent: epic-planner
 ---
@@ -72,6 +72,13 @@ manifest is committed in final, resolved form before the kickoff artifact is wri
   only when the owner chose to opt the epic out of per-child CI; otherwise omit the key, which
   means `per_child`. Under the opt-out, avoid child acceptance criteria that depend on CI, or
   mark each such criterion pending integration CI.
+- Fast mode (issue #1246): `--fast` is recognised only as the first or the last
+  whitespace-delimited token of the invocation (on Codex, of the invoking request text), so prose
+  inside an objective is never read as a flag. With `--fast`, write `fast_mode: true` and
+  `child_ci: integration_only` in the manifest frontmatter so the committed kickoff replays them;
+  without it, omit `fast_mode`. Fast-mode children open no pull request and merge directly into
+  the integration branch, so mark each child acceptance criterion that depends on CI pending
+  integration CI.
 
 ## Epic-Level Issue Promotion
 

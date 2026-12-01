@@ -76,6 +76,29 @@ Describe 'Get-DocsProfileSourceRootDefault' {
     }
 }
 
+Describe 'Get-DocsProfileSourceRootDefault blank pyproject lines' {
+    # Regression for issue 1262: a blank pyproject line is an empty string in the source-line array.
+    It 'selects the <Name> package directory for <Eol> text with blank lines' -ForEach @(
+        @{ Name = 'tool.poetry.packages include'; Eol = 'LF'; Text = "[tool.poetry]`nname = `"other`"`n`npackages = [{ include = `"pkg_inline`" }]`n`n[tool.other]`n`nkey = 1`n"; Expected = 'pkg_inline' }
+        @{ Name = 'tool.poetry.packages include'; Eol = 'CRLF'; Text = ("[tool.poetry]`nname = `"other`"`n`npackages = [{ include = `"pkg_inline`" }]`n`n[tool.other]`n`nkey = 1`n" -replace "`n", "`r`n"); Expected = 'pkg_inline' }
+        @{ Name = 'project.name'; Eol = 'LF'; Text = "[project]`nname = `"my-tool`"`n`nversion = `"1.0`"`n`n[build-system]`n`nrequires = []`n"; Expected = 'my_tool' }
+        @{ Name = 'project.name'; Eol = 'CRLF'; Text = ("[project]`nname = `"my-tool`"`n`nversion = `"1.0`"`n`n[build-system]`n`nrequires = []`n" -replace "`n", "`r`n"); Expected = 'my_tool' }
+    ) {
+        $listing = New-TestListFile -Path @("$Expected/__init__.py")
+        Get-DocsProfileSourceRootDefault -PyprojectText $Text -ListFile $listing | Should -BeExactly $Expected
+    }
+
+    It 'does not throw on a blank pyproject line (issue 1262)' {
+        $listing = New-TestListFile -Path @('my_tool/__init__.py')
+        { Get-DocsProfileSourceRootDefault -PyprojectText "[project]`n`nname = `"my-tool`"`n" -ListFile $listing } | Should -Not -Throw
+    }
+
+    It 'retains src when src lists a file and pyproject text has blank lines' {
+        $listing = New-TestListFile -Path @('src/a.py', 'my_tool/__init__.py')
+        Get-DocsProfileSourceRootDefault -PyprojectText "[project]`n`nname = `"my-tool`"`n`n" -ListFile $listing | Should -BeExactly 'src'
+    }
+}
+
 Describe 'Get-DocsProfileSourceRootFinding' {
     It 'reports DOCS_PROFILE_SOURCE_ROOT_MISSING at the pointer of each source root that lists no file' {
         $findings = @(Get-DocsProfileSourceRootFinding -SourceRoot @('src', 'lib', 'pkg') -ListFile (New-TestListFile -Path @('lib/a.py')) -ProfilePath 'docs/documentation-estate/docs-profile.json')

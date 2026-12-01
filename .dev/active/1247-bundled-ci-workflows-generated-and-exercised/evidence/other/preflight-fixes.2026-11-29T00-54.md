@@ -1,0 +1,13 @@
+# Preflight Fixes (Revision 3 Preflight)
+
+Timestamp: 2026-11-29T00-54
+Plan: .dev/active/1247-bundled-ci-workflows-generated-and-exercised/plan.2026-11-28T17-43.md
+Prior records (not edited): `evidence/other/preflight-fixes.2026-11-28T23-31.md`, `preflight-fixes.2026-11-28T23-51.md`, `preflight-fixes.2026-11-29T00-22.md`, `preflight-fixes.2026-11-29T00-24.md`.
+
+Each fix edits plan preamble or task text only. No task was added, removed, or reordered, and no asserted value changed.
+
+1. [Terms and Constraints] batch-budget bullet | validator-blind defect class (batch-budget exhaustion) | The bullet stated that the four PowerShell files "can exceed" the cap "if the fixture module is classified as non-test". `.claude/hooks/enforce-powershell-batch-budget.ps1` classifies as test files only `.ps1` files under `tests/` and `*.Tests.ps1` files, so the fixture `.psm1` counts as production and the four files do exceed the cap. The conditional was replaced with that fact; the route requirement is unchanged.
+2. [P2-T2] | literal-formatting defect (check wording that cannot be implemented as written) | The new `findPowerShellHarnessViolations` check required the copy-mode step not to "match the regex against `$_.FullName`". The edited step still names `$_.FullName` as the `GetRelativePath` argument and in the existing `ForEach-Object { $_.FullName }` projection. The forbidden literal is now stated as `$_.FullName -notmatch`, which is the match expression the check targets.
+3. [P4-T1] | validator-blind defect class (existing test asserting the edited text) | `tests/scripts/dev_tools/test_execution_environment_brief_contracts.py` case `test_brief_npm_run_tokens_exist_in_package_json` reads every backticked `npm run` token in the brief against the root `package.json`. The task already lists the case as unchanged and passing; the task text now states the constraint that keeps it passing (no backticked `npm run` token for a script absent from the root `package.json`).
+4. [P0-T1] | validator-blind defect class (write-mode command at baseline; MCP results carry no output) | `Invoke-PoshQCFormat` has no check switch and rewrites files, and PoshQC MCP results carry no counts. The task now states that the `ps-format` baseline is a non-writing run (no-op `-WriteFile` seam) whose finding count is the number of `Formatted:` lines, with counts from direct runs per `## PowerShell Route and PoshQC MCP Limits` of the `execution-environment` skill.
+5. [P5-T1] | G7 class (success-case output of a write-mode command) | The no-change line of `Invoke-PoshQCFormat` was unnamed; it prints `Already formatted:` per unchanged file and `Formatted:` per rewritten file. The task now names zero `Formatted:` lines as the PowerShell no-change observation.

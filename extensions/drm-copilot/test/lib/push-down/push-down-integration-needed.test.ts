@@ -6,8 +6,7 @@
  * folder. No test writes to disk.
  */
 
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readCiBundleResource } from "./ci-bundle-resource.test-helpers";
 
 import { type PushDownFileSystem } from "../../../src/lib/push-down/filesystem-adapter";
 import { assertDestinationManifestOutsideLayers } from "../../../src/lib/push-down/push-down-ecosystem-registry";
@@ -31,7 +30,6 @@ import {
   snapshotTree,
 } from "./push-down-pipeline.test-helpers";
 
-const RESOURCES = join(__dirname, "..", "..", "..", "resources");
 const CI_FILES = [
   "ci-workflows/caller/drm-copilot-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
@@ -46,10 +44,7 @@ const CI_FILES = [
   "ci-workflows/workflows/harness-dotnet.yml",
 ] as const;
 const CI_TEXT: ReadonlyMap<string, string> = new Map(
-  CI_FILES.map((path) => [
-    path,
-    readFileSync(join(RESOURCES, ...path.split("/")), "utf8"),
-  ]),
+  CI_FILES.map((path) => [path, readCiBundleResource(path)]),
 );
 const FILE = ".push-down-integration-needed.json";
 const TARGET = `/dest/${FILE}`;

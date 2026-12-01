@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "stage": "preparation",
+  "research_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/research/2026-11-28-epic-fast-mode-research.md",
+  "spec_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/spec.md",
+  "plan_path": ".dev/active/1246-epic-fast-mode-direct-child-merge/plan.2026-11-28T17-43.md",
+  "plan_hash": "5b1a6fb99ea6abf5195597be1e418b6adb3428b3",
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "REVISIONS REQUIRED (round 2 of 2; one substantive defect in P1-T1: the shared decision-table row set lacks one case per listed alternative, three stage L1 denial strings, the prunable-registration and root-normalization rules, and the D33 GetSessionRoot-not-called check)",
+  "recorded_at": "2026-11-29T00:18:42Z"
+}

@@ -107,9 +107,9 @@ Describe 'Get-EpicProgressSummary, Get-EpicProgressTldrLine, and Get-EpicProgres
 
         $expected = @(
             ''
-            '## Epic #42 example-epic: status at 12:00 UTC, Jan 5'
+            '## Epic #42 example-epic: status at 07:00 ET (EST), Jan 5'
             ''
-            '**Elapsed:** 3 h 00 min since 09:00 UTC. **Progress:** 19 of 35 steps complete, **54.3%**.'
+            '**Elapsed:** 3 h 00 min since 04:00 ET (EST). **Progress:** 19 of 35 steps complete, **54.3%**.'
             ''
             '| State | Features |'
             '|---|---|'
@@ -403,7 +403,7 @@ Describe 'Get-EpicProgressSummary, Get-EpicProgressTldrLine, and Get-EpicProgres
         $tldr[0] | Should -Be '**TL;DR:** Item #42 is at 1 of 2 tasks, 2 of 4 steps (50%). #42 is not done yet. #42 is running (2 of 4 steps).'
         $tldr[1] | Should -Be '**Elapsed:** 3 h 00 min; critical path about 0 h 31 min left (#42). **Weekly** quota is at 42.5%.'
         $tldr[4] | Should -Be "**Estimated time remaining:** $($script:naRange); serial sum 0 h 31 min (upper bound, no parallelism)."
-        $full[1] | Should -Be '## Item #42: status at 12:00 UTC, Jan 5'
+        $full[1] | Should -Be '## Item #42: status at 07:00 ET (EST), Jan 5'
         # Item mode prints no wave or band label on the Running row.
         $full | Should -Contain '| Running | #42: 2 of 4 steps (50%). |'
     }
@@ -441,9 +441,9 @@ Describe 'Get-EpicProgressSummary, Get-EpicProgressTldrLine, and Get-EpicProgres
 
         $expected = @(
             ''
-            '## Item #42: status at 12:00 UTC, Jan 5'
+            '## Item #42: status at 07:00 ET (EST), Jan 5'
             ''
-            '**Elapsed:** 3 h 00 min since 09:00 UTC. **Progress:** 2 of 4 steps complete, **50%**.'
+            '**Elapsed:** 3 h 00 min since 04:00 ET (EST). **Progress:** 2 of 4 steps complete, **50%**.'
             ''
             '| State | Item |'
             '|---|---|'

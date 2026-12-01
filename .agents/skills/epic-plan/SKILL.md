@@ -62,6 +62,13 @@ must never use placeholders.
   only when the owner chose to opt the epic out of per-child CI; otherwise omit the key, which
   means `per_child`. Under the opt-out, avoid child acceptance criteria that depend on CI, or
   mark each such criterion pending integration CI.
+- Fast mode (issue #1246): `--fast` is recognised only as the first or the last
+  whitespace-delimited token of the invocation (on Codex, of the invoking request text), so prose
+  inside an objective is never read as a flag. With `--fast`, write `fast_mode: true` and
+  `child_ci: integration_only` in the manifest frontmatter so the committed kickoff replays them;
+  without it, omit `fast_mode`. Fast-mode children open no pull request and merge directly into
+  the integration branch, so mark each child acceptance criterion that depends on CI pending
+  integration CI.
 
 ## Epic-Level Issue Promotion
 

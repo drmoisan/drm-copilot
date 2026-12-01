@@ -18,7 +18,7 @@ Describe 'Invoke-CiRequiredGate.ps1 entry script' {
         }
         . $script:EntryPath
 
-        $jobs = @('build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'npm-audit-gate', 'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage')
+        $jobs = @('build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate', 'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage')
         $needs = [ordered]@{}
         foreach ($job in $jobs) { $needs[$job] = [ordered]@{ result = 'success'; outputs = [ordered]@{} } }
         $needs['changes']['outputs']['code'] = 'true'

@@ -114,6 +114,13 @@ jobs:
     with:
       audit-level: moderate
 
+  harness-self-test:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/_harness-self-test.yml
+
   ci-required-gate:
     name: CI Required Gate
     needs:
@@ -128,6 +135,7 @@ jobs:
       - drm-copilot-extension-tests
       - root-typescript-tests
       - npm-audit-gate
+      - harness-self-test
     if: always()
     runs-on: ubuntu-latest
     permissions:
