@@ -1,0 +1,31 @@
+{
+  "name": "fast-child-missing-feature-review-receipt",
+  "notes": "The waiver skips only the pr-author receipt; a missing feature-review receipt is still reported.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": true,
+    "child_ci": "integration_only",
+    "fast_mode": true,
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      }
+    ]
+  },
+  "expected_errors": [
+    "Checkpoint missing required agent receipt: feature-review."
+  ]
+}

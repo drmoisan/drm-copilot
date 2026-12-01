@@ -1,0 +1,1434 @@
+{
+  "description": "Mirror of the per-surface wording table of issue #1244 (surfaces, WT rows, WP rows); asserted by runtime-tier-wording.Tests.ps1.",
+  "surfaces": [
+    {
+      "id": "SA1",
+      "path": ".claude/skills/atomic-plan-contract/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SA2",
+      "path": ".agents/skills/atomic-plan-contract/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SA3",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SA4",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SB1",
+      "path": ".agents/skills/execution-environment/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SB2",
+      "path": ".claude/skills/execution-environment/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SB3",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SB4",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SC1",
+      "path": ".agents/skills/test-execution-policy/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SC2",
+      "path": ".claude/skills/test-execution-policy/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SC3",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SC4",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SD1",
+      "path": ".agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SD2",
+      "path": ".claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SD3",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SD4",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SE1",
+      "path": "scripts/harness-generation/sources/rules/general-code-change.md",
+      "kind": "source"
+    },
+    {
+      "id": "SE2",
+      "path": ".claude/rules/general-code-change.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SE3",
+      "path": ".agents/skills/general-code-change/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SE4",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SE5",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SF1",
+      "path": "AGENTS.md",
+      "kind": "source"
+    },
+    {
+      "id": "SF2",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SG01",
+      "path": "scripts/harness-generation/sources/agents/atomic-executor.md",
+      "kind": "source"
+    },
+    {
+      "id": "SG02",
+      "path": ".claude/agents/atomic-executor.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SG03",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SG04",
+      "path": ".codex/agents/atomic-executor.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG05",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG06",
+      "path": ".codex/agents/atomic-executor-c1.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG07",
+      "path": ".codex/agents/atomic-executor-c2.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG08",
+      "path": ".codex/agents/atomic-executor-c3.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG09",
+      "path": ".codex/agents/atomic-executor-c3-elevated.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG10",
+      "path": ".codex/agents/atomic-executor-c4.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG11",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG12",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG13",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG14",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SG15",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH01",
+      "path": "scripts/harness-generation/sources/agents/atomic-planner.md",
+      "kind": "source"
+    },
+    {
+      "id": "SH02",
+      "path": ".claude/agents/atomic-planner.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SH03",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md",
+      "kind": "generated"
+    },
+    {
+      "id": "SH04",
+      "path": ".codex/agents/atomic-planner.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH05",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH06",
+      "path": ".codex/agents/atomic-planner-c1.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH07",
+      "path": ".codex/agents/atomic-planner-c2.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH08",
+      "path": ".codex/agents/atomic-planner-c3.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH09",
+      "path": ".codex/agents/atomic-planner-c3-elevated.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH10",
+      "path": ".codex/agents/atomic-planner-c4.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH11",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH12",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH13",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH14",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SH15",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
+      "kind": "generated"
+    },
+    {
+      "id": "SI1",
+      "path": ".claude/skills/orchestrate/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SI2",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SJ1",
+      "path": ".claude/skills/feature-review-workflow/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SJ2",
+      "path": ".agents/skills/feature-review-workflow/SKILL.md",
+      "kind": "source"
+    },
+    {
+      "id": "SJ3",
+      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SJ4",
+      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SK1",
+      "path": ".dev/templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "source"
+    },
+    {
+      "id": "SK2",
+      "path": ".dev/templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "source"
+    },
+    {
+      "id": "SK3",
+      "path": ".dev/templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "source"
+    },
+    {
+      "id": "SK4",
+      "path": "extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SK5",
+      "path": "extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SK6",
+      "path": "extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+      "kind": "copy"
+    },
+    {
+      "id": "SL1",
+      "path": ".github/workflows/_quality-checks.yml",
+      "kind": "source"
+    },
+    {
+      "id": "SM1",
+      "path": ".dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md",
+      "kind": "source"
+    },
+    {
+      "id": "SM2",
+      "path": ".dev/engineering/process-reductions/README.md",
+      "kind": "source"
+    }
+  ],
+  "groups": {
+    "GA": ["SA1", "SA2", "SA3", "SA4"],
+    "GB": ["SB1", "SB2", "SB3", "SB4"],
+    "GC": ["SC1", "SC2", "SC3", "SC4"],
+    "GD": ["SD1", "SD2", "SD3", "SD4"],
+    "GEF": ["SE1", "SE2", "SE3", "SE4", "SE5", "SF1", "SF2"],
+    "GG": [
+      "SG01",
+      "SG02",
+      "SG03",
+      "SG04",
+      "SG05",
+      "SG06",
+      "SG07",
+      "SG08",
+      "SG09",
+      "SG10",
+      "SG11",
+      "SG12",
+      "SG13",
+      "SG14",
+      "SG15"
+    ],
+    "GH": [
+      "SH01",
+      "SH02",
+      "SH03",
+      "SH04",
+      "SH05",
+      "SH06",
+      "SH07",
+      "SH08",
+      "SH09",
+      "SH10",
+      "SH11",
+      "SH12",
+      "SH13",
+      "SH14",
+      "SH15"
+    ],
+    "GI": ["SI1", "SI2"],
+    "GJ": ["SJ1", "SJ2", "SJ3", "SJ4"],
+    "GK": ["SK1", "SK2", "SK3", "SK4", "SK5", "SK6"]
+  },
+  "sweepSurfaces": [
+    "SA1",
+    "SA2",
+    "SA3",
+    "SA4",
+    "SB1",
+    "SB2",
+    "SB3",
+    "SB4",
+    "SC1",
+    "SC2",
+    "SC3",
+    "SC4",
+    "SD1",
+    "SD2",
+    "SD3",
+    "SD4",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4",
+    "SE5",
+    "SF1",
+    "SF2",
+    "SG01",
+    "SG02",
+    "SG03",
+    "SG04",
+    "SG05",
+    "SG06",
+    "SG07",
+    "SG08",
+    "SG09",
+    "SG10",
+    "SG11",
+    "SG12",
+    "SG13",
+    "SG14",
+    "SG15",
+    "SH01",
+    "SH02",
+    "SH03",
+    "SH04",
+    "SH05",
+    "SH06",
+    "SH07",
+    "SH08",
+    "SH09",
+    "SH10",
+    "SH11",
+    "SH12",
+    "SH13",
+    "SH14",
+    "SH15",
+    "SI1",
+    "SI2",
+    "SJ1",
+    "SJ2",
+    "SJ3",
+    "SJ4",
+    "SK1",
+    "SK2",
+    "SK3",
+    "SK4",
+    "SK5",
+    "SK6",
+    "SL1"
+  ],
+  "frozenSurfaces": [
+    {
+      "id": "epic-orchestrate-skill",
+      "path": ".claude/skills/epic-orchestrate/SKILL.md"
+    },
+    {
+      "id": "epic-orchestrator-agent",
+      "path": ".claude/agents/epic-orchestrator.md"
+    }
+  ],
+  "wt": [
+    {
+      "id": "WT-01",
+      "rule": "T6-1, SF-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Test Cadence (Mandatory)"
+      },
+      "token": "Final QA loop (by runtime tier)."
+    },
+    {
+      "id": "WT-02",
+      "rule": "T6-2, SF-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Test Cadence (Mandatory)"
+      },
+      "token": "the full run of the final QA loop is the CI run on the PR head"
+    },
+    {
+      "id": "WT-03",
+      "rule": "SF-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Test Cadence (Mandatory)"
+      },
+      "token": "### Runtime Tiers"
+    },
+    {
+      "id": "WT-04",
+      "rule": "T6-1",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "there is no local full run in the final QA loop"
+    },
+    {
+      "id": "WT-05",
+      "rule": "T6-1",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "the local test step runs the selection of changed code in coverage mode"
+    },
+    {
+      "id": "WT-06",
+      "rule": "T6-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "the CI run on the PR head is the full run and the coverage gate"
+    },
+    {
+      "id": "WT-07",
+      "rule": "SR-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "a scoped pass, which measures no coverage"
+    },
+    {
+      "id": "WT-08",
+      "rule": "SR-6",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "one full confirmation pass runs on the tree that goes to review"
+    },
+    {
+      "id": "WT-09",
+      "rule": "SR-6, AC-20",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "coverage thresholds and the baseline comparison are evaluated only in the confirmation pass"
+    },
+    {
+      "id": "WT-10",
+      "rule": "SR-6",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "a failure in the confirmation pass restarts the cycle"
+    },
+    {
+      "id": "WT-11",
+      "rule": "SR-6",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "requires a new confirmation pass"
+    },
+    {
+      "id": "WT-12",
+      "rule": "SR-7",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Pass type:"
+    },
+    {
+      "id": "WT-13",
+      "rule": "SR-7",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Tier:"
+    },
+    {
+      "id": "WT-14",
+      "rule": "SR-7",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Restart reason:"
+    },
+    {
+      "id": "WT-15",
+      "rule": "SR-7",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Trigger files:"
+    },
+    {
+      "id": "WT-16",
+      "rule": "SR-7",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Duration seconds:"
+    },
+    {
+      "id": "WT-17",
+      "rule": "TB-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "at or above 180 seconds"
+    },
+    {
+      "id": "WT-18",
+      "rule": "CP",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "CAP_CODEX_RUNTIME"
+    },
+    {
+      "id": "WT-19",
+      "rule": "CP",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "CAP_CHILD_CI_INTEGRATION_ONLY"
+    },
+    {
+      "id": "WT-20",
+      "rule": "CP",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "CAP_FAST_MODE"
+    },
+    {
+      "id": "WT-21",
+      "rule": "CP",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "CAP_NO_CI_PER_FILE_COVERAGE"
+    },
+    {
+      "id": "WT-22",
+      "rule": "FR-1",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "Runtime tiers:"
+    },
+    {
+      "id": "WT-23",
+      "rule": "FR-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "test-cadence-tier."
+    },
+    {
+      "id": "WT-24",
+      "rule": "BL-4",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "ci-baseline."
+    },
+    {
+      "id": "WT-25",
+      "rule": "T6-3",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "ci-coverage-gate."
+    },
+    {
+      "id": "WT-26",
+      "rule": "SF-2 precedence",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "## Phase 0 Requirements"
+    },
+    {
+      "id": "WT-27",
+      "rule": "SF-2 precedence",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "## Short-Path Minimal Plan Contract"
+    },
+    {
+      "id": "WT-28",
+      "rule": "SF-2 precedence",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "## Coverage Evidence Contract (Mandatory when policy requires coverage)"
+    },
+    {
+      "id": "WT-29",
+      "rule": "SF-2 precedence",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "## Final QA Loop (Required for Code/Test Changes)"
+    },
+    {
+      "id": "WT-30",
+      "rule": "SR-1, SF-2",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Final QA Loop (Required for Code/Test Changes)"
+      },
+      "token": "4-minute tier"
+    },
+    {
+      "id": "WT-31",
+      "rule": "SR-2, SR-6",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Final QA Loop (Required for Code/Test Changes)"
+      },
+      "token": "a restart is a scoped pass followed by one full confirmation pass"
+    },
+    {
+      "id": "WT-32",
+      "rule": "SR-6, AC-20",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "## Final QA Loop (Required for Code/Test Changes)"
+      },
+      "token": "coverage thresholds and the baseline comparison are evaluated only in the confirmation pass"
+    },
+    {
+      "id": "WT-33",
+      "rule": "SF-2",
+      "surfaces": "GB",
+      "scope": {
+        "type": "file"
+      },
+      "token": "## Runtime-Tiered Test Cadence"
+    },
+    {
+      "id": "WT-34",
+      "rule": "SF-2",
+      "surfaces": "GB",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime-Tiered Test Cadence"
+      },
+      "token": "Invoke-TestCadence.ps1"
+    },
+    {
+      "id": "WT-35",
+      "rule": "FR-2",
+      "surfaces": "GB",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime-Tiered Test Cadence"
+      },
+      "token": "test-cadence-tier."
+    },
+    {
+      "id": "WT-36",
+      "rule": "BL-6, DEC-33",
+      "surfaces": "GB",
+      "scope": {
+        "type": "heading",
+        "heading": "## CI Shape and Required Checks"
+      },
+      "token": "Upload combined Python coverage"
+    },
+    {
+      "id": "WT-37",
+      "rule": "BL-6, DEC-33",
+      "surfaces": "GB",
+      "scope": {
+        "type": "heading",
+        "heading": "## CI Shape and Required Checks"
+      },
+      "token": "artifacts/python/coverage.json"
+    },
+    {
+      "id": "WT-38",
+      "rule": "SF-2",
+      "surfaces": "GB",
+      "scope": {
+        "type": "heading",
+        "heading": "## Contract Tests That Pin Mirrored Files"
+      },
+      "token": "runtime-tier-wording.Tests.ps1"
+    },
+    {
+      "id": "WT-39",
+      "rule": "SF-2",
+      "surfaces": "GC",
+      "scope": {
+        "type": "file"
+      },
+      "token": "## Runtime Tier Commands"
+    },
+    {
+      "id": "WT-40",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "Invoke-TestCadence.ps1"
+    },
+    {
+      "id": "WT-41",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "refresh"
+    },
+    {
+      "id": "WT-42",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "resolve"
+    },
+    {
+      "id": "WT-43",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "diagnose"
+    },
+    {
+      "id": "WT-44",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "baseline"
+    },
+    {
+      "id": "WT-45",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "compare"
+    },
+    {
+      "id": "WT-46",
+      "rule": "API",
+      "surfaces": "GC",
+      "scope": {
+        "type": "heading",
+        "heading": "## Runtime Tier Commands"
+      },
+      "token": "restart-decision"
+    },
+    {
+      "id": "WT-47",
+      "rule": "BL-4",
+      "surfaces": "GD",
+      "scope": {
+        "type": "heading",
+        "heading": "### Baseline Evidence Output Summary (Required)"
+      },
+      "token": "ci-baseline."
+    },
+    {
+      "id": "WT-48",
+      "rule": "BL-4",
+      "surfaces": "GD",
+      "scope": {
+        "type": "heading",
+        "heading": "### Baseline Evidence Output Summary (Required)"
+      },
+      "token": "the baseline artifact is the CI baseline evidence"
+    },
+    {
+      "id": "WT-49",
+      "rule": "SR-1, SF-2",
+      "surfaces": "GEF",
+      "scope": {
+        "type": "heading",
+        "heading": "## Mandatory Toolchain Loop"
+      },
+      "token": "4-minute runtime tier"
+    },
+    {
+      "id": "WT-50",
+      "rule": "SR-6, SF-2",
+      "surfaces": "GEF",
+      "scope": {
+        "type": "heading",
+        "heading": "## Mandatory Toolchain Loop"
+      },
+      "token": "one full confirmation pass"
+    },
+    {
+      "id": "WT-51",
+      "rule": "BL, SF-2",
+      "surfaces": "GG",
+      "scope": {
+        "type": "heading",
+        "heading": "## Toolchain Commands"
+      },
+      "token": "CI merge-base baseline evidence"
+    },
+    {
+      "id": "WT-52",
+      "rule": "SR-6, SF-2",
+      "surfaces": "GG",
+      "scope": {
+        "type": "heading",
+        "heading": "## Toolchain Commands"
+      },
+      "token": "one full confirmation pass"
+    },
+    {
+      "id": "WT-53",
+      "rule": "T6-1, SF-2",
+      "surfaces": "GG",
+      "scope": {
+        "type": "heading",
+        "heading": "## Toolchain Commands"
+      },
+      "token": "the selection of changed code in coverage mode"
+    },
+    {
+      "id": "WT-54",
+      "rule": "FR-1",
+      "surfaces": "GH",
+      "scope": {
+        "type": "heading",
+        "heading": "## Plan Structure"
+      },
+      "token": "Runtime tiers:"
+    },
+    {
+      "id": "WT-55",
+      "rule": "FR-1, AC-17",
+      "surfaces": "GH",
+      "scope": {
+        "type": "heading",
+        "heading": "## Requirements"
+      },
+      "token": "a planner prompt without that line means CURRENT for every suite"
+    },
+    {
+      "id": "WT-56",
+      "rule": "SR-8",
+      "surfaces": "GH",
+      "scope": {
+        "type": "heading",
+        "heading": "## Requirements"
+      },
+      "token": "carries a final-QA task for one full confirmation pass"
+    },
+    {
+      "id": "WT-57",
+      "rule": "T6-3",
+      "surfaces": "GI",
+      "scope": {
+        "type": "file"
+      },
+      "token": "Runtime-tier coverage gate (issue #1244):"
+    },
+    {
+      "id": "WT-58",
+      "rule": "T6-3",
+      "surfaces": "GI",
+      "scope": {
+        "type": "paragraph",
+        "label": "Runtime-tier coverage gate (issue #1244):"
+      },
+      "token": "compare -HeadRunId"
+    },
+    {
+      "id": "WT-59",
+      "rule": "T6-3",
+      "surfaces": "GI",
+      "scope": {
+        "type": "paragraph",
+        "label": "Runtime-tier coverage gate (issue #1244):"
+      },
+      "token": "ci-coverage-gate."
+    },
+    {
+      "id": "WT-60",
+      "rule": "T6-3, AC-16",
+      "surfaces": "GI",
+      "scope": {
+        "type": "paragraph",
+        "label": "Runtime-tier coverage gate (issue #1244):"
+      },
+      "token": "records step9_status as passed only when the compare command exits 0"
+    },
+    {
+      "id": "WT-61",
+      "rule": "T6-3, DEC-21",
+      "surfaces": "GI",
+      "scope": {
+        "type": "paragraph",
+        "label": "Runtime-tier coverage gate (issue #1244):"
+      },
+      "token": "COMPARE_ARTIFACT_MISSING"
+    },
+    {
+      "id": "WT-62",
+      "rule": "T6-3",
+      "surfaces": "GI",
+      "scope": {
+        "type": "paragraph",
+        "label": "Runtime-tier coverage gate (issue #1244):"
+      },
+      "token": "## Remediation Loop — CI-Failure Handling"
+    },
+    {
+      "id": "WT-63",
+      "rule": "T6-4",
+      "surfaces": "GI",
+      "scope": {
+        "type": "file"
+      },
+      "token": "### Runtime Tier Before Planning (issue #1244)"
+    },
+    {
+      "id": "WT-64",
+      "rule": "T6-4",
+      "surfaces": "GI",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tier Before Planning (issue #1244)"
+      },
+      "token": "Invoke-TestCadence.ps1 refresh"
+    },
+    {
+      "id": "WT-65",
+      "rule": "T6-4",
+      "surfaces": "GI",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tier Before Planning (issue #1244)"
+      },
+      "token": "Invoke-TestCadence.ps1 resolve"
+    },
+    {
+      "id": "WT-66",
+      "rule": "T6-4, FR-2",
+      "surfaces": "GI",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tier Before Planning (issue #1244)"
+      },
+      "token": "test-cadence-tier."
+    },
+    {
+      "id": "WT-67",
+      "rule": "T6-4, FR-1",
+      "surfaces": "GI",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tier Before Planning (issue #1244)"
+      },
+      "token": "Runtime tiers:"
+    },
+    {
+      "id": "WT-68",
+      "rule": "T6-5",
+      "surfaces": "GJ",
+      "scope": {
+        "type": "heading",
+        "heading": "## Ordered Procedure"
+      },
+      "token": "repository-wide coverage totals come from the ci-coverage-gate evidence"
+    },
+    {
+      "id": "WT-69",
+      "rule": "SR-8",
+      "surfaces": "GK",
+      "scope": {
+        "type": "file"
+      },
+      "token": "**Runtime tier rule:**"
+    },
+    {
+      "id": "WT-70",
+      "rule": "SR-8",
+      "surfaces": "GK",
+      "scope": {
+        "type": "paragraph",
+        "label": "**Runtime tier rule:**"
+      },
+      "token": "Runtime tiers:"
+    },
+    {
+      "id": "WT-71",
+      "rule": "SR-8",
+      "surfaces": "GK",
+      "scope": {
+        "type": "paragraph",
+        "label": "**Runtime tier rule:**"
+      },
+      "token": "one full confirmation pass"
+    },
+    {
+      "id": "WT-72",
+      "rule": "BL-6",
+      "surfaces": "SL1",
+      "scope": {
+        "type": "step",
+        "step": "Upload combined Python coverage",
+        "job": "python-coverage-combine"
+      },
+      "token": "name: Upload combined Python coverage"
+    },
+    {
+      "id": "WT-73",
+      "rule": "BL-6",
+      "surfaces": "SL1",
+      "scope": {
+        "type": "step",
+        "step": "Upload combined Python coverage",
+        "job": "python-coverage-combine"
+      },
+      "token": "name: python-coverage"
+    },
+    {
+      "id": "WT-74",
+      "rule": "BL-6",
+      "surfaces": "SL1",
+      "scope": {
+        "type": "step",
+        "step": "Upload combined Python coverage",
+        "job": "python-coverage-combine"
+      },
+      "token": "coverage.xml"
+    },
+    {
+      "id": "WT-75",
+      "rule": "BL-6",
+      "surfaces": "SL1",
+      "scope": {
+        "type": "step",
+        "step": "Upload combined Python coverage",
+        "job": "python-coverage-combine"
+      },
+      "token": "artifacts/python/coverage.json"
+    },
+    {
+      "id": "WT-76",
+      "rule": "BL-6",
+      "surfaces": "SL1",
+      "scope": {
+        "type": "step",
+        "step": "Upload combined Python coverage",
+        "job": "python-coverage-combine"
+      },
+      "token": "inputs.run-heavy"
+    },
+    {
+      "id": "WT-77",
+      "rule": "LG-1",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Summary"
+      },
+      "token": "reduction: 0016"
+    },
+    {
+      "id": "WT-78",
+      "rule": "LG-1",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Summary"
+      },
+      "token": "Issue: #1244"
+    },
+    {
+      "id": "WT-79",
+      "rule": "LG-1",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Summary"
+      },
+      "token": "#1095"
+    },
+    {
+      "id": "WT-80",
+      "rule": "LG-2",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Reason and Evidence"
+      },
+      "token": "867"
+    },
+    {
+      "id": "WT-81",
+      "rule": "LG-6, SR-9",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Signals"
+      },
+      "token": "stage_timing"
+    },
+    {
+      "id": "WT-82",
+      "rule": "LG-6, SR-9",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Signals"
+      },
+      "token": "Pass type"
+    },
+    {
+      "id": "WT-83",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Apply the blocks"
+    },
+    {
+      "id": "WT-84",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Re-copy mirrors and bundles"
+    },
+    {
+      "id": "WT-85",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Regenerate Codex variants"
+    },
+    {
+      "id": "WT-86",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Restore pinned hashes"
+    },
+    {
+      "id": "WT-87",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Restore contract-test literals"
+    },
+    {
+      "id": "WT-88",
+      "rule": "LG-5",
+      "surfaces": "SM1",
+      "scope": {
+        "type": "heading",
+        "heading": "## Revert Steps"
+      },
+      "token": "Run the contract tests"
+    },
+    {
+      "id": "WT-89",
+      "rule": "LG-7",
+      "surfaces": "SM2",
+      "scope": {
+        "type": "heading",
+        "heading": "## Index"
+      },
+      "token": "[0016](0016-runtime-tiered-test-cadence.md)"
+    },
+    {
+      "id": "WT-90",
+      "rule": "SR-3, DEC-60",
+      "surfaces": "GA",
+      "scope": {
+        "type": "heading",
+        "heading": "### Runtime Tiers"
+      },
+      "token": "before each scoped pass the executor calls restart-decision and a full decision replaces the scoped pass with a full pass"
+    }
+  ],
+  "wp": [
+    {
+      "id": "WP-01",
+      "surfaces": "GI",
+      "check": "paragraph-order",
+      "section": "## Step S9 — CI Green Gate",
+      "label": "Runtime-tier coverage gate (issue #1244):",
+      "after": "CI-dependent acceptance criteria:",
+      "before": "DONE is not written while"
+    },
+    {
+      "id": "WP-02",
+      "surfaces": "GI",
+      "check": "heading-inside",
+      "heading": "### Runtime Tier Before Planning (issue #1244)",
+      "section": "## Delegation Model",
+      "before": "## Preparation Mode"
+    },
+    {
+      "id": "WP-03",
+      "surfaces": "SL1",
+      "check": "step-after",
+      "job": "python-coverage-combine",
+      "step": "Upload combined Python coverage",
+      "after": "Combine Python shard coverage"
+    },
+    {
+      "id": "WP-04",
+      "surfaces": "GA",
+      "check": "last-subheading",
+      "section": "## Test Cadence (Mandatory)",
+      "heading": "### Runtime Tiers"
+    },
+    {
+      "id": "WP-05",
+      "surfaces": "GK",
+      "check": "last-paragraph-before",
+      "label": "**Runtime tier rule:**",
+      "heading": "## Pre-Mortem"
+    },
+    {
+      "id": "WP-06",
+      "surfaces": "SWEEP",
+      "check": "forbidden-in-scopes",
+      "rows": "WT-01 to WT-76",
+      "tokens": [
+        "the full unit suite",
+        "a phase gate or the final QA loop",
+        "targeted tests",
+        "Targeted runs are allowed",
+        "no test suite runs",
+        "no earlier figure",
+        "repeat until clean",
+        "single-process",
+        "seeded",
+        "shuffled"
+      ]
+    },
+    {
+      "id": "WP-07",
+      "surfaces": "FROZEN",
+      "check": "frozen-absent",
+      "rows": "WT-57 to WT-67"
+    }
+  ]
+}

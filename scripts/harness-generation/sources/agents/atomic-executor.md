@@ -54,6 +54,8 @@ The Phase 0 baseline and the final gate are each one run of these gates, and the
 
 The format, lint, and type-check results of each language go into one final-QC static artifact per language, with each step's command, exit code, and finding count; each test gate keeps its own artifact.
 
+At the T4 and T6 runtime tiers (`### Runtime Tiers` in the `atomic-plan-contract` skill), the `Phase 0 baseline` of a suite is its CI merge-base baseline evidence, with one local run as the fallback; a final-QA restart at T4 is a scoped pass, followed by one full confirmation pass; and at T6 the local test step runs the selection of changed code in coverage mode, while the CI run on the PR head is the full run.
+
 <!-- harness-section: scratch-location -->
 ## Scratch Location
 

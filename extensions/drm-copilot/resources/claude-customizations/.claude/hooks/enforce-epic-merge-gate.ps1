@@ -90,8 +90,7 @@ param()
 $script:HookDependencyGuardLoadFailed = $false; try { . (Join-Path $PSScriptRoot 'hook-dependency-guard.ps1') } catch { $script:HookDependencyGuardLoadFailed = $true }
 
 try { Import-Module (Join-Path $PSScriptRoot '../lib/hook-payload/HookPayload.psm1') -ErrorAction Stop } catch { Add-HookDependencyFailure -Name 'HookPayload.psm1' -ErrorRecord $_ }
-# Shared command-line parser (issue #545), consumed by the scope filter in
-# Invoke-EpicMergeGateDecision and by Get-EpicMergeGateCommandPrNumber.
+# Shared command-line parser (issue #545), read by the scope filter, the PR-number reader, and the direct-merge leg.
 try { . (Join-Path $PSScriptRoot 'hook-command-scanner.ps1') } catch { Add-HookDependencyFailure -Name 'hook-command-scanner.ps1' -ErrorRecord $_ }
 try { . (Join-Path $PSScriptRoot 'hook-command-invocation.ps1') } catch { Add-HookDependencyFailure -Name 'hook-command-invocation.ps1' -ErrorRecord $_ }
 # Standalone-merge authorization predicates and the two decision-envelope factories (issue #670).
@@ -111,6 +110,7 @@ try { Import-Module (Join-Path $PSScriptRoot '../lib/development-docs/Developmen
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-child-ci.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-child-ci.ps1' -ErrorRecord $_ }
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-regeneration.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-regeneration.ps1' -ErrorRecord $_ }
 try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-release.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-release.ps1' -ErrorRecord $_ }
+try { . (Join-Path $PSScriptRoot 'enforce-epic-merge-gate-direct.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-direct.ps1' -ErrorRecord $_ }
 
 function ConvertFrom-EpicMergeGateJson {
     <#
@@ -353,9 +353,9 @@ function Invoke-EpicMergeGateDecision {
     }
 
     $commandText = Get-ClaudeHookToolInputString -ToolInput $payload.Value -Name 'command'
-    if (-not $commandText) {
-        return Get-EpicMergeGateAllowDecision
-    }
+    if (-not $commandText) { return Get-EpicMergeGateAllowDecision }
+    $direct = Get-EpicMergeGateDirectMergeDecision -CommandText $commandText -GetSessionRoot { Get-EpicMergeGateSessionWorktreeRoot } -ReadEpicCheckpointText { param($Root) Get-EpicOrchestratorCheckpointContent -Path (Get-WorktreeRunCheckpointPath -Kind epic -WorktreeRoot $Root) } -ReadChildCheckpointText { param($Root) Get-ChildOrchestratorCheckpointContent -Path (Get-WorktreeRunCheckpointPath -Kind item -WorktreeRoot $Root) }
+    if ($direct.Applies) { if ($direct.Allowed) { return Get-EpicMergeGateAllowDecision } else { return Get-EpicMergeGateBlockDecision -Reason $direct.Reason } }
 
     # Scope (issue #952): every gh pr merge invocation except a pure --disable-auto, and every gh api
     # merge or enqueue mutation, is gated; Test-EpicMergeGateCommandInScope holds the predicate.

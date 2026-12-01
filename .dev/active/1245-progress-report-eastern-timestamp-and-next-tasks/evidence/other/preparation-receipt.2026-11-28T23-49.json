@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "stage": "preparation",
+  "issue_num": 1245,
+  "branch": "feature/progress-report-eastern-timestamp-and-next-tasks-1245",
+  "research_path": ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/research/research.2026-11-28T22-45.md",
+  "supplementary_research_paths": [
+    ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/research/2026-11-28T23-20-tldr-line-count-research.md"
+  ],
+  "spec_path": ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/spec.md",
+  "user_story_path": ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/user-story.md",
+  "plan_path": ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/plan.2026-11-28T17-43.md",
+  "plan_hash": "83a4130bf5feb2c6ffd352c9c1b610f37176061a",
+  "plan_hash_algorithm": "git-blob-sha1",
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "PREFLIGHT: ALL CLEAR",
+  "preflight_rounds": 2,
+  "preflight_fix_records": [
+    ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/evidence/other/preflight-fixes.2026-11-28T23-33.md",
+    ".dev/active/1245-progress-report-eastern-timestamp-and-next-tasks/evidence/other/preflight-fixes.2026-11-28T23-46.md"
+  ],
+  "recorded_at": "2026-11-28T23:49:51Z"
+}

@@ -1,0 +1,34 @@
+{
+  "name": "non-fast-child-without-pr-gate",
+  "notes": "Without fast_mode the existing pr_gate and pr-author receipt errors are unchanged.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": true,
+    "child_ci": "integration_only",
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      },
+      {
+        "agent_name": "feature-review"
+      }
+    ]
+  },
+  "expected_errors": [
+    "Checkpoint completion validation failed: pr_gate must be an object with keys: pr_number, pr_url, head_branch, head_sha.",
+    "Checkpoint missing required agent receipt: pr-author."
+  ]
+}

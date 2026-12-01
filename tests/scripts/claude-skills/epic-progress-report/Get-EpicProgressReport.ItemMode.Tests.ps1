@@ -57,6 +57,7 @@ Describe 'Invoke-EpicProgressReport in item mode' {
         Mock Read-EpicProgressFile { param([string] $Path) $script:readPaths.Add($Path); return $script:fileText[$Path] }
         Mock Write-EpicProgressState { param([string] $Path, [string] $Content) $script:stateWrites.Add([pscustomobject]@{ Path = $Path; Content = $Content }) }
         Mock Get-EpicProgressUtcNow { return $script:now }
+        Mock Get-EpicProgressTimeZone { param([string] $Id) $null = $Id; return (New-EpicProgressEasternZone) }
         Mock Get-EpicProgressLastExitCode { return 0 }
     }
 
@@ -65,15 +66,17 @@ Describe 'Invoke-EpicProgressReport in item mode' {
 
         ($script:gitCalls -join "`n") | Should -Be 'worktree list --porcelain'
         @($script:readPaths | Where-Object { $_ -like '*epic-orchestrator-state.json' -or $_ -like '*epic-kickoff.md' }).Count | Should -Be 0
-        $lines[0] | Should -BeLike '**TL;DR:** Item #1118 is at *'
-        $lines.Count | Should -Be 5
+        $lines[1] | Should -BeLike '**TL;DR:** Item #1118 is at *'
+        $lines.Count | Should -Be 7
+        # Decision D3: the zone is resolved once per run, through the seam, with America/New_York first.
+        Should -Invoke Get-EpicProgressTimeZone -Times 1 -Exactly -ParameterFilter { $Id -eq 'America/New_York' }
     }
 
     It 'includes no epic-level step in item mode' {
         $lines = Get-TestItemLine
 
         @($lines | Where-Object { $_ -like '| integration-pr |*' -or $_ -like '| main-sync |*' -or $_ -like '| Epic |*' }).Count | Should -Be 0
-        $lines | Should -Contain '## Item #1118: status at 12:00 UTC, Jan 5'
+        $lines | Should -Contain '## Item #1118: status at 07:00 ET (EST), Jan 5'
     }
 
     It 'uses the item state path by default' {
@@ -110,11 +113,13 @@ Describe 'Invoke-EpicProgressReport in item mode' {
         $lines = Get-TestItemLine -Extra @{ Mode = 'TLDR' }
 
         $expected = @(
+            '2026-01-05 07:00 ET (EST)'
             '**TL;DR:** Item #1118 is at 4 of 4 tasks, 8 of 12 steps (66.7%). #1118 is not done yet. #1118 is running (8 of 12 steps).'
             '**Elapsed:** 3 h 00 min; critical path about 0 h 29 min left (#1118). **Weekly** quota is at n/a.'
             '**Now:** #1118 review (0 h 10 min of median 0 h 14 min). 4 of 9 types use defaults.'
             '**Velocity:** sequential 12 tasks / hr per feature (default, median of 0, SD n/a); aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
             '**Estimated time remaining:** range n/a (fewer than 2 qualifying features and fewer than 3 intervals); serial sum 0 h 29 min (upper bound, no parallelism).'
+            '**Next:** #1118: review; pr.'
         )
         ($lines -join "`n") | Should -Be ($expected -join "`n")
     }
@@ -133,13 +138,13 @@ Describe 'Invoke-EpicProgressReport in item mode' {
 
         $lines | Should -Contain '| review | 1 | 0 | 0 | 0 | 0 h 15 min | 1 | 0 h 00 min |'
         $lines | Should -Contain '| ci | 1 | 1 | 0 | 0 | 0 h 20 min | 1 | 0 h 00 min |'
-        $lines[2] | Should -Be '**Now:** #1118 ci (0 h 20 min of median 0 h 20 min). 1 of 9 types use defaults.'
+        $lines[3] | Should -Be '**Now:** #1118 ci (0 h 20 min of median 0 h 20 min). 1 of 9 types use defaults.'
     }
 
     It 'shows an in-progress review on the Now line' {
         $lines = Get-TestItemLine -Extra @{ Mode = 'TLDR' }
 
-        $lines[2] | Should -BeLike '**Now:** #1118 review (0 h 10 min of median 0 h 14 min).*'
+        $lines[3] | Should -BeLike '**Now:** #1118 review (0 h 10 min of median 0 h 14 min).*'
     }
 
     It 'reports a lower remaining estimate on a later run with no new checked task' {
@@ -148,11 +153,11 @@ Describe 'Invoke-EpicProgressReport in item mode' {
         $script:now = $script:noon.AddMinutes(5)
         $second = Get-TestItemLine -Extra @{ Mode = 'TLDR' }
 
-        $first[1] | Should -BeLike '**Elapsed:** 3 h 00 min; critical path about 0 h 29 min left (#1118). *'
-        $second[1] | Should -BeLike '**Elapsed:** 3 h 05 min; critical path about 0 h 25 min left (#1118). *'
-        $first[4] | Should -BeLike '*; serial sum 0 h 29 min (upper bound, no parallelism).'
-        $second[4] | Should -BeLike '*; serial sum 0 h 25 min (upper bound, no parallelism).'
-        $second[2] | Should -BeLike '**Now:** #1118 review (0 h 15 min of median 0 h 14 min, over median).*'
+        $first[2] | Should -BeLike '**Elapsed:** 3 h 00 min; critical path about 0 h 29 min left (#1118). *'
+        $second[2] | Should -BeLike '**Elapsed:** 3 h 05 min; critical path about 0 h 25 min left (#1118). *'
+        $first[5] | Should -BeLike '*; serial sum 0 h 29 min (upper bound, no parallelism).'
+        $second[5] | Should -BeLike '*; serial sum 0 h 25 min (upper bound, no parallelism).'
+        $second[3] | Should -BeLike '**Now:** #1118 review (0 h 15 min of median 0 h 14 min, over median).*'
     }
 
     Context 'live stage names' {
@@ -175,11 +180,13 @@ Describe 'Invoke-EpicProgressReport in item mode' {
             $lines = Get-TestItemLine -Extra @{ Mode = 'TLDR' }
 
             $expected = @(
+                '2026-01-05 07:00 ET (EST)'
                 '**TL;DR:** Item #1118 is at 4 of 4 tasks, 8 of 12 steps (66.7%). #1118 is not done yet. #1118 is running (8 of 12 steps).'
                 '**Elapsed:** 3 h 00 min; critical path about 0 h 29 min left (#1118). **Weekly** quota is at n/a.'
                 '**Now:** #1118 review (0 h 10 min of median 0 h 14 min). 4 of 9 types use defaults.'
                 '**Velocity:** sequential 12 tasks / hr per feature (default, median of 0, SD n/a); aggregate n/a tasks / hr average, n/a recent, SD n/a over 0 intervals (aggregate, informational).'
                 '**Estimated time remaining:** range n/a (fewer than 2 qualifying features and fewer than 3 intervals); serial sum 0 h 29 min (upper bound, no parallelism).'
+                '**Next:** #1118: review; pr.'
             )
             ($lines -join "`n") | Should -Be ($expected -join "`n")
         }
@@ -190,9 +197,9 @@ Describe 'Invoke-EpicProgressReport in item mode' {
             $script:now = $script:noon.AddMinutes(5)
             $second = Get-TestItemLine -Extra @{ Mode = 'TLDR' }
 
-            $first[2] | Should -Be '**Now:** #1118 review (0 h 10 min of median 0 h 14 min). 4 of 9 types use defaults.'
-            $first[4] | Should -BeLike '**Estimated time remaining:** *; serial sum 0 h 29 min (upper bound, no parallelism).'
-            $second[4] | Should -BeLike '**Estimated time remaining:** *; serial sum 0 h 25 min (upper bound, no parallelism).'
+            $first[3] | Should -Be '**Now:** #1118 review (0 h 10 min of median 0 h 14 min). 4 of 9 types use defaults.'
+            $first[5] | Should -BeLike '**Estimated time remaining:** *; serial sum 0 h 29 min (upper bound, no parallelism).'
+            $second[5] | Should -BeLike '**Estimated time remaining:** *; serial sum 0 h 25 min (upper bound, no parallelism).'
         }
     }
 

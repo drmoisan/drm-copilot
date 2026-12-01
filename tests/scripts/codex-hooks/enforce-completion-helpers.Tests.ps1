@@ -249,3 +249,24 @@ Describe 'Get-CompletionLocalQcGateMissing (Codex helpers, issue #1233)' {
         @(Get-CompletionLocalQcGateMissing -Payload ($Json | ConvertFrom-Json)) | Should -Be @($Expected)
     }
 }
+
+Describe 'Test-CompletionFastMode (Codex helpers, issue #1246)' {
+    It 'returns true for a fast-mode epic child' {
+        $payload = '{"epic_mode":true,"child_ci":"integration_only","fast_mode":true}' | ConvertFrom-Json
+        Test-CompletionFastMode -Payload $payload | Should -BeTrue
+    }
+
+    It 'returns false for <Label>' -ForEach @(
+        @{ Label = 'an absent fast_mode'; Json = '{"epic_mode":true,"child_ci":"integration_only"}' }
+        @{ Label = 'a string fast_mode'; Json = '{"epic_mode":true,"child_ci":"integration_only","fast_mode":"true"}' }
+        @{ Label = 'a case-variant fast_mode key'; Json = '{"epic_mode":true,"child_ci":"integration_only","Fast_Mode":true}' }
+        @{ Label = 'a fast_mode false'; Json = '{"epic_mode":true,"child_ci":"integration_only","fast_mode":false}' }
+        @{ Label = 'a child_ci per_child'; Json = '{"epic_mode":true,"child_ci":"per_child","fast_mode":true}' }
+    ) {
+        Test-CompletionFastMode -Payload ($Json | ConvertFrom-Json) | Should -BeFalse
+    }
+
+    It 'returns false for a null payload' {
+        Test-CompletionFastMode -Payload $null | Should -BeFalse
+    }
+}
