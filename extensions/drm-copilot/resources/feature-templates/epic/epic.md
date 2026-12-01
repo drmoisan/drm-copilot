@@ -19,6 +19,10 @@ created_at: <iso8601>
 # request into main alone; children then merge on local final-QC evidence.
 # child_ci: <per_child | integration_only>
 
+# Optional epic fast mode (issue #1246): `true` merges each child directly into the
+# integration branch without a child pull request and implies child_ci integration_only.
+# fast_mode: true
+
 # Optional additive SAFe-style intent block. Omit the whole `intent` block when
 # not used; when present, `epic_type` and `business_outcome_hypothesis` are
 # required, and `leading_indicators` / `nfrs` are optional lists of strings.

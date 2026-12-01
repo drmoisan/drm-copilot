@@ -18,6 +18,14 @@ on:
         description: Minimum branch coverage percentage.
         type: number
         default: 75
+      working_directory:
+        description: Directory, relative to the repository root, in which every run step runs.
+        type: string
+        default: .
+      artifact_name:
+        description: Name of the uploaded coverage artifact.
+        type: string
+        default: python-coverage
 
 permissions:
   contents: read
@@ -26,6 +34,9 @@ jobs:
   python:
     name: Python QC
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -81,6 +92,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: python-coverage
-          path: artifacts/python/
+          name: ${{ inputs.artifact_name }}
+          path: ${{ inputs.working_directory }}/artifacts/python/
           if-no-files-found: ignore

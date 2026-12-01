@@ -32,6 +32,7 @@ export const REPO_AUTOMATION_TOOLS = [
   "validate_docs_artifacts",
   "detect_push_down_integration",
   "validate_push_down_integration",
+  "resolve_additive_index_conflicts",
   "validate_discovery_artifacts",
   "run_discovery_init",
   "run_discovery_repo_inventory",

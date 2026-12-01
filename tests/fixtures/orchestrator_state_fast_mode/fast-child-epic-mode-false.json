@@ -1,0 +1,35 @@
+{
+  "name": "fast-child-epic-mode-false",
+  "notes": "A checkpoint with epic_mode false is not an epic child, so the existing errors apply.",
+  "checkpoint": {
+    "route_id": "large",
+    "epic_mode": false,
+    "child_ci": "integration_only",
+    "fast_mode": true,
+    "review_mode": "concurrent",
+    "epic_context": {
+      "integration_branch": "epic/example-integration"
+    },
+    "delegation_receipts": [
+      {
+        "agent_name": "task-researcher"
+      },
+      {
+        "agent_name": "prd-feature"
+      },
+      {
+        "agent_name": "atomic-planner"
+      },
+      {
+        "agent_name": "atomic-executor"
+      },
+      {
+        "agent_name": "feature-review"
+      }
+    ]
+  },
+  "expected_errors": [
+    "Checkpoint completion validation failed: pr_gate must be an object with keys: pr_number, pr_url, head_branch, head_sha.",
+    "Checkpoint missing required agent receipt: pr-author."
+  ]
+}

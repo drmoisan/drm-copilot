@@ -18,3 +18,4 @@ PUBLISHING.md
 **/*.py
 !resources/claude-customizations/.claude/lib/docs/python/**/*.py
 resources/scripts/**
+out/tools/**

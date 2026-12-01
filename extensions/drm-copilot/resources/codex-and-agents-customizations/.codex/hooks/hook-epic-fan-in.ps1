@@ -387,9 +387,9 @@ function Get-EpicMergedFeatureRoots {
     .DESCRIPTION
         For each features entry with a terminal merge_status, a plain feature_folder basename
         after one optional docs/features/active/ or docs/features/completed/ prefix, a
-        merge_commit_sha of 40 or 64 lowercase hex characters, and an integer pr_number above
-        0: docs/features/active/<basename>/ and docs/features/completed/<basename>/. The status
-        document is added when at least one feature qualifies.
+        merge_commit_sha of 40 or 64 lowercase hex characters, and an integer pr_number above 0 or
+        a null pr_number with such a direct_merge.head_sha (#1246): docs/features/active/<basename>/
+        and docs/features/completed/<basename>/. The status document is added when one qualifies.
     .OUTPUTS
         System.String
     #>
@@ -411,7 +411,7 @@ function Get-EpicMergedFeatureRoots {
         $pr = $feature.PSObject.Properties['pr_number']
         if ($script:EpicFanInTerminalMergeStatuses -cnotcontains $status -or $basename -cnotmatch $script:EpicFanInSlugPattern) { continue }
         if ($null -eq $sha -or $sha.Value -isnot [string] -or $sha.Value -cnotmatch '^([0-9a-f]{40}|[0-9a-f]{64})\z') { continue }
-        if ($null -eq $pr -or -not ($pr.Value -is [int] -or $pr.Value -is [long]) -or $pr.Value -le 0) { continue }
+        if (-not (($null -ne $pr -and ($pr.Value -is [int] -or $pr.Value -is [long]) -and $pr.Value -gt 0) -or ($null -ne $pr -and $null -eq $pr.Value -and $null -ne $feature.PSObject.Properties['direct_merge'] -and $null -ne $feature.direct_merge -and $null -ne $feature.direct_merge.PSObject.Properties['head_sha'] -and $feature.direct_merge.head_sha -is [string] -and $feature.direct_merge.head_sha -cmatch '^([0-9a-f]{40}|[0-9a-f]{64})\z'))) { continue }
         $roots.Add("docs/features/active/$basename/")
         $roots.Add("docs/features/completed/$basename/")
     }

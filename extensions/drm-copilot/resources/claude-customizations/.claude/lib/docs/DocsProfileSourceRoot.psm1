@@ -65,7 +65,7 @@ function Get-DocsProfileTomlKeyValue {
     [OutputType([string])]
     param(
         [Parameter(Mandatory = $true)] [object[]] $Key,
-        [Parameter(Mandatory = $true)] [AllowEmptyCollection()] [string[]] $Line,
+        [Parameter(Mandatory = $true)] [AllowEmptyCollection()] [AllowEmptyString()] [string[]] $Line,
         [Parameter(Mandatory = $true)] [string] $Path,
         [Parameter(Mandatory = $true)] [string] $Pattern
     )

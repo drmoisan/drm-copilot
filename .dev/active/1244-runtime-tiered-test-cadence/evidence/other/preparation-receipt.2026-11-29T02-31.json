@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "stage": "plan",
+  "issue_num": "1244",
+  "combined_issues": ["1244", "1095", "1246", "1247"],
+  "research_path": ".dev/active/1244-runtime-tiered-test-cadence/research/2026-11-28T23-01-runtime-tiered-test-cadence-research.md",
+  "spec_path": ".dev/active/1244-runtime-tiered-test-cadence/spec.md",
+  "member_spec_paths": [
+    ".dev/active/1246-epic-fast-mode-direct-child-merge/spec.md",
+    ".dev/active/1247-bundled-ci-workflows-generated-and-exercised/spec.md"
+  ],
+  "plan_path": ".dev/active/1244-runtime-tiered-test-cadence/plan.2026-11-28T20-37.md",
+  "plan_hash": {
+    "git_blob_sha1": "189bc5479dd59f364bc22d693439fad5cc72cb39",
+    "sha256": "9ab20f656b3907ce3d926cad55e5bf009f0f278bbfbcaa40aa1ac9df7ce2965e"
+  },
+  "base_commit": "839a6b2066485d419a3c3be507712f0914bbede3",
+  "preflight_status": "PREFLIGHT: ALL CLEAR",
+  "preflight_rounds": 2,
+  "preflight_fix_records": [
+    ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preflight-fixes.2026-11-29T02-10.md",
+    ".dev/active/1244-runtime-tiered-test-cadence/evidence/other/preflight-fixes.2026-11-29T02-30.md"
+  ],
+  "recorded_at": "2026-11-29T02:31:18Z"
+}

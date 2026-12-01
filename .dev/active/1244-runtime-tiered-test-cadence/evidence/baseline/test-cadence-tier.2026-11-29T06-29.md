@@ -1,0 +1,27 @@
+# Runtime Tier Evidence (P2-T5; rule FR-2)
+
+Timestamp: 2026-11-29T06-28
+Command: Invoke-TestCadence.ps1 resolve -Suite pester,pytest,jest,jest-extension -Runtime claude -Format evidence
+EXIT_CODE: 0
+Output Summary:
+- run id: 46196733975; config state: present; record state: present-fresh; record detail: 
+- pester: seconds 1065; diagnostic fail (DIAGNOSTIC_LANE_IN_UNIT_RUN, DIAGNOSTIC_OUTLIER); measured tier T6; caps applied ; effective cadence CURRENT; reason DIAGNOSTIC_FAILED
+- pytest: seconds 538; diagnostic fail (DIAGNOSTIC_LANE_IN_UNIT_RUN, DIAGNOSTIC_OUTLIER); measured tier T6; caps applied ; effective cadence CURRENT; reason DIAGNOSTIC_FAILED
+- jest: seconds 82; diagnostic not-run (); measured tier T0; caps applied ; effective cadence CURRENT; reason TIER_T0
+- jest-extension: seconds 92; diagnostic not-run (); measured tier T0; caps applied ; effective cadence CURRENT; reason TIER_T0
+Result JSON: {"schema_version":1,"command":"resolve","exit_code":0,"errors":[],"resolved_at":"2026-11-29T06:28:52Z","config_state":"present","record_state":"present-fresh","record_detail":null,"run_id":46196733975,"inputs":{"runtime":"claude","child_ci":"full","fast_mode":false},"suites":[{"suite":"pester","seconds":1065,"measured_tier":"T6","diagnostic_required":true,"diagnostic":"fail","diagnostic_reasons":["DIAGNOSTIC_LANE_IN_UNIT_RUN","DIAGNOSTIC_OUTLIER"],"caps_applied":[],"effective_cadence":"CURRENT","cadence":{"phase_gates":"selection","phase0_baseline":"local-full","final_qa":"local-full"},"reason":"DIAGNOSTIC_FAILED"},{"suite":"pytest","seconds":538,"measured_tier":"T6","diagnostic_required":true,"diagnostic":"fail","diagnostic_reasons":["DIAGNOSTIC_LANE_IN_UNIT_RUN","DIAGNOSTIC_OUTLIER"],"caps_applied":[],"effective_cadence":"CURRENT","cadence":{"phase_gates":"selection","phase0_baseline":"local-full","final_qa":"local-full"},"reason":"DIAGNOSTIC_FAILED"},{"suite":"jest","seconds":82,"measured_tier":"T0","diagnostic_required":false,"diagnostic":"not-run","diagnostic_reasons":[],"caps_applied":[],"effective_cadence":"CURRENT","cadence":{"phase_gates":"selection","phase0_baseline":"local-full","final_qa":"local-full"},"reason":"TIER_T0"},{"suite":"jest-extension","seconds":92,"measured_tier":"T0","diagnostic_required":false,"diagnostic":"not-run","diagnostic_reasons":[],"caps_applied":[],"effective_cadence":"CURRENT","cadence":{"phase_gates":"selection","phase0_baseline":"local-full","final_qa":"local-full"},"reason":"TIER_T0"}]}
+
+## Diagnostic Detail
+
+Command: pwsh -NoProfile -File .claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1 diagnose -Suite pester,pytest -RunId 46196733975 (sh launcher under SCRATCH; exit 1, both suites fail)
+
+Refresh before resolve: Invoke-TestCadence.ps1 refresh exited 0 with REFRESH_OK, run 46196733975 (record artifacts/test-cadence/ci-timings.json, uncommitted).
+
+- pester: parallel PARALLEL_OK (6 workers, 6 shards); lanes DIAGNOSTIC_LANE_IN_UNIT_RUN (8 files); outliers DIAGNOSTIC_OUTLIER (median 0.58 s, threshold 60 s, 10 files).
+  - lanes: tests/scripts/claude-hooks/test-execution-policy.Tests.ps1 (integration), tests/scripts/claude-lib/hook-dispatch/HookDispatchRunner.Tests.ps1 (integration), tests/scripts/claude-lib/parallel-admission/Invoke-ParallelAdmission.Integration.Tests.ps1 (integration), tests/scripts/dev-tools/Measure-HookProcessCost.Tests.ps1 (integration), tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1 (integration), tests/scripts/claude-lib/docs/DocsCompleteIntegration.Tests.ps1 (integration), tests/scripts/claude-lib/docs/DocsReferenceIntegration.Tests.ps1 (integration), tests/scripts/codex-hooks/hook-dispatch.Tests.ps1 (integration)
+  - outliers: tests/scripts/claude-hooks/enforce-gate-suites.EpicStateIsolation.Discovery.Tests.ps1 (555.421 s), tests/scripts/claude-runtime/hook-imported-modules-no-stdout.Tests.ps1 (114.697 s), tests/scripts/claude-runtime/hook-dependency-guard-completeness.Tests.ps1 (90.756 s), tests/scripts/claude-hooks/PreToolUseDispatch.Parity.Tests.ps1 (106.52 s), tests/scripts/claude-runtime/hook-import-failure-exemptions.Guard.Tests.ps1 (81.736 s), tests/scripts/claude-lib/docs/DocsPythonTokens.Tests.ps1 (66.899 s), tests/scripts/claude-lib/docs/DocsReferenceWriter.Split.Tests.ps1 (89.206 s), tests/scripts/claude-lib/docs/DocsInventoryProperties.Tests.ps1 (111.726 s), tests/scripts/claude-lib/docs/DocsLedgerCommands.UpdateLedger.Tests.ps1 (108.365 s), tests/scripts/claude-lib/docs/DocsValidateCommands.Tests.ps1 (71.968 s)
+- pytest: parallel PARALLEL_OK (2 workers, 2 shards); lanes DIAGNOSTIC_LANE_IN_UNIT_RUN (2 files); outliers DIAGNOSTIC_OUTLIER (median 0.038 s, threshold 60 s, 5 files).
+  - lanes: tests/scripts/dev_tools/atomic_executor/test_unicode_integration.py (integration), tests/scripts/dev_tools/test_pr_context_integration.py (integration)
+  - outliers: tests/discovery_runtime/test_service_publication.py (143.724 s), tests/discovery_runtime/test_public_source_workflow.py (130.186 s), tests/scripts/dev_tools/test_blast_radius_scheduling_properties.py (71.745 s), tests/discovery_runtime/test_public_combined_workflow.py (84.149 s), tests/scripts/dev_tools/test_blast_radius_historical_runs.py (73.862 s)
+- jest and jest-extension: 82 s and 92 s, below 180 s, so the diagnostic is not invoked (TB-2).
+- Result: no suite relaxes a requirement; every suite resolves to CURRENT (DG-6). A lanes entry found by the static tag read (for example a test whose text names an Integration tag as data) is reported as the classifier finds it.
