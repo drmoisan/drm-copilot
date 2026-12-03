@@ -66,11 +66,11 @@
 - Manual validation: the PR run of the workflow is green (publish step skipped by its tag guard).
 
 ## Acceptance Criteria
-- [ ] AC-1: Job `publish` declares `permissions` with `contents: read` and `id-token: write`, and the workflow declares no top-level `permissions:` key.
-- [ ] AC-2: The publish step runs exactly `npx --yes @vscode/vsce publish --oidc` under the unchanged tag guard, and the workflow contains neither `--pat` nor `VSCE_PAT`.
-- [ ] AC-3: Job `publish` declares no `environment:` key.
-- [ ] AC-4: `PUBLISHING.md` and `README.md` state that extension publishing uses Marketplace Trusted Publishing through `vsce publish --oidc`, needs no secret, and that the policy is configured in the Marketplace publisher management page; README still states that npm publishing uses OIDC with no npm token.
-- [ ] AC-5: Regression tests in `tests/scripts/workflows/PublishExtensionWorkflow.Tests.ps1` fail before the workflow fix and pass after it.
+- [x] AC-1: Job `publish` declares `permissions` with `contents: read` and `id-token: write`, and the workflow declares no top-level `permissions:` key.
+- [x] AC-2: The publish step runs exactly `npx --yes @vscode/vsce publish --oidc` under the unchanged tag guard, and the workflow contains neither `--pat` nor `VSCE_PAT`.
+- [x] AC-3: Job `publish` declares no `environment:` key.
+- [x] AC-4: `PUBLISHING.md` and `README.md` state that extension publishing uses Marketplace Trusted Publishing through `vsce publish --oidc`, needs no secret, and that the policy is configured in the Marketplace publisher management page; README still states that npm publishing uses OIDC with no npm token.
+- [x] AC-5: Regression tests in `tests/scripts/workflows/PublishExtensionWorkflow.Tests.ps1` fail before the workflow fix and pass after it.
 - [ ] AC-6: No existing test or contract suite is broken (full Pester gate has no new failure against the Phase 0 baseline).
 - [ ] AC-7: Full toolchain pass completed (format, lint, test) and the PR run of `publish-extension.yml` is green.
 

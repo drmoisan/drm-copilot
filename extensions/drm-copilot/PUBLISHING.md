@@ -159,15 +159,17 @@ Newer `vsce` versions reject both. Use only `.vscodeignore`. Remove any
 PAT may have expired. Mint a new one (see One-Time Setup step 2) and run
 `vsce login DanMoisan` again.
 
-## CI/CD (Future)
+## CI/CD
 
-A GitHub Actions workflow can automate publishing on tag push. Create
-`.github/workflows/publish-extension.yml` that:
+The GitHub Actions workflow `.github/workflows/publish-extension.yml` publishes
+the extension on push of a tag matching `v*`. After the extension test matrix
+passes, it restores Node, installs dependencies in `extensions/drm-copilot/`,
+runs `npm run compile`, packages the extension, and calls
+`vsce publish --oidc`.
 
-1. Triggers on push of tags matching `v*`.
-2. Restores Node and runs `npm install` in `extensions/drm-copilot/`.
-3. Runs `npm run compile`.
-4. Calls `vsce publish --pat ${{ secrets.VSCE_PAT }}`.
-
-The PAT is stored as a repository secret named `VSCE_PAT`. This is not yet
-implemented; the manual script is the current workflow.
+Publishing uses Marketplace Trusted Publishing: the `publish` job requests a
+GitHub OIDC token (`id-token: write`) and `vsce` exchanges it for a short-lived
+Marketplace credential. No secret is required. The trust policy (repository
+owner, repository, workflow file `publish-extension.yml`, and an empty
+environment) is configured in the Marketplace publisher management page for the
+publisher.
