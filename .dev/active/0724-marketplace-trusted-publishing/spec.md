@@ -72,7 +72,7 @@
 - [x] AC-4: `PUBLISHING.md` and `README.md` state that extension publishing uses Marketplace Trusted Publishing through `vsce publish --oidc`, needs no secret, and that the policy is configured in the Marketplace publisher management page; README still states that npm publishing uses OIDC with no npm token.
 - [x] AC-5: Regression tests in `tests/scripts/workflows/PublishExtensionWorkflow.Tests.ps1` fail before the workflow fix and pass after it.
 - [x] AC-6: No existing test or contract suite is broken (full Pester gate has no new failure against the Phase 0 baseline).
-- [ ] AC-7: Full toolchain pass completed (format, lint, test) and the PR run of `publish-extension.yml` is green.
+- [x] AC-7: Full toolchain pass completed (format, lint, test) and the PR run of `publish-extension.yml` is green.
 
 ## Risks & Mitigations
 - Risk: the Marketplace policy does not match the workflow identity. Mitigation: no `environment:` key; file name unchanged.
