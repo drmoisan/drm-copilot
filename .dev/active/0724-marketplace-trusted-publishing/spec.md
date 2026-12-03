@@ -75,7 +75,7 @@
 - [x] AC-7: Full toolchain pass completed (format, lint, test) and the PR run of `publish-extension.yml` is green.
 - [x] AC-8: Job `publish` runs `actions/setup-node` with `node-version` 22 or later.
 - [x] AC-9: Both vsce invocations of job `publish` are pinned to `@vscode/vsce@^4.1.1`, the same range for `package` and `publish`.
-- [ ] AC-10: The PR run of `publish-extension.yml` is green and its log shows `npm ci` and `vsce package` succeeding under Node 22 for job `publish` (CI-dependent; stays unchecked until S9).
+- [x] AC-10: The PR run of `publish-extension.yml` is green and its log shows `npm ci` and `vsce package` succeeding under Node 22 for job `publish` (CI-dependent; stays unchecked until S9).
 
 ## Revision 0.3
 - Decision D-3 (vsce unpinned) is superseded. The `--oidc` option exists only from `@vscode/vsce` 4.1.1, which declares Node 22 or later in its engines. Job `publish` ran Node 20 with an unpinned vsce, so `npx` resolved an older engine-compatible release without the option and the v2.0.3 tag run failed with an unknown-option error.
