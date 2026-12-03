@@ -457,7 +457,7 @@ The repository uses the following GitHub Actions workflows under [.github/workfl
 
 - Trigger: push a git tag matching `v*`.
 - Gate: the extension test matrix runs before publish.
-- Publish: the workflow builds and packages the extension with `@vscode/vsce` and publishes with `@vscode/vsce publish`, using the repository secret `VSCE_PAT`.
+- Publish: the workflow builds and packages the extension with `@vscode/vsce` and publishes with `@vscode/vsce publish --oidc` using Marketplace Trusted Publishing, so no secret is required; the trust policy is configured in the Marketplace publisher management page.
 
 ## Policy and skills references
 
