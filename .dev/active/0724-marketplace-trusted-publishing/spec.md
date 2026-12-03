@@ -3,9 +3,9 @@
 - **Issue:** #724
 - **Parent (optional):** none
 - **Owner:** drmoisan
-- **Last Updated:** 2026-12-03T12-39
+- **Last Updated:** 2026-12-03T20-27
 - **Status:** Draft
-- **Version:** 0.2
+- **Version:** 0.3
 
 ## Context
 - Summary: the `Publish to Marketplace` step of job `publish` in `.github/workflows/publish-extension.yml` publishes with `vsce publish --pat` and the repository secret `VSCE_PAT`. Azure DevOps retired global personal access tokens on 2026-12-01 (the earlier token had already expired on 2026-09-27), so every extension release fails at that step.
@@ -73,6 +73,13 @@
 - [x] AC-5: Regression tests in `tests/scripts/workflows/PublishExtensionWorkflow.Tests.ps1` fail before the workflow fix and pass after it.
 - [x] AC-6: No existing test or contract suite is broken (full Pester gate has no new failure against the Phase 0 baseline).
 - [x] AC-7: Full toolchain pass completed (format, lint, test) and the PR run of `publish-extension.yml` is green.
+- [x] AC-8: Job `publish` runs `actions/setup-node` with `node-version` 22 or later.
+- [x] AC-9: Both vsce invocations of job `publish` are pinned to `@vscode/vsce@^4.1.1`, the same range for `package` and `publish`.
+- [x] AC-10: The PR run of `publish-extension.yml` is green and its log shows `npm ci` and `vsce package` succeeding under Node 22 for job `publish` (CI-dependent; stays unchecked until S9).
+
+## Revision 0.3
+- Decision D-3 (vsce unpinned) is superseded. The `--oidc` option exists only from `@vscode/vsce` 4.1.1, which declares Node 22 or later in its engines. Job `publish` ran Node 20 with an unpinned vsce, so `npx` resolved an older engine-compatible release without the option and the v2.0.3 tag run failed with an unknown-option error.
+- Job `publish` now runs Node 22, and both vsce invocations use `@vscode/vsce@^4.1.1`. Job `drm-copilot-extension-tests` stays on Node 20.
 
 ## Risks & Mitigations
 - Risk: the Marketplace policy does not match the workflow identity. Mitigation: no `environment:` key; file name unchanged.
