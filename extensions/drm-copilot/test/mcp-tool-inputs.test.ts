@@ -493,3 +493,32 @@ describe("resolveResolveExecuteHardLockPromptToolInput", () => {
     ).toThrow("Field 'target' must be a string.");
   });
 });
+
+describe("new potential entry tool input author (issue #1270)", () => {
+  it.each([
+    ["new_potential_entry", resolveNewPotentialEntryToolInput],
+    ["new_potential_bug_entry", resolveNewPotentialBugEntryToolInput],
+  ] as const)("%s trims a padded author override", (_name, resolve) => {
+    expect(
+      resolve({
+        workspace_root: "C:/ws",
+        short_name: "new-feature",
+        author: "  Example Author  ",
+      }),
+    ).toEqual({
+      workspaceRoot: "C:/ws",
+      shortName: "new-feature",
+      author: "Example Author",
+    });
+  });
+
+  it("rejects an invalid author naming the field and rule, not the value", () => {
+    expect(() =>
+      resolveNewPotentialEntryToolInput({
+        workspace_root: "C:/ws",
+        short_name: "new-feature",
+        author: "Example <x>",
+      }),
+    ).toThrow("author must not contain '<' or '>'.");
+  });
+});

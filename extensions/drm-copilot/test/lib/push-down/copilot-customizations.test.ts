@@ -7,6 +7,7 @@ import {
 } from "../../../src/lib/push-down/copilot-customizations";
 import {
   buildArtifactPath,
+  RECORD_BUNDLE_ROOT_PLACEHOLDER,
   renderPushDownSummary,
   type PushDownSummary,
 } from "../../../src/lib/push-down/copilot-customizations-engine";
@@ -221,5 +222,46 @@ describe("pushDownCustomizations (public wrapper)", () => {
     expect(summary.artifactPath).toContain(
       "/repo/artifacts/copilot-customizations/push-down-",
     );
+  });
+});
+
+describe("renderPushDownSummary record roots (issue #1270)", () => {
+  /** A summary whose in-memory roots are absolute home-directory paths. */
+  function summaryWithRoots(): PushDownSummary {
+    return {
+      repoRoot: "C:/Users/example/.vscode/extensions/bundle",
+      destinationRoot: "/home/example/dest",
+      startedAt: new Date("2026-06-26T00:15:00.000Z"),
+      finishedAt: new Date("2026-06-26T00:15:01.000Z"),
+      createdCount: 0,
+      overwrittenCount: 0,
+      rewrittenReferenceCount: 0,
+      placeholderRewriteCount: 0,
+      unmatchedReferences: [],
+      files: [],
+      artifactPath: "",
+    };
+  }
+
+  it("writes repo_root as RECORD_BUNDLE_ROOT_PLACEHOLDER", () => {
+    const parsed = JSON.parse(
+      renderPushDownSummary(summaryWithRoots()),
+    ) as Record<string, unknown>;
+    expect(RECORD_BUNDLE_ROOT_PLACEHOLDER).toBe("<bundle-root>");
+    expect(parsed["repo_root"]).toBe(RECORD_BUNDLE_ROOT_PLACEHOLDER);
+  });
+
+  it("writes destination_root as a single dot", () => {
+    const parsed = JSON.parse(
+      renderPushDownSummary(summaryWithRoots()),
+    ) as Record<string, unknown>;
+    expect(parsed["destination_root"]).toBe(".");
+  });
+
+  it("leaves the in-memory summary roots unchanged", () => {
+    const summary = summaryWithRoots();
+    renderPushDownSummary(summary);
+    expect(summary.repoRoot).toBe("C:/Users/example/.vscode/extensions/bundle");
+    expect(summary.destinationRoot).toBe("/home/example/dest");
   });
 });

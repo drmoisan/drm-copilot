@@ -175,7 +175,7 @@ Describe 'enforce-epic-merge-gate.ps1 standalone authorization (issue #670)' {
             Get-EpicMergeGateCommandPrNumber -CommandText 'gh pr merge 410 --merge' | Should -Be 410
             Get-EpicMergeGateCommandPrNumber -CommandText 'gh pr merge --merge 410' | Should -Be 410
             Get-EpicMergeGateCommandPrNumber -CommandText 'gh pr merge --merge=410' | Should -Be 410
-            Get-EpicMergeGateCommandPrNumber -CommandText 'cd C:\Users\DanMoisan\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688' | Should -Be 688
+            Get-EpicMergeGateCommandPrNumber -CommandText 'cd C:\Users\example\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688' | Should -Be 688
             Get-EpicMergeGateCommandPrNumber -CommandText 'cd /repo/worktrees/501 && gh pr merge --merge 777' | Should -Be 777
             Get-EpicMergeGateCommandPrNumber -CommandText 'gh pr merge --merge' | Should -BeNullOrEmpty
         }

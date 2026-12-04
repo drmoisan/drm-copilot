@@ -91,6 +91,11 @@ You delegate exclusively through two channels:
 You do not delegate directly to `atomic-planner`, `atomic-executor`, or `feature-review`; those
 delegations belong to each child's own `orchestrator` instance.
 
+Every child delegation prompt carries the resolved `model_budget.fable_policy: <value>.` line
+(`.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`), and the coordinator
+never omits it. When the marker is absent, the value is `model_budget.fable_policy` in
+`config/orchestration-routing.json`, the single authority for the default.
+
 <!-- harness-section: wave-scheduling -->
 ## Wave Scheduling
 

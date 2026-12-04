@@ -355,8 +355,10 @@ documented in `.claude/skills/orchestrate/SKILL.md` (`## Model Selection`): it a
 judgment-based `complexity_band`, records `complexity_assessments[]` and
 `model_routing_receipts[]`, and resolves each of its own delegations' model tier under the given
 `fable_policy`. The canonical, tested reference implementations are `Get-ComplexityFloor` and
-`Resolve-DelegationModel` in `.claude/lib/model-routing/ModelRouting.psm1`. Default `fable_policy`
-is `disabled` when the marker is absent.
+`Resolve-DelegationModel` in `.claude/lib/model-routing/ModelRouting.psm1`. When the marker is
+absent, the value is `model_budget.fable_policy` in `config/orchestration-routing.json`,
+the single authority for the default. Every child delegation prompt carries the resolved
+`model_budget.fable_policy: <value>.` line, and the coordinator never omits it.
 
 `parallel-orchestrator` spawns exactly one delegation channel, `Agent(orchestrator)`, one
 delegation per item. It applies the same per-delegation resolution to that channel and passes

@@ -250,7 +250,10 @@ judgment-based `complexity_band`, records `complexity_assessments[]` and `model_
 and resolves each delegation's model tier under the given `fable_policy`. The two canonical, tested
 reference implementations are `.claude/lib/model-routing/ModelRouting.psm1`
 (`Get-ComplexityFloor`) and `.claude/lib/model-routing/ModelRouting.psm1`
-(`Resolve-DelegationModel`). Default `fable_policy` is `disabled` when the marker is absent.
+(`Resolve-DelegationModel`). When the marker is absent, the value is `model_budget.fable_policy`
+in `config/orchestration-routing.json`, the single authority for the default. Every child
+delegation prompt carries the resolved `model_budget.fable_policy: <value>.` line, and the
+coordinator never omits it.
 
 When `epic-orchestrator` itself spawns `Agent(orchestrator)` or `Agent(pr-author)`, it applies
 the same per-delegation resolution and passes `model` equal to the routing receipt's `model` on

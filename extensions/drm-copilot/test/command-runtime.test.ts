@@ -23,38 +23,38 @@ describe("getClaudeProjectsRoot", () => {
 
   it("falls back to HOME/.claude/projects when CLAUDE_CONFIG_DIR is unset", () => {
     // Arrange
-    const env = { HOME: "/home/dan" } as NodeJS.ProcessEnv;
+    const env = { HOME: "/home/example" } as NodeJS.ProcessEnv;
 
     // Act
     const root = getClaudeProjectsRoot(env);
 
     // Assert
-    expect(root).toBe("/home/dan/.claude/projects");
+    expect(root).toBe("/home/example/.claude/projects");
   });
 
   it("falls back to USERPROFILE when neither CLAUDE_CONFIG_DIR nor HOME is set", () => {
     // Arrange
-    const env = { USERPROFILE: "C:/Users/dan" } as NodeJS.ProcessEnv;
+    const env = { USERPROFILE: "C:/Users/example" } as NodeJS.ProcessEnv;
 
     // Act
     const root = getClaudeProjectsRoot(env);
 
     // Assert
-    expect(root).toBe("C:/Users/dan/.claude/projects");
+    expect(root).toBe("C:/Users/example/.claude/projects");
   });
 
   it("treats a whitespace-only CLAUDE_CONFIG_DIR as unset and falls back to HOME", () => {
     // Arrange
     const env = {
       CLAUDE_CONFIG_DIR: "   ",
-      HOME: "/home/dan",
+      HOME: "/home/example",
     } as NodeJS.ProcessEnv;
 
     // Act
     const root = getClaudeProjectsRoot(env);
 
     // Assert
-    expect(root).toBe("/home/dan/.claude/projects");
+    expect(root).toBe("/home/example/.claude/projects");
   });
 
   it("throws when none of CLAUDE_CONFIG_DIR, HOME, or USERPROFILE is set", () => {

@@ -2,16 +2,11 @@ import { describe, expect, it } from "@jest/globals";
 
 import { type FileSystem } from "../../src/lib/file-system";
 import {
-  type CommandResult,
-  type CommandRunner,
-  type CommandRunOptions,
-} from "../../src/lib/subprocess-runner";
-import {
   createBugEntry,
+  DEFAULT_AUTHOR,
   defaultEnvLookup,
-  defaultGitConfigLookup,
-  getAuthor,
   renderContent,
+  resolveAuthor,
   validateShortName,
 } from "../../src/lib/new-potential-bug-entry";
 
@@ -70,23 +65,6 @@ class InMemoryFileSystem implements FileSystem {
   }
 }
 
-/**
- * Build a {@link CommandRunner} stub that returns a fixed result and records the
- * argument lists it was invoked with.
- */
-function makeRunner(
-  result: CommandResult,
-  recorded: { args: string[][]; options: (CommandRunOptions | undefined)[] },
-): CommandRunner {
-  return {
-    run(args: readonly string[], options?: CommandRunOptions): CommandResult {
-      recorded.args.push([...args]);
-      recorded.options.push(options);
-      return result;
-    },
-  };
-}
-
 describe("validateShortName", () => {
   it("accepts a valid kebab-case name without throwing", () => {
     // Arrange / Act / Assert
@@ -137,43 +115,51 @@ describe("renderContent", () => {
   });
 });
 
-describe("getAuthor", () => {
-  it("returns git config user.name when present", () => {
-    // Arrange
-    const gitLookup = (key: string): string | undefined =>
-      key === "user.name" ? "Jane Doe" : undefined;
-    const envLookup = (): string | undefined => "env-user";
-
-    // Act
-    const author = getAuthor(gitLookup, envLookup);
-
-    // Assert
-    expect(author).toBe("Jane Doe");
-  });
-
-  it("falls back to USERNAME env when git lookup is blank", () => {
-    // Arrange
-    const gitLookup = (): string | undefined => undefined;
-    const envLookup = (name: string): string | undefined =>
-      name === "USERNAME" ? "env-user" : undefined;
-
-    // Act
-    const author = getAuthor(gitLookup, envLookup);
-
-    // Assert
-    expect(author).toBe("env-user");
-  });
-
-  it("returns 'Unknown' when both lookups return undefined", () => {
+describe("resolveAuthor", () => {
+  it("returns 'repository owner' when no override is supplied", () => {
     // Arrange / Act
-    const author = getAuthor(
-      () => undefined,
-      () => undefined,
-    );
+    const author = resolveAuthor();
 
     // Assert
-    expect(author).toBe("Unknown");
+    expect(author).toBe("repository owner");
+    expect(DEFAULT_AUTHOR).toBe("repository owner");
   });
+
+  it("trims a valid override", () => {
+    // Arrange / Act
+    const author = resolveAuthor("  Example Author  ");
+
+    // Assert
+    expect(author).toBe("Example Author");
+  });
+
+  it.each([
+    ["empty", "", "must not be empty or whitespace only"],
+    ["whitespace-only", "   ", "must not be empty or whitespace only"],
+    ["line-feed", "Example\nAuthor", "must be a single line"],
+    ["carriage-return", "Example\rAuthor", "must be a single line"],
+    ["angle-bracket", "Example <Author>", "must not contain '<' or '>'"],
+  ])(
+    "rejects a %s override naming author and the rule, never the value",
+    (_label, value, rule) => {
+      // Arrange
+      let message = "";
+
+      // Act
+      try {
+        resolveAuthor(value);
+      } catch (error) {
+        message = (error as Error).message;
+      }
+
+      // Assert
+      expect(message).toContain("author");
+      expect(message).toContain(rule);
+      if (value.trim().length > 0) {
+        expect(message).not.toContain(value.trim());
+      }
+    },
+  );
 });
 
 describe("defaultEnvLookup", () => {
@@ -198,43 +184,6 @@ describe("defaultEnvLookup", () => {
   });
 });
 
-describe("defaultGitConfigLookup", () => {
-  it("returns undefined when the runner reports a git failure (allowError path)", () => {
-    // Arrange: a non-zero exit code models git being absent or failing.
-    const recorded = {
-      args: [] as string[][],
-      options: [] as (CommandRunOptions | undefined)[],
-    };
-    const runner = makeRunner({ stdout: "", stderr: "", code: 1 }, recorded);
-
-    // Act
-    const value = defaultGitConfigLookup(runner, "user.name");
-
-    // Assert: undefined returned, and the call used allowError so it did not throw.
-    expect(value).toBeUndefined();
-    expect(recorded.args[0]).toEqual(["git", "config", "user.name"]);
-    expect(recorded.options[0]).toEqual({ allowError: true });
-  });
-
-  it("returns the trimmed stdout when git succeeds", () => {
-    // Arrange
-    const recorded = {
-      args: [] as string[][],
-      options: [] as (CommandRunOptions | undefined)[],
-    };
-    const runner = makeRunner(
-      { stdout: "  Jane Doe \n", stderr: "", code: 0 },
-      recorded,
-    );
-
-    // Act
-    const value = defaultGitConfigLookup(runner, "user.name");
-
-    // Assert
-    expect(value).toBe("Jane Doe");
-  });
-});
-
 // Editor-launcher / PATH-probe tests live in
 // `new-potential-bug-entry-launcher.test.ts` to keep both files under 500 lines.
 
@@ -253,7 +202,7 @@ describe("createBugEntry", () => {
       workspace: "/workspace",
       fs,
       templateRoot,
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
     });
 
@@ -275,7 +224,7 @@ describe("createBugEntry", () => {
       workspace: "/workspace",
       fs,
       templateRoot,
-      authorProvider: () => "Jane Doe",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
       entryDate: "2025-12-15",
     });
@@ -285,7 +234,7 @@ describe("createBugEntry", () => {
       "/workspace/docs/features/potential/2025-12-15-api-timeout.md",
     );
     expect(fs.files.get(created)).toBe(
-      "api-timeout on 2025-12-15 by - Author: Jane Doe",
+      "api-timeout on 2025-12-15 by - Author: Example Author",
     );
   });
 
@@ -301,14 +250,14 @@ describe("createBugEntry", () => {
       workspace: "/workspace",
       fs,
       templateRoot,
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
       entryDate: "2025-12-15",
     });
 
     // Assert: read came from the templateRoot path (write succeeded => present).
     expect(fs.files.get(created)).toBe(
-      "api-timeout on 2025-12-15 by - Author: Jane",
+      "api-timeout on 2025-12-15 by - Author: Example Author",
     );
   });
 
@@ -325,7 +274,7 @@ describe("createBugEntry", () => {
       shortName: "api-timeout",
       workspace: "/workspace",
       fs,
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
       entryDate: "2025-12-15",
     });
@@ -335,7 +284,7 @@ describe("createBugEntry", () => {
       "/workspace/docs/features/potential/2025-12-15-api-timeout.md",
     );
     expect(fs.files.get(created)).toBe(
-      "api-timeout on 2025-12-15 by - Author: Jane",
+      "api-timeout on 2025-12-15 by - Author: Example Author",
     );
   });
 
@@ -350,7 +299,7 @@ describe("createBugEntry", () => {
       workspace: "/workspace",
       fs,
       templateRoot: "/ext",
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
       entryDate: "2025-12-15",
     });
@@ -371,7 +320,7 @@ describe("createBugEntry", () => {
       workspace: "/workspace",
       fs,
       templateRoot: "/ext",
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => false,
       entryDate: "2025-12-15",
       log: (message) => logged.push(message),
@@ -395,7 +344,7 @@ describe("createBugEntry", () => {
         workspace: "/workspace",
         fs,
         templateRoot: "/ext",
-        authorProvider: () => "Jane",
+        authorProvider: () => "Example Author",
         codeLauncher: () => true,
         entryDate: "2025-12-15",
       }),
@@ -413,7 +362,7 @@ describe("createBugEntry", () => {
         workspace: "/workspace",
         fs,
         templateRoot: "/ext",
-        authorProvider: () => "Jane",
+        authorProvider: () => "Example Author",
         codeLauncher: () => true,
         entryDate: "2025-12-15",
       }),
@@ -451,7 +400,7 @@ describe("createBugEntry development-docs root", () => {
       workspace: "/workspace",
       fs,
       templateRoot: "/ext/feature-templates",
-      authorProvider: () => "Jane",
+      authorProvider: () => "Example Author",
       codeLauncher: () => true,
       entryDate: "2025-12-15",
     });
@@ -469,5 +418,77 @@ describe("createBugEntry development-docs root", () => {
     expect(createWithDevConfigured(false)).toBe(
       "/workspace/docs/features/potential/2025-12-15-api-timeout.md",
     );
+  });
+});
+
+describe("createBugEntry author (issue #1270)", () => {
+  const template = "<bug-name> on YYYY-MM-DD by - Author: name";
+
+  it("writes 'repository owner' when no author or provider is supplied", () => {
+    // Arrange
+    const fs = new InMemoryFileSystem();
+    const templateRoot = "/ext/feature-templates";
+    fs.files.set(`${templateRoot}/bug/potential_bug.md`, template);
+
+    // Act
+    const created = createBugEntry({
+      shortName: "api-timeout",
+      workspace: "/workspace",
+      fs,
+      templateRoot,
+      codeLauncher: () => true,
+      entryDate: "2025-12-15",
+    });
+
+    // Assert
+    expect(fs.files.get(created)).toBe(
+      "api-timeout on 2025-12-15 by - Author: repository owner",
+    );
+  });
+
+  it("writes a trimmed author override", () => {
+    // Arrange
+    const fs = new InMemoryFileSystem();
+    const templateRoot = "/ext/feature-templates";
+    fs.files.set(`${templateRoot}/bug/potential_bug.md`, template);
+
+    // Act
+    const created = createBugEntry({
+      shortName: "api-timeout",
+      workspace: "/workspace",
+      fs,
+      templateRoot,
+      author: "  Example Author  ",
+      codeLauncher: () => true,
+      entryDate: "2025-12-15",
+    });
+
+    // Assert
+    expect(fs.files.get(created)).toBe(
+      "api-timeout on 2025-12-15 by - Author: Example Author",
+    );
+  });
+
+  it("rejects an invalid override before any file is written", () => {
+    // Arrange
+    const fs = new InMemoryFileSystem();
+    const templateRoot = "/ext/feature-templates";
+    fs.files.set(`${templateRoot}/bug/potential_bug.md`, template);
+
+    // Act / Assert
+    expect(() =>
+      createBugEntry({
+        shortName: "api-timeout",
+        workspace: "/workspace",
+        fs,
+        templateRoot,
+        author: "   ",
+        codeLauncher: () => true,
+        entryDate: "2025-12-15",
+      }),
+    ).toThrow("author must not be empty or whitespace only.");
+    expect([...fs.files.keys()]).toEqual([
+      `${templateRoot}/bug/potential_bug.md`,
+    ]);
   });
 });

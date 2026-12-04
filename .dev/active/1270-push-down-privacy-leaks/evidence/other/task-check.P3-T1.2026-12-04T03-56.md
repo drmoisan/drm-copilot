@@ -1,0 +1,12 @@
+# Task Check P3-T1
+
+Timestamp: 2026-12-04T03-56
+Command: sh SCRATCH/issue-1270-prettier-write.sh; sh SCRATCH/issue-1270-ts-files-static.sh p3t1; launcher jest-extension test/lib/push-down test/repo-automation-service.push-down (pre-edit probe of existing value assertions); sh SCRATCH/issue-1270-sel.sh p3t1
+EXIT_CODE: 0
+Output Summary:
+- Edited production files: src/lib/push-down/copilot-customizations-engine.ts (exported RECORD_BUNDLE_ROOT_PLACEHOLDER = "<bundle-root>"; renderPushDownSummary writes repo_root as the placeholder and destination_root as "."); src/lib/push-down/claude-exclusion-filter.ts (exclusionReportPayload writes manifest_path as EXCLUSION_MANIFEST_RELATIVE_PATH). The in-memory PushDownSummary and ExclusionReport keep absolute values.
+- Existing value assertions on repo_root, destination_root, or manifest_path: searched in copilot-customizations.test.ts (key-set assertion only; unchanged), claude-exclusion-filter.test.ts (already asserted ".push-down-exclusions"; unchanged), push-down-harness, claude-customizations, codex-agents-customizations, copilot-customizations-engine, claude-layer, push-down-shared-layer, push-down-apply, and test/repo-automation-service.push-down-*.test.ts (no value assertion on these keys; unchanged). A run of test/lib/push-down and test/repo-automation-service.push-down after the production edit passed 67 suites, 1002 tests, so no existing assertion required an update.
+- New cases: copilot-customizations.test.ts (repo_root equals RECORD_BUNDLE_ROOT_PLACEHOLDER and "<bundle-root>"; destination_root "."; in-memory roots unchanged); claude-exclusion-filter.test.ts (manifest_path equals EXCLUSION_MANIFEST_RELATIVE_PATH for an absolute report path); push-down-harness.test.ts (claude, codex, copilot records), claude-customizations.test.ts, codex-agents-customizations.test.ts, copilot-customizations-engine.test.ts (written record has no PD1 to PD3 match and no string value equal to either root, read from the in-memory filesystem, while the returned summary keeps both absolute roots; synthetic roots /home/example, /Users/example, C:/Users/example)
+- Static: prettier EXIT_CODE 0, eslint EXIT_CODE 0, tsc EXIT_CODE 0, tsc (tsconfig.jest.json) EXIT_CODE 0
+- Selection rule: mirrored tests of the two changed modules plus the suites that read a written record (harness, three publishers, claude-layer, shared-layer, apply, service-call, service push-down suites)
+- Jest: EXIT_CODE 0; 12 suites, 145 tests passed

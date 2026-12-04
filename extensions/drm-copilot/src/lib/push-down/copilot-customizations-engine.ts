@@ -26,6 +26,12 @@ import { type PushDownFileSystem, toPosixPath } from "./filesystem-adapter";
 export const ARTIFACT_DIRECTORY = "artifacts/copilot-customizations";
 
 /**
+ * Value written as `repo_root` in every push-down record (issue #1270); the
+ * absolute bundle folder would name the installing user's home directory.
+ */
+export const RECORD_BUNDLE_ROOT_PLACEHOLDER = "<bundle-root>";
+
+/**
  * Inlined `agentic_sync.ROOT_FOLDERS` (copilot). The Python source imports
  * these scoped `.github` roots; the port inlines the typed tuple so no Python
  * dependency remains. Order is the enumeration contract.
@@ -235,8 +241,10 @@ export function buildArtifactPath(
  */
 export function renderPushDownSummary(summary: PushDownSummary): string {
   const payload: PushDownSummaryPayload = {
-    repo_root: summary.repoRoot,
-    destination_root: summary.destinationRoot,
+    // Issue #1270: the written record names no absolute path; the in-memory
+    // summary keeps both roots for the caller.
+    repo_root: RECORD_BUNDLE_ROOT_PLACEHOLDER,
+    destination_root: ".",
     started_at: summary.startedAt.toISOString(),
     finished_at: summary.finishedAt.toISOString(),
     created_count: summary.createdCount,

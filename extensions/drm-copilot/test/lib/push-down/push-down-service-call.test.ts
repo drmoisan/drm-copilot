@@ -481,3 +481,64 @@ describe("push-down service calls over the unified harness (issue #1029)", () =>
     expect(fs.readTextFile(`${WS}/.codex/agents/a.toml`)).toBe("theirs\n");
   });
 });
+
+describe("push-down service call privacy guard (issue #1270)", () => {
+  it("reads the user name through the runner and throws before any write", () => {
+    // Arrange: the payload holds the synthetic value the fake runner reports.
+    const fs = buildInMemoryFileSystem(
+      {
+        [`${EXT}/resources/customizations/.github/agents/a.md`]:
+          "- Author: Example Author\n",
+      },
+      [WS],
+    );
+    const calls: Array<ReadonlyArray<string>> = [];
+    const runner = {
+      run: (args: readonly string[]) => {
+        calls.push(args);
+        return { stdout: "Example Author\n", stderr: "", code: 0 };
+      },
+    };
+    const writesBefore = fs.writtenPaths.length;
+
+    // Act and Assert
+    expect(() =>
+      pushDownCopilotCustomizationsServiceCall({
+        fs,
+        extensionRoot: EXT,
+        workspaceRoot: WS,
+        clock: CLOCK,
+        runner,
+      }),
+    ).toThrow(".github/agents/a.md (PD5)");
+    expect(calls).toEqual([["git", "config", "user.name"]]);
+    expect(fs.writtenPaths).toHaveLength(writesBefore);
+    expect(fs.isFile(`${WS}/.github/agents/a.md`)).toBe(false);
+  });
+
+  it("writes the payload when the runner reports no user name", () => {
+    // Arrange
+    const fs = buildInMemoryFileSystem(
+      {
+        [`${EXT}/resources/customizations/.github/agents/a.md`]:
+          "- Author: Example Author\n",
+      },
+      [WS],
+    );
+    const runner = {
+      run: () => ({ stdout: "", stderr: "", code: 1 }),
+    };
+
+    // Act
+    pushDownCopilotCustomizationsServiceCall({
+      fs,
+      extensionRoot: EXT,
+      workspaceRoot: WS,
+      clock: CLOCK,
+      runner,
+    });
+
+    // Assert
+    expect(fs.isFile(`${WS}/.github/agents/a.md`)).toBe(true);
+  });
+});

@@ -9,6 +9,7 @@ import {
   type PolicyAuditTemplateAssetSelector,
   type PotentialPromotionType,
   type PotentialToIssueInput,
+  validateAuthorOverride,
   validatePolicyAuditTemplateAssetSelector,
   type WorkModeOption,
   validateFeatureName,
@@ -265,6 +266,9 @@ export function resolveNewPotentialBugEntryToolInput(
       normalizeRequiredText(args["short_name"], "short_name"),
       "short_name",
     ),
+    ...(args["author"] === undefined
+      ? {}
+      : { author: validateAuthorOverride(args["author"], "author") }),
   };
 }
 
@@ -282,6 +286,9 @@ export function resolveNewPotentialEntryToolInput(
       normalizeRequiredText(args["short_name"], "short_name"),
       "short_name",
     ),
+    ...(args["author"] === undefined
+      ? {}
+      : { author: validateAuthorOverride(args["author"], "author") }),
   };
 }
 

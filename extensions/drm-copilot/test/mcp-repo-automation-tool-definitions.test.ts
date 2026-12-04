@@ -380,3 +380,24 @@ describe("portable handoff MCP definitions", () => {
     expect(transition.destinationCheckpointSha256).toHaveLength(64);
   });
 });
+
+describe("new potential entry author schema (issue #1270)", () => {
+  it.each(["new_potential_entry", "new_potential_bug_entry"])(
+    "declares an optional string author on %s in both definition surfaces",
+    (name) => {
+      for (const definition of [
+        findBaseDefinition(name),
+        findRepoDefinition(name),
+      ]) {
+        const schema = definition?.inputSchema as {
+          properties?: Record<string, { type?: string }>;
+          required?: ReadonlyArray<string>;
+          additionalProperties?: boolean;
+        };
+        expect(schema.properties?.["author"]?.type).toBe("string");
+        expect(schema.required).toEqual(["workspace_root", "short_name"]);
+        expect(schema.additionalProperties).toBe(false);
+      }
+    },
+  );
+});

@@ -10,6 +10,7 @@ import {
   type PushDownHarnessOptions,
   resolvePayloadVersion,
 } from "../../../src/lib/push-down/push-down-harness";
+import { findPrivacyFindings } from "../../../src/lib/push-down/push-down-privacy-guard";
 import {
   buildInMemoryFileSystem,
   fixedClock,
@@ -254,4 +255,73 @@ describe("resolvePayloadVersion", () => {
       "0.0.0",
     );
   });
+});
+
+describe("pushDownHarness privacy guard (issue #1270)", () => {
+  it("passes the gitUserName provider to the guard and throws before any write", () => {
+    // Arrange
+    const fs = seedThreeBundles();
+    fs.seedFile(
+      `${SEED_EXTENSION_ROOT}/resources/claude-customizations/.claude/agents/a.md`,
+      "- Author: Example Author\n",
+    );
+    const writesBefore = fs.writtenPaths.length;
+
+    // Act and Assert
+    expect(() =>
+      run(fs, { claude: {} }, { gitUserName: () => "Example Author" }),
+    ).toThrow(".claude/agents/a.md (PD5)");
+    expect(fs.writtenPaths).toHaveLength(writesBefore);
+    expect(fs.listFiles("/dest")).toEqual([]);
+  });
+});
+
+/**
+ * Assert that a written push-down record holds no PD1 to PD3 path and no
+ * string value equal to either absolute root (issue #1270).
+ *
+ * @param text Written record text.
+ * @param roots Absolute roots of the run.
+ */
+function expectRecordWithoutRoots(
+  text: string,
+  roots: ReadonlyArray<string>,
+): void {
+  const pathIds = findPrivacyFindings(text, "record.json")
+    .map((finding) => finding.patternId)
+    .filter((id) => id === "PD1" || id === "PD2" || id === "PD3");
+  expect(pathIds).toEqual([]);
+  const values: string[] = [];
+  JSON.parse(text, (_key, value: unknown) => {
+    if (typeof value === "string") {
+      values.push(value);
+    }
+    return value;
+  });
+  for (const root of roots) {
+    expect(values).not.toContain(root);
+  }
+}
+
+describe("pushDownHarness record roots (issue #1270)", () => {
+  it.each(["claude", "codex", "copilot"] as const)(
+    "writes a %s record with no absolute root while the summary keeps both roots",
+    (ecosystem) => {
+      // Arrange
+      const fs = seedThreeBundles();
+
+      // Act
+      const result = run(fs, { [ecosystem]: {} });
+
+      // Assert
+      expectRecordWithoutRoots(fs.readTextFile(result.summary.artifactPath), [
+        result.summary.repoRoot,
+        result.summary.destinationRoot,
+      ]);
+      expect(result.summary.destinationRoot).toBe("/dest");
+      expect(
+        result.summary.repoRoot.startsWith(`${SEED_EXTENSION_ROOT}/resources/`),
+      ).toBe(true);
+    },
+  );
 });

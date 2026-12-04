@@ -1,0 +1,281 @@
+/**
+ * Tests of the push-down privacy guard (issue #1270).
+ *
+ * The pattern constants are pinned to `config/push-down-privacy-patterns.json`
+ * and every vector of the shared corpus `tests/fixtures/push-down-privacy/
+ * vectors.json` (also run by the Pester scanner suite) is checked. The real
+ * payload roots are read through `ReadThroughPushDownFileSystem`, so no test
+ * creates a file. All personal values are synthetic.
+ */
+
+import * as nodePath from "node:path";
+
+import { describe, expect, it } from "@jest/globals";
+
+import { RealPushDownFileSystem } from "../../../src/lib/push-down/filesystem-adapter";
+import {
+  assertNoPrivacyFindings,
+  findPrivacyFindings,
+  PRIVACY_ALLOW_RULES,
+  PRIVACY_PATTERNS,
+  readGitUserName,
+  resolveGitUserName,
+} from "../../../src/lib/push-down/push-down-privacy-guard";
+import {
+  type CommandResult,
+  type CommandRunner,
+} from "../../../src/lib/subprocess-runner";
+import { buildInMemoryFileSystem } from "./push-down.test-helpers";
+import { ReadThroughPushDownFileSystem } from "./real-bundle-filesystem.test-helpers";
+
+const REPO_ROOT = nodePath
+  .resolve(__dirname, "../../../../..")
+  .replace(/\\/g, "/");
+const EXTENSION_ROOT = `${REPO_ROOT}/extensions/drm-copilot`;
+const real = new RealPushDownFileSystem();
+
+interface PatternFile {
+  readonly schema_version: number;
+  readonly patterns: ReadonlyArray<{
+    readonly id: string;
+    readonly kind: string;
+    readonly source?: string;
+    readonly flags?: string;
+  }>;
+  readonly allow: ReadonlyArray<{
+    readonly pattern_id: string;
+    readonly rule: string;
+  }>;
+}
+
+interface Vector {
+  readonly name: string;
+  readonly text: string;
+  readonly gitUserName: string;
+  readonly expected_ids: ReadonlyArray<string>;
+}
+
+const PATTERN_FILE = JSON.parse(
+  real.readTextFile(`${REPO_ROOT}/config/push-down-privacy-patterns.json`),
+) as PatternFile;
+const VECTORS = (
+  JSON.parse(
+    real.readTextFile(
+      `${REPO_ROOT}/tests/fixtures/push-down-privacy/vectors.json`,
+    ),
+  ) as { vectors: ReadonlyArray<Vector> }
+).vectors;
+
+const PAYLOAD_ROOTS = [
+  "claude-customizations",
+  "codex-and-agents-customizations",
+  "customizations",
+  "ci-workflows",
+  "claude-dir-customizations",
+];
+
+/** A command runner that answers every call with one fixed result. */
+function fixedRunner(result: CommandResult): CommandRunner & {
+  readonly calls: ReadonlyArray<ReadonlyArray<string>>;
+} {
+  const calls: Array<ReadonlyArray<string>> = [];
+  return {
+    calls,
+    run(args) {
+      calls.push(args);
+      return result;
+    },
+  };
+}
+
+describe("privacy pattern constants", () => {
+  it("equal config/push-down-privacy-patterns.json", () => {
+    // Arrange
+    const fromConfig = PATTERN_FILE.patterns.map((pattern) =>
+      pattern.kind === "regex"
+        ? {
+            id: pattern.id,
+            kind: pattern.kind,
+            source: pattern.source,
+            flags: pattern.flags,
+          }
+        : { id: pattern.id, kind: pattern.kind },
+    );
+
+    // Assert
+    expect(PATTERN_FILE.schema_version).toBe(1);
+    expect(PRIVACY_PATTERNS).toEqual(fromConfig);
+    expect(
+      PRIVACY_ALLOW_RULES.map((rule) => ({
+        pattern_id: rule.patternId,
+        rule: rule.rule,
+      })),
+    ).toEqual(
+      PATTERN_FILE.allow.map((rule) => ({
+        pattern_id: rule.pattern_id,
+        rule: rule.rule,
+      })),
+    );
+  });
+});
+
+describe("findPrivacyFindings over the shared vector corpus", () => {
+  it.each(VECTORS.map((vector) => [vector.name, vector] as const))(
+    "returns the expected pattern ids for vector %s",
+    (_name, vector) => {
+      // Act
+      const findings = findPrivacyFindings(
+        vector.text,
+        "vectors/sample.md",
+        vector.gitUserName,
+      );
+
+      // Assert
+      expect(findings.map((finding) => finding.patternId)).toEqual(
+        vector.expected_ids,
+      );
+    },
+  );
+
+  it("records the relative path on every finding", () => {
+    const findings = findPrivacyFindings("/home/example/x", "a/b.md");
+    expect(findings).toEqual([{ relativePath: "a/b.md", patternId: "PD3" }]);
+  });
+});
+
+describe("PD5 git user name", () => {
+  it("matches the provider value case-insensitively", () => {
+    const findings = findPrivacyFindings(
+      "EXAMPLE AUTHOR wrote this",
+      "x.md",
+      resolveGitUserName(() => "Example Author"),
+    );
+    expect(findings.map((finding) => finding.patternId)).toEqual(["PD5"]);
+  });
+
+  const emptyProvider = (): string | undefined => "";
+  const unsetProvider = (): string | undefined => undefined;
+  const throwingProvider = (): string | undefined => {
+    throw new Error("provider failed");
+  };
+  const providers: ReadonlyArray<readonly [string, () => string | undefined]> =
+    [
+      ["empty", emptyProvider],
+      ["unset", unsetProvider],
+      ["throwing", throwingProvider],
+    ];
+
+  it.each(providers)("is skipped for an %s provider", (_label, provider) => {
+    const findings = findPrivacyFindings(
+      "Example Author",
+      "x.md",
+      resolveGitUserName(provider),
+    );
+    expect(findings).toEqual([]);
+  });
+
+  it("is skipped when no provider is supplied", () => {
+    expect(resolveGitUserName()).toBeUndefined();
+  });
+});
+
+describe("assertNoPrivacyFindings", () => {
+  it("returns without error when no entry has a finding", () => {
+    expect(() =>
+      assertNoPrivacyFindings(
+        [{ relativePath: "a.md", text: "clean text" }],
+        "Example Author",
+      ),
+    ).not.toThrow();
+  });
+
+  it("lists every finding as <relative path> (<pattern id>) without the matched text", () => {
+    // Arrange
+    const entries = [
+      { relativePath: ".claude/a.md", text: "C:\\Users\\example\\x" },
+      { relativePath: "b/c.md", text: "mail someone@example.invalid" },
+      { relativePath: "d.md", text: "by Example Author" },
+    ];
+
+    // Act
+    let message = "";
+    try {
+      assertNoPrivacyFindings(entries, "Example Author");
+    } catch (error) {
+      message = (error as Error).message;
+    }
+
+    // Assert
+    expect(message).toContain(".claude/a.md (PD1)");
+    expect(message).toContain("b/c.md (PD4)");
+    expect(message).toContain("d.md (PD5)");
+    expect(message).not.toContain("example\\x");
+    expect(message).not.toContain("someone@example.invalid");
+    expect(message).not.toContain("Example Author");
+  });
+});
+
+describe("readGitUserName", () => {
+  it("returns the trimmed value and asks for git config user.name", () => {
+    // Arrange
+    const runner = fixedRunner({
+      stdout: "  Example Author  ",
+      stderr: "",
+      code: 0,
+    });
+
+    // Act
+    const value = readGitUserName(runner, "/dest");
+
+    // Assert
+    expect(value).toBe("Example Author");
+    expect(runner.calls).toEqual([["git", "config", "user.name"]]);
+  });
+
+  it("returns undefined on a non-zero exit", () => {
+    const runner = fixedRunner({ stdout: "", stderr: "unset", code: 1 });
+    expect(readGitUserName(runner)).toBeUndefined();
+  });
+
+  it("returns undefined for an empty value", () => {
+    const runner = fixedRunner({ stdout: "   ", stderr: "", code: 0 });
+    expect(readGitUserName(runner)).toBeUndefined();
+  });
+
+  it("returns undefined when the runner throws", () => {
+    const runner: CommandRunner = {
+      run() {
+        throw new Error("spawn failed");
+      },
+    };
+    expect(readGitUserName(runner)).toBeUndefined();
+  });
+});
+
+describe("guard over the real payload roots", () => {
+  it("reports zero findings across the five payload roots with an empty user name", () => {
+    // Arrange
+    const fs = new ReadThroughPushDownFileSystem(
+      EXTENSION_ROOT,
+      buildInMemoryFileSystem(),
+    );
+    const entries = PAYLOAD_ROOTS.flatMap((root) => {
+      const base = `${EXTENSION_ROOT}/resources/${root}`;
+      return fs.listFiles(base).map((path) => ({
+        relativePath: path.slice(EXTENSION_ROOT.length + 1),
+        text: fs.readTextFile(path),
+      }));
+    });
+
+    // Act and Assert
+    expect(entries.length).toBeGreaterThan(0);
+    expect(
+      entries.some((entry) =>
+        entry.relativePath.endsWith(
+          "claude-customizations/.claude/settings.json",
+        ),
+      ),
+    ).toBe(true);
+    expect(() => assertNoPrivacyFindings(entries, "")).not.toThrow();
+  });
+});

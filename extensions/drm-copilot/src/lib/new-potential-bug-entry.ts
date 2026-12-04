@@ -6,6 +6,7 @@ import {
   developmentDocsPath,
   resolveDevelopmentDocsRoot,
 } from "./development-docs/root";
+import { validateAuthorOverride } from "../workflow-command-arguments";
 
 /**
  * In-process TypeScript port of the bundled Python
@@ -14,9 +15,9 @@ import {
  * Purpose:
  *     Reproduce, verbatim, the observable behavior of the Python bug-entry
  *     creator: short-name validation, template selection/read, author
- *     resolution from git config / environment, placeholder rendering, target
+ *     resolution (default or validated override), placeholder rendering, target
  *     file write, and the optional VS Code launch. All external interactions
- *     (filesystem, git, PATH probing, environment, editor launch) flow through
+ *     (filesystem, PATH probing, environment, editor launch) flow through
  *     injectable seams so the module is hermetically testable and so the
  *     service/MCP path can pass a no-op editor launcher.
  *
@@ -25,8 +26,7 @@ import {
  *       with a byte-identical error message to the Python `ValueError`.
  *     - {@link renderContent}: replace-all placeholder substitution matching
  *       Python `str.replace` semantics.
- *     - Author resolution seams ({@link defaultGitConfigLookup},
- *       {@link defaultEnvLookup}, {@link getAuthor}).
+ *     - Author resolution ({@link resolveAuthor}); no git or environment read.
  *     - Editor-launch seams ({@link isInsidersSession}, {@link resolveCodeCli},
  *       {@link defaultCodeLauncher}).
  *     - {@link createBugEntry}: orchestrate the full creation workflow.
@@ -34,7 +34,7 @@ import {
  * Invariants / Constraints:
  *     - The library entry point performs no direct `node:fs` /
  *       `node:child_process` access; those are confined to the injectable
- *       production defaults (env lookup, which lookup, git lookup, launcher),
+ *       production defaults (env lookup, which lookup, launcher),
  *       which callers can replace in tests.
  *     - No `copyFile` is added to the shared {@link FileSystem} interface; the
  *       Python copy-then-read collapses into a single template read followed by
@@ -116,35 +116,6 @@ export function renderContent(
 }
 
 /**
- * Resolve a git configuration value through the injected command runner.
- *
- * Production default for the author git lookup. Runs `git config <key>` with
- * `allowError: true` so a missing git executable or a non-zero exit yields
- * `undefined` rather than throwing, mirroring the Python `default_git_config_
- * lookup` behavior (which probes `shutil.which("git")` and returns `None` on
- * absence). The injected {@link CommandRunner} surfaces a spawn failure as a
- * non-zero `code`, which this function treats as "no value".
- *
- * @param runner Command runner used to invoke git.
- * @param key Git configuration key to read, such as `user.name`.
- * @returns The trimmed configuration value when non-empty; otherwise
- *   `undefined`.
- */
-export function defaultGitConfigLookup(
-  runner: CommandRunner,
-  key: string,
-): string | undefined {
-  const result = runner.run(["git", "config", key], { allowError: true });
-  // A non-zero exit (including a failed spawn when git is absent) means no
-  // value is available, mirroring the Python `which("git")` guard returning None.
-  if (result.code !== 0) {
-    return undefined;
-  }
-  const value = result.stdout.trim();
-  return value.length > 0 ? value : undefined;
-}
-
-/**
  * Return a non-blank environment variable value when one is defined.
  *
  * Production default for the author/insiders environment lookup. Mirrors the
@@ -159,31 +130,25 @@ export function defaultEnvLookup(name: string): string | undefined {
   return value !== undefined && value.trim().length > 0 ? value : undefined;
 }
 
+/** Author written when no override is supplied (issue #1270). */
+export const DEFAULT_AUTHOR = "repository owner";
+
 /**
- * Resolve the author name, preferring git config before the USERNAME fallback.
+ * Resolve the author written into a potential entry (issue #1270).
  *
- * Mirrors the Python `get_author`: query `user.name` via the git lookup first;
- * if blank/undefined, read the `USERNAME` environment variable; if still
- * blank/undefined, return the literal `"Unknown"`.
+ * Pure: no git configuration and no environment variable is read. An absent
+ * override yields {@link DEFAULT_AUTHOR}; a supplied override is trimmed and
+ * validated by {@link validateAuthorOverride}.
  *
- * @param gitLookup Git-backed lookup for configuration values.
- * @param envLookup Environment-backed lookup for fallback variables.
- * @returns The resolved author name, or `"Unknown"` when neither yields a value.
+ * @param override Optional author override.
+ * @returns The trimmed override, or {@link DEFAULT_AUTHOR} when absent.
+ * @throws Error When the override is empty, multi-line, or holds `<` or `>`;
+ *   the message names `author` and the rule, never the supplied value.
  */
-export function getAuthor(
-  gitLookup: (key: string) => string | undefined,
-  envLookup: (name: string) => string | undefined,
-): string {
-  // Prefer the repository's configured author; fall back to USERNAME; then to
-  // the literal "Unknown". Ordering matches the Python source exactly.
-  let author = gitLookup("user.name");
-  if (!author) {
-    author = envLookup("USERNAME");
-  }
-  if (!author) {
-    return "Unknown";
-  }
-  return author;
+export function resolveAuthor(override?: string): string {
+  return override === undefined
+    ? DEFAULT_AUTHOR
+    : validateAuthorOverride(override);
 }
 
 /**
@@ -331,7 +296,9 @@ export interface CreateBugEntryOptions {
   readonly workspace: string;
   /** Injected filesystem for directory creation and text I/O. */
   readonly fs: FileSystem;
-  /** Author resolver; defaults to {@link getAuthor} with production lookups. */
+  /** Optional author override (issue #1270); see {@link resolveAuthor}. */
+  readonly author?: string;
+  /** Author resolver; defaults to {@link resolveAuthor} over `author`. */
   readonly authorProvider?: () => string;
   /** Editor launcher; defaults to {@link defaultCodeLauncher}. */
   readonly codeLauncher?: (files: readonly string[]) => boolean;
@@ -341,17 +308,6 @@ export interface CreateBugEntryOptions {
   readonly templateRoot?: string;
   /** Optional log sink for the editor-not-found warning lines. */
   readonly log?: (message: string) => void;
-}
-
-/**
- * Build the production author provider backed by git config and environment.
- *
- * @param runner Command runner used by the default git lookup.
- * @returns A zero-argument author resolver matching the Python default chain.
- */
-function buildDefaultAuthorProvider(runner: CommandRunner): () => string {
-  return () =>
-    getAuthor((key) => defaultGitConfigLookup(runner, key), defaultEnvLookup);
 }
 
 /**
@@ -398,11 +354,10 @@ export function createBugEntry(options: CreateBugEntryOptions): string {
   validateShortName(options.shortName);
 
   const dateStr = options.entryDate ?? todayIsoDate();
-  // The service/MCP path always injects both seams. The defaults below back
-  // standalone/CLI-equivalent callers and construct a real SubprocessRunner.
+  // The author default is pure (issue #1270). The launcher default backs
+  // standalone/CLI-equivalent callers and constructs a real SubprocessRunner.
   const authorProvider =
-    options.authorProvider ??
-    buildDefaultAuthorProvider(new SubprocessRunner());
+    options.authorProvider ?? ((): string => resolveAuthor(options.author));
   const codeLauncher =
     options.codeLauncher ??
     ((files: readonly string[]) =>

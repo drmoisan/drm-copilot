@@ -117,6 +117,27 @@ describe("repo automation MCP server", () => {
     });
   });
 
+  it.each(["new_potential_entry", "new_potential_bug_entry"])(
+    "%s rejects an invalid author without calling the service or echoing the value (issue #1270)",
+    async (name) => {
+      const result = await client.callTool({
+        name,
+        arguments: {
+          workspace_root: VIRTUAL_WORKSPACE_ROOT,
+          short_name: "new-feature",
+          author: "Example\nAuthor",
+        },
+      });
+
+      expect(service.newPotentialEntry).not.toHaveBeenCalled();
+      expect(service.newPotentialBugEntry).not.toHaveBeenCalled();
+      expect(result.isError).toBe(true);
+      const summary = (result.structuredContent as { summary: string }).summary;
+      expect(summary).toContain("author must be a single line");
+      expect(summary).not.toContain("Example");
+    },
+  );
+
   it("returns validation failures without calling the shared service", async () => {
     const result = await client.callTool({
       name: "collect_pr_context",

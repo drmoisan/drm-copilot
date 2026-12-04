@@ -7,6 +7,7 @@ import {
   pushDownCustomizations,
   VIRTUAL_ROOT_FOLDERS,
 } from "../../../src/lib/push-down/codex-agents-customizations";
+import { findPrivacyFindings } from "../../../src/lib/push-down/push-down-privacy-guard";
 import { buildInMemoryFileSystem, fixedClock } from "./push-down.test-helpers";
 
 const CLOCK = fixedClock("2026-06-26T00:15:00.000Z");
@@ -481,5 +482,66 @@ describe("pushDownCustomizations (codex/agents)", () => {
       (f) => f.relativePath === ".codex/config.md",
     );
     expect(codexResult?.destinationStatus).toBe("overwritten");
+  });
+});
+
+/**
+ * Assert that a written push-down record holds no PD1 to PD3 path and no
+ * string value equal to either absolute root (issue #1270).
+ *
+ * @param text Written record text.
+ * @param roots Absolute roots of the run.
+ */
+function expectRecordWithoutRoots(
+  text: string,
+  roots: ReadonlyArray<string>,
+): void {
+  const pathIds = findPrivacyFindings(text, "record.json")
+    .map((finding) => finding.patternId)
+    .filter((id) => id === "PD1" || id === "PD2" || id === "PD3");
+  expect(pathIds).toEqual([]);
+  const values: string[] = [];
+  JSON.parse(text, (_key, value: unknown) => {
+    if (typeof value === "string") {
+      values.push(value);
+    }
+    return value;
+  });
+  for (const root of roots) {
+    expect(values).not.toContain(root);
+  }
+}
+
+describe("pushDownCustomizations (codex/agents) record roots (issue #1270)", () => {
+  it("writes a record with no absolute root while the summary keeps both roots", () => {
+    // Arrange
+    const source = "/home/example/src";
+    const destination = "C:/Users/example/dest";
+    const fs = buildInMemoryFileSystem(
+      {
+        ...seedVirtualResources(RESOURCES),
+        [`${source}/.codex/config.md`]: "codex config",
+      },
+      [destination],
+    );
+
+    // Act
+    const summary = pushDownCustomizations({
+      repoRoot: source,
+      destinationRoot: destination,
+      fs,
+      sourceRoot: source,
+      artifactRoot: destination,
+      bundleRoot: BUNDLE_ROOT,
+      clock: CLOCK,
+    });
+
+    // Assert
+    expectRecordWithoutRoots(fs.readTextFile(summary.artifactPath), [
+      source,
+      destination,
+    ]);
+    expect(summary.repoRoot).toBe(source);
+    expect(summary.destinationRoot).toBe(destination);
   });
 });

@@ -1,0 +1,15 @@
+{
+  "issue-num": "1270",
+  "stage_timing": [
+    { "stage": "S2_research", "attempt": 1, "started_at": "2026-12-04T01:24:14Z", "ended_at": "2026-12-04T01:43:07Z" },
+    { "stage": "S3b_feature_documents", "attempt": 1, "started_at": "2026-12-04T01:43:07Z", "ended_at": "2026-12-04T01:49:19Z" },
+    { "stage": "S4_atomic_planning", "attempt": 1, "started_at": "2026-12-04T01:49:19Z", "ended_at": "2026-12-04T02:01:30Z" },
+    { "stage": "S4_preflight_round_1", "attempt": 1, "started_at": "2026-12-04T02:01:30Z", "ended_at": "2026-12-04T02:16:56Z" },
+    { "stage": "S4_planner_revision", "attempt": 1, "started_at": "2026-12-04T02:16:56Z", "ended_at": "2026-12-04T02:21:16Z" },
+    { "stage": "S4_preflight_round_2", "attempt": 1, "started_at": "2026-12-04T02:21:16Z", "ended_at": "2026-12-04T02:32:07Z" },
+    { "stage": "S5_atomic_execution", "attempt": 1, "started_at": "2026-12-04T02:32:07Z", "ended_at": "2026-12-04T05:32:52Z" },
+    { "stage": "S7_feature_review", "attempt": 1, "started_at": "2026-12-04T05:32:52Z", "ended_at": "2026-12-04T05:47:06Z" },
+    { "stage": "S8_create_pr", "attempt": 1, "started_at": "2026-12-04T05:47:06Z", "ended_at": "2026-12-04T05:50:10Z" },
+    { "stage": "S9_ci_green", "attempt": 1, "started_at": "2026-12-04T05:50:10Z", "ended_at": "2026-12-04T06:22:17Z" }
+  ]
+}
