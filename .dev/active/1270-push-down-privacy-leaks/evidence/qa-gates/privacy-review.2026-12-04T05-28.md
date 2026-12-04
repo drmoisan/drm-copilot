@@ -1,0 +1,15 @@
+# Contract and Privacy Review
+
+Timestamp: 2026-12-04T05-28
+Command: sh SCRATCH/issue-1270-gen.sh final (Invoke-HarnessGeneration.ps1 -Check; python -m scripts.dev_tools.generate_codex_agent_variants --check); sh SCRATCH/issue-1270-privacy-review.sh (git merge-base origin/main HEAD as MB; git diff --name-only MB; git status --porcelain --untracked-files=all; PD1 to PD4 grep -oE over the added lines of git diff -U0 MB and over every untracked file; case-insensitive fixed-string search for the configured git user name and the home-account segment, values read at run time and never printed); final-gate logs for the contract suites
+EXIT_CODE: 0
+Output Summary:
+- Working tree read against MB (the branch changes since the Phase 4 commit and the Phase 5 evidence are uncommitted at this point); no check requires a clean status
+- AC-36: Invoke-HarnessGeneration.ps1 -Check EXIT_CODE 0 "harness-generation: no drift"; Codex --check EXIT_CODE 0; tests/scripts/harness-generation/HarnessGeneration.RepoGate.Tests.ps1 passed inside the final Pester run (0 failures in 32620 tests)
+- AC-37: test_push_down_claude_resource_contracts.py, test_push_down_codex_and_agents_resource_contracts.py, test_push_down_claude_pack_manifest_completeness.py, test_push_down_codex_and_agents_pack_manifest_completeness.py, and test_push_down_pack_manifest_dependency_closure.py passed inside the final pytest run (17146 passed, 0 failed); test/lib/push-down/push-down-bundle-manifest-completeness.test.ts passed inside the final Jest run (its only failing suite is the baseline materializer test)
+- (a) scope: git diff --name-only MB lists 159 files, porcelain lists 11 entries, union 167 paths; testResults.xml 0, virtual/ 0, .github/workflows 0, .claude/hooks 0, .codex/hooks 0 (AC-7, AC-31, AC-33); "git config" occurrences in tests/scripts/ci/PushDownPrivacy.RepoGate.Tests.ps1: 0 (AC-31)
+- (b) added lines of git diff MB: 159 files, 4399 added lines; PD1 to PD3 matches 52, of which 49 carry the segment example and 3 are in research/2026-12-03-push-down-privacy-leaks-research.md (committed by the planning stage), where the research names the GitHub-hosted runner account (runner) and two synthetic test accounts (operator, dev) that tracked tests already use, as an inventory of paths that need no change; none names a person or this host's account. PD4 matches 29, all in the domain example.invalid or carrying noreply (0 other). Git user name matches 0; home-account segment matches 0.
+- (b) untracked files: 8 files, 125 lines; PD1 to PD4 matches 0; git user name 0; home-account segment 0
+- AC-6 file set (23 files): git user name matches 0
+- Records present: .dev/active/1270-push-down-privacy-leaks/item-8b-worktree-removal-deferral.md and follow-up-tracked-artifacts.md (AC-35, AC-7)
+- Deviation (non-blocking): the plan's check (b) lists three synthetic categories (example, a <-prefixed placeholder, example.invalid); the 3 research matches fall outside those literal categories but are not personal data, so AC-39 (no real name, personal email, or home path) is met

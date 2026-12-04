@@ -171,7 +171,7 @@ export interface PushDownServiceDeps {
   /** Log sink wired to the service output channel. */
   readonly log: (message: string) => void;
   /** Command runner for the privacy guard user-name lookup (issue #1270). */
-  readonly runner?: CommandRunner;
+  readonly runner: CommandRunner;
 }
 
 /**
@@ -189,7 +189,7 @@ export function runPushDownCopilotCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
-    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
+    runner: deps.runner,
     ...buildPushDownCopilotCustomizationsOptions(input),
   });
 }
@@ -209,7 +209,7 @@ export function runPushDownCodexAndAgentsCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
-    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
+    runner: deps.runner,
     ...buildPushDownCodexAndAgentsCustomizationsOptions(input),
   });
 }
@@ -233,7 +233,7 @@ export function runPushDownClaudeCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
-    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
+    runner: deps.runner,
     ...buildPushDownClaudeCustomizationsOptions(input),
   });
 }
