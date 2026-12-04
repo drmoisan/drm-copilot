@@ -3296,7 +3296,7 @@ diff --git a/tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.
 index e5c4290a38d80d64710905c68f2d45a16a75e753..ca7171ad0619de95952f968721bfcda6f2bfaffa 100644
 --- a/tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py
 +++ b/tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py
-@@ -219,52 +219,61 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
+@@ -219,59 +219,68 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
  # stays live for both entries. The merge of origin/main after #1138 combined both
  # skill edits, so the skill digest below is the merged result of #1129, #1130,
  # #1136, #1138, and #1141.
@@ -3347,11 +3347,18 @@ index e5c4290a38d80d64710905c68f2d45a16a75e753..ca7171ad0619de95952f968721bfcda6
  # `tools:` list after `Edit(docs/features/epics/**)`. Only the `tools:` list
  # changed, so only the agent digest moved; the skill digest is unchanged and the
  # pin stays live for both entries.
+ #
+ # RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+ # `config/orchestration-routing.json` the single authority for the default: the
+ # `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+ # agent's `## Delegation Model` section state that every child delegation prompt
+ # carries the resolved marker line. Both digests moved, and the pin stays live for
+ # both entries.
  PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
      (
          ".claude/agents/epic-orchestrator.md",
 -        "eec4ebff7cace9183eaacce275ae441a5fb3f84ece44f28a232a3ab3129467ad",
-+        "47c4c5925c0ecbd53bcbbcab9672355826b971052939d3a81d2c7b82b00b549f",
++        "3747be1048fb96324e51e1573f6a0a4cee5da1ecb073fe9f36f541c68e7a7660",
      ),
      (
          ".claude/skills/epic-orchestrate/SKILL.md",

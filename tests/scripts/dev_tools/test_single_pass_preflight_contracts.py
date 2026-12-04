@@ -262,7 +262,7 @@ def test_contract_requires_final_phase_self_review() -> None:
         (
             "**Final-phase self-review.**",
             "`<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`",
-            "`.dev/templates/policy_audit/`",
+            "`resolve_policy_audit_template_asset`",
         ),
     )
 

@@ -200,7 +200,7 @@ The runnable reference the destination runtime applies is the `.claude`-resident
 
 End-to-end procedure:
 
-1. **Parse the kickoff marker.** Read the session `model_budget.fable_policy` value (`disabled | available | preferred`, default `disabled`) from the kickoff marker line. This is the only session-level model-budget switch.
+1. **Parse the kickoff marker.** Read the session `model_budget.fable_policy` value (`disabled | available | preferred`) from the kickoff marker line. When the marker is absent, the value is `model_budget.fable_policy` in `config/orchestration-routing.json`, the single authority for the default. This is the only session-level model-budget switch.
 2. **Assess `complexity_band` and record it.** For each assessed phase, judge the `complexity_band` against the `model_policy.complexity` signal catalog and anchors, then record a `complexity_assessments[]` entry `{ phase, band, floor, signals_present[], rationale, assessed_at }`. The recorded `floor` must equal `compute_complexity_floor(signals_present)`, and the assessed `band` must satisfy `band >= floor`. The floor is a lower bound only; it never raises a judgment or evaluates its merit.
 3. **Run the per-delegation selection order.** For each delegation, resolve the model as `resolve_delegation_model(agent, complexity_band, fable_policy)`: the `table_model` is the `preferred` overlay value when (`fable_policy == "preferred"` and the agent is in the overlay set `{atomic-planner, prd-feature, feature-review, task-researcher}` and `band == "C3"`), otherwise the base `complexity_to_model[band]`. Under `fable_policy == "disabled"`, a `fable` `table_model` clamps to `model = "opus"` with `clamped_from = "fable"`. `atomic-executor` and `pr-author` C3 cells stay `opus` under every policy.
 4. **Emit a routing receipt.** Record a `model_routing_receipts[]` entry `{ agent, phase, complexity_band, fable_policy, table_model, clamped_from | null, model }`. `table_model` is the pre-clamp lookup; `model` is the post-clamp result.
@@ -469,6 +469,16 @@ The orchestrator must not create a PR, push a branch for PR purposes, or report 
 Fast mode (issue #1246): a fast-mode epic child opens no pull request, so conditions 5 and 7 do not apply: no pr-author receipt is written, and the child does not merge. The child records `review_mode: "concurrent"`, `step8_status: "not-applicable"`, and `local_qc_gate`, pushes with `git push -u origin <branch>`, and returns `merge_status: "worktree_created"`, `pr_number: null`, and `merge_commit_sha: null`; the epic orchestrator reads the pushed head from `refs/remotes/origin/<branch>`.
 
 This gate is non-negotiable. Each condition is independently verified before PR creation proceeds. Conditions 1-4 are unchanged from the prior contract; conditions 5-7 (receipt handoff, CI-green gate, and epic-mode merge-on-green gate, with the standalone merge of S9 step 7 for a standalone run) are additive.
+
+### Adding One Non-Code Root File
+
+A change that adds one non-code file at the repository root, for example `LICENSE`, uses the existing small route; no gate or hook changes for it, and the preimplementation gate admits the staging only after the checkpoint is ready. The steps are:
+
+1. Promote an issue for the change through the MCP promotion tools.
+2. Run the small route of this skill until the checkpoint is ready (`issue-num`, `feature-folder`, `route_id`, and `lifecycle_ready: true`).
+3. Write the file.
+4. Stage and commit the file.
+5. Open the pull request through `pr-author`.
 
 ## Review Verdict Status (review/verdict)
 

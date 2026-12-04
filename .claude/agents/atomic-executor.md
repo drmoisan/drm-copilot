@@ -23,6 +23,7 @@ tools:
   - "mcp__drm-copilot__run_poshqc_test"
   - "mcp__drm-copilot__run_poshqc_analyze_autofix"
   - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-copilot__resolve_policy_audit_template_asset"
 skills:
   - policy-compliance-order
   - atomic-plan-contract

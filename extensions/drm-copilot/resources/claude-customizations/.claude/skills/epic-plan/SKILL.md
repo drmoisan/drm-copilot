@@ -114,7 +114,9 @@ consume.
 
 Each delegation prompt includes the literal preparation-mode kickoff line:
 
-> `Preparation mode: true. route_id: preparation. epic_feature_folder: <epic-slug>. integration_branch: epic/<epic-slug>-integration. Perform promotion, research, feature documents (spec.md, user-story.md), atomic planning, and preflight clearance only. Atomic execution, PR authoring, and CI monitoring are out of scope for this run and are executed later by epic-orchestrator. After the atomic-executor preflight returns PREFLIGHT: ALL CLEAR, commit the feature folder and plan to the current branch, set out-of-scope step statuses to not-applicable, set next_step to S5_atomic_execution, and stop, reporting the plan-path and preflight status.`
+> `Preparation mode: true. route_id: preparation. epic_feature_folder: <epic-slug>. integration_branch: epic/<epic-slug>-integration. Perform promotion, research, feature documents (spec.md, user-story.md), atomic planning, and preflight clearance only. Atomic execution, PR authoring, and CI monitoring are out of scope for this run and are executed later by epic-orchestrator. After the atomic-executor preflight returns PREFLIGHT: ALL CLEAR, commit the feature folder and plan to the current branch, set out-of-scope step statuses to not-applicable, set next_step to S5_atomic_execution, and stop, reporting the plan-path and preflight status. model_budget.fable_policy: <value>.`
+
+`<value>` is the owner-specified `model_budget.fable_policy` value, or else the value of `model_budget.fable_policy` in `config/orchestration-routing.json`, the single authority for the default; the coordinator never omits the marker.
 
 The prompt must also reference the child's target feature folder path once promotion assigns it,
 or the promotion inputs (potential entry path, short name) when it does not exist yet. The

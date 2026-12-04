@@ -155,8 +155,10 @@ Properties of that line, each individually load-bearing:
 - Downstream attribution reads "executed later by parallel-orchestrator". The planner authors its
   own prompt; the `orchestrate` skill text is untouched.
 - The `model_budget.fable_policy` marker line is appended per the pattern in
-  `.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`. The default is `disabled` when
-  the marker is absent.
+  `.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`. When the marker is absent, the
+  value is `model_budget.fable_policy` in `config/orchestration-routing.json`,
+  the single authority for the default. Every child delegation prompt carries the resolved
+  `model_budget.fable_policy: <value>.` line, and the coordinator never omits it.
 
 **Deliberate omissions.** The kickoff line above carries neither mode marker. It contains no
 `Epic mode: true`, so `enforce-epic-wave-barrier.ps1` — which gates execution-phase delegations —

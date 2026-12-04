@@ -282,14 +282,21 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
 # `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
 # epic skill. Only the skill digest moved; the agent digest is unchanged and the
 # pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
-        "47c4c5925c0ecbd53bcbbcab9672355826b971052939d3a81d2c7b82b00b549f",
+        "3747be1048fb96324e51e1573f6a0a4cee5da1ecb073fe9f36f541c68e7a7660",
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",
-        "4903337a39afbf024eda99acac4cd2de86c3335b435800111da348f98d1d8740",
+        "c01b735ab5329eb7d8965bef915fcd116340425398785eec006de79c0440ba5b",
     ),
 )
 
