@@ -31,6 +31,7 @@ jest.mock("node:child_process", () => ({
 }));
 
 import { createRepoAutomationService } from "../src/repo-automation-service";
+import { handleNewPotentialEntry } from "../src/mcp-handlers/feature-entry-handlers";
 
 const fsMock = jest.requireMock("node:fs") as {
   copyFileSync: jest.MockedFunction<
@@ -218,6 +219,27 @@ describe("repo automation dispatch", () => {
     ]);
     expect(options.cwd).toBe("C:/workspace");
     expect(options.shell).toBe(false);
+  });
+
+  it("new_potential_entry handler trims the author override into -Author (issue #1270)", async () => {
+    setExecutablePresence({ pwsh: true });
+    childProcessMock.spawn.mockReturnValue(createMockProcess(0));
+    const service = createRepoAutomationService({
+      extensionRoot: "C:/extension",
+      output: { appendLine: appendLineMock },
+    });
+
+    await handleNewPotentialEntry(
+      {
+        workspace_root: "C:/workspace",
+        short_name: "mcp-entry",
+        author: "  Example Author  ",
+      },
+      service,
+    );
+
+    const [, args] = childProcessMock.spawn.mock.calls[0] as [string, string[]];
+    expect(args.slice(-2)).toEqual(["-Author", "Example Author"]);
   });
 
   it("newPotentialEntry preserves C:/extension on POSIX hosts", async () => {

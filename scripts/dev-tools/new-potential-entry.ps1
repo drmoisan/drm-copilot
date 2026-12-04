@@ -4,7 +4,9 @@ param(
     [string] $TemplateRoot,
     # The development-docs root that holds the potential area and the backlog (issue #1035).
     [ValidateSet('docs/features', '.dev')]
-    [string] $DevelopmentDocsRoot = 'docs/features'
+    [string] $DevelopmentDocsRoot = 'docs/features',
+    # Optional author written on the entry (issue #1270); absent writes 'repository owner'.
+    [string] $Author
 )
 
 . (Join-Path -Path $PSScriptRoot -ChildPath 'vscode-cli.helpers.ps1')
@@ -28,26 +30,37 @@ function Test-ValidShortName {
 }
 
 function Get-AuthorName {
+    <#
+    .SYNOPSIS
+    Resolves the author written on a potential entry (issue #1270).
+
+    .DESCRIPTION
+    Reads no git configuration and no environment variable. Without -Author the result is
+    'repository owner'. A supplied value is trimmed; an empty, multi-line, or angle-bracketed
+    value throws a terminating error that names Author and the rule, never the value.
+    #>
     [CmdletBinding()]
+    [OutputType([string])]
     param(
-        [scriptblock] $GetCommand = { param([string] $Name) Get-Command $Name -ErrorAction SilentlyContinue },
-        [scriptblock] $GetGitConfig = { param([string] $Key) git config $Key 2>$null },
-        [scriptblock] $GetEnvironmentVariable = { param([string] $Name) [Environment]::GetEnvironmentVariable($Name) }
+        [AllowEmptyString()]
+        [string] $Author
     )
 
-    # Test Explorer can run under a host where git is not on PATH, so guard the
-    # git lookup before invoking the external command and fall back cleanly.
-    $author = $null
-    $gitCommand = & $GetCommand 'git'
-    if ($gitCommand) {
-        $author = & $GetGitConfig 'user.name'
+    if (-not $PSBoundParameters.ContainsKey('Author')) {
+        return 'repository owner'
     }
 
-    if (-not $author -or [string]::IsNullOrWhiteSpace($author)) {
-        $author = & $GetEnvironmentVariable 'USERNAME'
+    $trimmed = $Author.Trim()
+    if ($trimmed.Length -eq 0) {
+        throw 'Aborted: Author must not be empty or whitespace only.'
     }
-    if (-not $author) { $author = 'Unknown' }
-    return $author
+    if ($trimmed -match "[`r`n]") {
+        throw 'Aborted: Author must be a single line (no CR or LF).'
+    }
+    if ($trimmed -match '[<>]') {
+        throw "Aborted: Author must not contain '<' or '>'."
+    }
+    return $trimmed
 }
 
 function Convert-TemplateContent {
@@ -155,6 +168,13 @@ if (-not (Test-ValidShortName -CandidateName $ShortName)) {
     exit 1
 }
 
+# Resolve and validate the author before any file is written (issue #1270).
+$authorArguments = @{}
+if ($PSBoundParameters.ContainsKey('Author')) {
+    $authorArguments['Author'] = $Author
+}
+$author = Get-AuthorName @authorArguments
+
 # The repository copy under scripts/dev-tools resolves the workspace two levels up; the bundled
 # copy runs from the extension resources, so its workspace is the current location.
 $scriptFolder = Split-Path -Leaf $PSScriptRoot
@@ -188,7 +208,6 @@ Copy-Item $template $target -Force
 Write-Output "Created: $target"
 
 # Populate placeholders in the new file
-$author = Get-AuthorName
 $status = 'Draft'
 $statusColor = 'lightgrey'
 $issue = 'TBD'

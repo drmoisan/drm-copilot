@@ -10,7 +10,7 @@
  *
  * Responsibilities:
  *     - Invoke the in-process {@link createBugEntry} port with the service's
- *       injected filesystem and a git/env-backed author provider.
+ *       injected filesystem and the optional author override (issue #1270).
  *     - Pass a no-op editor launcher (returns `false`) so `code`/`code-insiders`
  *       never launches in the non-interactive/MCP path; the manual-open warning
  *       lines are emitted through the injected log sink instead.
@@ -19,25 +19,20 @@
  *
  * Side effects:
  *     Reads the template and writes the generated markdown file through the
- *     injected {@link FileSystem}; resolves the author via the injected
- *     {@link CommandRunner} (git). Performs no editor launch.
+ *     injected {@link FileSystem}. Starts no process: the author is the
+ *     validated override or `repository owner`. Performs no editor launch.
  */
 
 import { type FileSystem } from "./file-system";
 import { type CommandRunner } from "./subprocess-runner";
 import { normalizeGeneratedPath } from "../repo-automation-service-support";
-import {
-  createBugEntry,
-  defaultEnvLookup,
-  defaultGitConfigLookup,
-  getAuthor,
-} from "./new-potential-bug-entry";
+import { createBugEntry } from "./new-potential-bug-entry";
 
 /** Input for {@link newPotentialBugEntryServiceCall}. */
 export interface NewPotentialBugEntryServiceCallInput {
   /** Injected filesystem used for the template read and the output write. */
   readonly fileSystem: FileSystem;
-  /** Command runner used by the git-backed author lookup. */
+  /** Service command runner; the author resolution starts no process (issue #1270). */
   readonly runner: CommandRunner;
   /** Workspace root the target/output paths are resolved against. */
   readonly workspaceRoot: string;
@@ -45,6 +40,8 @@ export interface NewPotentialBugEntryServiceCallInput {
   readonly shortName: string;
   /** Bundled feature-template root (`<extensionRoot>/resources/feature-templates`). */
   readonly templateRoot: string;
+  /** Optional author override; absent writes `repository owner`. */
+  readonly author?: string;
   /** Optional log sink wired to the service output channel. */
   readonly log?: (message: string) => void;
 }
@@ -63,8 +60,8 @@ export interface NewPotentialBugEntryServiceCallResult {
  *
  * Passes a no-op editor launcher so the MCP/non-interactive path never spawns
  * `code`/`code-insiders`; the library emits the manual-open warning lines
- * through the injected log sink. The author is resolved via the git-backed
- * lookup (using the injected runner) with the `USERNAME`/`"Unknown"` fallback.
+ * through the injected log sink. The author is the validated override, or
+ * `repository owner` when none is supplied (issue #1270).
  *
  * @param input Filesystem, runner, workspace root, short name, template root,
  *   and optional log sink.
@@ -82,11 +79,7 @@ export function newPotentialBugEntryServiceCall(
     workspace: input.workspaceRoot,
     fs: input.fileSystem,
     templateRoot: input.templateRoot,
-    authorProvider: () =>
-      getAuthor(
-        (key) => defaultGitConfigLookup(input.runner, key),
-        defaultEnvLookup,
-      ),
+    ...(input.author === undefined ? {} : { author: input.author }),
     // No-op launcher: the MCP/non-interactive path must never open an editor.
     codeLauncher: () => false,
     ...(input.log === undefined ? {} : { log: input.log }),

@@ -3,11 +3,13 @@ import { describe, expect, it, jest } from "@jest/globals";
 import { type DirectoryLister } from "../../../src/lib/push-down/claude-customizations";
 import {
   ExclusionFilterFileSystem,
+  exclusionReportPayload,
   ExclusionViolationError,
   readExclusionManifest,
   renderExclusionLines,
 } from "../../../src/lib/push-down/claude-exclusion-filter";
 import {
+  EXCLUSION_MANIFEST_RELATIVE_PATH,
   ExclusionManifestError,
   parseExclusionManifest,
 } from "../../../src/lib/push-down/claude-exclusion-manifest";
@@ -387,5 +389,27 @@ describe("claude-exclusion-filter", () => {
     expect(
       unscopedSummary.exclusions?.skipped.map((skip) => skip.relativePath),
     ).toEqual([outsidePack]);
+  });
+});
+
+describe("exclusionReportPayload record path (issue #1270)", () => {
+  it("writes manifest_path as EXCLUSION_MANIFEST_RELATIVE_PATH for an absolute report path", () => {
+    // Arrange: the in-memory report keeps the absolute destination path.
+    const report = {
+      manifestPath: "/home/example/dest/.push-down-exclusions",
+      entries: [],
+      skipped: [],
+      unmatchedEntries: [],
+    };
+
+    // Act
+    const payload = exclusionReportPayload(report);
+
+    // Assert
+    expect(payload["manifest_path"]).toBe(EXCLUSION_MANIFEST_RELATIVE_PATH);
+    expect(payload["manifest_path"]).toBe(".push-down-exclusions");
+    expect(report.manifestPath).toBe(
+      "/home/example/dest/.push-down-exclusions",
+    );
   });
 });

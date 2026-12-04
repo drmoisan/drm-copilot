@@ -169,6 +169,46 @@ describe("drm-copilot workflow command behavior", () => {
     expect(args).toContain("stale-cache");
   });
 
+  it("newPotentialEntry keeps the default argv without -Author (issue #1270)", async () => {
+    setExecutablePresence({ pwsh: true, powershell: false });
+    childProcessMock.spawn.mockReturnValue(createMockProcess(0));
+
+    const handler = activateAndGetHandler(
+      "drmCopilotExtension.newPotentialEntry",
+    );
+    await handler(["-ShortName", "stale-cache"]);
+
+    const [, args] = childProcessMock.spawn.mock.calls[0] as [string, string[]];
+    const scriptIdx = args.indexOf(
+      "C:/extension/resources/templates/new-potential-entry.ps1",
+    );
+    expect(args.slice(scriptIdx + 1)).toEqual([
+      "-ShortName",
+      "stale-cache",
+      "-TemplateRoot",
+      args[scriptIdx + 4],
+    ]);
+    expect(args).not.toContain("-Author");
+  });
+
+  it("newPotentialEntry appends -Author with the trimmed override (issue #1270)", async () => {
+    setExecutablePresence({ pwsh: true, powershell: false });
+    childProcessMock.spawn.mockReturnValue(createMockProcess(0));
+
+    const handler = activateAndGetHandler(
+      "drmCopilotExtension.newPotentialEntry",
+    );
+    await handler([
+      "-ShortName",
+      "stale-cache",
+      "-Author",
+      "  Example Author  ",
+    ]);
+
+    const [, args] = childProcessMock.spawn.mock.calls[0] as [string, string[]];
+    expect(args.slice(-2)).toEqual(["-Author", "Example Author"]);
+  });
+
   it("newPotentialEntry direct mode rejects missing -ShortName value", async () => {
     setExecutablePresence({ pwsh: true, powershell: false });
 

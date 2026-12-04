@@ -43,25 +43,46 @@ class FakeFileSystem(mod.FileSystem):
         self.files[path] = content
 
 
-def test_default_git_config_lookup_returns_none_when_git_missing(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    def missing_git(_name: str) -> None:
-        return None
-
-    monkeypatch.setattr(mod.shutil, "which", missing_git)
-    assert mod.default_git_config_lookup("user.name") is None
-
-
 def test_default_env_lookup_returns_none_when_empty(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("USERNAME", "")
-    assert mod.default_env_lookup("USERNAME") is None
+    monkeypatch.setenv("TERM_PROGRAM", "")
+    assert mod.default_env_lookup("TERM_PROGRAM") is None
 
 
-def test_get_author_falls_back_to_unknown() -> None:
-    assert mod.get_author(lambda _: None, lambda _: None) == "Unknown"
+def test_get_author_returns_repository_owner() -> None:
+    """The default author is the literal 'repository owner' (issue #1270)."""
+    assert mod.get_author() == "repository owner"
+    assert mod.DEFAULT_AUTHOR == "repository owner"
+
+
+def test_module_holds_no_git_config_lookup() -> None:
+    """No git config lookup remains in the module (issue #1270)."""
+    source = Path(mod.__file__).read_text(encoding="utf-8")
+    assert "default_git_config_lookup" not in source
+    assert '"config"' not in source
+
+
+def test_create_bug_entry_writes_repository_owner_by_default() -> None:
+    """A written entry carries '- Author: repository owner' (issue #1270)."""
+    fs = FakeFileSystem()
+    workspace = Path("/workspace")
+    template_root = Path("/ext/feature-templates")
+    fs.files[template_root / "bug" / "potential_bug.md"] = (
+        "<bug-name> on YYYY-MM-DD by - Author: name"
+    )
+
+    created = mod.create_bug_entry(
+        short_name="api-timeout",
+        workspace=workspace,
+        fs=fs,
+        code_launcher=lambda _files: True,
+        entry_date="2025-12-15",
+        template_root=template_root,
+        resolve_root=lambda _workspace: "docs/features",
+    )
+
+    assert fs.files[created].endswith("- Author: repository owner")
 
 
 def test_validate_short_name_accepts_valid() -> None:

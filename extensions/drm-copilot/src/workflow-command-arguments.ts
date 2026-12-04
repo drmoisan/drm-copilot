@@ -48,6 +48,8 @@ export interface CollectPrContextInput {
 
 export interface NewPotentialEntryInput {
   readonly shortName: string;
+  /** Optional author override (issue #1270); absent writes the default author. */
+  readonly author?: string;
 }
 
 export interface LinkParentChildInput {
@@ -184,6 +186,38 @@ export function validateShortName(
   }
 
   return shortName;
+}
+
+/**
+ * Trim and validate an author override for a potential entry (issue #1270).
+ *
+ * After trimming the value must be non-empty, hold no CR or LF, and hold no
+ * `<` or `>`. The error names the field and the violated rule and never the
+ * supplied value, so an invalid personal value is not echoed into output.
+ *
+ * @param value Candidate override.
+ * @param fieldName Field name used in the error text.
+ * @returns The trimmed override.
+ * @throws Error When the value is not a string or violates a rule.
+ */
+export function validateAuthorOverride(
+  value: unknown,
+  fieldName: string = "author",
+): string {
+  if (typeof value !== "string") {
+    throw new Error(`${fieldName} must be a string.`);
+  }
+  const trimmed = value.trim();
+  if (trimmed.length === 0) {
+    throw new Error(`${fieldName} must not be empty or whitespace only.`);
+  }
+  if (/[\r\n]/.test(trimmed)) {
+    throw new Error(`${fieldName} must be a single line (no CR or LF).`);
+  }
+  if (/[<>]/.test(trimmed)) {
+    throw new Error(`${fieldName} must not contain '<' or '>'.`);
+  }
+  return trimmed;
 }
 
 export function validateFeatureName(

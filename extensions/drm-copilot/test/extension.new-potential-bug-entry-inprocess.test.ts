@@ -53,7 +53,7 @@ function installBugEntryFakes(options?: {
   writtenFiles.clear();
   ensuredDirs.length = 0;
   const template = options?.template;
-  const gitAuthor = options?.gitAuthor ?? "Jane Doe";
+  const gitAuthor = options?.gitAuthor ?? "Example Author";
 
   fsMock.readFileSync.mockImplementation((filePath: string): string => {
     if (String(filePath).replace(/\\/g, "/") === TEMPLATE_PATH) {
@@ -136,7 +136,10 @@ describe("drm-copilot newPotentialBugEntry in-process behavior", () => {
     ).toBe(true);
     const writtenContent = captured.writtenFiles.get(writtenKeys[0] as string);
     expect(writtenContent).toContain("# blank-pr-context");
-    expect(writtenContent).toContain("- Author: Jane Doe");
+    // Issue #1270: the author is the default; no git config lookup remains,
+    // so the fake git answer never reaches the file.
+    expect(writtenContent).toContain("- Author: repository owner");
+    expect(writtenContent).not.toContain("Example Author");
   });
 
   it("direct --short-name invocation skips prompts and writes in-process", async () => {
@@ -158,6 +161,27 @@ describe("drm-copilot newPotentialBugEntry in-process behavior", () => {
         key.endsWith("-blank-pr-context.md"),
       ),
     ).toBe(true);
+  });
+
+  it("direct --author invocation writes the trimmed override (issue #1270)", async () => {
+    // Arrange
+    setExecutablePresence({ python: true });
+    const captured = installBugEntryFakes({ template: TEMPLATE });
+
+    // Act
+    const handler = activateAndGetHandler(
+      "drmCopilotExtension.newPotentialBugEntry",
+    );
+    await handler([
+      "--short-name",
+      "blank-pr-context",
+      "--author",
+      "  Example Author  ",
+    ]);
+
+    // Assert
+    const writtenContent = [...captured.writtenFiles.values()][0];
+    expect(writtenContent).toContain("- Author: Example Author\n");
   });
 
   it("direct mode rejects an invalid short-name pattern before any filesystem work", async () => {
@@ -241,7 +265,7 @@ describe("drm-copilot newPotentialBugEntry in-process behavior", () => {
     fsMock.mkdirSync.mockImplementation(() => undefined);
     childProcessMock.spawnSync.mockImplementation(() => ({
       status: 0,
-      stdout: Buffer.from("Jane Doe", "utf8"),
+      stdout: Buffer.from("Example Author", "utf8"),
       stderr: Buffer.from("", "utf8"),
     }));
 
