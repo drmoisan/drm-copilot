@@ -3,7 +3,8 @@
  *
  * The pattern constants are pinned to `config/push-down-privacy-patterns.json`
  * and every vector of the shared corpus `tests/fixtures/push-down-privacy/
- * vectors.json` (also run by the Pester scanner suite) is checked. The real
+ * vectors.json` (also run by the Pester scanner suite) is checked, including
+ * the PD5 normalization vectors of issue #1272. The real
  * payload roots are read through `ReadThroughPushDownFileSystem`, so no test
  * creates a file. All personal values are synthetic.
  */
@@ -16,6 +17,7 @@ import { RealPushDownFileSystem } from "../../../src/lib/push-down/filesystem-ad
 import {
   assertNoPrivacyFindings,
   findPrivacyFindings,
+  normalizePrivacyComparableText,
   PRIVACY_ALLOW_RULES,
   PRIVACY_PATTERNS,
   readGitUserName,
@@ -58,13 +60,22 @@ interface Vector {
 const PATTERN_FILE = JSON.parse(
   real.readTextFile(`${REPO_ROOT}/config/push-down-privacy-patterns.json`),
 ) as PatternFile;
-const VECTORS = (
-  JSON.parse(
-    real.readTextFile(
-      `${REPO_ROOT}/tests/fixtures/push-down-privacy/vectors.json`,
-    ),
-  ) as { vectors: ReadonlyArray<Vector> }
-).vectors;
+interface NormalizationVector {
+  readonly name: string;
+  readonly input: string;
+  readonly expected: string;
+}
+
+const CORPUS = JSON.parse(
+  real.readTextFile(
+    `${REPO_ROOT}/tests/fixtures/push-down-privacy/vectors.json`,
+  ),
+) as {
+  vectors: ReadonlyArray<Vector>;
+  normalization_vectors: ReadonlyArray<NormalizationVector>;
+};
+const VECTORS = CORPUS.vectors;
+const NORMALIZATION_VECTORS = CORPUS.normalization_vectors;
 
 const PAYLOAD_ROOTS = [
   "claude-customizations",
@@ -140,6 +151,34 @@ describe("findPrivacyFindings over the shared vector corpus", () => {
   it("records the relative path on every finding", () => {
     const findings = findPrivacyFindings("/home/example/x", "a/b.md");
     expect(findings).toEqual([{ relativePath: "a/b.md", patternId: "PD3" }]);
+  });
+});
+
+describe("normalizePrivacyComparableText", () => {
+  it.each(
+    NORMALIZATION_VECTORS.map((vector) => [vector.name, vector] as const),
+  )(
+    "normalizePrivacyComparableText returns the expected output for normalization vector %s",
+    (_name, vector) => {
+      // Act
+      const actual = normalizePrivacyComparableText(vector.input);
+
+      // Assert
+      expect(actual).toBe(vector.expected);
+    },
+  );
+
+  it("passes an unpaired surrogate through and leaves the text uncomposed", () => {
+    // Arrange: an unpaired high surrogate, then a and a combining diaeresis.
+    const text = String.fromCharCode(0xd800, 0x0061, 0x0308);
+
+    // Act
+    const actual = normalizePrivacyComparableText(text);
+
+    // Assert
+    expect(Array.from(actual, (char) => char.charCodeAt(0))).toEqual([
+      0xd800, 0x0061, 0x0308,
+    ]);
   });
 });
 

@@ -10,11 +10,107 @@
     CI output without repeating a personal value.
 
     PD1 to PD4 are regular expressions. PD4 matches are allowed when the local part or the domain
-    contains noreply (allow rule "noreply"). PD5 is the case-insensitive literal of the trimmed git
-    user name and is skipped when that value is empty or whitespace.
+    contains noreply (allow rule "noreply"). PD5 reports the git user name: the name and the text are
+    both passed through ConvertTo-PushDownPrivacyComparableText (explicit trim set, Unicode NFC, and
+    per-code-point lowering with U+0130 mapped to U+0069), and PD5 is reported when the normalized
+    name is non-empty and the normalized text contains it by ordinal comparison (issue #1272). The
+    TypeScript guard normalizePrivacyComparableText applies the same normalization, so both guards
+    report the same PD5 result.
 #>
 
 Set-StrictMode -Version Latest
+
+# Code points stripped from both ends by ConvertTo-PushDownPrivacyComparableText (issue #1272). The
+# set is explicit so that neither String.Trim() nor the JavaScript trim decides it.
+$script:PrivacyTrimCodePoint = [System.Collections.Generic.HashSet[int]]::new([int[]]@(
+        0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x0020, 0x0085, 0x00A0, 0x1680,
+        0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A,
+        0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF
+    ))
+
+function Test-PushDownPrivacyUnpairedSurrogate {
+    <#
+    .SYNOPSIS
+        Return true when the text holds a surrogate code unit that is not part of a valid pair.
+    .PARAMETER Text
+        The text to inspect.
+    #>
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory)][AllowEmptyString()][string] $Text
+    )
+
+    $index = 0
+    while ($index -lt $Text.Length) {
+        if ([char]::IsSurrogatePair($Text, $index)) {
+            $index += 2
+            continue
+        }
+        if ([char]::IsSurrogate($Text[$index])) {
+            return $true
+        }
+        $index++
+    }
+    return $false
+}
+
+function ConvertTo-PushDownPrivacyComparableText {
+    <#
+    .SYNOPSIS
+        Normalize a text for the PD5 git-user-name comparison (issue #1272).
+    .DESCRIPTION
+        Applies three steps, identical to normalizePrivacyComparableText in the TypeScript guard:
+        (1) strip leading and trailing code points of the explicit trim set; (2) Unicode NFC,
+        skipped when the text holds an unpaired surrogate; (3) per-code-point lowering, where U+0130
+        maps to U+0069, every other code point maps to its invariant lowercase, and unpaired
+        surrogates pass through. No full case folding is applied: U+00DF is not expanded, U+0131
+        stays distinct from i, and internal whitespace is not collapsed. Cost is linear in the
+        text length.
+    .PARAMETER Text
+        The text to normalize.
+    .OUTPUTS
+        The normalized text.
+    #>
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory)][AllowEmptyString()][string] $Text
+    )
+
+    $start = 0
+    $end = $Text.Length
+    while ($start -lt $end -and $script:PrivacyTrimCodePoint.Contains([int]$Text[$start])) { $start++ }
+    while ($end -gt $start -and $script:PrivacyTrimCodePoint.Contains([int]$Text[$end - 1])) { $end-- }
+    $trimmed = $Text.Substring($start, $end - $start)
+
+    $composed = $trimmed
+    if (-not (Test-PushDownPrivacyUnpairedSurrogate -Text $trimmed)) {
+        $composed = $trimmed.Normalize([System.Text.NormalizationForm]::FormC)
+    }
+
+    $builder = [System.Text.StringBuilder]::new($composed.Length)
+    $index = 0
+    while ($index -lt $composed.Length) {
+        if ([char]::IsSurrogatePair($composed, $index)) {
+            $rune = [System.Text.Rune]::new($composed[$index], $composed[$index + 1])
+            $index += 2
+        } elseif ([char]::IsSurrogate($composed[$index])) {
+            [void]$builder.Append($composed[$index])
+            $index++
+            continue
+        } else {
+            $rune = [System.Text.Rune]::new($composed[$index])
+            $index++
+        }
+        if ($rune.Value -eq 0x0130) {
+            [void]$builder.Append('i')
+        } else {
+            [void]$builder.Append([System.Text.Rune]::ToLowerInvariant($rune).ToString())
+        }
+    }
+    return $builder.ToString()
+}
 
 function ConvertFrom-PushDownPrivacyPatternText {
     <#
@@ -91,7 +187,8 @@ function Find-PushDownPrivacyFinding {
     .PARAMETER RelativePath
         The repository-relative path recorded on each finding.
     .PARAMETER GitUserName
-        The git user name for PD5; an empty or whitespace value skips PD5.
+        The git user name for PD5; a value that normalizes to an empty string skips PD5. The name
+        and the text are compared after ConvertTo-PushDownPrivacyComparableText.
     .PARAMETER Pattern
         Pattern objects from ConvertFrom-PushDownPrivacyPatternText.
     .OUTPUTS
@@ -117,8 +214,9 @@ function Find-PushDownPrivacyFinding {
                 }
             }
         } elseif ($entry.Kind -eq 'git-user-name') {
-            $name = if ($null -eq $GitUserName) { '' } else { $GitUserName.Trim() }
-            $found = $name.Length -gt 0 -and $Text.IndexOf($name, [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+            $name = if ($null -eq $GitUserName) { '' } else { ConvertTo-PushDownPrivacyComparableText -Text $GitUserName }
+            $found = $name.Length -gt 0 -and
+            (ConvertTo-PushDownPrivacyComparableText -Text $Text).IndexOf($name, [System.StringComparison]::Ordinal) -ge 0
         }
         if ($found) {
             $findings.Add([pscustomobject]@{ RelativePath = $RelativePath; PatternId = $entry.Id })
@@ -168,4 +266,4 @@ function Get-PushDownPrivacyFileList {
     return , $sorted
 }
 
-Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, Test-PushDownPrivacyNoreplyAddress, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList
+Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, Test-PushDownPrivacyNoreplyAddress, ConvertTo-PushDownPrivacyComparableText, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList

@@ -1,0 +1,14 @@
+# Task Check P2-T4
+
+Timestamp: 2026-12-04T13-21
+Command: sh SCRATCH/issue-1272-ts-task-static.sh (in extensions/drm-copilot: npx prettier --check, --write, --check on the two changed files; npx eslint on the two files; npx tsc -p ./ --noEmit; npx tsc -p tsconfig.jest.json --noEmit); sh <worktree>/.claude/skills/test-execution-policy/scripts/run-test-suite.sh jest-extension test/lib/push-down/push-down-privacy-guard.test.ts test/lib/push-down/push-down-apply.test.ts test/lib/push-down/push-down-service-call.test.ts test/lib/push-down/push-down-harness.test.ts claude-customizations.test.ts codex-agents-customizations.test.ts copilot-customizations-engine.test.ts; sh <worktree>/.claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath <worktree>/tests/scripts/ci/PushDownPrivacyScan.Tests.ps1
+EXIT_CODE: 0
+Output Summary:
+- Changed files: extensions/drm-copilot/src/lib/push-down/push-down-privacy-guard.ts (exported normalizePrivacyComparableText, internal lowerPrivacyCodePoint, trim set, unpaired-surrogate pattern, U+0130 constant; findPrivacyFindings PD5 compares normalized text and name with includes; module and function doc comments updated); extensions/drm-copilot/test/lib/push-down/push-down-privacy-guard.test.ts (normalization cases).
+- Selection and rule: the mirrored test of the guard plus every test that imports the guard or exercises PD5 through it (push-down-apply, push-down-service-call, push-down-harness) and the three customization suites the plan names; the patterns `claude-customizations.test.ts` also matched test/extension.push-down-claude-customizations.test.ts (8 suites). Pester: PushDownPrivacyScan.Tests.ps1 (shared corpus).
+- ASCII: the first edit carried a raw U+0130 character (the edit tool decoded the escape); it was replaced by the ASCII constant LATIN_CAPITAL_I_WITH_DOT_ABOVE built with String.fromCodePoint(0x0130); both files have 0 non-ASCII bytes.
+- Format: first check reported both files (exit 1); --write reformatted them; re-check exit 0. Lint: exit 0, 0 findings. Type check: tsc -p ./ exit 0 and tsc -p tsconfig.jest.json exit 0.
+- Jest: exit 0; 8 suites passed; 173 tests passed, 0 failed. All 32 corpus vectors pass, including pd5-nfc-name-nfd-text, pd5-nfd-name-nfc-text, pd5-dotted-capital-i, and pd5-edge-trim-nel-bom; 17 normalization-vector cases and the unpaired-surrogate case pass.
+- Existing-test dispositions confirmed unchanged and passing: `matches the provider value case-insensitively`, `is skipped for an %s provider`, the assertNoPrivacyFindings and readGitUserName cases, the `privacy pattern constants` pin, the PD5 cases of push-down-apply, push-down-service-call, and push-down-harness, and the three customization suites. readGitUserName and jest.push-down-coverage.json are unchanged.
+- Pester: exit 0; 69 passed, 0 failed.
+- File sizes (physical lines): guard 277, guard test 320.

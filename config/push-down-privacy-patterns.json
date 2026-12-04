@@ -32,7 +32,8 @@
     {
       "id": "PD5",
       "kind": "git-user-name",
-      "description": "Case-insensitive literal match of the trimmed git config user.name value; skipped when the value is empty, unset, or unreadable. Publisher guard only."
+      "description": "Literal match of the git config user.name value after the normalization below; skipped when the value is empty, unset, unreadable, or normalizes to an empty string. Publisher guard only.",
+      "normalization": "Applied to both the user name and the scanned text, identically in the TypeScript and PowerShell guards: (1) strip leading and trailing code points of the set U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF; (2) Unicode NFC, skipped when the string holds an unpaired surrogate; (3) per-code-point lowering: U+0130 maps to U+0069, every other code point maps to its lowercase when that is exactly one code point and is otherwise kept, and unpaired surrogates pass through. PD5 is reported when the normalized name is non-empty and the normalized text contains it by ordinal comparison. No full case folding: U+00DF is not expanded, U+0131 stays distinct from i, and internal whitespace is not collapsed."
     }
   ],
   "allow": [

@@ -11,7 +11,12 @@
  *       a Jest test pins them to that file.
  *     - A finding carries the relative path and the pattern id only; no error
  *       text repeats a matched value.
- *     - PD5 is skipped when the user name is empty, unset, or unreadable.
+ *     - PD5 is skipped when the user name is empty, unset, unreadable, or
+ *       normalizes to an empty string.
+ *     - PD5 compares the user name and the text after
+ *       `normalizePrivacyComparableText`, which the PowerShell scanner
+ *       `ConvertTo-PushDownPrivacyComparableText` implements identically, so
+ *       both guards report the same PD5 result (issue #1272).
  */
 
 import { type CommandRunner } from "../subprocess-runner";
@@ -103,12 +108,84 @@ function regexFinds(pattern: PrivacyPatternDefinition, text: string): boolean {
 }
 
 /**
+ * Code points stripped from both ends by `normalizePrivacyComparableText`.
+ * The set is explicit so that neither `String.prototype.trim` nor the .NET
+ * `String.Trim()` decides it.
+ */
+const PRIVACY_TRIM_CODE_POINTS: ReadonlySet<number> = new Set([
+  0x0009, 0x000a, 0x000b, 0x000c, 0x000d, 0x0020, 0x0085, 0x00a0, 0x1680,
+  0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008,
+  0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff,
+]);
+
+/** Matches an unpaired surrogate code unit (paired surrogates are code points under the u flag). */
+const UNPAIRED_SURROGATE = /\p{Cs}/u;
+
+/** U+0130, which lowers to U+0069 under the PD5 normalization. */
+const LATIN_CAPITAL_I_WITH_DOT_ABOVE = String.fromCodePoint(0x0130);
+
+/**
+ * Lower one code point: U+0130 maps to U+0069, and every other code point
+ * maps to its lowercase when that is exactly one code point and is otherwise
+ * kept. An unpaired surrogate lowers to itself and so passes through.
+ *
+ * @param char One code point (or one unpaired surrogate code unit).
+ * @returns The lowered code point.
+ */
+function lowerPrivacyCodePoint(char: string): string {
+  if (char === LATIN_CAPITAL_I_WITH_DOT_ABOVE) {
+    return "i";
+  }
+  const lowered = char.toLowerCase();
+  return Array.from(lowered).length === 1 ? lowered : char;
+}
+
+/**
+ * Normalize a text for the PD5 git-user-name comparison (issue #1272).
+ *
+ * Three steps, identical to `ConvertTo-PushDownPrivacyComparableText` in
+ * `scripts/ci/PushDownPrivacyScan.psm1`: (1) strip leading and trailing code
+ * points of the explicit trim set; (2) Unicode NFC, skipped when the text
+ * holds an unpaired surrogate; (3) per-code-point lowering. No full case
+ * folding is applied: U+00DF is not expanded, U+0131 stays distinct from
+ * `i`, and internal whitespace is not collapsed. Cost is linear in the text
+ * length.
+ *
+ * @param text Text to normalize.
+ * @returns The normalized text.
+ */
+export function normalizePrivacyComparableText(text: string): string {
+  let start = 0;
+  let end = text.length;
+  while (start < end && PRIVACY_TRIM_CODE_POINTS.has(text.charCodeAt(start))) {
+    start += 1;
+  }
+  while (
+    end > start &&
+    PRIVACY_TRIM_CODE_POINTS.has(text.charCodeAt(end - 1))
+  ) {
+    end -= 1;
+  }
+  const trimmed = text.slice(start, end);
+  const composed = UNPAIRED_SURROGATE.test(trimmed)
+    ? trimmed
+    : trimmed.normalize("NFC");
+  let lowered = "";
+  for (const char of composed) {
+    lowered += lowerPrivacyCodePoint(char);
+  }
+  return lowered;
+}
+
+/**
  * Scan one text and return one finding per matching pattern, in pattern
  * order.
  *
  * @param text Text to scan.
  * @param relativePath Relative path recorded on each finding.
- * @param gitUserName Git user name for PD5; empty or unset skips PD5.
+ * @param gitUserName Git user name for PD5; a value that normalizes to an
+ *   empty string, or no value, skips PD5. The name and the text are compared
+ *   by ordinal containment after `normalizePrivacyComparableText`.
  * @returns The findings.
  */
 export function findPrivacyFindings(
@@ -116,13 +193,14 @@ export function findPrivacyFindings(
   relativePath: string,
   gitUserName?: string,
 ): PrivacyFinding[] {
-  const name = (gitUserName ?? "").trim().toLowerCase();
+  const name = normalizePrivacyComparableText(gitUserName ?? "");
   const findings: PrivacyFinding[] = [];
   for (const pattern of PRIVACY_PATTERNS) {
     const found =
       pattern.kind === "regex"
         ? regexFinds(pattern, text)
-        : name.length > 0 && text.toLowerCase().includes(name);
+        : name.length > 0 &&
+          normalizePrivacyComparableText(text).includes(name);
     if (found) {
       findings.push({ relativePath, patternId: pattern.id });
     }

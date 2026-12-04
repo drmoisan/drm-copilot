@@ -126,6 +126,123 @@
       "text": "No personal data appears in this sentence.",
       "gitUserName": "Example Author",
       "expected_ids": []
+    },
+    {
+      "name": "pd5-nfc-name-nfd-text",
+      "text": "written by Exa\u0308mple Author",
+      "gitUserName": "Ex\u00e4mple Author",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-nfd-name-nfc-text",
+      "text": "written by Ex\u00e4mple Author",
+      "gitUserName": "Exa\u0308mple Author",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-non-ascii-case",
+      "text": "written by \u00e5se \u00e9xample",
+      "gitUserName": "\u00c5se \u00c9xample",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-dotted-capital-i",
+      "text": "written by ilker example",
+      "gitUserName": "\u0130lker Example",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-dotless-i-distinct",
+      "text": "written by ilker example",
+      "gitUserName": "\u0131lker Example",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-capital-sharp-s",
+      "text": "written by stra\u00dfe example",
+      "gitUserName": "Stra\u1e9ee Example",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-sharp-s-not-expanded",
+      "text": "written by stra\u00dfe example",
+      "gitUserName": "Strasse Example",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-edge-trim-nel-bom",
+      "text": "written by example author",
+      "gitUserName": "\u0085Example Author\ufeff",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-nbsp-trimmed",
+      "text": "written by example author",
+      "gitUserName": "\u00a0Example Author\u00a0",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-internal-nbsp-distinct",
+      "text": "written by example author",
+      "gitUserName": "Example\u00a0Author",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-whitespace-only-skipped",
+      "text": "written by example author",
+      "gitUserName": "\u2003\u00a0\u0085\ufeff\u3000",
+      "expected_ids": []
     }
+  ],
+  "normalization_vectors": [
+    {
+      "name": "ascii-trim-and-lower",
+      "input": "  Example Author  ",
+      "expected": "example author"
+    },
+    { "name": "nfc-composition", "input": "a\u0308", "expected": "\u00e4" },
+    {
+      "name": "nfc-composition-upper",
+      "input": "A\u0308",
+      "expected": "\u00e4"
+    },
+    {
+      "name": "upper-case-non-ascii",
+      "input": "\u00c4\u00c5\u00c9\u03a3",
+      "expected": "\u00e4\u00e5\u00e9\u03c3"
+    },
+    { "name": "dotted-capital-i", "input": "\u0130", "expected": "i" },
+    { "name": "dotless-i-distinct", "input": "\u0131", "expected": "\u0131" },
+    { "name": "capital-sharp-s", "input": "\u1e9e", "expected": "\u00df" },
+    { "name": "sharp-s-not-expanded", "input": "\u00df", "expected": "\u00df" },
+    {
+      "name": "trim-full-set",
+      "input": "\u0009\u000a\u000b\u000c\u000d\u0020\u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeffX\u3000\ufeff",
+      "expected": "x"
+    },
+    { "name": "trim-nel-and-bom", "input": "\u0085x\ufeff", "expected": "x" },
+    { "name": "trim-nbsp", "input": "\u00a0x\u00a0", "expected": "x" },
+    { "name": "trim-em-space", "input": "\u2003x\u2003", "expected": "x" },
+    {
+      "name": "zero-width-space-not-trimmed",
+      "input": "\u200bx",
+      "expected": "\u200bx"
+    },
+    {
+      "name": "internal-nbsp-kept",
+      "input": "a\u00a0b",
+      "expected": "a\u00a0b"
+    },
+    {
+      "name": "internal-whitespace-not-collapsed",
+      "input": "a  b",
+      "expected": "a  b"
+    },
+    {
+      "name": "whitespace-only",
+      "input": "\u2003\u00a0 \ufeff",
+      "expected": ""
+    },
+    { "name": "empty", "input": "", "expected": "" }
   ]
 }

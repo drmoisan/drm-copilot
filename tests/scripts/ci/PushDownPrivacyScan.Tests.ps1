@@ -6,8 +6,9 @@
     Unit tests for scripts/ci/PushDownPrivacyScan.psm1 (issue #1270).
 
 .DESCRIPTION
-    Covers the schema of config/push-down-privacy-patterns.json, every vector of the shared corpus
-    tests/fixtures/push-down-privacy/vectors.json (also run by the Jest guard test), the shape of a
+    Covers the schema of config/push-down-privacy-patterns.json, every vector and every
+    normalization vector of the shared corpus tests/fixtures/push-down-privacy/vectors.json (also run
+    by the Jest guard test; issue #1272 added the PD5 normalization vectors), the shape of a
     finding, pattern-file parse failures, and the payload file enumeration through its in-memory
     listing seam. The tests read two tracked repository files and write nothing.
 #>
@@ -15,8 +16,13 @@
 BeforeDiscovery {
     $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
     $vectorText = Get-Content -LiteralPath (Join-Path $repoRoot 'tests/fixtures/push-down-privacy/vectors.json') -Raw
-    $script:VectorCase = @(($vectorText | ConvertFrom-Json -AsHashtable)['vectors'] | ForEach-Object {
+    $vectorDocument = $vectorText | ConvertFrom-Json -AsHashtable
+    $script:VectorCase = @($vectorDocument['vectors'] | ForEach-Object {
             @{ Name = $_['name']; Text = $_['text']; GitUserName = $_['gitUserName']; Expected = @($_['expected_ids']) }
+        })
+    # The key for the JSON input field is Source, because $input is a PowerShell automatic variable.
+    $script:NormalizationCase = @($vectorDocument['normalization_vectors'] | ForEach-Object {
+            @{ Name = $_['name']; Source = [string]$_['input']; ExpectedText = [string]$_['expected'] }
         })
 }
 
@@ -64,6 +70,13 @@ Describe 'config/push-down-privacy-patterns.json schema' {
         $pd5.ContainsKey('source') | Should -BeFalse
     }
 
+    It 'declares the PD5 normalization' {
+        $normalization = [string](@($script:Document['patterns'])[4]['normalization'])
+        [string]::IsNullOrWhiteSpace($normalization) | Should -BeFalse
+        $normalization.Contains('NFC') | Should -BeTrue -Because 'the normalization names Unicode NFC'
+        $normalization.Contains('U+0130') | Should -BeTrue -Because 'the normalization names the U+0130 override'
+    }
+
     It 'declares exactly one allow rule: PD4 noreply with a reason' {
         $allow = @($script:Document['allow'])
         $allow.Count | Should -Be 1
@@ -85,6 +98,30 @@ Describe 'Find-PushDownPrivacyFinding over the shared vector corpus' {
 
         # Assert
         (@($findings | ForEach-Object { $_.PatternId }) -join ',') | Should -BeExactly (@($Expected) -join ',')
+    }
+}
+
+Describe 'ConvertTo-PushDownPrivacyComparableText' {
+    It 'ConvertTo-PushDownPrivacyComparableText returns the expected output for normalization vector <Name>' -ForEach $script:NormalizationCase {
+        # Act
+        $actual = ConvertTo-PushDownPrivacyComparableText -Text $Source
+
+        # Assert
+        $actual | Should -BeExactly $ExpectedText
+    }
+
+    It 'passes an unpaired surrogate through and leaves the text uncomposed' {
+        # Arrange: an unpaired high surrogate, then a and a combining diaeresis.
+        $text = [string][char]0xD800 + 'a' + [string][char]0x0308
+
+        # Act
+        $actual = ConvertTo-PushDownPrivacyComparableText -Text $text
+
+        # Assert
+        $actual.Length | Should -Be 3
+        [int]$actual[0] | Should -Be 0xD800
+        [int]$actual[1] | Should -Be 0x0061
+        [int]$actual[2] | Should -Be 0x0308
     }
 }
 
