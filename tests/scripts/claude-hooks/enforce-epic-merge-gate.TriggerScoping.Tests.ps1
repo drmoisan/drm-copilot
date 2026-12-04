@@ -57,7 +57,7 @@ Describe 'enforce-epic-merge-gate.ps1 trigger scoping (issue #545)' {
         It 'returns 688 for a cd-prefixed gh pr merge whose PR number follows the merge flag' {
             # The cd operand carries the four-digit token 2026. The deleted whole-line
             # digit scan returned 2026 and denied a correct, CI-green merge.
-            $commandText = 'cd C:\Users\DanMoisan\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
+            $commandText = 'cd C:\Users\example\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
             Get-EpicMergeGateCommandPrNumber -CommandText $commandText | Should -Be 688
         }
 

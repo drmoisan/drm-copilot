@@ -106,7 +106,7 @@ Describe 'hook-command-parser acceptance cases (issue #545)' {
             # digit run, and the backslash before 2026 does not satisfy the
             # (?<![-\w]) lookbehind, so 2026 is returned as the pull-request number
             # and a correct, CI-green merge is denied.
-            $commandText = 'cd C:\Users\DanMoisan\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
+            $commandText = 'cd C:\Users\example\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
 
             # Act + Assert: the number must come from the MATCHED segment only.
             Get-EpicMergeGateCommandPrNumber -CommandText $commandText | Should -Be 688

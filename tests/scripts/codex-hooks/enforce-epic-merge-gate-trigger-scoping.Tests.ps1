@@ -68,7 +68,7 @@ Describe 'Codex enforce-epic-merge-gate trigger scoping (issue #545)' {
         It 'resolves 688 for a cd-prefixed gh pr merge whose PR number follows the merge flag' {
             # The cd operand carries the four-digit token 2026. It is not an operand of the
             # merge segment, so it cannot be mistaken for a pull-request number.
-            $commandText = 'cd C:\Users\DanMoisan\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
+            $commandText = 'cd C:\Users\example\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
             Get-CodexMergeCommandPrNumber -Command $commandText | Should -Be 688
         }
 

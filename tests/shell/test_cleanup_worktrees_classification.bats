@@ -99,7 +99,7 @@ report() { # report <scenario> -> run the full report driver under that scenario
     [ "$status" -eq 0 ]
     [[ "$output" == *"BRANCH|feature-doc|HAS_UNIQUE_RESIDUALS"* ]]
     # COMMIT record carries SHA, paths, author, and author-date.
-    [[ "$output" == *"COMMIT|feature-doc|doc000002|UNIQUE|.claude/agent-memory/notes.md|Dan Moisan|2026-07-21T11:00:00-07:00"* ]]
+    [[ "$output" == *"COMMIT|feature-doc|doc000002|UNIQUE|.claude/agent-memory/notes.md|Example Author|2026-07-21T11:00:00-07:00"* ]]
 }
 
 @test "current_exclusion: PROTECTED_CURRENT and never delete-eligible" {

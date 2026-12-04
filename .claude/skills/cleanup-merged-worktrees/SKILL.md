@@ -486,6 +486,10 @@ never traverse preserve data.
 - `evidence` — string, required, non-empty. The justification step 9 requires, citing specific
   files or commit SHAs. Absent, empty, or whitespace-only and the record does not authorize.
 
+A worktree that no epic or parallel checkpoint recorded is
+removed through the cleanup-manifest route: this skill lists it in `removals[]`, and the
+worktree-removal gates authorize the removal from that record.
+
 ### `preserved_files[]` record fields
 
 These records serve the consolidation consumer and are never read by either gate.
@@ -521,7 +525,7 @@ These records serve the consolidation consumer and are never read by either gate
   "run_id": "cleanup-2026-09-07T03-40-00Z-a47a5e33",
   "removals": [
     {
-      "worktree_path": "C:/Users/DanMoisan/repos/drm-copilot/.claude/worktrees/agent-0f1c2d",
+      "worktree_path": "<repo-root>/.claude/worktrees/agent-0f1c2d",
       "branch": "drm-copilot-wt-2026-08-14T09-02",
       "branch_state": "HAS_UNIQUE_RESIDUALS",
       "removal_disposition": "SAFE_TO_DELETE",
@@ -531,7 +535,7 @@ These records serve the consolidation consumer and are never read by either gate
   ],
   "preserved_files": [
     {
-      "worktree_path": "C:/Users/DanMoisan/repos/drm-copilot/.claude/worktrees/agent-91ee43",
+      "worktree_path": "<repo-root>/.claude/worktrees/agent-91ee43",
       "source_path": ".claude/agent-memory/general-purpose/hook-payload-anomaly.md",
       "change_class": "untracked",
       "disposition": "PRESERVE",

@@ -275,7 +275,7 @@ Seeded from issue:
 Item 1: settings entry
 
 - [ ] AC-1: Neither `.claude/settings.json` nor `extensions/drm-copilot/resources/claude-customizations/.claude/settings.json` contains a `permissions.additionalDirectories` key. Verified by an `It` block in `tests/scripts/ci/PushDownPrivacy.RepoGate.Tests.ps1` that parses both files and asserts the key is absent, and by `tests/scripts/dev_tools/test_push_down_claude_resource_contracts.py` (bundle equals source).
-- [ ] AC-2: `config/harness-parity-matrix.json` contains no `claude:permission:additionalDirectories` entry, and the parity matrix reports no orphan or missing entry. Verified by `tests/scripts/harness/HarnessParityMatrix.RepoGate.Tests.ps1`.
+- [x] AC-2: `config/harness-parity-matrix.json` contains no `claude:permission:additionalDirectories` entry, and the parity matrix reports no orphan or missing entry. Verified by `tests/scripts/harness/HarnessParityMatrix.RepoGate.Tests.ps1`.
 
 Item 2: home paths and personal values
 

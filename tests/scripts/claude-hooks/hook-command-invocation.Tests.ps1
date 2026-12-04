@@ -134,7 +134,7 @@ Describe 'hook-command-invocation (issue #545 D2 Piece 3 and D12)' {
         }
 
         It 'resolves the number across a chained cd, which is the issue #591 fix' {
-            $text = 'cd C:\Users\DanMoisan\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
+            $text = 'cd C:\Users\example\repos\TaskMaster-wt\2026-08-29T00-11 && gh pr merge --merge 688'
             Get-CommandLineFlagValue -CommandText $text -CommandWord 'gh' -SubcommandPath @('pr', 'merge') -FlagName '--merge' |
                 Should -Be '688'
         }
