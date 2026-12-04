@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "id": "PD1",
+      "kind": "regex",
+      "source": "[A-Za-z]:[\\\\/]+[Uu][Ss][Ee][Rr][Ss][\\\\/]+[A-Za-z0-9]",
+      "flags": "",
+      "description": "Windows drive-letter path under the Users folder with either separator; a placeholder segment that begins with < does not match."
+    },
+    {
+      "id": "PD2",
+      "kind": "regex",
+      "source": "/Users/[A-Za-z0-9][^/\\s]*/",
+      "flags": "",
+      "description": "macOS home path /Users/<name>/; case-sensitive, so a lower-case /users/ URL path does not match."
+    },
+    {
+      "id": "PD3",
+      "kind": "regex",
+      "source": "/home/[A-Za-z0-9][^/\\s]*/",
+      "flags": "",
+      "description": "Linux home path /home/<name>/; a placeholder segment that begins with < does not match."
+    },
+    {
+      "id": "PD4",
+      "kind": "regex",
+      "source": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "flags": "",
+      "description": "Email address; an address whose local part or domain contains noreply is allowed by the allow rule."
+    },
+    {
+      "id": "PD5",
+      "kind": "git-user-name",
+      "description": "Case-insensitive literal match of the trimmed git config user.name value; skipped when the value is empty, unset, or unreadable. Publisher guard only."
+    }
+  ],
+  "allow": [
+    {
+      "pattern_id": "PD4",
+      "rule": "noreply",
+      "reason": "Commit trailers and bot identities use noreply addresses, which identify no person."
+    }
+  ]
+}

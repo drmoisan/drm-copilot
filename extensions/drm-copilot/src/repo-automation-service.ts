@@ -173,6 +173,7 @@ class DefaultRepoAutomationService
       fs: options.pushDownFileSystem ?? new RealPushDownFileSystem(),
       extensionRoot: this.extensionRoot,
       log: (message) => this.output.appendLine(message),
+      runner: this.runner,
     };
   }
   async collectCommitContext(

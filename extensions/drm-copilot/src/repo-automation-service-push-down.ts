@@ -13,6 +13,7 @@ import {
   type MemoryMode,
 } from "./lib/push-down/claude-customizations";
 import { type PushDownFileSystem } from "./lib/push-down/filesystem-adapter";
+import { type CommandRunner } from "./lib/subprocess-runner";
 import {
   pushDownClaudeCustomizationsServiceCall,
   pushDownCodexAndAgentsCustomizationsServiceCall,
@@ -169,6 +170,8 @@ export interface PushDownServiceDeps {
   readonly extensionRoot: string;
   /** Log sink wired to the service output channel. */
   readonly log: (message: string) => void;
+  /** Command runner for the privacy guard user-name lookup (issue #1270). */
+  readonly runner?: CommandRunner;
 }
 
 /**
@@ -186,6 +189,7 @@ export function runPushDownCopilotCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
+    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
     ...buildPushDownCopilotCustomizationsOptions(input),
   });
 }
@@ -205,6 +209,7 @@ export function runPushDownCodexAndAgentsCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
+    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
     ...buildPushDownCodexAndAgentsCustomizationsOptions(input),
   });
 }
@@ -228,6 +233,7 @@ export function runPushDownClaudeCustomizations(
     fs: deps.fs,
     extensionRoot: deps.extensionRoot,
     log: deps.log,
+    ...(deps.runner === undefined ? {} : { runner: deps.runner }),
     ...buildPushDownClaudeCustomizationsOptions(input),
   });
 }

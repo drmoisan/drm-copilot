@@ -255,3 +255,22 @@ describe("resolvePayloadVersion", () => {
     );
   });
 });
+
+describe("pushDownHarness privacy guard (issue #1270)", () => {
+  it("passes the gitUserName provider to the guard and throws before any write", () => {
+    // Arrange
+    const fs = seedThreeBundles();
+    fs.seedFile(
+      `${SEED_EXTENSION_ROOT}/resources/claude-customizations/.claude/agents/a.md`,
+      "- Author: Example Author\n",
+    );
+    const writesBefore = fs.writtenPaths.length;
+
+    // Act and Assert
+    expect(() =>
+      run(fs, { claude: {} }, { gitUserName: () => "Example Author" }),
+    ).toThrow(".claude/agents/a.md (PD5)");
+    expect(fs.writtenPaths).toHaveLength(writesBefore);
+    expect(fs.listFiles("/dest")).toEqual([]);
+  });
+});

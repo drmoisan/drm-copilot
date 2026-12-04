@@ -8,6 +8,16 @@ const appendLineMock = jest.fn<(line: string) => void>();
 jest.mock("vscode", () => ({}), { virtual: true });
 
 import { createRepoAutomationService } from "../src/repo-automation-service";
+import { type CommandRunner } from "../src/lib/subprocess-runner";
+
+/**
+ * Fake runner for the push-down privacy guard (issue #1270): `git config
+ * user.name` reports a non-zero exit, so no test starts a real git process or
+ * reads host configuration.
+ */
+const UNSET_USER_NAME_RUNNER: CommandRunner = {
+  run: () => ({ stdout: "", stderr: "", code: 1 }),
+};
 
 const EXT = "C:/extension";
 const WS = "C:/workspace";
@@ -54,6 +64,7 @@ describe("repo automation service pushDownCodexAndAgentsCustomizations", () => {
       extensionRoot: EXT,
       output: { appendLine: appendLineMock },
       pushDownFileSystem,
+      runner: UNSET_USER_NAME_RUNNER,
     });
 
     await service.pushDownCodexAndAgentsCustomizations({

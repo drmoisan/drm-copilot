@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "vectors": [
+    {
+      "name": "pd1-backslash-separator",
+      "text": "cd C:\\Users\\example\\repos\\sample",
+      "gitUserName": "",
+      "expected_ids": ["PD1"]
+    },
+    {
+      "name": "pd1-forward-slash-separator",
+      "text": "path C:/Users/example/repos/sample",
+      "gitUserName": "",
+      "expected_ids": ["PD1", "PD2"]
+    },
+    {
+      "name": "pd1-doubled-backslash-separator",
+      "text": "\"c:\\\\Users\\\\example\\\\repos\"",
+      "gitUserName": "",
+      "expected_ids": ["PD1"]
+    },
+    {
+      "name": "pd1-mixed-separators",
+      "text": "D:/Users\\example/repos",
+      "gitUserName": "",
+      "expected_ids": ["PD1"]
+    },
+    {
+      "name": "pd1-lower-case-users",
+      "text": "c:\\users\\example\\x",
+      "gitUserName": "",
+      "expected_ids": ["PD1"]
+    },
+    {
+      "name": "pd1-placeholder-segment",
+      "text": "C:/Users/<user>/repos/sample",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd2-positive",
+      "text": "/Users/example/x",
+      "gitUserName": "",
+      "expected_ids": ["PD2"]
+    },
+    {
+      "name": "pd2-lower-case-url-path",
+      "text": "GET https://api.example.invalid/users/${id}/profile",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd3-positive",
+      "text": "/home/example/x",
+      "gitUserName": "",
+      "expected_ids": ["PD3"]
+    },
+    {
+      "name": "pd3-placeholder-segment",
+      "text": "Linux /home/<runner>/work/<repo>/<repo>/",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "regex-source-text",
+      "text": "[A-Za-z]:[\\\\/]+Users[\\\\/]+[A-Za-z0-9] /home/[A-Za-z0-9][^/]*/ /Users/[A-Za-z0-9]",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd4-noreply-local-part",
+      "text": "Co-Authored-By: Example Bot <noreply@example.invalid>",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd4-noreply-domain",
+      "text": "someone@users.noreply.example.invalid",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd4-positive",
+      "text": "contact someone@example.invalid today",
+      "gitUserName": "",
+      "expected_ids": ["PD4"]
+    },
+    {
+      "name": "pd4-positive-beside-noreply",
+      "text": "noreply@example.invalid and someone@example.invalid",
+      "gitUserName": "",
+      "expected_ids": ["PD4"]
+    },
+    {
+      "name": "pd5-positive",
+      "text": "- Author: Example Author",
+      "gitUserName": "Example Author",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-case-insensitive-trimmed",
+      "text": "written by example author",
+      "gitUserName": "  Example Author  ",
+      "expected_ids": ["PD5"]
+    },
+    {
+      "name": "pd5-empty-user-name-skipped",
+      "text": "- Author: Example Author",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-whitespace-user-name-skipped",
+      "text": "- Author: Example Author",
+      "gitUserName": "   ",
+      "expected_ids": []
+    },
+    {
+      "name": "multiple-patterns",
+      "text": "C:/Users/example/x and /home/example/y and someone@example.invalid by Example Author",
+      "gitUserName": "Example Author",
+      "expected_ids": ["PD1", "PD2", "PD3", "PD4", "PD5"]
+    },
+    {
+      "name": "clean-text",
+      "text": "No personal data appears in this sentence.",
+      "gitUserName": "Example Author",
+      "expected_ids": []
+    }
+  ]
+}
