@@ -403,6 +403,7 @@
     ".claude/lib/worktree-resolution/WorktreeRunResolution.psm1",
     ".claude/lib/worktree-resolution/HookTargetWorktree.psm1",
     ".claude/lib/worktree-resolution/AgentTargetWorktree.psm1",
+    ".claude/lib/child-recovery/ChildWorktreeRecovery.psm1",
     ".claude/skills/mermaid-diagram/references/flowchart.md",
     ".claude/skills/mermaid-diagram/references/sequence.md",
     ".claude/skills/mermaid-diagram/references/class.md",
