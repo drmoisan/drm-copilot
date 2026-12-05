@@ -167,6 +167,27 @@ passes, it restores Node, installs dependencies in `extensions/drm-copilot/`,
 runs `npm run compile`, packages the extension, and calls
 `vsce publish --oidc`.
 
+Before the Marketplace publish step, the gate step runs
+`scripts/ci/Wait-PinnedMcpServerVersion.ps1`. The script reads the MCP server
+version pinned in the bundled Codex configuration and polls `npm view` on that
+exact version every 60 seconds for up to 245 attempts, about four hours. The
+gate step has a 300-minute timeout and the `publish` job has a 330-minute
+timeout, so an extension is never published before npm lists the pinned
+version.
+
+When the gate fails, the Marketplace publish never ran. Wait until `npm view`
+lists the pinned version, then re-run the failed job of `publish-extension.yml`.
+
+The MCP server workflow, `.github/workflows/publish-mcp-npm.yml`, skips its npm
+publish step when the exact version already resolves, so a re-run is safe. Its
+propagation poll after publish reports a version that is still not listed as a
+warning, not a failure.
+
+`scripts/dev-tools/Invoke-ReleaseTagPush.ps1` pushes both release tags without
+waiting for npm, then confirms that each publish workflow started and prints
+the run URL of each. When an earlier run pushed only the `mcp-server-v<version>`
+tag at the current commit, the script resumes and pushes the remaining tag.
+
 Publishing uses Marketplace Trusted Publishing: the `publish` job requests a
 GitHub OIDC token (`id-token: write`) and `vsce` exchanges it for a short-lived
 Marketplace credential. No secret is required. The trust policy (repository
