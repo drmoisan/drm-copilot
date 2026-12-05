@@ -11,8 +11,10 @@
     config/push-down-privacy-patterns.json with no git user name (PD5 is a publisher-only rule, so the
     gate reads no machine configuration), and expects zero findings. A failure names the relative
     path and the pattern id only. The suite also asserts that neither copy of .claude/settings.json
-    carries permissions.additionalDirectories. It starts no process, reads tracked files only, and
-    runs in the existing PowerShell CI shards.
+    carries permissions.additionalDirectories. It starts no process and runs in the existing
+    PowerShell CI shards. The gate reads every file on disk under the payload roots through
+    Get-PushDownPrivacyFileList, untracked and ignored files included; in a CI checkout that file
+    set equals the tracked set.
 #>
 
 BeforeAll {
