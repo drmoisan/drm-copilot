@@ -2284,6 +2284,23 @@
       "decision_ref": "#1025:runbooks/e1-copilot-duplicate-skill-listing.runbook.md"
     },
     {
+      "id": "claude:skill:child-worktree-recovery",
+      "ecosystem": "claude",
+      "kind": "skill",
+      "name": "child-worktree-recovery",
+      "source_path": ".claude/skills/child-worktree-recovery/SKILL.md",
+      "disposition": "native",
+      "parity_group": "skill:child-worktree-recovery",
+      "consumers": [
+        "claude-code",
+        "copilot-vscode",
+        "copilot-cli"
+      ],
+      "owner_child": 3,
+      "decision_status": "provisional",
+      "decision_ref": "#1028:spec.md#owner-decisions"
+    },
+    {
       "id": "claude:skill:cleanup-merged-worktrees",
       "ecosystem": "claude",
       "kind": "skill",

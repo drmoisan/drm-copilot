@@ -172,6 +172,7 @@
     ".claude/skills/atomic-plan-contract/SKILL.md",
     ".claude/skills/characterize-runtime-behavior/SKILL.md",
     ".claude/skills/cleanup-merged-worktrees/SKILL.md",
+    ".claude/skills/child-worktree-recovery/SKILL.md",
     ".claude/skills/cleanup-merged-worktrees/scripts/cleanup-worktrees.sh",
     ".claude/skills/cleanup-merged-worktrees/scripts/cleanup_worktrees_actions_lib.sh",
     ".claude/skills/cleanup-merged-worktrees/scripts/cleanup_worktrees_detached_lib.sh",
