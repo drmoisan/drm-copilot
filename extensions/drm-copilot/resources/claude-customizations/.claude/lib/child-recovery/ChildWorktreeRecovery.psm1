@@ -314,7 +314,8 @@ function Format-ChildRecoveryCommand {
         Return the add, commit, and push command lines, in that order (CR-8).
     .DESCRIPTION
         Path is the add operand set; when it is empty the add line is omitted and only the commit
-        and push lines are returned.
+        and push lines are returned. The -C value of every line, the -F path, and each operand are
+        single-quoted, with an embedded apostrophe written as '\''.
     #>
     [CmdletBinding()]
     [OutputType([string[]])]
@@ -326,12 +327,23 @@ function Format-ChildRecoveryCommand {
         [Parameter(Mandatory)] [AllowEmptyCollection()] [string[]] $Path
     )
 
-    $quoted = @($Path | ForEach-Object { "'" + $_.Replace("'", "'\''") + "'" })
+    $root = ConvertTo-ChildRecoveryShellQuoted -Text $WorktreeRoot
+    $messageFile = ConvertTo-ChildRecoveryShellQuoted -Text "$SessionRoot/$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.message.txt"
+    $quoted = @($Path | ForEach-Object { ConvertTo-ChildRecoveryShellQuoted -Text $_ })
     $lines = [System.Collections.Generic.List[string]]::new()
-    if ($quoted.Count -gt 0) { $lines.Add("git -C $WorktreeRoot add -- $($quoted -join ' ')") }
-    $lines.Add("git -C $WorktreeRoot commit -F $SessionRoot/$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.message.txt")
-    $lines.Add("git -C $WorktreeRoot push -u origin $Branch")
+    if ($quoted.Count -gt 0) { $lines.Add("git -C $root add -- $($quoted -join ' ')") }
+    $lines.Add("git -C $root commit -F $messageFile")
+    $lines.Add("git -C $root push -u origin $Branch")
     return [string[]] $lines.ToArray()
+}
+
+function ConvertTo-ChildRecoveryShellQuoted {
+    # Pure: one POSIX shell word in single quotes; an embedded apostrophe becomes '\''.
+    [CmdletBinding()]
+    [OutputType([string])]
+    param([Parameter(Mandatory)] [AllowEmptyString()] [string] $Text)
+
+    return "'" + $Text.Replace("'", "'\''") + "'"
 }
 
 function Invoke-ChildRecoveryPlan {

@@ -423,11 +423,40 @@ Describe 'Receipt, message, and commands (CR-6 to CR-8)' {
     It 'prints the add, commit, and push commands in order' {
         # Assert
         @($script:Result.Output) | Should -Be @(
-            "git -C /synthetic-worktrees/child-4242 add -- 'scripts/powershell/A.ps1' 'tests/powershell/A.Tests.ps1'"
-            'git -C /synthetic-worktrees/child-4242 commit -F /synthetic-worktrees/epic-coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'
-            'git -C /synthetic-worktrees/child-4242 push -u origin feature/child-4242'
+            "git -C '/synthetic-worktrees/child-4242' add -- 'scripts/powershell/A.ps1' 'tests/powershell/A.Tests.ps1'"
+            "git -C '/synthetic-worktrees/child-4242' commit -F '/synthetic-worktrees/epic-coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'"
+            "git -C '/synthetic-worktrees/child-4242' push -u origin feature/child-4242"
         )
         @($script:Result.Error).Count | Should -Be 0
+    }
+
+    It 'quotes the -C value and the -F path for <Label>' -ForEach @(
+        @{
+            Label    = 'roots containing a space'
+            Child    = '/synthetic-worktrees/child 4242'
+            Session  = '/synthetic-worktrees/epic coordinator'
+            Expected = @(
+                "git -C '/synthetic-worktrees/child 4242' add -- 'scripts/powershell/A.ps1'"
+                "git -C '/synthetic-worktrees/child 4242' commit -F '/synthetic-worktrees/epic coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'"
+                "git -C '/synthetic-worktrees/child 4242' push -u origin feature/child-4242"
+            )
+        }
+        @{
+            Label    = 'a child root containing an apostrophe'
+            Child    = "/synthetic-worktrees/child's-4242"
+            Session  = '/synthetic-worktrees/epic-coordinator'
+            Expected = @(
+                "git -C '/synthetic-worktrees/child'\''s-4242' add -- 'scripts/powershell/A.ps1'"
+                "git -C '/synthetic-worktrees/child'\''s-4242' commit -F '/synthetic-worktrees/epic-coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'"
+                "git -C '/synthetic-worktrees/child'\''s-4242' push -u origin feature/child-4242"
+            )
+        }
+    ) {
+        # Act
+        $lines = Format-ChildRecoveryCommand -WorktreeRoot $Child -SessionRoot $Session -IssueNumber 4242 -Branch 'feature/child-4242' -Path @('scripts/powershell/A.ps1')
+
+        # Assert
+        @($lines) | Should -Be $Expected -Because "CR-8 single-quotes the -C value and the -F path for $Label"
     }
 
     It 'writes add_paths and prints the add line with the add operands only' {

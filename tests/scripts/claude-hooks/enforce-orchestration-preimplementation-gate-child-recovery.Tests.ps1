@@ -74,14 +74,14 @@ BeforeAll {
             [string] $HeadSha = $script:HeadSha,
             [string] $Status = 'pr_open',
             [string] $Branch = 'feature/child-4242',
-            [switch] $NoEpic
+            [switch] $NoEpic,
+            [string] $ChildRoot = $script:ChildRoot,
+            [string] $SessionRoot = $script:SessionRoot
         )
-        $listing = "worktree $($script:SessionRoot)`nbranch refs/heads/epic/sample-epic-integration`n`nworktree $($script:ChildRoot)`nbranch refs/heads/feature/child-4242`n"
+        $listing = "worktree $SessionRoot`nbranch refs/heads/epic/sample-epic-integration`n`nworktree $ChildRoot`nbranch refs/heads/feature/child-4242`n"
         Mock Get-OrchestrationGateWorktreeList { $listing }.GetNewClosure()
-        $head = {
-            if ($WorktreeRoot -like '/synthetic-worktrees/child-4242*') { return 'feature/child-4242' }
-            return 'epic/sample-epic-integration'
-        }
+        # Built from text, not a closure, so that Pester binds $WorktreeRoot in the mock body.
+        $head = [scriptblock]::Create("if (`$WorktreeRoot -like '$($ChildRoot.Replace("'", "''"))*') { return 'feature/child-4242' }; return 'epic/sample-epic-integration'")
         Mock Get-EpicScopeWorktreeHeadBranch $head
         Mock Get-EpicScopeWorktreeHeadBranch -ModuleName EpicScopeResolution $head
         $receiptText = $Receipt
@@ -111,9 +111,9 @@ BeforeAll {
 
     function Invoke-RecoveryLeg {
         # Single act step: the leg for one command against the recorded child.
-        param([string] $Command, [object] $Scope = (Get-RecoveryScope))
-        $target = [pscustomobject]@{ Resolved = $true; Targets = @($script:ChildRoot); ReasonCode = $null; Detail = $null }
-        return Get-OrchestrationChildRecoveryResult -Command $Command -SessionRoot $script:SessionRoot -TargetResult $target -SessionScope $Scope
+        param([string] $Command, [object] $Scope = (Get-RecoveryScope), [string] $ChildRoot = $script:ChildRoot, [string] $SessionRoot = $script:SessionRoot)
+        $target = [pscustomobject]@{ Resolved = $true; Targets = @($ChildRoot); ReasonCode = $null; Detail = $null }
+        return Get-OrchestrationChildRecoveryResult -Command $Command -SessionRoot $SessionRoot -TargetResult $target -SessionScope $Scope
     }
 
     function Get-RecoveryAdd {
@@ -149,6 +149,20 @@ Describe 'Get-OrchestrationChildRecoveryResult (issue #1274)' {
         # Assert
         $result.Status | Should -Be 'Allowed' -Because "the commit with $Form names the receipt message file"
         Should -Invoke Get-CheckpointContent -Times 1 -Exactly -ParameterFilter { $Path -ceq '/synthetic-worktrees/epic-coordinator/artifacts/orchestration/recovery/recovery.issue-4242.json' }
+    }
+
+    It 'allows the quoted <Form> printed for roots containing a space' -ForEach @(
+        @{ Form = 'add'; Command = "git -C '/synthetic-worktrees/child 4242' add -- 'scripts/powershell/A.ps1' 'tests/powershell/A.Tests.ps1'" }
+        @{ Form = '-F commit'; Command = "git -C '/synthetic-worktrees/child 4242' commit -F '/synthetic-worktrees/epic coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'" }
+    ) {
+        # Arrange
+        Set-RecoverySeam -ChildRoot '/synthetic-worktrees/child 4242' -SessionRoot '/synthetic-worktrees/epic coordinator'
+
+        # Act
+        $result = Invoke-RecoveryLeg -Command $Command -ChildRoot '/synthetic-worktrees/child 4242' -SessionRoot '/synthetic-worktrees/epic coordinator'
+
+        # Assert
+        $result.Status | Should -Be 'Allowed' -Because "RL-6 and RL-7 compare the dequoted -C value and -F path of the printed $Form"
     }
 
     It 'allows a receipt aged exactly 60 minutes' {
