@@ -219,7 +219,8 @@ Describe 'child worktree resume and recovery text (issue #1274)' {
     It 'CWR-PRIVACY finds no PD1 to PD4 match in the new files and the #1274 sections' {
         # Arrange
         Import-Module -Name (Join-Path $script:RepoRoot 'scripts/ci/PushDownPrivacyScan.psm1') -Force -ErrorAction Stop
-        $pattern = @(ConvertFrom-PushDownPrivacyPatternText -Text (Get-CwrText -RelativePath 'config/push-down-privacy-patterns.json') | Where-Object { $_.Id -ne 'PD5' })
+        # The converter returns its array with a comma-return; the parentheses enumerate it so Where-Object sees each pattern.
+        $pattern = @((ConvertFrom-PushDownPrivacyPatternText -Text (Get-CwrText -RelativePath 'config/push-down-privacy-patterns.json')) | Where-Object { $_.Id -ne 'PD5' })
         $newFile = @(
             '.claude/hooks/hook-epic-bound-child.ps1'
             '.claude/hooks/enforce-orchestration-preimplementation-gate-child-recovery.ps1'
