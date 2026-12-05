@@ -3,7 +3,7 @@
     Pure rules of the agent memory commit check (issue #1273, decision D-7).
 
 .DESCRIPTION
-    Parses git status output into the memory paths to stage, decides the ignore mode, validates
+    Parses git status output into the memory paths to stage and their deletion status, decides the ignore mode, validates
     the optional config/agent-memory.json pointer and the push-down privacy pattern file it
     points at, and scans memory file text with the built-in host-token baseline
     (cleanup-wt-host-tokens-v1, pattern ids HT1 to HT6) and the pointed patterns. A finding
@@ -53,6 +53,42 @@ function Test-AgentMemoryPath {
     return $Path.Length -gt $script:AgentMemoryRoot.Length -and $Path.StartsWith($script:AgentMemoryRoot, [System.StringComparison]::Ordinal)
 }
 
+function ConvertFrom-AgentMemoryStatusRecord {
+    <#
+    .SYNOPSIS
+        Return one Path and Deleted object per memory path of NUL-separated git status --porcelain=v1 -z output.
+    .DESCRIPTION
+        Each record is two status characters, a space, and the path. A rename or copy record is
+        followed by its source path, which is skipped. Only paths strictly below
+        .claude/agent-memory/ are returned, once each, in ordinal order. Deleted is true when
+        every record that names the path has D in its index column or its worktree column.
+        ConvertFrom-AgentMemoryStatusText returns the Path values of this list.
+    .PARAMETER Text
+        The status output.
+    .OUTPUTS
+        System.Management.Automation.PSCustomObject[] with Path and Deleted.
+    #>
+    [CmdletBinding()]
+    [OutputType([pscustomobject[]], [System.Object[]])]
+    param([AllowNull()][AllowEmptyString()][string] $Text)
+
+    $deleted = [System.Collections.Generic.SortedDictionary[string, bool]]::new([System.StringComparer]::Ordinal)
+    $records = @(([string]$Text).Split([char]0))
+    $index = 0
+    while ($index -lt $records.Count) {
+        $record = $records[$index]
+        $index++
+        if ($record.Length -lt 4) { continue }
+        if ($record[0] -eq 'R' -or $record[0] -eq 'C') { $index++ }
+        $path = $record.Substring(3)
+        if (-not (Test-AgentMemoryPath -Path $path)) { continue }
+        $isDeletion = $record[0] -ceq 'D' -or $record[1] -ceq 'D'
+        $deleted[$path] = if ($deleted.ContainsKey($path)) { $deleted[$path] -and $isDeletion } else { $isDeletion }
+    }
+    $result = foreach ($entry in $deleted.GetEnumerator()) { [pscustomobject]@{ Path = $entry.Key; Deleted = $entry.Value } }
+    return [pscustomobject[]]@($result)
+}
+
 function ConvertFrom-AgentMemoryStatusText {
     <#
     .SYNOPSIS
@@ -60,7 +96,8 @@ function ConvertFrom-AgentMemoryStatusText {
     .DESCRIPTION
         Each record is two status characters, a space, and the path. A rename or copy record is
         followed by its source path, which is skipped. Only paths strictly below
-        .claude/agent-memory/ are returned, once each, in ordinal order.
+        .claude/agent-memory/ are returned, once each, in ordinal order. The paths are the Path
+        values of ConvertFrom-AgentMemoryStatusRecord.
     .PARAMETER Text
         The status output.
     .OUTPUTS
@@ -70,18 +107,7 @@ function ConvertFrom-AgentMemoryStatusText {
     [OutputType([string[]], [System.Object[]])]
     param([AllowNull()][AllowEmptyString()][string] $Text)
 
-    $paths = [System.Collections.Generic.SortedSet[string]]::new([System.StringComparer]::Ordinal)
-    $records = @(([string]$Text).Split([char]0))
-    $index = 0
-    while ($index -lt $records.Count) {
-        $record = $records[$index]
-        $index++
-        if ($record.Length -lt 4) { continue }
-        if ($record[0] -eq 'R' -or $record[0] -eq 'C') { $index++ }
-        $path = $record.Substring(3)
-        if (Test-AgentMemoryPath -Path $path) { [void]$paths.Add($path) }
-    }
-    return [string[]]@($paths)
+    return [string[]]@(ConvertFrom-AgentMemoryStatusRecord -Text $Text | ForEach-Object { $_.Path })
 }
 
 function Get-AgentMemoryMode {
@@ -364,6 +390,7 @@ function Find-AgentMemoryPrivacyFinding {
 
 Export-ModuleMember -Function @(
     'Test-AgentMemoryPath'
+    'ConvertFrom-AgentMemoryStatusRecord'
     'ConvertFrom-AgentMemoryStatusText'
     'Get-AgentMemoryMode'
     'ConvertFrom-AgentMemoryConfig'

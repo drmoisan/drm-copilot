@@ -140,6 +140,130 @@ Describe 'Invoke-AgentMemoryCommitCheck.ps1 privacy findings (spec AC-13)' {
     }
 }
 
+Describe 'Invoke-AgentMemoryCommitCheck.ps1 non-ASCII and unreadable paths (review finding R2)' {
+    It 'scans and reports a note whose name holds a non-ASCII character' {
+        # Arrange: the note name is built at run time from U+00E9.
+        $note = '.claude/agent-memory/ex/caf' + [char]0x00E9 + '.md'
+
+        # Act
+        $run = Invoke-CheckUnderTest -StatusOutput "?? $note$script:Nul" -File @{ $note = "Contact: $script:SyntheticEmail" }
+
+        # Assert
+        $run.ExitCode | Should -Be 3
+        (@($run.Lines | ForEach-Object { "$($_.Stream)|$($_.Line)" }) -join "`n") | Should -BeExactly "Error|AGENT_MEMORY_PRIVACY_FINDING: $note HT5"
+    }
+
+    It 'exits 1 with exactly one failure line when an untracked note cannot be read' {
+        $run = Invoke-CheckUnderTest -StatusOutput "?? .claude/agent-memory/a.md$script:Nul"
+
+        $run.ExitCode | Should -Be 1
+        (@($run.Lines | ForEach-Object { "$($_.Stream)|$($_.Line)" }) -join "`n") | Should -BeExactly 'Error|AGENT_MEMORY_CHECK_FAILED: .claude/agent-memory/a.md could not be read.' -Because 'an unreadable note is never reported as clean and no JSON is printed'
+    }
+
+    It 'skips an unreadable staged deletion and lists it' {
+        $run = Invoke-CheckUnderTest -StatusOutput "D  .claude/agent-memory/gone.md$script:Nul"
+
+        $run.ExitCode | Should -Be 0
+        $run.Lines.Count | Should -Be 1
+        (($run.Lines[0].Line | ConvertFrom-Json).paths -join '|') | Should -BeExactly '.claude/agent-memory/gone.md'
+    }
+
+    It 'reports only the failure line when an unreadable note follows a note with a finding' {
+        # Arrange: a.md sorts before b.md, so the finding is recorded before the unreadable path is reached.
+        $status = "?? .claude/agent-memory/a.md${script:Nul} M .claude/agent-memory/b.md$script:Nul"
+
+        # Act
+        $run = Invoke-CheckUnderTest -StatusOutput $status -File @{ '.claude/agent-memory/a.md' = "mail $script:SyntheticEmail" }
+
+        # Assert
+        $run.ExitCode | Should -Be 1
+        (@($run.Lines | ForEach-Object { "$($_.Stream)|$($_.Line)" }) -join "`n") | Should -BeExactly 'Error|AGENT_MEMORY_CHECK_FAILED: .claude/agent-memory/b.md could not be read.'
+    }
+}
+
+Describe 'Invoke-AgentMemoryCommitCheck.ps1 default git seam (review finding R2)' {
+    It 'starts git without a shell, decodes its output as UTF-8, trims the trailing line feed, and disposes each process' {
+        # Arrange: a fake start seam answers each git call from memory; no process starts.
+        $note = '.claude/agent-memory/ex/caf' + [char]0x00E9 + '.md'
+        $started = [System.Collections.Generic.List[System.Diagnostics.ProcessStartInfo]]::new()
+        $processes = [System.Collections.Generic.List[object]]::new()
+        $answer = @{
+            'check-ignore' = @{ ExitCode = 1; Output = '' }
+            'status'       = @{ ExitCode = 0; Output = "?? $note$script:Nul" }
+            'config'       = @{ ExitCode = 0; Output = "Sample Person`n" }
+        }
+        $start = {
+            param([System.Diagnostics.ProcessStartInfo] $StartInfo)
+            $started.Add($StartInfo)
+            $reply = $answer[$StartInfo.ArgumentList[2]]
+            $fake = [pscustomobject]@{
+                StandardOutput = [System.IO.StringReader]::new($reply.Output)
+                StandardError  = [System.IO.StringReader]::new('')
+                ExitCode       = $reply.ExitCode
+                Disposed       = $false
+            }
+            $fake | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { $this.ExitCode | Out-Null }
+            $fake | Add-Member -MemberType ScriptMethod -Name Dispose -Value { $this.Disposed = $true }
+            $processes.Add($fake)
+            return $fake
+        }.GetNewClosure()
+        $config = '{"schema_version":1,"privacy_patterns":"config/patterns.json"}'
+        $patterns = '{"schema_version":1,"patterns":[{"id":"PN","kind":"git-user-name"}]}'
+        $files = @{ 'config/agent-memory.json' = $config; 'config/patterns.json' = $patterns; $note = "Contact: $script:SyntheticEmail and Sample Person" }
+        $prefix = $script:Root
+        $read = {
+            param([string] $Path)
+            $relative = ($Path -replace '\\', '/').Substring($prefix.Length).TrimStart('/')
+            if ($files.ContainsKey($relative)) { return $files[$relative] }
+            return $null
+        }.GetNewClosure()
+        $lines = [System.Collections.Generic.List[string]]::new()
+        $write = { param([string] $Stream, [string] $Line) $lines.Add("$Stream|$Line") }.GetNewClosure()
+
+        # Act
+        & $script:EntryPoint -WorktreeRoot $script:Root -StartProcess $start -ReadFile $read -WriteLine $write
+        $exitCode = $LASTEXITCODE
+
+        # Assert
+        $exitCode | Should -Be 3
+        ($lines -join "`n") | Should -BeExactly "Error|AGENT_MEMORY_PRIVACY_FINDING: $note HT5`nError|AGENT_MEMORY_PRIVACY_FINDING: $note PN" -Because 'the non-ASCII status path reaches the scan and the trimmed user name matches'
+        $started.Count | Should -Be 3
+        foreach ($info in $started) {
+            $info.FileName | Should -BeExactly 'git'
+            $info.ArgumentList[0] | Should -BeExactly '-C'
+            $info.ArgumentList[1] | Should -BeExactly $script:Root
+            $info.UseShellExecute | Should -BeFalse
+            $info.RedirectStandardOutput | Should -BeTrue
+            $info.RedirectStandardError | Should -BeTrue
+            $info.StandardOutputEncoding.WebName | Should -BeExactly 'utf-8'
+            $info.StandardOutputEncoding.GetPreamble().Length | Should -Be 0 -Because 'the decoder is UTF-8 without BOM'
+        }
+        (@($started | ForEach-Object { $_.ArgumentList[2] }) -join '|') | Should -BeExactly 'check-ignore|status|config'
+        @($processes | Where-Object { -not $_.Disposed }).Count | Should -Be 0 -Because 'every started process is disposed'
+    }
+
+    It 'returns the exit code and the output without its trailing line terminators' {
+        # Arrange: load the script function from the entry point's syntax tree without running the script.
+        $tokens = $null
+        $parseErrors = $null
+        $tree = [System.Management.Automation.Language.Parser]::ParseFile($script:EntryPoint, [ref]$tokens, [ref]$parseErrors)
+        $definition = $tree.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Invoke-AgentMemoryGitProcess' }, $true)
+        . ([scriptblock]::Create($definition.Extent.Text))
+        $fake = [pscustomobject]@{ StandardOutput = [System.IO.StringReader]::new("Sample Person`r`n`n"); StandardError = [System.IO.StringReader]::new('warning'); ExitCode = 5; Disposed = $false }
+        $fake | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value { $this.ExitCode | Out-Null }
+        $fake | Add-Member -MemberType ScriptMethod -Name Dispose -Value { $this.Disposed = $true }
+        $start = { param([System.Diagnostics.ProcessStartInfo] $StartInfo) $StartInfo.FileName | Out-Null; return $fake }.GetNewClosure()
+
+        # Act
+        $reply = Invoke-AgentMemoryGitProcess -Root $script:Root -Arguments ([string[]]@('config', 'user.name')) -Start $start
+
+        # Assert
+        $reply.ExitCode | Should -Be 5
+        $reply.Output | Should -BeExactly 'Sample Person' -Because 'trailing carriage returns and line feeds are removed and standard error is not mixed in'
+        $fake.Disposed | Should -BeTrue
+    }
+}
+
 Describe 'Invoke-AgentMemoryCommitCheck.ps1 invalid configuration (spec AC-14)' {
     It 'exits 2 with AGENT_MEMORY_PRIVACY_CONFIG_INVALID for <Label>' -ForEach @(
         @{ Label = 'an invalid pointer'; File = @{ 'config/agent-memory.json' = '{"schema_version":1,"privacy_patterns":"../p.json"}' }; Detail = 'privacy_patterns has a .. segment' }

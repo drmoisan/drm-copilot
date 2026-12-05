@@ -97,6 +97,58 @@ Describe 'ConvertFrom-AgentMemoryStatusText' {
     }
 }
 
+Describe 'ConvertFrom-AgentMemoryStatusRecord' {
+    It 'returns Deleted <Deleted> for a <Code> record' -ForEach @(
+        @{ Code = ' D'; Deleted = $true }
+        @{ Code = 'D '; Deleted = $true }
+        @{ Code = 'DD'; Deleted = $true }
+        @{ Code = 'AD'; Deleted = $true }
+        @{ Code = '??'; Deleted = $false }
+        @{ Code = ' M'; Deleted = $false }
+        @{ Code = 'R '; Deleted = $false }
+    ) {
+        # Arrange: a rename record carries its source path after it.
+        $source = if ($Code -ceq 'R ') { ".claude/agent-memory/old.md$script:Nul" } else { '' }
+        $text = "$Code .claude/agent-memory/a.md$script:Nul$source"
+
+        # Act
+        $records = @(ConvertFrom-AgentMemoryStatusRecord -Text $text)
+
+        # Assert
+        $records.Count | Should -Be 1
+        $records[0].Path | Should -BeExactly '.claude/agent-memory/a.md'
+        $records[0].Deleted | Should -Be $Deleted
+    }
+
+    It 'treats a path named by a deletion record and an untracked record as not deleted' {
+        $text = "D  .claude/agent-memory/a.md${script:Nul}?? .claude/agent-memory/a.md$script:Nul"
+        $records = @(ConvertFrom-AgentMemoryStatusRecord -Text $text)
+        $records.Count | Should -Be 1
+        $records[0].Deleted | Should -BeFalse -Because 'a path is a deletion only when every record that names it is one'
+    }
+
+    It 'returns the paths in ordinal order and leaves the rename source unlisted' {
+        $text = "R  .claude/agent-memory/new.md$script:Nul.claude/agent-memory/old.md${script:Nul} D .claude/agent-memory/b.md${script:Nul}?? .claude/agent-memory/B.md$script:Nul"
+        $records = @(ConvertFrom-AgentMemoryStatusRecord -Text $text)
+        (@($records | ForEach-Object { "$($_.Path)=$($_.Deleted)" }) -join '|') | Should -BeExactly '.claude/agent-memory/B.md=False|.claude/agent-memory/b.md=True|.claude/agent-memory/new.md=False'
+    }
+
+    It 'returns an empty array for <Label>' -ForEach @(
+        @{ Label = 'empty output'; Text = '' }
+        @{ Label = 'no output'; Text = $null }
+    ) {
+        @(ConvertFrom-AgentMemoryStatusRecord -Text $Text).Count | Should -Be 0
+    }
+
+    It 'returns a non-ASCII path unchanged' {
+        $path = '.claude/agent-memory/ex/caf' + [char]0x00E9 + '.md'
+        $records = @(ConvertFrom-AgentMemoryStatusRecord -Text "?? $path$script:Nul")
+        $records[0].Path | Should -BeExactly $path
+        $records[0].Deleted | Should -BeFalse
+        (ConvertFrom-AgentMemoryStatusText -Text "?? $path$script:Nul") | Should -BeExactly $path -Because 'the path list is the Path values of the records'
+    }
+}
+
 Describe 'Get-AgentMemoryMode' {
     It 'returns <Expected> for check-ignore exit <Exit>' -ForEach @(
         @{ Exit = 0; Expected = 'ignored' }
