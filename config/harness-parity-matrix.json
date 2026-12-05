@@ -1393,6 +1393,23 @@
       "decision_ref": "#1030:hook-parity-dispositions.md"
     },
     {
+      "id": "claude:hook-registration:SubagentStop/orchestrator%7Cepic-orchestrator%7Cparallel-orchestrator%7Cepic-planner%7Cparallel-planner/validate-agent-memory-committed",
+      "ecosystem": "claude",
+      "kind": "hook-registration",
+      "name": "SubagentStop/orchestrator|epic-orchestrator|parallel-orchestrator|epic-planner|parallel-planner/validate-agent-memory-committed",
+      "source_path": ".claude/settings.json",
+      "source_pointer": "/hooks/SubagentStop/10/hooks/0",
+      "disposition": "native",
+      "parity_group": "hook:validate-agent-memory-committed",
+      "consumers": [
+        "claude-code"
+      ],
+      "owner_child": 5,
+      "decision_status": "provisional",
+      "decision_ref": "#1030:hook-parity-dispositions.md",
+      "notes": "GAP:DEFER: no Codex twin of validate-agent-memory-committed exists (issue #1273); the Claude source dot-sources subagentstop-target-worktree.ps1, which imports .claude/lib/worktree-resolution/HookTargetWorktree.psm1, and lib-dependent ports wait for .codex/lib publication."
+    },
+    {
       "id": "claude:hook-registration:SubagentStop/orchestrator/validate-orchestrator-output~.claude%2Fagents%2Forchestrator.md",
       "ecosystem": "claude",
       "kind": "hook-registration",
