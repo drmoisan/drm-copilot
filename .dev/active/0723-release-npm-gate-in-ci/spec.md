@@ -257,7 +257,7 @@ Dispositions are taken from research section 2 and refined by the requirements a
 - [x] AC9: The script's resume path pushes only `v<ver>` when `mcp-server-v<ver>` already exists on origin at the same commit, and the `VERSION_CONSUMED_ELSEWHERE` pre-check still aborts a fresh release whose version already resolves.
 - [x] AC10: Unused verification code and its tests are removed or the remaining code is fully covered; Pester tests cover the script and the structural workflow assertions; `actionlint` passes.
 - [x] AC11: `README.md` and `extensions/drm-copilot/PUBLISHING.md` describe the new flow, including the recovery for a gate timeout.
-- [ ] AC12: CI on the PR head is green; the PR closes #723.
+- [x] AC12: CI on the PR head is green; the PR closes #723.
 
 AC12 is a CI-dependent criterion: it stays unchecked until the CI green gate records success on the PR head, and the item's own orchestrator run checks it off at S9. The PR runs of `publish-extension.yml` and `publish-mcp-npm.yml` must also be green at the branch head (`modified-workflow-needs-green-run`).
 
