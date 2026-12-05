@@ -11,7 +11,7 @@
 
 import * as nodePath from "node:path";
 
-import { describe, expect, it } from "@jest/globals";
+import { describe, expect, it, jest } from "@jest/globals";
 
 import { RealPushDownFileSystem } from "../../../src/lib/push-down/filesystem-adapter";
 import {
@@ -179,6 +179,29 @@ describe("normalizePrivacyComparableText", () => {
     expect(Array.from(actual, (char) => char.charCodeAt(0))).toEqual([
       0xd800, 0x0061, 0x0308,
     ]);
+  });
+
+  it("keeps a code point whose lowercase is more than one code point", () => {
+    // Arrange: no current code point other than U+0130 (overridden) lowers to
+    // several code points, so the runtime lowercase of A is replaced with a and
+    // U+0307 for this case only.
+    const original = String.prototype.toLowerCase;
+    const twoCodePoints = String.fromCharCode(0x0061, 0x0307);
+    const spy = jest
+      .spyOn(String.prototype, "toLowerCase")
+      .mockImplementation(function (this: string): string {
+        return String(this) === "A" ? twoCodePoints : original.call(this);
+      });
+
+    try {
+      // Act
+      const actual = normalizePrivacyComparableText("Ab");
+
+      // Assert
+      expect(actual).toBe("Ab");
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 

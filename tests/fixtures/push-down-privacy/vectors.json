@@ -239,6 +239,11 @@
       "expected": "a  b"
     },
     {
+      "name": "supplementary-code-point-lowered",
+      "input": "\ud801\udc00",
+      "expected": "\ud801\udc28"
+    },
+    {
       "name": "whitespace-only",
       "input": "\u2003\u00a0 \ufeff",
       "expected": ""
