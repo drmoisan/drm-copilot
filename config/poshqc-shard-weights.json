@@ -757,7 +757,6 @@
     "tests/scripts/dev-tools/Invoke-ReleaseTagPush.Tests.ps1": 1059,
     "tests/scripts/dev-tools/Invoke-ReleaseTagPushCallSiteBudgets.Tests.ps1": 350,
     "tests/scripts/dev-tools/Invoke-ReleaseVerification.Tests.ps1": 1313,
-    "tests/scripts/dev-tools/Invoke-ReleaseVerificationHelpers.Tests.ps1": 95,
     "tests/scripts/dev-tools/Measure-HookProcessCost.Tests.ps1": 772,
     "tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1": 9269,
     "tests/scripts/dev-tools/ProcessReductionChain.Tests.ps1": 665,
