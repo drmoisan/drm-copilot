@@ -101,6 +101,7 @@
     ".claude/hooks/hook-cleanup-context.ps1",
     ".claude/hooks/hook-epic-fan-in.ps1",
     ".claude/hooks/hook-epic-regeneration.ps1",
+    ".claude/hooks/hook-epic-bound-child.ps1",
     ".claude/hooks/enforce-epic-merge-gate-regeneration.ps1",
     ".claude/hooks/hook-planner-worktree-removal.ps1",
     ".claude/hooks/enforce-worktree-removal-gate-planner.ps1",
