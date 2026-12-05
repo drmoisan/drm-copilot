@@ -85,12 +85,34 @@ jobs:
           "publishVersion=$tagVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           exit 0
 
+      # Issue #723: a re-run after a successful publish must not fail at 'npm publish',
+      # which rejects a version that already exists. The exact-version query is expected to
+      # fail until the version is listed, so its exit code is reset and only the output
+      # decides; the publish step below is skipped when the version already resolves.
+      - name: Check whether the version is already published
+        id: check-published
+        if: startsWith(github.ref, 'refs/tags/mcp-server-v')
+        shell: pwsh
+        run: |
+          $version = '${{ steps.resolve-publish-version.outputs.publishVersion }}'
+          $observed = (npm view "@danmoisan/drm-copilot-mcp@$version" version 2>$null | Select-Object -First 1)
+          $LASTEXITCODE = 0
+          if ("$observed".Trim() -eq $version) {
+            Write-Host "::notice::@danmoisan/drm-copilot-mcp@$version already resolves on the registry, so the publish step is skipped."
+            "alreadyPublished=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+          else {
+            "alreadyPublished=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          }
+          exit 0
+
       # Ref guard, not an event-name guard (issue #526). An event-name guard passes on any
       # push event and cannot distinguish a release tag from a branch push; the ref guard
       # also keeps this step from running on the pull_request ref declared above, which is
-      # what makes a re-dispatch of this workflow non-destructive.
+      # what makes a re-dispatch of this workflow non-destructive. Issue #723: the step is
+      # skipped when the version already resolves, so a re-run does not fail here.
       - name: Publish to npm
-        if: startsWith(github.ref, 'refs/tags/mcp-server-v')
+        if: startsWith(github.ref, 'refs/tags/mcp-server-v') && steps.check-published.outputs.alreadyPublished != 'true'
         working-directory: packages/mcp-server
         run: npm publish --provenance --access public
 
@@ -110,7 +132,9 @@ jobs:
           $resolved = $false
           # Issue #723: registry propagation can exceed the former 180 second window. The wait
           # after failed attempt k is min(10 x k, 60) seconds and is skipped after the final
-          # attempt, so 13 waits cover a 630 second schedule.
+          # attempt, so 13 waits cover a 630 second schedule. Listing can take longer still,
+          # so an exhausted schedule is a warning, not a failure; a listed version that differs
+          # from the tag version is the only failure.
           for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
             $observed = (npm view $packageOperand version 2>$null | Select-Object -First 1)
             # The exact-version query is EXPECTED to fail on every attempt before the version
@@ -122,6 +146,10 @@ jobs:
               Write-Host "Resolved $packageOperand on attempt $attempt."
               break
             }
+            if (-not [string]::IsNullOrWhiteSpace($observed) -and $observed -ne $version) {
+              Write-Host "::error::The registry returned version '$observed' for $packageOperand instead of the tag version '$version'. Check the published versions with 'npm view @danmoisan/drm-copilot-mcp versions' before re-running."
+              exit 1
+            }
             Write-Host "Attempt $attempt of ${maxAttempts}: $packageOperand not resolvable yet."
             if ($attempt -lt $maxAttempts) {
               $sleepSeconds = [Math]::Min($initialIntervalSeconds * $attempt, $maxIntervalSeconds)
@@ -129,7 +157,7 @@ jobs:
             }
           }
           if (-not $resolved) {
-            Write-Host "::error::$packageOperand was not yet resolvable on the registry after $maxAttempts attempts over about 10 minutes. The publish step succeeded before this check ran, so the version is probably published. Check the registry with 'npm view $packageOperand version' before re-running, because re-publishing an existing version fails."
-            exit 1
+            Write-Host "::warning::$packageOperand is not yet listed on the registry after $maxAttempts attempts over about 10 minutes. The publish step ran, or was skipped because the version already resolved. publish-extension.yml waits for this version before it publishes the extension. A re-run of this workflow is safe because the publish step skips a version that already resolves."
+            exit 0
           }
           exit 0

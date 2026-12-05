@@ -60,9 +60,15 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $script:stepBlocks = $blocks
 
         $script:refGuardPattern = "if:\s*startsWith\(github\.ref,\s*'refs/tags/mcp-server-v'\)"
-        $script:publishStep = @($script:stepBlocks | Where-Object { $_.Text -match 'npm publish' })[0]
         $script:equalityStep = @($script:stepBlocks | Where-Object { $_.Text -match 'packages/mcp-server/package\.json' })[0]
-        $script:pollStep = @($script:stepBlocks | Where-Object { $_.Text -match 'npm view' })[0]
+        # Issue #723: steps are selected by name, because the already-published check also
+        # runs 'npm view' and its notice text names the publish command. Select-Object -First 1
+        # yields $null for an absent step instead of throwing under strict mode, so every It
+        # that does not need the step still runs.
+        $script:publishStep = $script:stepBlocks | Where-Object { $_.Name -eq 'Publish to npm' } | Select-Object -First 1
+        $script:pollStep = $script:stepBlocks | Where-Object { $_.Name -eq 'Verify the published version resolves on the registry' } | Select-Object -First 1
+        $script:checkPublishedStep = $script:stepBlocks | Where-Object { $_.Name -eq 'Check whether the version is already published' } | Select-Object -First 1
+        $script:equalityStepByName = $script:stepBlocks | Where-Object { $_.Name -eq 'Verify tag version matches the mcp-server manifest' } | Select-Object -First 1
 
         function Get-BraceBlockText {
             <#
@@ -132,7 +138,7 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $block | Should -Match '(?ms)::error::.*^\s*exit 1\s*$'
     }
 
-    It "polls the exact published version after publishing and fails the job on budget expiry" {
+    It "polls the exact published version after publishing and fails the job on a mismatched version" {
         # The bare-package operand resolves the latest dist-tag, which would have passed
         # during the 1.0.25 failure. Only the exact-version operand is decisive.
         $script:pollStep | Should -Not -BeNullOrEmpty
@@ -141,12 +147,13 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $script:pollStep.Index | Should -BeGreaterThan $script:publishStep.Index
         $script:pollStep.Text | Should -Match '@danmoisan/drm-copilot-mcp@\$version'
 
-        # A bounded poll with an explicit non-zero exit once the budget expires; a poll that
-        # falls through silently would report success for a version that never published.
+        # Issue #723: a resolved version that differs from the tag version is the only poll
+        # outcome that fails the job; it stops the poll with one error annotation and exit 1.
         $script:pollStep.Text | Should -Match 'maxAttempts'
         [regex]::Matches($script:pollStep.Text, '(?m)^\s*exit 1\s*$').Count | Should -Be 1
-        $block = Get-BraceBlockText -Text $script:pollStep.Text -HeaderPattern 'if \(-not \$resolved\) \{'
+        $block = Get-BraceBlockText -Text $script:pollStep.Text -HeaderPattern 'if \(.*-ne \$version\) \{'
         $block | Should -Not -BeNullOrEmpty
+        @(($block -split "`n") | Where-Object { $_ -match '::error::' }).Count | Should -Be 1
         $block | Should -Match '(?ms)::error::.*^\s*exit 1\s*$'
     }
 
@@ -226,17 +233,20 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $guardMatch.Index | Should -BeLessThan $sleepMatch.Index -Because "the final-attempt guard must precede the sleep statement"
     }
 
-    It "reports a timeout message that does not claim the tag push failed to publish" {
+    It "reports a propagation timeout as a warning and exits 0" {
+        # Issue #723: npm can take far longer than the poll schedule to list a published
+        # version, so a timeout is a warning and the job stays green; publish-extension.yml
+        # waits for the version before it publishes the extension.
         $script:pollStep | Should -Not -BeNullOrEmpty
-        $errorLines = @(($script:pollStep.Text -split "`n") | Where-Object { $_ -match '::error::' })
-        $errorLines.Count | Should -Be 1
+        $warningLines = @(($script:pollStep.Text -split "`n") | Where-Object { $_ -match '::warning::' })
+        $warningLines.Count | Should -Be 1
+        $warningLines[0] | Should -Match 'publish-extension\.yml'
 
-        $errorLine = $errorLines[0]
-        $errorLine | Should -Not -Match 'tag push did not publish'
-        $errorLine | Should -Match 'not yet resolvable'
-        $errorLine | Should -Match 'publish step succeeded'
-        $errorLine | Should -Match 'Check the registry'
-        $errorLine | Should -Match 're-publishing an existing version fails'
+        $block = Get-BraceBlockText -Text $script:pollStep.Text -HeaderPattern 'if \(-not \$resolved\) \{'
+        $block | Should -Not -BeNullOrEmpty
+        $block | Should -Match '::warning::'
+        $block | Should -Match '(?ms)^\s*exit 0\s*\n\s*\}\s*$'
+        $block | Should -Not -Match '(?m)^\s*exit 1\s*$'
     }
 
     It "keeps the exit-code reset, explicit exits, and exact-version operand in the poll step" {
@@ -250,11 +260,13 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $text | Should -Match $script:refGuardPattern
     }
 
-    # Issue #723 refinement, closed under #846: the poll step's error message states that the
-    # publish step succeeded. That statement holds only while the poll step keeps the default
-    # success() status check (no always(), failure(), or cancelled() in its if: expression),
-    # the publish step cannot report success after a failure (no continue-on-error), and the
-    # poll step runs after the publish step.
+    # Issue #723 refinement, closed under #846, revised under #723: the poll step runs only
+    # when every earlier step succeeded or was skipped. The publish step is skipped when the
+    # already-published check finds the version, so the poll step's warning states that the
+    # publish step ran or was skipped. That statement holds only while the poll step keeps the
+    # default success() status check (no always(), failure(), or cancelled() in its if:
+    # expression), the publish step cannot report success after a failure (no
+    # continue-on-error), and the poll step runs after the publish step.
     It "runs the registry poll step only after a successful publish step" {
         $script:pollStep | Should -Not -BeNullOrEmpty
         $script:publishStep | Should -Not -BeNullOrEmpty
@@ -266,5 +278,44 @@ Describe "publish-mcp-npm.yml workflow invariants" {
 
         $script:publishStep.Text | Should -Not -Match 'continue-on-error'
         $script:pollStep.Index | Should -BeGreaterThan $script:publishStep.Index
+    }
+
+    # Issue #723: a re-run after a successful publish must not fail at 'npm publish'. A
+    # ref-guarded pwsh step checks whether the exact tag version already resolves and the
+    # publish step is skipped when it does.
+    It "orders the already-published check between the version equality step and the publish step" {
+        $script:checkPublishedStep | Should -Not -BeNullOrEmpty
+        $script:equalityStepByName | Should -Not -BeNullOrEmpty
+        $script:publishStep | Should -Not -BeNullOrEmpty
+
+        $script:checkPublishedStep.Index | Should -BeGreaterThan $script:equalityStepByName.Index
+        $script:checkPublishedStep.Index | Should -BeLessThan $script:publishStep.Index
+        $script:checkPublishedStep.Text | Should -Match "(?m)^\s+if:\s*startsWith\(github\.ref,\s*'refs/tags/mcp-server-v'\)\s*$"
+        $script:checkPublishedStep.Text | Should -Match '(?m)^\s+shell:\s*pwsh\s*$'
+        $script:checkPublishedStep.Text | Should -Match '(?m)^\s+id:\s*check-published\s*$'
+    }
+
+    It "checks the exact version with a reset exit code and reports an existing version with a notice" {
+        $script:checkPublishedStep | Should -Not -BeNullOrEmpty
+        $text = $script:checkPublishedStep.Text
+
+        $text | Should -Match 'npm view "?@danmoisan/drm-copilot-mcp@\$version"? version'
+        $text | Should -Match '\$LASTEXITCODE\s*=\s*0'
+        $text | Should -Match 'alreadyPublished=true'
+        $text | Should -Match 'alreadyPublished=false'
+        @(($text -split "`n") | Where-Object { $_ -match '::notice::' }).Count | Should -Be 1
+        # A step block runs to the next step start, so it also holds the comment lines
+        # that precede the next step; those are skipped when reading the last statement.
+        $lastLine = @(($text -split "`n") | Where-Object { $_.Trim() -ne '' -and $_ -notmatch '^\s*#' })[-1]
+        $lastLine | Should -Match '^\s*exit 0\s*$'
+    }
+
+    It "skips the publish step when the version is already published and keeps its publish command" {
+        $script:publishStep | Should -Not -BeNullOrEmpty
+        $conditions = @(($script:publishStep.Text -split "`n") | Where-Object { $_ -match '^\s+if:' })
+        $conditions.Count | Should -Be 1
+        $conditions[0] | Should -Match "startsWith\(github\.ref,\s*'refs/tags/mcp-server-v'\)"
+        $conditions[0] | Should -Match "&&\s*steps\.check-published\.outputs\.alreadyPublished\s*!=\s*'true'"
+        $script:publishStep.Text | Should -Match '(?m)^\s+run:\s*npm publish --provenance --access public\s*$'
     }
 }
