@@ -140,8 +140,9 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 bound-child step-asid
         @{ Label = 'two branch labels'; FilePath = '/synthetic-worktrees/child-4242/scripts/powershell/Sample.ps1'; Command = ''; Prompt = "branch: feature/child-4242`nbranch: feature/child-5151`nCanonical issue number for this feature is 4242."; Status = 'pr_open'; Agent = 'a1b2c3' }
         @{ Label = 'two targets'; FilePath = ''; Command = 'git -C /synthetic-worktrees/child-4242 add a.ps1 && git -C /synthetic-worktrees/child-5151 add b.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
         @{ Label = 'a relative -C selector'; FilePath = ''; Command = 'git -C child-4242 add scripts/powershell/Sample.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
-        @{ Label = 'git without -C'; FilePath = ''; Command = 'git add /synthetic-worktrees/child-4242/scripts/powershell/Sample.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
-        @{ Label = 'a classified non-git segment'; FilePath = ''; Command = 'rm /synthetic-worktrees/child-4242/scripts/powershell/Sample.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
+        # A lone segment without -C resolves to the ready session root, so each refusal pairs it with a child -C segment.
+        @{ Label = 'git without -C'; FilePath = ''; Command = 'git -C /synthetic-worktrees/child-4242 add a.ps1 && git add /synthetic-worktrees/child-4242/scripts/powershell/Sample.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
+        @{ Label = 'a classified non-git segment'; FilePath = ''; Command = 'git -C /synthetic-worktrees/child-4242 add a.ps1 && rm /synthetic-worktrees/child-4242/scripts/powershell/Sample.ps1'; Prompt = ''; Status = 'pr_open'; Agent = 'a1b2c3' }
     ) {
         # Arrange
         $branch = if ($_.ContainsKey('Branch')) { $_.Branch } else { 'feature/child-4242' }
