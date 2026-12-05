@@ -395,9 +395,9 @@ Documentation and generated surfaces (verifiable locally):
 - [x] Full local toolchain pass (format, lint, Pester through the parallel launcher, generator checks, `Invoke-PoshQCLeakScan`) completes clean in a single pass.
 
 Pending-CI (checked off at S9 by the item's own orchestrator run after `ci_gate.conclusion` is `success`):
-- [ ] CI on the PR head is green, including the Linux hook-suite job running `tests/scripts/claude-hooks` on a case-sensitive file system.
-- [ ] CI file-size check passes for every new and changed file.
-- [ ] CI push-down manifest dependency-closure check (`test_push_down_pack_manifest_dependency_closure.py`) passes for the new `$PSScriptRoot` dot-sources.
+- [x] CI on the PR head is green, including the Linux hook-suite job running `tests/scripts/claude-hooks` on a case-sensitive file system.
+- [x] CI file-size check passes for every new and changed file.
+- [x] CI push-down manifest dependency-closure check (`test_push_down_pack_manifest_dependency_closure.py`) passes for the new `$PSScriptRoot` dot-sources.
 
 ## Risks & Mitigations
 
