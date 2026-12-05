@@ -102,6 +102,17 @@ Describe "Invoke-ReleaseTagPush.ps1 - remote tag state and resume path" {
     }
 
     Context "remote state reads" {
+        It "requests the direct and peeled ref patterns of both release tags from ls-remote" {
+            Invoke-ReleaseTagPushGuarded -ConfirmToken 'yes' -RepoRoot '/repo' | Out-Null
+            $lsRemoteCalls = @($script:gitCalls | Where-Object { $_[0] -eq 'ls-remote' })
+            $lsRemoteCalls.Count | Should -Be 1
+            $lsRemoteArgs = @($lsRemoteCalls[0])
+            $lsRemoteArgs | Should -Contain "refs/tags/$($script:mcpTag)"
+            $lsRemoteArgs | Should -Contain "refs/tags/$($script:mcpTag)^{}"
+            $lsRemoteArgs | Should -Contain "refs/tags/$($script:extTag)"
+            $lsRemoteArgs | Should -Contain "refs/tags/$($script:extTag)^{}"
+        }
+
         It "returns 1 without creating or pushing a tag when ls-remote fails" {
             $script:lsRemoteExitCode = 128
             Invoke-ReleaseTagPushGuarded -ConfirmToken 'yes' -RepoRoot '/repo' | Should -Be 1

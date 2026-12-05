@@ -204,6 +204,15 @@ Describe "Wait-PinnedMcpServerVersion seam bodies" {
         Invoke-PinnedMcpNpmView -PackageOperand '@example/synthetic@1.2.3' -ExecutableName 'Write-Output' | Should -Be 'view'
     }
 
+    It "npm view seam returns an empty string without an error record when the executable emits no output" {
+        function Invoke-SyntheticSilentNpmView { $null = $args }
+        $seamErrors = $null
+        $result = Invoke-PinnedMcpNpmView -PackageOperand '@example/synthetic@9.9.9' -ExecutableName 'Invoke-SyntheticSilentNpmView' -ErrorVariable seamErrors -ErrorAction SilentlyContinue
+        $result -is [string] | Should -BeTrue -Because 'the seam documents an empty string for an absent line'
+        $result.Length | Should -Be 0
+        @($seamErrors).Count | Should -Be 0 -Because 'an unlisted version must not write an error record'
+    }
+
     It "sleep seam waits once for the supplied interval" {
         Mock -CommandName ('Start' + '-Sleep') -MockWith { }
         Invoke-PinnedMcpSleep -Seconds 17

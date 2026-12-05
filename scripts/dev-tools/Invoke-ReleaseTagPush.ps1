@@ -268,7 +268,7 @@ function Invoke-ReleaseTagPushGuarded {
     $mcpTag = Get-McpServerTagName -Version $mcpVersion
 
     # Step 4: read the remote tag state and the local HEAD commit.
-    $remote = Invoke-GitExe -GitArgs @('ls-remote', '--tags', 'origin', "refs/tags/$mcpTag", "refs/tags/$extTag")
+    $remote = Invoke-GitExe -GitArgs @('ls-remote', '--tags', 'origin', "refs/tags/$mcpTag", "refs/tags/$mcpTag^{}", "refs/tags/$extTag", "refs/tags/$extTag^{}")
     if ($remote.ExitCode -ne 0) {
         Write-StderrLine -Message "Failed to read the release tags on origin (git exit code $($remote.ExitCode)). No tag was created and none was pushed."
         return 1

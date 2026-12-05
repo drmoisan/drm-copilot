@@ -91,8 +91,8 @@ function Invoke-PinnedMcpNpmView {
 
     $firstLine = & $ExecutableName 'view' $PackageOperand 'version' 2>$null | Select-Object -First 1
     Set-Variable -Name LASTEXITCODE -Value 0 -Scope Global
-    # The cast turns an absent line ($null) into ''.
-    return ([string]$firstLine).Trim()
+    # Concatenation turns an absent line ($null or AutomationNull) into ''.
+    return ('' + $firstLine).Trim()
 }
 
 function Invoke-PinnedMcpSleep {
