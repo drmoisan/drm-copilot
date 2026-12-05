@@ -190,7 +190,9 @@ $script:ClassificationNonGoalCase = @(
 # decision with the default configuration. Root $true: the checkpoint read is mocked to a
 # synthetic worktree; Root $false: a NOT-ready checkpoint text is injected, so there is no
 # root. IndexExitCode and IndexOutput are the mocked staged-index read. Expected is the
-# decision; every deny carries the generic deny text with no suffix.
+# decision; every deny carries the generic deny text with no suffix. BL-25 allows since issue
+# #1273: --message= is an issue #539 modelled option, so the declared-root exemption leaves the
+# command unclassified.
 $script:ClassificationBookkeepingLegCase = @(
     @{ Id = 'BL-01'; Command = 'git add .claude/agent-memory/r/notes.md'; Expected = 'allow'; Root = $false; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-02'; Command = 'git add -- .claude/agent-memory/r/notes.md'; Expected = 'allow'; Root = $false; IndexExitCode = 0; IndexOutput = '' }
@@ -216,7 +218,7 @@ $script:ClassificationBookkeepingLegCase = @(
     @{ Id = 'BL-22'; Command = 'git commit -i -m m -- .claude/agent-memory/r/a.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-23'; Command = 'git commit -o -m m -- .claude/agent-memory/r/a.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-24'; Command = 'git commit --pathspec-from-file=list.txt -m m'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = ".claude/agent-memory/r/a.md`0" }
-    @{ Id = 'BL-25'; Command = 'git commit --message=m -- .claude/agent-memory/r/a.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
+    @{ Id = 'BL-25'; Command = 'git commit --message=m -- .claude/agent-memory/r/a.md'; Expected = 'allow'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-26'; Command = 'git add .claude/agent-memory/r/a.md && pytest'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-27'; Command = 'git add .claude/agent-memory/r/a.md && git push'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'BL-28'; Command = 'git commit -m "$x" -- .claude/agent-memory/r/a.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
@@ -233,4 +235,29 @@ $script:ClassificationD5D14Case = @(
     @{ Id = 'DW-04'; Command = 'git commit -F msg.txt -- .dev/active/x/plan.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'DW-05'; Command = 'git commit --file msg.txt -- .dev/active/x/plan.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
     @{ Id = 'DW-06'; Command = 'git -C //server/share/wt add -- .claude/agent-memory/r/a.md'; Expected = 'deny'; Root = $true; IndexExitCode = 0; IndexOutput = '' }
+)
+
+# Issue #1273 rows: the declared-root exemption of the issue #539 predicate. Expected is the
+# predicate result of Test-ExemptOrchestrationStagingCommand with -AdditionalTree
+# @('.claude/agent-memory/') (spec AC-01, AC-02); Decision is the gate decision under a NOT-ready
+# checkpoint and the default configuration (spec AC-04). ME-14 is refused by the predicate and
+# still allowed by the bookkeeping leg, which admits -F with a declared-root pathspec (BL-04).
+$script:ClassificationMemoryExemptionCase = @(
+    @{ Id = 'ME-01'; Command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md'; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-02'; Command = 'git -C /synthetic-worktrees/session add -- .claude/agent-memory/example-agent/MEMORY.md'; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-03'; Command = "git commit -m 'record memory' -- .claude/agent-memory/example-agent/MEMORY.md"; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-04'; Command = 'git add .claude/agent-memory/example-agent/notes.md'; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-05'; Command = 'git commit --message=m -- .claude/agent-memory/example-agent/MEMORY.md'; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-06'; Command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md .dev/active/x/plan.md'; Expected = $true; Decision = 'allow' }
+    @{ Id = 'ME-11'; Command = 'git commit -m m'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-12'; Command = 'git commit -a -m m'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-13'; Command = 'git commit --amend -m m -- .claude/agent-memory/example-agent/MEMORY.md'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-14'; Command = 'git commit -F msg.txt -- .claude/agent-memory/example-agent/MEMORY.md'; Expected = $false; Decision = 'allow' }
+    @{ Id = 'ME-15'; Command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md src/app.ps1'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-16'; Command = 'git add .claude\agent-memory\example-agent\MEMORY.md'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-17'; Command = 'git add .claude/agent-memory/example-agent/*.md'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-18'; Command = 'git add .claude/agent-memory/../src/app.ps1'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-19'; Command = 'git add /.claude/agent-memory/example-agent/MEMORY.md'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-20'; Command = 'git add .claude/agent-memory/$AGENT/MEMORY.md'; Expected = $false; Decision = 'deny' }
+    @{ Id = 'ME-21'; Command = 'git add .claude/agent-memory/'; Expected = $false; Decision = 'deny' }
 )

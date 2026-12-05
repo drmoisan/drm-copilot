@@ -174,7 +174,7 @@ function Test-ImplementationCommand {
         # clear, and only when no other implementation pattern matches the same line: the
         # loop continues rather than returning, so a chained line carrying any non-git
         # implementation segment still classifies as implementation.
-        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand)) {
+        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand -AdditionalTree (Get-OrchestrationBookkeepingDeclaredRoot))) {
             continue
         }
         return $true

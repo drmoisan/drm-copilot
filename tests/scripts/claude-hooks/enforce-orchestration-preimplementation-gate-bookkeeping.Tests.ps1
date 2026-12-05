@@ -16,7 +16,16 @@
     root helper, the declared-root anchor and the -C selector check (decision D14), and the
     leg's allow and deny shapes. Both seams are mocked in every leg case, so no case reads a
     real configuration file or a real git index, and no temporary file is created.
+
+    Issue #1273: the declared-root exemption of the issue #539 predicate, driven by the
+    ClassificationMemoryExemptionCase rows of
+    enforce-orchestration-preimplementation-gate.Classification.Cases.ps1 (spec AC-01, AC-02),
+    and Get-OrchestrationBookkeepingDeclaredRoot through its injected reader (spec AC-03).
 #>
+
+BeforeDiscovery {
+    . (Join-Path $PSScriptRoot 'enforce-orchestration-preimplementation-gate.Classification.Cases.ps1')
+}
 
 Describe 'enforce-orchestration-preimplementation-gate-bookkeeping.ps1 (<Surface> copy)' -ForEach @(
     @{ Surface = 'Claude'; Directory = '.claude/hooks' }
@@ -161,6 +170,56 @@ Describe 'enforce-orchestration-preimplementation-gate-bookkeeping.ps1 (<Surface
 
         It 'rejects unbalanced text' {
             Test-OrchestrationGateBookkeepingSelector -Command 'git add ".claude/agent-memory/r/a.md' | Should -BeFalse
+        }
+    }
+
+    Context 'declared-root exemption of the issue #539 predicate (issue #1273, spec AC-01, AC-02)' {
+        It 'decides row <Id> with the declared root as -AdditionalTree' -ForEach $script:ClassificationMemoryExemptionCase {
+            Test-ExemptOrchestrationStagingCommand -CommandText $Command -AdditionalTree @('.claude/agent-memory/') | Should -Be $Expected -Because "row $Id"
+        }
+
+        It 'refuses row <Id> without -AdditionalTree' -ForEach @($script:ClassificationMemoryExemptionCase | Where-Object { $_.Expected }) {
+            Test-ExemptOrchestrationStagingCommand -CommandText $Command | Should -BeFalse -Because "row $Id names a declared-root path that the issue #539 trees alone do not admit"
+        }
+
+        It 'admits an operand strictly longer than an additional tree only' {
+            Test-ExemptOrchestrationOperand -Operand '.claude/agent-memory/a.md' -AdditionalTree @('.claude/agent-memory/') | Should -BeTrue
+            Test-ExemptOrchestrationOperand -Operand '.claude/agent-memory/' -AdditionalTree @('.claude/agent-memory/') | Should -BeFalse
+            Test-ExemptOrchestrationOperand -Operand '.claude/agent-memory/a.md' -AdditionalTree @('', $null) | Should -BeFalse
+        }
+    }
+
+    Context 'declared-root reader (issue #1273, spec AC-03)' {
+        It 'returns the configured roots of a valid file' {
+            $roots = Get-OrchestrationBookkeepingDeclaredRoot -ConfigReader { '{"schema_version": 1, "bookkeeping_roots": [".claude/agent-memory/", "notes/"]}' }
+
+            $roots | Should -Be @('.claude/agent-memory/', 'notes/')
+        }
+
+        It 'returns the default root when the file is absent' {
+            $roots = Get-OrchestrationBookkeepingDeclaredRoot -ConfigReader { $null }
+
+            $roots | Should -Be @('.claude/agent-memory/')
+        }
+
+        It 'returns an empty list for <Label>' -ForEach @(
+            @{ Label = 'an invalid file'; Reader = { '{"schema_version": 2, "bookkeeping_roots": []}' } }
+            @{ Label = 'a reader that throws'; Reader = { throw 'read failure' } }
+            @{ Label = 'a valid empty list'; Reader = { '{"schema_version": 1, "bookkeeping_roots": []}' } }
+        ) {
+            $roots = Get-OrchestrationBookkeepingDeclaredRoot -ConfigReader $Reader
+
+            $roots.GetType().Name | Should -Be 'String[]' -Because 'the reader returns a list, never null'
+            $roots.Count | Should -Be 0
+        }
+
+        It 'reads the configuration through Get-OrchestrationGateBookkeepingConfigText by default' {
+            Mock Get-OrchestrationGateBookkeepingConfigText { '{"schema_version": 1, "bookkeeping_roots": ["notes/"]}' }
+
+            $roots = Get-OrchestrationBookkeepingDeclaredRoot
+
+            $roots | Should -Be @('notes/')
+            Should -Invoke Get-OrchestrationGateBookkeepingConfigText -Times 1 -Exactly
         }
     }
 

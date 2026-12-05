@@ -93,6 +93,19 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 bookkeeping leg (issu
         }
     }
 
+    Context 'ready item worktree (issue #1273, spec AC-04)' {
+        It 'allows git add -- of a memory path with a ready checkpoint and leaves it unclassified' {
+            $readyCheckpointRaw = '{"issue-num":"737","feature-folder":".dev/active/2026-09-27-x-737","route_id":"small","lifecycle_ready":true}'
+            $toolInputRaw = @{ tool_name = 'Bash'; tool_input = @{ command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md' } } | ConvertTo-Json -Compress -Depth 5
+
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw $toolInputRaw -CheckpointRaw $readyCheckpointRaw
+
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow'
+            Should -Invoke Get-OrchestrationGateBookkeepingConfigText -Times 1 -Exactly -Because 'the decision reads the declared roots once on the index-0 hit'
+            Test-ImplementationCommand -Command 'git add -- .claude/agent-memory/example-agent/MEMORY.md' | Should -BeFalse
+        }
+    }
+
     Context 'empty declared list (spec AC-11)' {
         It 'denies allow row <Id> with today''s text under an empty declared list' -ForEach @($script:ClassificationBookkeepingLegCase + $script:ClassificationD5D14Case | Where-Object { $_.Expected -eq 'allow' }) {
             Mock Get-OrchestrationGateBookkeepingConfigText { '{"schema_version": 1, "bookkeeping_roots": []}' }

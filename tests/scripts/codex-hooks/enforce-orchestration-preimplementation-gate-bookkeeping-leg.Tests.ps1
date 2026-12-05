@@ -11,7 +11,9 @@
     .codex/hooks/enforce-orchestration-preimplementation-gate.ps1 with the MAPPED tool_input
     JSON the Codex decision consumes, plus named cases for the empty declared list (spec
     AC-11), the invalid-configuration suffix and its order after the cleanup suffix (spec
-    AC-12), and the leg scope (no leg for a Write or an apply_patch call).
+    AC-12), and the leg scope (no leg for a Write or an apply_patch call). Issue #1273 adds the
+    declared-root exemption rows of the issue #539 predicate at function level (spec AC-01,
+    AC-02).
 
     Isolation: the issue #737 baseline isolation form; Get-OrchestrationGateBookkeepingConfigText
     and Get-OrchestrationGateStagedIndex are mocked in every case; a row that needs a worktree
@@ -88,6 +90,19 @@ Describe 'Codex enforce-orchestration-preimplementation-gate bookkeeping leg (is
         }
     }
 
+    Context 'ready item worktree (issue #1273, spec AC-04)' {
+        It 'allows git add -- of a memory path with a ready checkpoint and leaves it unclassified' {
+            $readyCheckpointRaw = '{"issue-num":"737","feature-folder":".dev/active/2026-09-27-x-737","route_id":"small","lifecycle_ready":true}'
+            $toolInputRaw = @{ command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md' } | ConvertTo-Json -Compress -Depth 5
+
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw $toolInputRaw -CheckpointRaw $readyCheckpointRaw
+
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow'
+            Should -Invoke Get-OrchestrationGateBookkeepingConfigText -Times 1 -Exactly -Because 'the decision reads the declared roots once on the index-0 hit'
+            Test-ImplementationCommand -Command 'git add -- .claude/agent-memory/example-agent/MEMORY.md' | Should -BeFalse
+        }
+    }
+
     Context 'empty declared list (spec AC-11)' {
         It 'denies allow row <Id> with today''s text under an empty declared list' -ForEach @($script:ClassificationBookkeepingLegCase + $script:ClassificationD5D14Case | Where-Object { $_.Expected -eq 'allow' }) {
             Mock Get-OrchestrationGateBookkeepingConfigText { '{"schema_version": 1, "bookkeeping_roots": []}' }
@@ -120,6 +135,21 @@ Describe 'Codex enforce-orchestration-preimplementation-gate bookkeeping leg (is
             $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly ($script:GenericDenyText +
                 ' Cleanup leg not applied: CLEANUP_LEG_STAGED_INDEX_EMPTY: the staged index of the consolidation worktree lists no path.' +
                 " Bookkeeping leg not applied: BOOKKEEPING_CONFIG_INVALID: unknown top-level key 'extra'.")
+        }
+    }
+
+    Context 'declared-root exemption of the issue #539 predicate (issue #1273, spec AC-01, AC-02)' {
+        It 'decides row <Id> with the declared root as -AdditionalTree' -ForEach $script:ClassificationMemoryExemptionCase {
+            Test-ExemptOrchestrationStagingCommand -CommandText $Command -AdditionalTree @('.claude/agent-memory/') | Should -Be $Expected -Because "row $Id"
+        }
+
+        It 'decides row <Id> with the roots of Get-OrchestrationBookkeepingDeclaredRoot under the default configuration' -ForEach $script:ClassificationMemoryExemptionCase {
+            Test-ExemptOrchestrationStagingCommand -CommandText $Command -AdditionalTree (Get-OrchestrationBookkeepingDeclaredRoot) | Should -Be $Expected -Because "row $Id"
+            Should -Invoke Get-OrchestrationGateBookkeepingConfigText -Times 1 -Exactly
+        }
+
+        It 'refuses row <Id> without -AdditionalTree' -ForEach @($script:ClassificationMemoryExemptionCase | Where-Object { $_.Expected }) {
+            Test-ExemptOrchestrationStagingCommand -CommandText $Command | Should -BeFalse -Because "row $Id names a declared-root path that the issue #539 trees alone do not admit"
         }
     }
 
