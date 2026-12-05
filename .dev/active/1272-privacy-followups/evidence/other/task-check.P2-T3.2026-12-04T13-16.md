@@ -1,0 +1,13 @@
+# Task Check P2-T3
+
+Timestamp: 2026-12-04T13-16
+Command: sh SCRATCH/issue-1272-ps-static.sh; sh <worktree>/.claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath <worktree>/tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 <worktree>/tests/scripts/ci/PushDownPrivacy.RepoGate.Tests.ps1; sh <worktree>/.claude/skills/test-execution-policy/scripts/run-test-suite.sh jest-extension test/lib/push-down/push-down-privacy-guard.test.ts
+EXIT_CODE: 0
+Output Summary:
+- Changed files: scripts/ci/PushDownPrivacyScan.psm1 (ConvertTo-PushDownPrivacyComparableText added and exported, internal helper Test-PushDownPrivacyUnpairedSurrogate, script-scope trim set, PD5 branch of Find-PushDownPrivacyFinding now compares normalized text and name with ordinal IndexOf, module .DESCRIPTION and GitUserName help updated); config/push-down-privacy-patterns.json (PD5 `normalization` key added; PD5 description reworded to point to it); tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 (new cases).
+- Selection and rule: mirrored and importing tests of the module (PushDownPrivacyScan.Tests.ps1, PushDownPrivacy.RepoGate.Tests.ps1); tests that read the changed config and corpus (Jest push-down-privacy-guard.test.ts).
+- ASCII check: 0 non-ASCII bytes in the three changed files; the config parses as JSON.
+- Format check (non-writing seam): exit 0, Formatted: count 0. PSScriptAnalyzer: exit 0, 0 findings (attempt 1).
+- Pester: the first attempt exited 75 (TEST_EXECUTION_QUEUE_TIMEOUT, lock held by another worktree's Pester run; recorded as a queue timeout, not a failure); the retry exited 0: 74 passed, 0 failed (PushDownPrivacyScan.Tests.ps1 69, PushDownPrivacy.RepoGate.Tests.ps1 5). New passing cases: `declares the PD5 normalization`, 17 cases of `ConvertTo-PushDownPrivacyComparableText returns the expected output for normalization vector <Name>`, `passes an unpaired surrogate through and leaves the text uncomposed`; all 32 corpus vectors pass, including the five that failed before.
+- Existing-test dispositions confirmed: `Find-PushDownPrivacyFinding over the shared vector corpus` (ASCII PD5 vectors), `skips PD5 for a null user name`, `returns no finding for empty text`, `declares PD5 as the git-user-name kind with no source`, and `does not match any of its own source texts` pass unchanged; the RepoGate suite passes unchanged.
+- Jest: the first attempt exited 75 (same queue timeout); the retry exited 1 with 42 passed and 4 failed. The 4 failures are exactly the corpus vectors listed in the fail-before record (pd5-nfc-name-nfd-text, pd5-nfd-name-nfc-text, pd5-dotted-capital-i, pd5-edge-trim-nel-bom), which [P2-T4] fixes; the `privacy pattern constants` pin passes with the new config key.
