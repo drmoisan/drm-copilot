@@ -37,7 +37,7 @@ Finding-Scope: contained
 
 ## Light Fix Tasks
 
-- [ ] [P0-T1] `.claude/lib/agent-memory/AgentMemoryCommit.psm1` and its bundle copy, finding R3: add `normalization` to `$script:AgentMemoryPatternEntryKey`, add the accepting row to `tests/scripts/claude-lib/agent-memory/AgentMemoryCommit.Tests.ps1`, run the selection at the new head, and re-check AC-12 and AC-15.
+- [x] [P0-T1] `.claude/lib/agent-memory/AgentMemoryCommit.psm1` and its bundle copy, finding R3: add `normalization` to `$script:AgentMemoryPatternEntryKey`, add the accepting row to `tests/scripts/claude-lib/agent-memory/AgentMemoryCommit.Tests.ps1`, run the selection at the new head, and re-check AC-12 and AC-15.
 
 ## Do Not Do
 
