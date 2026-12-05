@@ -28,19 +28,21 @@ Use this skill from the main session at the coordinator root when an epic child 
 
 1. From the coordinator root, run `pwsh -NoProfile -File .claude/lib/child-recovery/Invoke-ChildWorktreeRecovery.ps1 -IssueNumber <N>`.
 2. The script reads the coordinator checkpoint (epic first, then parallel), selects the one record for `<N>`, and resolves the child worktree by its `branch_name` through `Resolve-AgentTargetWorktree` with policy `FailClosedOnIdentity`. The recorded `worktree_path` is never read.
-3. It lists every changed, staged, deleted, and untracked path from `git status --porcelain=v1 -z --untracked-files=all` (ignored files are not listed), excludes `.claude/agent-memory/`, and sorts the paths.
+3. It reads `git status --porcelain=v1 -z --untracked-files=all` (ignored files are not listed), excludes `.claude/agent-memory/`, and builds two sorted sets: the full path set (every changed, staged, deleted, and untracked path, including the source of a staged rename), recorded as the receipt's `paths`, and the add operand set, recorded as `add_paths`, which omits the paths already staged as final (a staged deletion and the source of a staged rename). The unchanged source of a staged copy is in neither set.
 4. It scans the content of every listed path that exists with the host-token pattern set `child-recovery-host-tokens-v1` (ids `HT1` to `HT6`, the same ids as the cleanup preservation scan). A finding prints `CHILD_RECOVERY_PRIVACY_FINDING: <path> <pattern id>` and writes nothing; the matched text is never printed. Remove the finding from the child worktree and run the script again.
-5. On success it writes `artifacts/orchestration/recovery/recovery.issue-<N>.json` (the receipt) and `artifacts/orchestration/recovery/recovery.issue-<N>.message.txt` (the commit message, with a `wip(` subject naming the issue) at the coordinator root, overwriting an earlier receipt for the same issue, and prints three commands in order:
-   - `git -C <W> add -- <paths>`
-   - `git -C <W> commit -F <coordinator root>/artifacts/orchestration/recovery/recovery.issue-<N>.message.txt`
-   - `git -C <W> push -u origin <branch>`
-6. Run the three commands unchanged, one per Bash call, within 60 minutes of the receipt's `created_at`.
+5. On success it writes `artifacts/orchestration/recovery/recovery.issue-<N>.json` (the receipt) and `artifacts/orchestration/recovery/recovery.issue-<N>.message.txt` (the commit message, with a `wip(` subject naming the issue) at the coordinator root, overwriting an earlier receipt for the same issue, and prints the commands in order:
+   - `git -C '<W>' add -- <add_paths>`, each path single-quoted; this line is omitted when every path is already staged as final (an empty `add_paths`)
+   - `git -C '<W>' commit -F '<coordinator root>/artifacts/orchestration/recovery/recovery.issue-<N>.message.txt'`
+   - `git -C '<W>' push -u origin <branch>`
+
+   The `-C` value of every line and the `-F` path are single-quoted, with an embedded apostrophe written as `'\''`, so a root that contains a space passes one argument to git.
+6. Run the printed commands unchanged, one per Bash call, within 60 minutes of the receipt's `created_at`.
 
 ## Receipt and Gate Leg
 
-The receipt records `schema_version` 1, the issue, the branch, the child HEAD SHA (`worktree_head_sha`), the sorted paths and their `paths_sha256`, the message file path relative to the coordinator root, the scan result, and `created_at`. No field holds an absolute path.
+The receipt records `schema_version` 1, the issue, the branch, the child HEAD SHA (`worktree_head_sha`), the full path set as `paths`, the add operand set as `add_paths` (which omits the paths already staged as final), a `paths_sha256` computed over `paths`, the message file path relative to the coordinator root, the scan result, and `created_at`. No field holds an absolute path.
 
-The gate's child recovery leg admits the add only when its operands equal the receipt paths, and the commit only with `-F` or `--file` naming the receipt message file and a staged index equal to the receipt paths. It denies a stale receipt (older than 60 minutes), a receipt dated in the future, a moved HEAD, a branch mismatch, a scan that is not clean, and any other option or command shape, and the deny text then ends with `Child recovery leg not applied: CHILD_RECOVERY_<CODE>: <detail>`.
+The gate's child recovery leg admits the add only when its operands equal the receipt `add_paths` (with an empty `add_paths` every add is denied), and the commit only with `-F` or `--file` naming the receipt message file and a staged index equal to the receipt `paths`. It denies a stale receipt (older than 60 minutes), a receipt dated in the future, a moved HEAD, a branch mismatch, a scan that is not clean, and any other option or command shape, and the deny text then ends with `Child recovery leg not applied: CHILD_RECOVERY_<CODE>: <detail>`.
 
 ## Exit Codes
 

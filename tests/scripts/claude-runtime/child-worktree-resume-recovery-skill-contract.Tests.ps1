@@ -40,6 +40,8 @@ BeforeDiscovery {
     $rows = [System.Collections.Generic.List[hashtable]]::new()
     foreach ($file in @($skill, ($claudeBundle + $skill))) {
         $rows.Add(@{ Case = "SKILL [$file]"; File = $file; Heading = ''; Sub = ''; Tokens = @('Invoke-ChildWorktreeRecovery.ps1', 'recovery.issue-', 'commit -F', 'push -u origin', 'artifacts/orchestration/handoff/', 'CHILD_RECOVERY_PRIVACY_FINDING', 'policy-level control', 'own checkpoint') })
+        $rows.Add(@{ Case = "SKILL-PROCEDURE [$file]"; File = $file; Heading = '## Procedure'; Sub = ''; Tokens = @("-C '<W>'", 'add_paths') })
+        $rows.Add(@{ Case = "SKILL-RECEIPT [$file]"; File = $file; Heading = '## Receipt and Gate Leg'; Sub = ''; Tokens = @('add_paths', 'paths_sha256', 'staged index', 'already staged') })
     }
     foreach ($file in @($epicRun, ($claudeBundle + $epicRun))) {
         $rows.Add(@{ Case = "RUN [$file]"; File = $file; Heading = '## Resuming a Stopped Child (issue #1274)'; Sub = ''; Tokens = @('branch:', 'Canonical issue number for this feature is', 'git -C', 'run-test-suite.sh', 'artifacts/orchestration/handoff/', 'child-worktree-recovery') })
