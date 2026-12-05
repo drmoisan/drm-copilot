@@ -103,6 +103,8 @@ When a manifest feature carries `cross_epic_depends_on` (issue #1162), copy that
 same `features[]` entry as `cross_epic_depends_on`; the validator checks its shape only.
 `epic_issue_num` is the epic-level issue `epic-planner` promotes at planning time through `mcp__drm-copilot__potential_to_issue` with `promotion_type: epic` (issue #663; see `## Epic-Level Issue Promotion` in the `epic-plan` skill).
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `epic/<epic-slug>-integration` with each fan-in commit and at halt or completion, never on the trunk, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 <!-- harness-section: completion-requirements -->
 ## Completion Requirements
 
@@ -198,6 +200,8 @@ identity), `path` (optional; repository-relative to the main checkout), `purpose
 `abandoned`), `feature_folder` (a `features[]` folder), and `recorded_at` (optional). Never record
 an absolute path. When a manifest feature carries `cross_epic_depends_on` (issue #1162), copy that
 value into the same feature record as `cross_epic_depends_on`; the validator checks its shape only.
+
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `epic/<epic-slug>-integration` with each fan-in commit and at halt or completion, never on the trunk, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
 
 <!-- harness-section: completion -->
 ## Completion

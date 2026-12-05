@@ -155,6 +155,7 @@
     ".claude/hooks/validate-required-artifact-output.ps1",
     ".claude/hooks/validate-task-researcher-output.ps1",
     ".claude/hooks/worktree-poetry-venv-policy.ps1",
+    ".claude/rules/agent-memory.md",
     ".claude/rules/architecture-boundaries.md",
     ".claude/rules/bash-command-shape.md",
     ".claude/rules/benchmark-baselines.md",

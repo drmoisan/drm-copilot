@@ -1642,6 +1642,27 @@
       "decision_ref": "#1025:survey/difference-approval.md"
     },
     {
+      "id": "claude:path-scoped-rule:agent-memory",
+      "ecosystem": "claude",
+      "kind": "path-scoped-rule",
+      "name": "agent-memory",
+      "source_path": ".claude/rules/agent-memory.md",
+      "disposition": "generated",
+      "target_paths": [
+        ".claude/rules/agent-memory.md"
+      ],
+      "generated_from": "scripts/harness-generation/sources/rules/agent-memory.json",
+      "generator": "harness-generation/rules",
+      "parity_group": "rule:agent-memory",
+      "consumers": [
+        "claude-code",
+        "copilot-vscode"
+      ],
+      "owner_child": 3,
+      "decision_status": "provisional",
+      "decision_ref": "#1025:runbooks/e6-copilot-default-double-load.runbook.md"
+    },
+    {
       "id": "claude:path-scoped-rule:architecture-boundaries",
       "ecosystem": "claude",
       "kind": "path-scoped-rule",
@@ -7064,6 +7085,29 @@
       "decision_ref": "#1025:runbooks/e1-copilot-duplicate-skill-listing.runbook.md"
     },
     {
+      "id": "codex:skill:agent-memory",
+      "ecosystem": "codex",
+      "kind": "skill",
+      "name": "agent-memory",
+      "source_path": ".agents/skills/agent-memory/SKILL.md",
+      "disposition": "generated",
+      "target_paths": [
+        ".agents/skills/agent-memory/SKILL.md"
+      ],
+      "generated_from": "scripts/harness-generation/sources/rules/agent-memory.json",
+      "generator": "harness-generation/rules",
+      "parity_group": "skill:agent-memory",
+      "consumers": [
+        "codex",
+        "copilot-vscode",
+        "copilot-cli"
+      ],
+      "owner_child": 3,
+      "decision_status": "approved",
+      "decision_ref": "#1028:spec.md#owner-decisions",
+      "notes": "approved: native"
+    },
+    {
       "id": "codex:skill:architecture-boundaries",
       "ecosystem": "codex",
       "kind": "skill",
@@ -10270,6 +10314,26 @@
         "copilot-vscode"
       ],
       "owner_child": 6,
+      "decision_status": "provisional",
+      "decision_ref": "#1025:runbooks/e6-copilot-default-double-load.runbook.md"
+    },
+    {
+      "id": "copilot:path-scoped-rule:agent-memory",
+      "ecosystem": "copilot",
+      "kind": "path-scoped-rule",
+      "name": "agent-memory",
+      "source_path": ".github/instructions/agent-memory.instructions.md",
+      "disposition": "generated",
+      "target_paths": [
+        ".github/instructions/agent-memory.instructions.md"
+      ],
+      "generated_from": "scripts/harness-generation/sources/rules/agent-memory.json",
+      "generator": "harness-generation/rules",
+      "parity_group": "rule:agent-memory",
+      "consumers": [
+        "copilot-vscode"
+      ],
+      "owner_child": 3,
       "decision_status": "provisional",
       "decision_ref": "#1025:runbooks/e6-copilot-default-double-load.runbook.md"
     },

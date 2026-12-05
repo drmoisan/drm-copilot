@@ -162,6 +162,8 @@ Update it after every completed step with:
 
 Each required skill in the selected route must have a `skill_receipts[]` entry with `required = true` and non-empty `evidence`. Each required MCP tool must have an `mcp_call_receipts[]` entry with `ok = true` and non-empty `evidence` unless a valid `issue_adoption` record waives it. `local_execution_overrides` and `delegation_bypasses` must remain empty at completion. Any lifecycle operation recorded in `lifecycle_operations[]` must use `surface = "mcp"`.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on the item branch at each commit point (the preparation or runtime-tier evidence commit, the pre-review commit, the review-records commit, the pre-R4 commit, the stage-timing commit, and every halt); a standalone main session on the trunk commits memory only through the `documentationandmemories` consolidation branch, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 ## Native Automation Surface
 
 Use the `drm-copilot` MCP server as the preferred host automation surface. Do not call VS Code command IDs such as `drmCopilotExtension.*` directly.

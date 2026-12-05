@@ -102,6 +102,53 @@ BeforeDiscovery {
             $rows.Add(@{ Case = "$($spec.Unit) [$($copy.Copy)]"; File = $copy.File; Heading = $spec.Heading; Tokens = $spec.Tokens })
         }
     }
+
+    # Coordinator agents (P6-T1, AC-34): the commit duty and its target in each agent body.
+    $dutyTokens = @('Agent memory commit duty (issue #1273)', 'Invoke-AgentMemoryCommitCheck.ps1', 'Workers do not commit memory', 'stages nothing and halts')
+    $agentSpec = @(
+        @{ Unit = 'AC-34-ORCHESTRATOR'; File = '.claude/agents/orchestrator.md'; Heading = '## Checkpoint Persistence'; Codex = @('.codex/agents/orchestrator.toml', '## Checkpoint Persistence'); Target = 'on the item branch' }
+        @{ Unit = 'AC-34-EPIC-PLANNER'; File = '.claude/agents/epic-planner.md'; Heading = '## Checkpoint Persistence'; Codex = @('.codex/agents/epic-planner.toml', '## Checkpoint'); Target = 'on `epic/<epic-slug>-integration` with each fan-in commit' }
+        @{ Unit = 'AC-34-EPIC-ORCHESTRATOR'; File = '.claude/agents/epic-orchestrator.md'; Heading = '## Checkpoint Persistence'; Codex = @('.codex/agents/epic-orchestrator.toml', '## Checkpoint and Status'); Target = 'on `epic/<epic-slug>-integration` with each status-document or sync commit' }
+        @{ Unit = 'AC-34-PARALLEL-PLANNER'; File = '.claude/agents/parallel-planner.md'; Heading = '## Checkpoint Persistence'; Codex = $null; Target = 'on `parallel/<slug>-plan` with the manifest commit' }
+        @{ Unit = 'AC-34-PARALLEL-ORCHESTRATOR'; File = '.claude/agents/parallel-orchestrator.md'; Heading = '## Checkpoint Persistence'; Codex = $null; Target = 'on `parallel/<slug>-plan` at each halt and in Run Closing substep 3' }
+    )
+    foreach ($spec in $agentSpec) {
+        $copies = [System.Collections.Generic.List[hashtable]]::new()
+        $copies.Add(@{ Copy = 'claude'; File = $spec.File; Heading = $spec.Heading })
+        $copies.Add(@{ Copy = 'claude-bundle'; File = $claudeBundle + $spec.File; Heading = $spec.Heading })
+        if ($null -ne $spec.Codex) {
+            $copies.Add(@{ Copy = 'codex'; File = $spec.Codex[0]; Heading = $spec.Codex[1] })
+            $copies.Add(@{ Copy = 'codex-bundle'; File = $codexBundle + $spec.Codex[0]; Heading = $spec.Codex[1] })
+        }
+        foreach ($copy in $copies) {
+            $rows.Add(@{ Case = "$($spec.Unit) [$($copy.Copy)]"; File = $copy.File; Heading = $copy.Heading; Tokens = $dutyTokens + @($spec.Target) })
+        }
+    }
+
+    # Standing rule (P6-T2, AC-36): the owner rule in every rendered target and its bundle copy.
+    $ruleTokens = @('committed together with the work that produced them', 'committed periodically', 'never left uncommitted at the end of a stage', 'Invoke-AgentMemoryCommitCheck.ps1', '`documentationandmemories` consolidation branch')
+    foreach ($copy in @(
+            @{ Copy = 'claude-rule'; File = '.claude/rules/agent-memory.md' }
+            @{ Copy = 'claude-rule-bundle'; File = $claudeBundle + '.claude/rules/agent-memory.md' }
+            @{ Copy = 'codex-skill'; File = '.agents/skills/agent-memory/SKILL.md' }
+            @{ Copy = 'codex-skill-bundle'; File = $codexBundle + '.agents/skills/agent-memory/SKILL.md' }
+            @{ Copy = 'copilot-instruction'; File = '.github/instructions/agent-memory.instructions.md' }
+            @{ Copy = 'copilot-instruction-bundle'; File = 'extensions/drm-copilot/resources/customizations/.github/instructions/agent-memory.instructions.md' }
+        )) {
+        $rows.Add(@{ Case = "AC-36-RULE [$($copy.Copy)]"; File = $copy.File; Heading = '# Agent Memory'; Tokens = $ruleTokens })
+    }
+
+    # Execution-environment brief (P6-T3, AC-38): the four byte-identical copies carry the bullets.
+    $briefTokens = @('-AdditionalTree', 'Get-OrchestrationBookkeepingDeclaredRoot', 'validate-agent-memory-committed.ps1', 'AGENT_MEMORY_UNCOMMITTED:', 'AGENT_MEMORY_CHECK_UNAVAILABLE:', 'Invoke-AgentMemoryCommitCheck.ps1', 'AGENT_MEMORY_PRIVACY_CONFIG_INVALID:', 'AGENT_MEMORY_PRIVACY_FINDING:', 'Memory records rule (#1273)', 'Codex has no stop-hook twin')
+    foreach ($copy in @(
+            @{ Copy = 'codex-source'; File = '.agents/skills/execution-environment/SKILL.md' }
+            @{ Copy = 'claude'; File = '.claude/skills/execution-environment/SKILL.md' }
+            @{ Copy = 'claude-bundle'; File = $claudeBundle + '.claude/skills/execution-environment/SKILL.md' }
+            @{ Copy = 'codex-bundle'; File = $codexBundle + '.agents/skills/execution-environment/SKILL.md' }
+        )) {
+        $rows.Add(@{ Case = "AC-38-BRIEF-HOOKS [$($copy.Copy)]"; File = $copy.File; Heading = '## Hook Execution Context'; Tokens = $briefTokens })
+        $rows.Add(@{ Case = "AC-38-BRIEF-CONTRACTS [$($copy.Copy)]"; File = $copy.File; Heading = '## Contract Tests That Pin Mirrored Files'; Tokens = @('agent-memory-skill-contract.Tests.ps1') })
+    }
     $script:Row = $rows.ToArray()
     $script:CaseCount = @(@{ Cases = @($script:Row.Case) })
 }

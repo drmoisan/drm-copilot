@@ -299,6 +299,8 @@ fields at that item's confirmed merge, per the skill's `## Per-Item Merge-Confli
 `## Per-Item Merge to Main (Merge-on-Green)` sections. Nothing reads it, and no weight changes
 from it.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `parallel/<slug>-plan` at each halt and in Run Closing substep 3, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 ## Documentation Maintenance
 
 Maintain `.dev/parallel/<slug>/parallel-status.md` as a human-readable projection of the

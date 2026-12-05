@@ -188,6 +188,8 @@ lifecycle timestamps), `epic_merge_pr`, `epic_issue_num`, `model_routing_receipt
 (`delegation_receipts[]`, `skill_receipts[]`, `mcp_call_receipts[]`) populated with the `epic`
 route's required names from `config/orchestration-routing.json`.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `epic/<epic-slug>-integration` with each status-document or sync commit, after each child merge, and at halt or completion, never on the trunk, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 ## Documentation Maintenance
 
 Maintain `docs/features/epics/<epic-slug>/epic-status.md` as a human-readable projection of the
