@@ -22,6 +22,9 @@ BeforeAll {
     . (Join-Path $script:HookRoot 'hooks/enforce-orchestration-preimplementation-gate-child-recovery.ps1')
     . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
     Register-EpicStateBaselineMock -Seam 'Get-EpicScopeCheckpointText', 'Get-WorktreeItemCheckpointText', 'Get-WorktreeItemLiveRoot', 'Get-CheckpointContent' -Surface 'Claude'
+    # The gate literal also reaches the Codex gate, whose read seams get script-scope baseline mocks.
+    Import-Module (Join-Path $script:HookRoot 'lib/worktree-resolution/WorktreeResolution.psm1')
+    Register-EpicStateBaselineMock -Seam 'Get-EpicCheckpointContent', 'Get-ParallelCheckpointContent', 'Get-WorktreeResolutionGitFileText' -Surface 'Codex'
     Import-Module (Join-Path $script:HookRoot 'lib/worktree-resolution/EpicScopeResolution.psm1')
 
     $script:SessionRoot = '/synthetic-worktrees/epic-coordinator'

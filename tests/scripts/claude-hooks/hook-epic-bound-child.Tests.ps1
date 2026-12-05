@@ -20,6 +20,11 @@ BeforeAll {
     . (Join-Path $script:HookRoot 'hooks/hook-epic-bound-child.ps1')
     . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
     Register-EpicStateBaselineMock -Seam 'Get-EpicScopeCheckpointText', 'Get-WorktreeItemCheckpointText', 'Get-WorktreeItemLiveRoot', 'Get-WorktreeRunCheckpointText' -Surface 'Claude'
+    # The gate literal also reaches the Codex gate, and the parity row reaches the owner-directive
+    # hook (which defines functions only), so their read seams get script-scope baseline mocks.
+    . (Join-Path $script:HookRoot 'hooks/owner-directive-pass-down-target.ps1')
+    Import-Module (Join-Path $script:HookRoot 'lib/worktree-resolution/WorktreeResolution.psm1')
+    Register-EpicStateBaselineMock -Seam 'Get-CheckpointContent', 'Get-EpicCheckpointContent', 'Get-ParallelCheckpointContent', 'Get-WorktreeResolutionGitFileText', 'Read-OwnerDirectiveFileText' -Surface 'Codex'
 
     $script:SessionRoot = '/synthetic-worktrees/epic-coordinator'
     $script:ChildRoot = '/synthetic-worktrees/child-4242'
