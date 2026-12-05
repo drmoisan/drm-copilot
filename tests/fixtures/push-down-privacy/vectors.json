@@ -192,6 +192,18 @@
       "text": "written by example author",
       "gitUserName": "\u2003\u00a0\u0085\ufeff\u3000",
       "expected_ids": []
+    },
+    {
+      "name": "pd5-nfc-name-nfd-text-noncharacter",
+      "text": "written by Exa\u0308mple Author \ufffe",
+      "gitUserName": "Ex\u00e4mple Author",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-added-capital-u10d50",
+      "text": "written by example \ud803\udd70uthor",
+      "gitUserName": "Example \ud803\udd50uthor",
+      "expected_ids": ["PD5"]
     }
   ],
   "normalization_vectors": [
@@ -248,6 +260,21 @@
       "input": "\u2003\u00a0 \ufeff",
       "expected": ""
     },
-    { "name": "empty", "input": "", "expected": "" }
+    { "name": "empty", "input": "", "expected": "" },
+    {
+      "name": "noncharacter-skips-nfc",
+      "input": "A\u0308\ufffe",
+      "expected": "a\u0308\ufffe"
+    },
+    {
+      "name": "added-capital-u1c89-lowered",
+      "input": "\u1c89",
+      "expected": "\u1c8a"
+    },
+    {
+      "name": "added-capital-u10d50-lowered",
+      "input": "\ud803\udd50",
+      "expected": "\ud803\udd70"
+    }
   ]
 }

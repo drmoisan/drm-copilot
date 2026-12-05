@@ -115,7 +115,7 @@ Seeded from issue:
 ## Acceptance Criteria
 - [ ] Repro steps now produce the expected behavior in all documented environments.
 - [x] Regression test(s) added and passing (list file path and test name).
-- [ ] Edge cases and invalid inputs are handled with correct errors or fallbacks.
+- [x] Edge cases and invalid inputs are handled with correct errors or fallbacks.
 - [x] No unintended behavior changes outside the defined scope.
 - [x] Required logs/telemetry updated and validated (if applicable).
 - [x] Performance constraints met or explicitly waived with rationale.

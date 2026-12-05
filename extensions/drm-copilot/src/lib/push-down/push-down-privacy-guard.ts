@@ -17,9 +17,15 @@
  *       `normalizePrivacyComparableText`, which the PowerShell scanner
  *       `ConvertTo-PushDownPrivacyComparableText` implements identically, so
  *       both guards report the same PD5 result (issue #1272).
+ *     - NFC is skipped for text that holds an unpaired surrogate or U+FFFE,
+ *       and lowering reads the pinned data file
+ *       `push-down-privacy-lowercase.json` through `PRIVACY_LOWERCASE_MAP`,
+ *       never the case data of the running runtime, so both guards lower
+ *       every code point identically on every runtime.
  */
 
 import { type CommandRunner } from "../subprocess-runner";
+import { PRIVACY_LOWERCASE_MAP } from "./push-down-privacy-lowercase";
 
 /** One privacy pattern; PD5 (`git-user-name`) has no regular expression. */
 export interface PrivacyPatternDefinition {
@@ -118,26 +124,33 @@ const PRIVACY_TRIM_CODE_POINTS: ReadonlySet<number> = new Set([
   0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff,
 ]);
 
-/** Matches an unpaired surrogate code unit (paired surrogates are code points under the u flag). */
-const UNPAIRED_SURROGATE = /\p{Cs}/u;
-
-/** U+0130, which lowers to U+0069 under the PD5 normalization. */
-const LATIN_CAPITAL_I_WITH_DOT_ABOVE = String.fromCodePoint(0x0130);
+/**
+ * Matches text for which NFC is skipped: an unpaired surrogate code unit
+ * (paired surrogates are code points under the u flag) or U+FFFE, which the
+ * .NET `String.Normalize` rejects.
+ */
+const NFC_SKIPPED = /[\p{Cs}\uFFFE]/u;
 
 /**
- * Lower one code point: U+0130 maps to U+0069, and every other code point
- * maps to its lowercase when that is exactly one code point and is otherwise
- * kept. An unpaired surrogate lowers to itself and so passes through.
+ * Lower one code point without runtime case data: U+0130 maps to U+0069,
+ * `A` to `Z` map to `a` to `z`, and every other code point maps through the
+ * pinned data file `push-down-privacy-lowercase.json` and is kept when the
+ * file does not list it. An unpaired surrogate is not listed and so passes
+ * through.
  *
  * @param char One code point (or one unpaired surrogate code unit).
  * @returns The lowered code point.
  */
 function lowerPrivacyCodePoint(char: string): string {
-  if (char === LATIN_CAPITAL_I_WITH_DOT_ABOVE) {
+  const codePoint = Number(char.codePointAt(0));
+  if (codePoint === 0x0130) {
     return "i";
   }
-  const lowered = char.toLowerCase();
-  return Array.from(lowered).length === 1 ? lowered : char;
+  if (codePoint >= 0x0041 && codePoint <= 0x005a) {
+    return String.fromCharCode(codePoint + 0x0020);
+  }
+  const mapped = PRIVACY_LOWERCASE_MAP.get(codePoint);
+  return mapped === undefined ? char : String.fromCodePoint(mapped);
 }
 
 /**
@@ -146,8 +159,11 @@ function lowerPrivacyCodePoint(char: string): string {
  * Three steps, identical to `ConvertTo-PushDownPrivacyComparableText` in
  * `scripts/ci/PushDownPrivacyScan.psm1`: (1) strip leading and trailing code
  * points of the explicit trim set; (2) Unicode NFC, skipped when the text
- * holds an unpaired surrogate; (3) per-code-point lowering. No full case
- * folding is applied: U+00DF is not expanded, U+0131 stays distinct from
+ * holds an unpaired surrogate or U+FFFE; (3) per-code-point lowering that
+ * reads no runtime case data: U+0130 maps to U+0069, `A` to `Z` map to `a`
+ * to `z`, and every other code point maps through the pinned Unicode 17.0
+ * data file `push-down-privacy-lowercase.json` and is otherwise kept. No full
+ * case folding is applied: U+00DF is not expanded, U+0131 stays distinct from
  * `i`, and internal whitespace is not collapsed. Cost is linear in the text
  * length.
  *
@@ -167,7 +183,7 @@ export function normalizePrivacyComparableText(text: string): string {
     end -= 1;
   }
   const trimmed = text.slice(start, end);
-  const composed = UNPAIRED_SURROGATE.test(trimmed)
+  const composed = NFC_SKIPPED.test(trimmed)
     ? trimmed
     : trimmed.normalize("NFC");
   let lowered = "";

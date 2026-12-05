@@ -62,5 +62,13 @@
   "./src/lib/push-down/push-down-privacy-guard.ts": {
     "lines": 85,
     "branches": 75
+  },
+  "./src/lib/push-down/push-down-privacy-lowercase.ts": {
+    "lines": 85,
+    "branches": 75
+  },
+  "./src/tools/generate-privacy-lowercase-data.ts": {
+    "lines": 85,
+    "branches": 75
   }
 }

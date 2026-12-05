@@ -65,16 +65,19 @@ Describe 'config/push-down-privacy-patterns.json schema' {
     }
 
     It 'declares PD5 as the git-user-name kind with no source' {
-        $pd5 = @($script:Document['patterns'])[4]
+        $pd5 = @($script:Document['patterns'] | Where-Object { $_['id'] -eq 'PD5' })[0]
         $pd5['kind'] | Should -Be 'git-user-name'
         $pd5.ContainsKey('source') | Should -BeFalse
     }
 
     It 'declares the PD5 normalization' {
-        $normalization = [string](@($script:Document['patterns'])[4]['normalization'])
+        $pd5 = @($script:Document['patterns'] | Where-Object { $_['id'] -eq 'PD5' })[0]
+        $normalization = [string]$pd5['normalization']
         [string]::IsNullOrWhiteSpace($normalization) | Should -BeFalse
         $normalization.Contains('NFC') | Should -BeTrue -Because 'the normalization names Unicode NFC'
         $normalization.Contains('U+0130') | Should -BeTrue -Because 'the normalization names the U+0130 override'
+        $normalization.Contains('U+FFFE') | Should -BeTrue -Because 'the normalization names the U+FFFE NFC skip'
+        $normalization.Contains('push-down-privacy-lowercase.json') | Should -BeTrue -Because 'the normalization names the pinned data file'
     }
 
     It 'declares exactly one allow rule: PD4 noreply with a reason' {
@@ -94,7 +97,7 @@ Describe 'config/push-down-privacy-patterns.json schema' {
 Describe 'Find-PushDownPrivacyFinding over the shared vector corpus' {
     It 'returns the expected pattern ids for vector <Name>' -ForEach $script:VectorCase {
         # Act
-        $findings = Find-PushDownPrivacyFinding -Text $Text -RelativePath 'vectors/sample.md' -GitUserName $GitUserName -Pattern $script:Pattern
+        $findings = Find-PushDownPrivacyFinding -Text $Text -RelativePath 'vectors/sample.md' -GitUserName $GitUserName -Pattern $script:Pattern -ErrorAction Stop
 
         # Assert
         (@($findings | ForEach-Object { $_.PatternId }) -join ',') | Should -BeExactly (@($Expected) -join ',')
@@ -104,7 +107,7 @@ Describe 'Find-PushDownPrivacyFinding over the shared vector corpus' {
 Describe 'ConvertTo-PushDownPrivacyComparableText' {
     It 'ConvertTo-PushDownPrivacyComparableText returns the expected output for normalization vector <Name>' -ForEach $script:NormalizationCase {
         # Act
-        $actual = ConvertTo-PushDownPrivacyComparableText -Text $Source
+        $actual = ConvertTo-PushDownPrivacyComparableText -Text $Source -ErrorAction Stop
 
         # Assert
         $actual | Should -BeExactly $ExpectedText
@@ -122,6 +125,91 @@ Describe 'ConvertTo-PushDownPrivacyComparableText' {
         [int]$actual[0] | Should -Be 0xD800
         [int]$actual[1] | Should -Be 0x0061
         [int]$actual[2] | Should -Be 0x0308
+    }
+
+    It 'normalizes text holding U+FFFE without an error record' {
+        # Arrange: A, a combining diaeresis, and U+FFFE; NFC is skipped for this text.
+        $text = 'A' + [string][char]0x0308 + [string][char]0xFFFE
+
+        # Act
+        $actual = ConvertTo-PushDownPrivacyComparableText -Text $text -ErrorAction Stop
+
+        # Assert
+        $actual | Should -BeExactly ('a' + [string][char]0x0308 + [string][char]0xFFFE)
+    }
+
+    It 'lowers without runtime case data' {
+        # Arrange
+        $moduleText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'scripts/ci/PushDownPrivacyScan.psm1') -Raw
+
+        # Assert
+        $moduleText.Contains('ToLowerInvariant') | Should -BeFalse -Because 'the lowering reads the pinned data file only'
+    }
+}
+
+Describe 'ConvertFrom-PushDownPrivacyLowercaseData' {
+    BeforeAll {
+        $script:LowercaseDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/src/lib/push-down/push-down-privacy-lowercase.json') -Raw
+
+        function Get-LowercaseDataText {
+            param([string] $Mappings = '{"00C0":"00E0"}', [string] $Schema = '1', [string] $Version = '"17.0"', [string] $Generator = '"g.ts"')
+            '{"schema_version":' + $Schema + ',"description":"d","unicode_version":' + $Version + ',"generator":' + $Generator + ',"mappings":' + $Mappings + '}'
+        }
+    }
+
+    It 'returns a dictionary of integers for a valid document' {
+        # Act
+        $map = ConvertFrom-PushDownPrivacyLowercaseData -Text (Get-LowercaseDataText -Mappings '{"00C0":"00E0","10400":"10428"}')
+
+        # Assert
+        $map.Count | Should -Be 2
+        $map[0x00C0] | Should -Be 0x00E0
+        $map[0x10400] | Should -Be 0x10428
+    }
+
+    It 'rejects <Label>' -ForEach @(
+        @{ Label = 'a non-object document'; Text = '[1]' }
+        @{ Label = 'schema_version 2'; Text = 'schema:2' }
+        @{ Label = 'a string schema_version'; Text = 'schema:"1"' }
+        @{ Label = 'an empty unicode_version'; Text = 'version:""' }
+        @{ Label = 'a non-string generator'; Text = 'generator:5' }
+        @{ Label = 'an empty mappings object'; Text = 'mappings:{}' }
+        @{ Label = 'an array mappings value'; Text = 'mappings:[]' }
+        @{ Label = 'a lowercase key'; Text = 'mappings:{"00c0":"00E0"}' }
+        @{ Label = 'a three-digit key'; Text = 'mappings:{"0C0":"00E0"}' }
+        @{ Label = 'a non-string value'; Text = 'mappings:{"00C0":224}' }
+        @{ Label = 'a key above U+10FFFF'; Text = 'mappings:{"110000":"00E0"}' }
+        @{ Label = 'a surrogate key'; Text = 'mappings:{"D800":"00E0"}' }
+        @{ Label = 'a surrogate value'; Text = 'mappings:{"00C0":"DC00"}' }
+        @{ Label = 'a key at U+007F'; Text = 'mappings:{"007F":"00E0"}' }
+        @{ Label = 'a value equal to its key'; Text = 'mappings:{"00C0":"00C0"}' }
+    ) {
+        # Arrange: Text is a raw document or one field override of the valid document.
+        $document = switch -Regex ($Text) {
+            '^schema:(.*)$' { Get-LowercaseDataText -Schema $Matches[1] }
+            '^version:(.*)$' { Get-LowercaseDataText -Version $Matches[1] }
+            '^generator:(.*)$' { Get-LowercaseDataText -Generator $Matches[1] }
+            '^mappings:(.*)$' { Get-LowercaseDataText -Mappings $Matches[1] }
+            default { $Text }
+        }
+
+        # Act and Assert
+        { ConvertFrom-PushDownPrivacyLowercaseData -Text $document } | Should -Throw 'push-down privacy lowercase data:*'
+    }
+
+    It 'pins the lowercase data to Unicode 17.0' {
+        # Arrange
+        $document = $script:LowercaseDataText | ConvertFrom-Json -AsHashtable
+
+        # Act
+        $map = ConvertFrom-PushDownPrivacyLowercaseData -Text $script:LowercaseDataText
+
+        # Assert
+        $document['unicode_version'] | Should -BeExactly '17.0'
+        $map[0x1C89] | Should -Be 0x1C8A
+        $map[0x10D50] | Should -Be 0x10D70
+        $map.ContainsKey(0x0130) | Should -BeFalse -Because 'U+0130 is handled by the override'
+        @($map.Keys | Where-Object { $_ -le 0x7F }).Count | Should -Be 0
     }
 }
 

@@ -11,11 +11,16 @@
 
     PD1 to PD4 are regular expressions. PD4 matches are allowed when the local part or the domain
     contains noreply (allow rule "noreply"). PD5 reports the git user name: the name and the text are
-    both passed through ConvertTo-PushDownPrivacyComparableText (explicit trim set, Unicode NFC, and
-    per-code-point lowering with U+0130 mapped to U+0069), and PD5 is reported when the normalized
-    name is non-empty and the normalized text contains it by ordinal comparison (issue #1272). The
-    TypeScript guard normalizePrivacyComparableText applies the same normalization, so both guards
-    report the same PD5 result.
+    both passed through ConvertTo-PushDownPrivacyComparableText (explicit trim set, Unicode NFC
+    skipped for text that holds an unpaired surrogate or U+FFFE, and per-code-point lowering with
+    U+0130 mapped to U+0069, A to Z lowered arithmetically, and every other code point mapped
+    through the pinned data file push-down-privacy-lowercase.json), and PD5 is reported when the
+    normalized name is non-empty and the normalized text contains it by ordinal comparison (issue
+    #1272). The TypeScript guard normalizePrivacyComparableText applies the same normalization and
+    reads the same data file, so both guards report the same PD5 result.
+
+    The data file is read at import from the extension source tree relative to this module, so the
+    module runs only in this repository.
 #>
 
 Set-StrictMode -Version Latest
@@ -28,10 +33,13 @@ $script:PrivacyTrimCodePoint = [System.Collections.Generic.HashSet[int]]::new([i
         0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF
     ))
 
-function Test-PushDownPrivacyUnpairedSurrogate {
+function Test-PushDownPrivacyNfcSkipped {
     <#
     .SYNOPSIS
-        Return true when the text holds a surrogate code unit that is not part of a valid pair.
+        Return true when NFC is skipped for the text: it holds an unpaired surrogate or U+FFFE.
+    .DESCRIPTION
+        String.Normalize throws for text that holds U+FFFE or an unpaired surrogate, while the
+        JavaScript normalize does not, so both guards skip NFC for such text (issue #1272).
     .PARAMETER Text
         The text to inspect.
     #>
@@ -47,13 +55,85 @@ function Test-PushDownPrivacyUnpairedSurrogate {
             $index += 2
             continue
         }
-        if ([char]::IsSurrogate($Text[$index])) {
+        if ([char]::IsSurrogate($Text[$index]) -or [int]$Text[$index] -eq 0xFFFE) {
             return $true
         }
         $index++
     }
     return $false
 }
+
+function ConvertFrom-PushDownPrivacyLowercaseData {
+    <#
+    .SYNOPSIS
+        Parse the text of push-down-privacy-lowercase.json into a code-point dictionary (issue #1272).
+    .DESCRIPTION
+        Applies the checks of parsePrivacyLowercaseData in the TypeScript module
+        push-down-privacy-lowercase.ts and throws on a violation: schema_version 1, a non-empty
+        unicode_version and generator, a non-empty mappings object, keys and values of 4 to 6
+        uppercase hexadecimal digits that are code points other than surrogates, keys above U+007F,
+        and no value equal to its key.
+    .PARAMETER Text
+        The JSON text of the data file.
+    .OUTPUTS
+        A dictionary from source code point to lowercase code point.
+    #>
+    [CmdletBinding()]
+    [OutputType([System.Collections.Generic.Dictionary[int, int]], [object[]])]
+    param(
+        [Parameter(Mandatory)][string] $Text
+    )
+
+    $prefix = 'push-down privacy lowercase data:'
+    $document = $Text | ConvertFrom-Json -AsHashtable -ErrorAction Stop
+    if ($document -isnot [System.Collections.IDictionary]) {
+        throw "$prefix the document is not an object."
+    }
+    $schema = $document['schema_version']
+    if (-not ($schema -is [long] -or $schema -is [int] -or $schema -is [double] -or $schema -is [decimal]) -or $schema -ne 1) {
+        throw "$prefix schema_version must be 1."
+    }
+    foreach ($name in @('unicode_version', 'generator')) {
+        if ($document[$name] -isnot [string] -or $document[$name].Length -eq 0) {
+            throw "$prefix $name must be non-empty."
+        }
+    }
+    $mappings = $document['mappings']
+    if ($mappings -isnot [System.Collections.IDictionary] -or $mappings.Count -eq 0) {
+        throw "$prefix mappings must be a non-empty object."
+    }
+    $result = [System.Collections.Generic.Dictionary[int, int]]::new()
+    foreach ($key in @($mappings.Keys)) {
+        $codePoint = @{}
+        foreach ($role in @('key', 'value')) {
+            $text = if ($role -eq 'key') { $key } else { $mappings[$key] }
+            if ($text -isnot [string] -or $text -cnotmatch '^[0-9A-F]{4,6}$') {
+                throw "$prefix a mapping $role is not 4 to 6 uppercase hexadecimal digits."
+            }
+            $number = [System.Convert]::ToInt32($text, 16)
+            if ($number -gt 0x10FFFF) {
+                throw "$prefix a mapping $role is above U+10FFFF."
+            }
+            if ($number -ge 0xD800 -and $number -le 0xDFFF) {
+                throw "$prefix a mapping $role is a surrogate."
+            }
+            $codePoint[$role] = $number
+        }
+        if ($codePoint['key'] -le 0x7F) {
+            throw "$prefix a mapping key is at or below U+007F."
+        }
+        if ($codePoint['value'] -eq $codePoint['key']) {
+            throw "$prefix a mapping value equals its key."
+        }
+        $result[$codePoint['key']] = $codePoint['value']
+    }
+    return , $result
+}
+
+# The pinned lowercase data of the PD5 normalization (issue #1272), read once at import. The file
+# lives in the extension source tree beside the TypeScript guard that imports it.
+$script:PrivacyLowercaseMap = ConvertFrom-PushDownPrivacyLowercaseData -Text (Get-Content -Raw -LiteralPath (
+        Join-Path $PSScriptRoot '../../extensions/drm-copilot/src/lib/push-down/push-down-privacy-lowercase.json'))
 
 function ConvertTo-PushDownPrivacyComparableText {
     <#
@@ -62,11 +142,12 @@ function ConvertTo-PushDownPrivacyComparableText {
     .DESCRIPTION
         Applies three steps, identical to normalizePrivacyComparableText in the TypeScript guard:
         (1) strip leading and trailing code points of the explicit trim set; (2) Unicode NFC,
-        skipped when the text holds an unpaired surrogate; (3) per-code-point lowering, where U+0130
-        maps to U+0069, every other code point maps to its invariant lowercase, and unpaired
-        surrogates pass through. No full case folding is applied: U+00DF is not expanded, U+0131
-        stays distinct from i, and internal whitespace is not collapsed. Cost is linear in the
-        text length.
+        skipped when the text holds an unpaired surrogate or U+FFFE; (3) per-code-point lowering
+        that reads no runtime case data: U+0130 maps to U+0069, A to Z map to a to z, every other
+        code point maps through the pinned Unicode 17.0 data file push-down-privacy-lowercase.json
+        and is kept when the file does not list it, and unpaired surrogates pass through. No full
+        case folding is applied: U+00DF is not expanded, U+0131 stays distinct from i, and
+        internal whitespace is not collapsed. Cost is linear in the text length.
     .PARAMETER Text
         The text to normalize.
     .OUTPUTS
@@ -85,7 +166,7 @@ function ConvertTo-PushDownPrivacyComparableText {
     $trimmed = $Text.Substring($start, $end - $start)
 
     $composed = $trimmed
-    if (-not (Test-PushDownPrivacyUnpairedSurrogate -Text $trimmed)) {
+    if (-not (Test-PushDownPrivacyNfcSkipped -Text $trimmed)) {
         $composed = $trimmed.Normalize([System.Text.NormalizationForm]::FormC)
     }
 
@@ -93,21 +174,24 @@ function ConvertTo-PushDownPrivacyComparableText {
     $index = 0
     while ($index -lt $composed.Length) {
         if ([char]::IsSurrogatePair($composed, $index)) {
-            $rune = [System.Text.Rune]::new($composed[$index], $composed[$index + 1])
+            $value = [char]::ConvertToUtf32($composed[$index], $composed[$index + 1])
             $index += 2
         } elseif ([char]::IsSurrogate($composed[$index])) {
             [void]$builder.Append($composed[$index])
             $index++
             continue
         } else {
-            $rune = [System.Text.Rune]::new($composed[$index])
+            $value = [int]$composed[$index]
             $index++
         }
-        if ($rune.Value -eq 0x0130) {
-            [void]$builder.Append('i')
-        } else {
-            [void]$builder.Append([System.Text.Rune]::ToLowerInvariant($rune).ToString())
+        if ($value -eq 0x0130) {
+            $value = 0x0069
+        } elseif ($value -ge 0x0041 -and $value -le 0x005A) {
+            $value += 0x0020
+        } elseif ($script:PrivacyLowercaseMap.ContainsKey($value)) {
+            $value = $script:PrivacyLowercaseMap[$value]
         }
+        [void]$builder.Append([char]::ConvertFromUtf32($value))
     }
     return $builder.ToString()
 }
@@ -266,4 +350,4 @@ function Get-PushDownPrivacyFileList {
     return , $sorted
 }
 
-Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, Test-PushDownPrivacyNoreplyAddress, ConvertTo-PushDownPrivacyComparableText, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList
+Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, ConvertFrom-PushDownPrivacyLowercaseData, Test-PushDownPrivacyNoreplyAddress, ConvertTo-PushDownPrivacyComparableText, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList

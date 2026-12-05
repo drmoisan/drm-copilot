@@ -181,27 +181,46 @@ describe("normalizePrivacyComparableText", () => {
     ]);
   });
 
-  it("keeps a code point whose lowercase is more than one code point", () => {
-    // Arrange: no current code point other than U+0130 (overridden) lowers to
-    // several code points, so the runtime lowercase of A is replaced with a and
-    // U+0307 for this case only.
-    const original = String.prototype.toLowerCase;
-    const twoCodePoints = String.fromCharCode(0x0061, 0x0307);
-    const spy = jest
-      .spyOn(String.prototype, "toLowerCase")
-      .mockImplementation(function (this: string): string {
-        return String(this) === "A" ? twoCodePoints : original.call(this);
-      });
+  it("lowers through the pinned data without String.prototype.toLowerCase", () => {
+    // Arrange: any call of toLowerCase throws, so the case fails if the guard
+    // reads the case data of the running runtime.
+    const normalizeWithoutToLowerCase = (
+      text: string,
+    ): { readonly actual: string; readonly calls: number } => {
+      const spy = jest
+        .spyOn(String.prototype, "toLowerCase")
+        .mockImplementation(() => {
+          throw new Error("toLowerCase must not be called");
+        });
+      try {
+        const actual = normalizePrivacyComparableText(text);
+        return { actual, calls: spy.mock.calls.length };
+      } finally {
+        spy.mockRestore();
+      }
+    };
 
-    try {
-      // Act
-      const actual = normalizePrivacyComparableText("Ab");
+    // Act
+    const result = normalizeWithoutToLowerCase(
+      String.fromCodePoint(0x00c4, 0x0042),
+    );
 
-      // Assert
-      expect(actual).toBe("Ab");
-    } finally {
-      spy.mockRestore();
-    }
+    // Assert (after the restore, so no matcher meets the throwing spy)
+    expect(result.actual).toBe(String.fromCodePoint(0x00e4, 0x0062));
+    expect(result.calls).toBe(0);
+  });
+
+  it("skips NFC for text holding U+FFFE", () => {
+    // Arrange: a, a combining diaeresis, and U+FFFE.
+    const text = String.fromCharCode(0x0061, 0x0308, 0xfffe);
+
+    // Act
+    const actual = normalizePrivacyComparableText(text);
+
+    // Assert
+    expect(Array.from(actual, (char) => char.charCodeAt(0))).toEqual([
+      0x0061, 0x0308, 0xfffe,
+    ]);
   });
 });
 
