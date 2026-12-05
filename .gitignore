@@ -76,3 +76,7 @@ extensions/drm-copilot/coverage
 /tests/fixtures/harness-ci/**/bin/
 /tests/fixtures/harness-ci/**/obj/
 /tests/fixtures/harness-ci/**/artifacts/
+
+# Issue #1272: Pester NUnit test output and codex-native-converter debug output at the repository root.
+/testResults.xml
+/virtual/

@@ -1,0 +1,15 @@
+# Task Check: R1 P1-T6 (PowerShell scanner reads the pinned data; NFC skip rule)
+
+Timestamp: 2026-12-05T06-24
+Plan: remediation-plan.2026-12-05T04-34.md
+Command: sh SCRATCH/issue-1272-r1-ps-static.sh scripts/ci/PushDownPrivacyScan.psm1,tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 (three passes); sh SCRATCH/issue-1272-retry-suite.sh r1-t6-pester pester -TestPath tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 tests/scripts/ci/PushDownPrivacy.RepoGate.Tests.ps1; sh SCRATCH/issue-1272-retry-suite.sh r1-t6-jest jest-extension "--testPathPatterns=test/lib/push-down/push-down-privacy-guard\.test\.ts"
+EXIT_CODE: 0
+Output Summary:
+- Changed files: scripts/ci/PushDownPrivacyScan.psm1 (Test-PushDownPrivacyUnpairedSurrogate renamed to Test-PushDownPrivacyNfcSkipped, true for an unpaired surrogate or U+FFFE; new exported ConvertFrom-PushDownPrivacyLowercaseData with the RD3 checks and the message prefix "push-down privacy lowercase data:"; the data file is loaded at import relative to $PSScriptRoot; ConvertTo-PushDownPrivacyComparableText lowers by U+0130, A to Z, the map, keep, with no Rune.ToLowerInvariant call; module .DESCRIPTION and function help updated), tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 (added "normalizes text holding U+FFFE without an error record", "lowers without runtime case data", "returns a dictionary of integers for a valid document", the table-driven "rejects <Label>" case with 15 RD3 violations, and "pins the lowercase data to Unicode 17.0").
+- Selection and rule: the mirrored test of the module and the RepoGate suite (imports the module); the Jest guard test (reader of the shared corpus).
+- Static pass 1: format 0 Formatted: lines; PSScriptAnalyzer 1 Information finding (PSUseOutputTypeCorrectly on the comma return of the new function). The test helper was also renamed from a New- verb to Get-LowercaseDataText, and the schema check was widened to accept any JSON number equal to 1, as the TypeScript === 1 check does. Restarted.
+- Static pass 2: format exit 0, 0 Formatted: lines; PSScriptAnalyzer 1 finding (same). Fix: OutputType gained [object[]], as on the module's other comma-returning functions. Static pass 3: format exit 0, 0 Formatted: lines; PSScriptAnalyzer exit 0, 0 findings; 0 non-ASCII lines in both files.
+- Pester selection (attempt 3 after two queue timeouts, 137 s): launcher exit 0; 99 passed, 0 failed (PushDownPrivacyScan.Tests.ps1 94, RepoGate 5), including every P1-T1 fail-before case; skips PD5 for a null user name, returns no finding for empty text, passes an unpaired surrogate through and leaves the text uncomposed, and the RepoGate cases pass unchanged.
+- An earlier insertion attempt duplicated the file tail because String.replace read the inserted text's dollar-apostrophe as a replacement pattern; the test file was rebuilt from HEAD with the P1-T1 edits re-applied (identical 5-insertion, 4-deletion diff) before the additions were inserted with a literal split-and-join.
+- Jest selection (attempt 4 after three queue timeouts, 17 s): launcher exit 0; 1 suite; 72 passed, 0 failed.
+- Size: module 353 lines, test 308 lines (both under 500).

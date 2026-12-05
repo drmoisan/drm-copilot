@@ -1,0 +1,13 @@
+# Task Check: R1 P1-T3 (lowercase data generator entry point)
+
+Timestamp: 2026-12-05T05-59
+Plan: remediation-plan.2026-12-05T04-34.md
+Command: sh SCRATCH/issue-1272-r1-ts-task-static.sh src/tools/generate-privacy-lowercase-data.ts test/tools/generate-privacy-lowercase-data.test.ts [jest.push-down-coverage.json]; sh SCRATCH/issue-1272-retry-suite.sh r1-t3-jest jest-extension "--testPathPatterns=test/tools/generate-privacy-lowercase-data\.test\.ts"; after the fix, sh SCRATCH/issue-1272-retry-suite.sh r1-t3b-jest jest-extension "--testPathPatterns=test/tools/generate-privacy-lowercase-data\.test\.ts" --coverage "--collectCoverageFrom=src/tools/generate-privacy-lowercase-data.ts" --coverageReporters=text "--coverageThreshold={}"
+EXIT_CODE: 0
+Output Summary:
+- Changed files: extensions/drm-copilot/src/tools/generate-privacy-lowercase-data.ts (new; exports GENERATOR_SCRIPT_FILE_NAME, resolveDataPath, isGeneratorScriptEntry, readRuntimeUnicodeVersion, main with seams for the Unicode version, the write, and error reporting), extensions/drm-copilot/test/tools/generate-privacy-lowercase-data.test.ts (new; node:fs mocked), extensions/drm-copilot/jest.push-down-coverage.json (85/75 entry for the generator).
+- Selection and rule: the mirrored test of the new entry point, test/tools/generate-privacy-lowercase-data.test.ts.
+- First static pass: prettier --check exit 1 on the test file; prettier --write rewrote it; restarted. Second pass: format exit 0 (unchanged), eslint exit 0, both tsc runs exit 0, 0 non-ASCII lines.
+- First Jest selection (r1-t3-jest, attempt 1): launcher exit 1; the suite failed to run because process.versions is read-only and jest.replaceProperty cannot restore it. Fix: the default version reader became the exported function readRuntimeUnicodeVersion, tested against process.versions itself (version-independent); the default-reporter case passes an explicit version seam. Static pass re-run: all steps exit 0, files unchanged.
+- Second Jest selection (r1-t3b-jest, attempt 1, 50 s): launcher exit 0; 1 suite; 10 passed, 0 failed. The coverage flags of this run were an informational probe, not gate evidence (generator lines 98.19%, branches 92.3%; uncovered: the process-entry call at the end of the file).
+- Cases: a matching version writes the serialized data (expected text from the same module functions) to the data path and returns 0; a different or absent version writes nothing, returns 1, and reports a message naming both versions; a write failure returns 1; a non-Error throw is reported as text; the default writer and reporter are bound; the entry check accepts only the bundled name.
