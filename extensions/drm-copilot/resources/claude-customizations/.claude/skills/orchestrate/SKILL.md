@@ -592,3 +592,14 @@ Requirement for the delegated path: Claude Code 2.1.219 or later, `CLAUDE_CODE_M
 Outcome when the depth is insufficient: the orchestrator's Agent-tool preflight records `blocked_reason: "spawn_agent_unavailable"`, does no specialist work, and returns a line beginning `AGENT_TOOL_UNAVAILABLE`, and the coordinator halts with the same reason.
 
 Fallback: when the depth cannot be raised, the main session itself launches each per-feature `Agent(orchestrator)` with the same delegation prompt the coordinator would have sent, including `Preparation mode: true` on the preparation path, so each orchestrator runs at depth 1 and its specialists at depth 2.
+
+## Task Commit Cadence (issue #1274)
+
+During S5 the executor commits each checked-off task as it goes: it stages only that task's paths with `git add -- <paths>`, never a path under `.claude/agent-memory/`, and pushes after each committed phase gate. Two consequences apply to this orchestrator:
+
+- **Empty staged set at the Pre-Feature-Review Commit.** When the Pre-Feature-Review Commit finds an empty staged set and the branch carries task commits since the merge base (`git log --oneline <base>..HEAD` is non-empty, where `<base>` is `git merge-base <recorded base branch> HEAD`), the empty staged set is not an error. Record the existing head as the reviewed head and continue; do not create an empty commit.
+- **Planner guidance for task assertions.** A task's acceptance assertions anchor on `git diff --name-only <base>...HEAD`, where `<base>` is `git merge-base <recorded base branch> HEAD`, plus `git status --porcelain` for the current task's paths only. No assertion depends on an earlier task's uncommitted state, because the executor has already committed it.
+
+## Gate Denial Recording (issue #1274)
+
+When a child or worker return reports a preimplementation gate denial (a deny text that begins `PREIMPLEMENTATION_GATE_BLOCKED`), record the top-level `gate_denial` object in the item checkpoint together with `blocked_reason: "policy_hold"`: `code` (for example `PREIMPLEMENTATION_GATE_BLOCKED`), `reason_code` (for example `target-mixed`), `detail` (the deny text with every absolute path reduced to its worktree-relative form or `<W>`), and `recovery` (for example `/child-worktree-recovery`, or an empty string when no recovery step applies). The `blocked_reason` vocabulary is unchanged. When the item resumes, remove `gate_denial` together with the `policy_hold` value. The key is defined in `## Gate Denial Key (issue #1274)` of the orchestrator-state rule, and the epic progress report renders it as `policy_hold (gate: <reason_code>; recovery: <recovery>)`.
