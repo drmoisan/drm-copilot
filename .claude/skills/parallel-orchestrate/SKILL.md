@@ -252,6 +252,12 @@ rather than an omission.
 
 **Checkpoint hygiene (issue #673).** The coordinating session never holds a per-feature checkpoint at its own root. Before the first item delegation of a run it moves any `artifacts/orchestration/orchestrator-state.json` at its root to `artifacts/orchestration/handoff/orchestrator-state.issue-<issue-num>.<yyyy-MM-ddTHH-mm>.json`, and writes none there for the rest of the run, because each item's checkpoint lives in that item's worktree. A gated call the coordinator issues on an item's behalf is resolved by the item's issue number and branch, never by the coordinator root.
 
+### Resuming a Stopped Item (issue #1274)
+
+- **No gate step-aside is needed.** A parallel coordinator root on `parallel/<slug>-plan` is not epic scope, so the target-mixed denial of an epic child does not arise for a parallel item, and neither the bound-child step-aside nor the child recovery leg of the preimplementation gate applies. The resume prompt shape still applies: the resumed item orchestrator's prompt carries one `branch: <branch_name>` line and the canonical issue line `Canonical issue number for this feature is <N>.`, repeated in its worker delegations, and the item and its workers use the sibling-worktree command forms of `.claude/rules/bash-command-shape.md`.
+- **Shared recovery steps.** The `child-worktree-recovery` skill and its script, the per-task executor commits, the branch-plus-issue stop-hook resolution, and the `gate_denial` record apply to parallel items unchanged.
+- **Item checkpoint not ready.** For a parallel item whose checkpoint is not ready, the recovery script still plans the receipt and prints the commands, but each printed `git -C <W>` command is decided by the item's own checkpoint in W and may be denied; make that item's own checkpoint ready, or resume the item, before running them.
+
 ## Parallel-Mode Kickoff Parameter
 
 When `parallel-orchestrator` delegates an item to `Agent(orchestrator)`, the delegation prompt
