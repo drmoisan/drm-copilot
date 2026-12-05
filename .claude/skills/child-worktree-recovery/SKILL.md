@@ -56,7 +56,7 @@ The gate's child recovery leg admits the add only when its operands equal the re
 
 ## After the Commit
 
-- Archive a superseded child checkpoint before a resumed child writes a new one: copy it to `artifacts/orchestration/handoff/orchestrator-state.issue-<N>.<yyyy-MM-ddTHH-mm>.json` (UTC stamp read from the clock).
+- Archive a superseded child checkpoint before a resumed child writes a new one: move it to `artifacts/orchestration/handoff/orchestrator-state.issue-<N>.<yyyy-MM-ddTHH-mm>.json` (UTC stamp read from the clock).
 - Resume the child with a bound delegation, or continue the coordinator's fan-in for the pushed branch.
 
 ## Parallel Items

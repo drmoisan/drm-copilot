@@ -42,6 +42,7 @@ BeforeDiscovery {
         $rows.Add(@{ Case = "SKILL [$file]"; File = $file; Heading = ''; Sub = ''; Tokens = @('Invoke-ChildWorktreeRecovery.ps1', 'recovery.issue-', 'commit -F', 'push -u origin', 'artifacts/orchestration/handoff/', 'CHILD_RECOVERY_PRIVACY_FINDING', 'policy-level control', 'own checkpoint') })
         $rows.Add(@{ Case = "SKILL-PROCEDURE [$file]"; File = $file; Heading = '## Procedure'; Sub = ''; Tokens = @("-C '<W>'", 'add_paths') })
         $rows.Add(@{ Case = "SKILL-RECEIPT [$file]"; File = $file; Heading = '## Receipt and Gate Leg'; Sub = ''; Tokens = @('add_paths', 'paths_sha256', 'staged index', 'already staged') })
+        $rows.Add(@{ Case = "SKILL-ARCHIVE [$file]"; File = $file; Heading = '## After the Commit'; Sub = ''; Tokens = @('move it to', 'artifacts/orchestration/handoff/') })
     }
     foreach ($file in @($epicRun, ($claudeBundle + $epicRun))) {
         $rows.Add(@{ Case = "RUN [$file]"; File = $file; Heading = '## Resuming a Stopped Child (issue #1274)'; Sub = ''; Tokens = @('branch:', 'Canonical issue number for this feature is', 'git -C', 'run-test-suite.sh', 'artifacts/orchestration/handoff/', 'child-worktree-recovery') })
@@ -66,7 +67,8 @@ BeforeDiscovery {
     $script:OrderRow = @($executor | ForEach-Object { @{ Case = "ORDER [$_]"; File = $_ } })
     $script:AbsenceRow = @($executor | ForEach-Object { @{ Case = "ABSENCE [$_]"; File = $_ } })
     $script:BulletRow = @($brief | ForEach-Object { @{ Case = "BRIEF-BULLET [$_]"; File = $_ } })
-    $script:CaseCount = @(@{ Cases = @($script:SectionRow.Case + $script:OrderRow.Case + $script:AbsenceRow.Case + $script:BulletRow.Case) })
+    $script:NoCopyRow = @(@($skill, ($claudeBundle + $skill)) | ForEach-Object { @{ Case = "SKILL-NOCOPY [$_]"; File = $_ } })
+    $script:CaseCount = @(@{ Cases = @($script:SectionRow.Case + $script:OrderRow.Case + $script:AbsenceRow.Case + $script:BulletRow.Case + $script:NoCopyRow.Case) })
 }
 
 BeforeAll {
@@ -167,6 +169,15 @@ Describe 'child worktree resume and recovery text (issue #1274)' {
         # Assert
         $scoped.Length | Should -BeGreaterThan 0 -Because "$File carries the scoped text"
         $missing.Count | Should -Be 0 -Because "$File is missing: $($missing -join ' | ')"
+    }
+
+    It 'CWR <Case> holds no copy instruction in After the Commit' -ForEach $script:NoCopyRow {
+        # Act
+        $scoped = Get-CwrScopedText -File $File -Heading '## After the Commit'
+
+        # Assert
+        $scoped.Length | Should -BeGreaterThan 0 -Because "$File carries the After the Commit section"
+        $scoped.Contains('copy it to') | Should -BeFalse -Because 'CR-10 archives a superseded checkpoint by a move, not a copy'
     }
 
     It 'CWR <Case> places the task-commit paragraph after the expect-fail paragraph' -ForEach $script:OrderRow {
