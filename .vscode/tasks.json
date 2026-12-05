@@ -275,7 +275,7 @@
 				"${input:ReleaseTagPushConfirm}"
 			],
 			"command": "pwsh",
-			"detail": "Post-merge: pushes the v<version> and mcp-server-v<version> release tags from the merged main versions to trigger the CI publish workflows. Performs no version bump and no upload.",
+			"detail": "Post-merge: pushes the mcp-server-v<version> and v<version> release tags from the merged main versions to trigger the CI publish workflows, confirms that each workflow started, and prints the run URLs. The script does not wait for npm; publish-extension.yml waits for the pinned MCP server version before it publishes. Resumes when only the mcp-server tag was pushed earlier. Performs no version bump and no upload.",
 			"label": "Release: Push Release Tags (post-merge)",
 			"options": {
 				"cwd": "${workspaceFolder}"

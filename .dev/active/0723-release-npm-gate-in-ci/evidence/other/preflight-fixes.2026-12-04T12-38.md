@@ -1,0 +1,15 @@
+# Preflight Fixes
+
+Timestamp: 2026-12-04T12-38
+Plan: .dev/active/0723-release-npm-gate-in-ci/plan.2026-12-04T07-03.md
+Signal: PREFLIGHT: REVISIONS REQUIRED (substantive defects returned separately; the fixes below are trivial and made in task text only)
+
+## Fixes
+
+1. [P0-T1] | stale tool mode | "PoshQC format in check mode" replaced by `Invoke-PoshQCFormat` with a non-writing `-WriteFile` seam and a `-GetFileList` seam over the named files, recording the count of `Formatted:` log lines as the drift count. `Invoke-PoshQCFormat` in `scripts/powershell/PoshQC/PoshQC.Analyzer.psm1` has no check switch; a write-mode run would repair drift before the baseline was recorded. "the five existing test files of `## Test Impact`" clarified as the five that `## Test Impact` marks for edit. The before-and-after `git status --porcelain` observation is unchanged.
+2. [P2-T1] | validator-blind selector form | The step selectors are stated as `Select-Object -First 1`. The existing `@(...)[0]` form throws "Index was outside the bounds of the array." under `Set-StrictMode -Version Latest` when nothing matches (probed in SCRATCH), so selecting the not-yet-existing `Check whether the version is already published` step that way would fail `BeforeAll` and every It, contradicting the task's own "every other It passes" fail-before condition. The assertions are unchanged.
+3. [P4-T1] | ambiguous wording | "the found case asserts the URL return" changed to "both found cases, first attempt and later attempt, assert the URL return"; both existing check (a) found-case Its read the same `runListFound` fixture that gains `url`.
+4. [P4-T1] | validator-blind defect class (git grep on files the plan creates) | `git grep` changed to `git grep --untracked` so that test files created earlier in the plan and not yet committed are searched; the asserted token and the expected result (no output, exit 1) are unchanged.
+5. [P4-T1], [P4-T2] | incomplete test selection | Added the readers of `config/poshqc-shard-weights.json`, `tests/scripts/claude-runtime/copilot-layer-retirement.Tests.ps1` and `tests/scripts/ci/Select-PythonTestShard.Tests.ps1`, to the task check and the phase-gate union, as the task-check selection rule requires for a changed configuration path.
+6. [P5-T1], [P5-T2] | incomplete test selection; executor-selected evidence | Replaced "any further test the selection rule finds" with the named readers of the three changed paths: `tests/scripts/workflows/VsCodeQualityTasks.Tests.ps1`, `tests/scripts/claude-runtime/copilot-layer-retirement.Tests.ps1` and `tests/scripts/claude-runtime/policy-toolchain-naming.Tests.ps1` (read `README.md` and `.vscode/tasks.json`), and `tests/scripts/dev_tools/test_push_down_claude_config_carriage.py` (reads `README.md`).
+7. [P6-T1] | stale tool mode; file count | Same formatter correction as fix 1. The PowerShell file count changed from "three production, six test" to "three production, seven test": two created test files (`Wait-PinnedMcpServerVersion.Tests.ps1`, `Invoke-ReleaseTagPush.Resume.Tests.ps1`) and five edited test files.
