@@ -89,6 +89,12 @@ Describe "Invoke-ReleaseTagPush.ps1 - remote tag state and resume path" {
             $map.Count | Should -Be 1
         }
 
+        It "skips blank lines and lines that are not tag references" {
+            $map = ConvertFrom-LsRemoteTagOutput -Lines @('', "$($script:otherSha)`trefs/heads/main", 'From origin', "$($script:headSha)`trefs/tags/v0.0.3")
+            $map['v0.0.3'] | Should -Be $script:headSha
+            $map.Count | Should -Be 1
+        }
+
         It "returns an empty map for empty ls-remote output" {
             (ConvertFrom-LsRemoteTagOutput -Lines @()).Count | Should -Be 0
             (ConvertFrom-LsRemoteTagOutput -Lines $null).Count | Should -Be 0

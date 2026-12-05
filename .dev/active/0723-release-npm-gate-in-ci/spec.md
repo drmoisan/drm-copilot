@@ -246,17 +246,17 @@ Dispositions are taken from research section 2 and refined by the requirements a
 
 ## Acceptance Criteria
 
-- [ ] AC1: On a tag run, `publish-extension.yml` runs an npm gate step before "Publish to Marketplace" that reads the pinned MCP version from the bundled Codex `config.toml` and polls npm until that exact version resolves.
-- [ ] AC2: The gate's poll schedule covers at least 4 hours; the step and job `timeout-minutes` exceed the schedule and do not exceed 360.
-- [ ] AC3: The gate fails with `::error::` naming the version when the poll ends without a match, and when the pin is missing or malformed; the error text states the safe recovery.
-- [ ] AC4: On a pull-request run the gate and the publish step do not run.
-- [ ] AC5: `publish-mcp-npm.yml` skips `npm publish` with `::notice::` when the tag version already resolves, and otherwise publishes exactly as before.
-- [ ] AC6: The npm verify poll emits `::warning::` and exits 0 on timeout; a resolved version that differs from the tag version emits `::error::` and exits 1.
-- [ ] AC7: Every `pwsh` step that runs an expected-failing `npm view` resets `$LASTEXITCODE` or exits explicitly.
-- [ ] AC8: `Invoke-ReleaseTagPush.ps1` pushes both tags without waiting for npm or the publish step, confirms each workflow run exists, and exits 0 when both runs started.
-- [ ] AC9: The script's resume path pushes only `v<ver>` when `mcp-server-v<ver>` already exists on origin at the same commit, and the `VERSION_CONSUMED_ELSEWHERE` pre-check still aborts a fresh release whose version already resolves.
-- [ ] AC10: Unused verification code and its tests are removed or the remaining code is fully covered; Pester tests cover the script and the structural workflow assertions; `actionlint` passes.
-- [ ] AC11: `README.md` and `extensions/drm-copilot/PUBLISHING.md` describe the new flow, including the recovery for a gate timeout.
+- [x] AC1: On a tag run, `publish-extension.yml` runs an npm gate step before "Publish to Marketplace" that reads the pinned MCP version from the bundled Codex `config.toml` and polls npm until that exact version resolves.
+- [x] AC2: The gate's poll schedule covers at least 4 hours; the step and job `timeout-minutes` exceed the schedule and do not exceed 360.
+- [x] AC3: The gate fails with `::error::` naming the version when the poll ends without a match, and when the pin is missing or malformed; the error text states the safe recovery.
+- [x] AC4: On a pull-request run the gate and the publish step do not run.
+- [x] AC5: `publish-mcp-npm.yml` skips `npm publish` with `::notice::` when the tag version already resolves, and otherwise publishes exactly as before.
+- [x] AC6: The npm verify poll emits `::warning::` and exits 0 on timeout; a resolved version that differs from the tag version emits `::error::` and exits 1.
+- [x] AC7: Every `pwsh` step that runs an expected-failing `npm view` resets `$LASTEXITCODE` or exits explicitly.
+- [x] AC8: `Invoke-ReleaseTagPush.ps1` pushes both tags without waiting for npm or the publish step, confirms each workflow run exists, and exits 0 when both runs started.
+- [x] AC9: The script's resume path pushes only `v<ver>` when `mcp-server-v<ver>` already exists on origin at the same commit, and the `VERSION_CONSUMED_ELSEWHERE` pre-check still aborts a fresh release whose version already resolves.
+- [x] AC10: Unused verification code and its tests are removed or the remaining code is fully covered; Pester tests cover the script and the structural workflow assertions; `actionlint` passes.
+- [x] AC11: `README.md` and `extensions/drm-copilot/PUBLISHING.md` describe the new flow, including the recovery for a gate timeout.
 - [ ] AC12: CI on the PR head is green; the PR closes #723.
 
 AC12 is a CI-dependent criterion: it stays unchecked until the CI green gate records success on the PR head, and the item's own orchestrator run checks it off at S9. The PR runs of `publish-extension.yml` and `publish-mcp-npm.yml` must also be green at the branch head (`modified-workflow-needs-green-run`).
