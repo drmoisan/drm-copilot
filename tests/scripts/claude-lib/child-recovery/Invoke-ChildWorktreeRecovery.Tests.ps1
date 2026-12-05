@@ -22,8 +22,8 @@ BeforeAll {
         $result = [pscustomobject]@{ ExitCode = $ExitCode; Code = $null; Detail = $null; Output = $Output; Error = $ErrorLine }
         Mock Invoke-ChildRecoveryPlan { $result }.GetNewClosure()
         $script:Printed = [System.Collections.Generic.List[string]]::new()
-        $printed = $script:Printed
-        Mock Write-ChildWorktreeRecoveryLine { $printed.Add("${Stream}:$Text") }.GetNewClosure()
+        # A closure-bound mock body cannot read its own parameters, so the body writes to script scope.
+        Mock Write-ChildWorktreeRecoveryLine { $script:Printed.Add("${Stream}:$Text") }
     }
 }
 
