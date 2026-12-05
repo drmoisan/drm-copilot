@@ -136,6 +136,14 @@ These invariants apply only when the checkpoint contains a top-level `human_inte
 
 3. **Exception requires `runbook_path`.** A requirement whose `response == "exception"` must carry a non-empty `runbook_path` string. A missing, non-string, or empty/whitespace-only `runbook_path` on an `exception` requirement is a malformed requirement.
 
+## Gate Denial Key (issue #1274)
+
+An `orchestrator-state` checkpoint may carry the optional top-level key `gate_denial`, which records the preimplementation gate refusal that stopped an item.
+
+- **Fields.** `gate_denial` is an object with string fields `code` (for example `PREIMPLEMENTATION_GATE_BLOCKED`), `reason_code` (for example `target-mixed`), `detail` (the deny text with no absolute path; paths are reduced to their worktree-relative form or `<W>`), and `recovery` (for example `/child-worktree-recovery`, or an empty string).
+- **Vocabulary unchanged.** A checkpoint that carries `gate_denial` records `blocked_reason` `policy_hold`. The key adds no blocked-reason value, the existing validators accept it unchanged, and a checkpoint without the key validates exactly as before.
+- **Record and clear.** The orchestrator records `gate_denial` when a child or worker return reports a preimplementation gate denial, and clears it when the item resumes. The epic progress report renders `policy_hold (gate: <reason_code>; recovery: <recovery>)` from it.
+
 ## Enforcement
 
 - `scripts/dev_tools/validate_orchestrator_state.py` appends one error per violated invariant when a `remediation_loop` is present, using the existing validator message style (literal, checkpoint-context prefixed). The validator returns a list of error strings and does not mutate its input.

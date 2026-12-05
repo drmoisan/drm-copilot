@@ -438,6 +438,14 @@ At start, argv[0] resolves to an application through PATH (and PATHEXT on Window
 
 Honest disclosure: the merge-gate check and the preimplementation allowance are policy-level controls, not security controls. A writer in the same session can author `regeneration_events[]` and a delta outcome; the controls prove internal consistency, not origin. The delta outcome is not a full review, and the review/verdict status names the last full review's audit file.
 
+## Gate Denial Key (issue #1274)
+
+An `orchestrator-state` checkpoint may carry the optional top-level key `gate_denial`, which records the preimplementation gate refusal that stopped an item.
+
+- **Fields.** `gate_denial` is an object with string fields `code` (for example `PREIMPLEMENTATION_GATE_BLOCKED`), `reason_code` (for example `target-mixed`), `detail` (the deny text with no absolute path; paths are reduced to their worktree-relative form or `<W>`), and `recovery` (for example `/child-worktree-recovery`, or an empty string).
+- **Vocabulary unchanged.** A checkpoint that carries `gate_denial` records `blocked_reason` `policy_hold`. The key adds no blocked-reason value, the existing validators accept it unchanged, and a checkpoint without the key validates exactly as before.
+- **Record and clear.** The orchestrator records `gate_denial` when a child or worker return reports a preimplementation gate denial, and clears it when the item resumes. The epic progress report renders `policy_hold (gate: <reason_code>; recovery: <recovery>)` from it.
+
 ## Release-Commit Allowance Scope
 
 These rules apply only to a repository that commits `.claude/release-commit-allowance.json` at its worktree root (issue #1201). The file is destination-owned: it is never bundled, never published by push-down (both Claude publishers list it in `EXCLUDED_RELATIVE_PATHS`), and never shipped with a default; this repository commits none.
