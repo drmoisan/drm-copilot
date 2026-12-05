@@ -383,7 +383,7 @@ function Invoke-OrchestrationPreimplementationGateDecision {
     # The command and path legs consult the epic checkpoint first (issue #663). A call that
     # is not epic scope yields $null and continues to the unchanged single-feature path.
     if ($filePath -or $command) {
-        $epicDecision = Get-OrchestrationEpicScopeDecision -Command $command -FilePath $filePath
+        $epicDecision = Get-OrchestrationEpicScopeDecision -Command $command -FilePath $filePath -Envelope $payload.Envelope
         if ($null -ne $epicDecision) {
             return $epicDecision
         }

@@ -46,6 +46,9 @@ projects:
   - path: ".claude/lib/blast-radius"
     tier: T3
     rationale: "Runtime library shipped in the `.claude` bundle"
+  - path: ".claude/lib/child-recovery"
+    tier: T3
+    rationale: "Runtime library shipped in the `.claude` bundle"
   - path: ".claude/lib/ci-gate"
     tier: T3
     rationale: "Runtime library shipped in the `.claude` bundle"
