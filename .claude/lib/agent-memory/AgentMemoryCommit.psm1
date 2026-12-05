@@ -33,7 +33,7 @@ $script:AgentMemoryBaselineSource = [ordered]@{
 }
 $script:AgentMemoryConfigKey = [string[]]@('schema_version', 'privacy_patterns')
 $script:AgentMemoryPatternFileKey = [string[]]@('schema_version', 'patterns', 'allow')
-$script:AgentMemoryPatternEntryKey = [string[]]@('id', 'kind', 'source', 'flags', 'description')
+$script:AgentMemoryPatternEntryKey = [string[]]@('id', 'kind', 'source', 'flags', 'description', 'normalization')
 $script:AgentMemoryAllowEntryKey = [string[]]@('pattern_id', 'rule', 'reason')
 
 function Test-AgentMemoryPath {

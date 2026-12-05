@@ -194,6 +194,13 @@ Describe 'ConvertFrom-AgentMemoryPatternText (spec AC-14)' {
         $result.Value[0].AllowNoreply | Should -BeFalse
     }
 
+    It 'accepts a git-user-name entry that carries a normalization key' {
+        $text = '{"schema_version":1,"patterns":[{"id":"PD5","kind":"git-user-name","description":"d","normalization":"nfc"}]}'
+        $result = ConvertFrom-AgentMemoryPatternText -Text $text
+        $result.Valid | Should -BeTrue -Because $result.Detail
+        (@($result.Value | ForEach-Object { $_.Id }) -join '|') | Should -BeExactly 'PD5'
+    }
+
     It 'rejects <Label>' -ForEach $script:InvalidPatternCase {
         $result = ConvertFrom-AgentMemoryPatternText -Text $Text
         $result.Valid | Should -BeFalse
