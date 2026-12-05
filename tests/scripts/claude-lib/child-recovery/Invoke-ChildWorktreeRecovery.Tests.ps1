@@ -90,4 +90,31 @@ Describe 'Invoke-ChildWorktreeRecoveryEntryPoint (issue #1274)' {
         # Assert
         $text | Should -BeNullOrEmpty
     }
+
+    It 'writes an <Stream> line to the matching console stream' -ForEach @(
+        @{ Stream = 'Out' }
+        @{ Stream = 'Error' }
+    ) {
+        # Arrange: capture both console writers in memory and restore them afterwards.
+        $originalOut = [Console]::Out
+        $originalError = [Console]::Error
+        $capturedOut = [System.IO.StringWriter]::new()
+        $capturedError = [System.IO.StringWriter]::new()
+        try {
+            [Console]::SetOut($capturedOut)
+            [Console]::SetError($capturedError)
+
+            # Act
+            Write-ChildWorktreeRecoveryLine -Stream $Stream -Text 'CHILD_RECOVERY_SAMPLE_LINE'
+        } finally {
+            [Console]::SetOut($originalOut)
+            [Console]::SetError($originalError)
+        }
+
+        # Assert
+        $expected = if ($Stream -eq 'Out') { $capturedOut } else { $capturedError }
+        $other = if ($Stream -eq 'Out') { $capturedError } else { $capturedOut }
+        $expected.ToString().TrimEnd() | Should -BeExactly 'CHILD_RECOVERY_SAMPLE_LINE' -Because "the $Stream stream receives the line"
+        $other.ToString() | Should -BeNullOrEmpty -Because 'the other stream receives nothing'
+    }
 }

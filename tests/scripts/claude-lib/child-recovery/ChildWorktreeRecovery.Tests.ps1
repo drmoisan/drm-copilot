@@ -43,13 +43,14 @@ BeforeAll {
             [hashtable] $File = @{},
             [string] $Porcelain = " M scripts/powershell/A.ps1$([char] 0)",
             [int] $StatusExit = 0,
-            [switch] $WriteFails
+            [switch] $WriteFails,
+            [string] $HeadSha = $script:HeadSha
         )
         $state = @{ Reads = [System.Collections.Generic.List[string]]::new(); Writes = [ordered]@{}; Git = [System.Collections.Generic.List[string]]::new() }
         $files = $File
         $porcelain = $Porcelain
         $statusExit = $StatusExit
-        $sha = $script:HeadSha
+        $sha = $HeadSha
         $fails = [bool] $WriteFails
         $now = $script:Now
         return @{
@@ -107,6 +108,7 @@ Describe 'Invoke-ChildRecoveryPlan record and worktree selection (CR-1 to CR-3)'
         @{ Label = 'the worktree does not resolve'; Code = 'CHILD_RECOVERY_WORKTREE_UNRESOLVED'; Case = 'unresolved' }
         @{ Label = 'the branch is checked out at the session root'; Code = 'CHILD_RECOVERY_WORKTREE_IS_SESSION_ROOT'; Case = 'session-root' }
         @{ Label = 'a write fails'; Code = 'CHILD_RECOVERY_WRITE_FAILED'; Case = 'write' }
+        @{ Label = 'the child HEAD is not a commit SHA'; Code = 'CHILD_RECOVERY_WORKTREE_UNRESOLVED'; Case = 'head' }
     ) {
         # Arrange
         $file = switch ($Case) {
@@ -120,7 +122,8 @@ Describe 'Invoke-ChildRecoveryPlan record and worktree selection (CR-1 to CR-3)'
         }
         $root = switch ($Case) { 'unresolved' { $null } 'session-root' { $script:SessionRoot } default { $script:ChildRoot } }
         Set-RecoveryResolver -Root $root
-        $seam = Get-RecoverySeam -File $file -WriteFails:($Case -eq 'write')
+        $head = if ($Case -eq 'head') { 'not-a-commit-sha' } else { $script:HeadSha }
+        $seam = Get-RecoverySeam -File $file -WriteFails:($Case -eq 'write') -HeadSha $head
 
         # Act
         $result = Invoke-RecoveryPlan -Seam $seam

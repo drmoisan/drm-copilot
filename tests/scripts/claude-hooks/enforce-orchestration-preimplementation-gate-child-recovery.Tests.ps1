@@ -292,3 +292,69 @@ Describe 'Get-OrchestrationEpicScopeDecision child recovery leg (issue #1274)' {
         Should -Invoke Get-CheckpointContent -Times 0 -Exactly
     }
 }
+
+Describe 'child recovery leg seams and helpers (issue #1274)' {
+
+    It 'reads the worktree HEAD SHA through the git seam and trims it' {
+        # Arrange
+        $sha = $script:HeadSha
+        Mock Invoke-DocsOnlyGitExe { [pscustomobject]@{ ExitCode = 0; Output = "$sha`n" } }.GetNewClosure()
+
+        # Act
+        $result = Get-OrchestrationChildRecoveryHeadSha -WorktreeRoot $script:ChildRoot
+
+        # Assert
+        $result | Should -BeExactly $script:HeadSha
+        Should -Invoke Invoke-DocsOnlyGitExe -Times 1 -Exactly -ParameterFilter { $WorktreeRoot -ceq '/synthetic-worktrees/child-4242' -and ($GitArgs -join ' ') -ceq 'rev-parse HEAD' }
+    }
+
+    It 'returns an empty HEAD SHA when git fails' {
+        # Arrange
+        Mock Invoke-DocsOnlyGitExe { [pscustomobject]@{ ExitCode = 128; Output = 'fatal: not a git repository' } }
+
+        # Act
+        $result = Get-OrchestrationChildRecoveryHeadSha -WorktreeRoot $script:ChildRoot
+
+        # Assert
+        $result | Should -BeExactly '' -Because 'an unreadable HEAD never matches the receipt'
+    }
+
+    It 'returns the clock in UTC' {
+        # Act
+        $now = Get-OrchestrationChildRecoveryUtcNow
+
+        # Assert
+        $now.Kind | Should -Be ([System.DateTimeKind]::Utc)
+    }
+
+    It 'converts created_at given as <Label> to <Expected>' -ForEach @(
+        @{ Label = 'a UTC DateTime'; Value = [datetime]::new(2026, 12, 4, 11, 30, 0, [System.DateTimeKind]::Utc); Expected = '2026-12-04T11:30:00Z' }
+        @{ Label = 'a DateTimeOffset'; Value = [System.DateTimeOffset]::new(2026, 12, 4, 13, 30, 0, [timespan]::FromHours(2)); Expected = '2026-12-04T11:30:00Z' }
+        @{ Label = 'an ISO 8601 string'; Value = '2026-12-04T11:30:00Z'; Expected = '2026-12-04T11:30:00Z' }
+        @{ Label = 'an unparseable string'; Value = 'not a date'; Expected = 'null' }
+        @{ Label = 'null'; Value = $null; Expected = 'null' }
+    ) {
+        # Act
+        $result = ConvertTo-OrchestrationChildRecoveryUtc -Value $Value
+
+        # Assert
+        $actual = if ($null -eq $result) { 'null' } else { $result.ToString('yyyy-MM-ddTHH:mm:ssZ', [System.Globalization.CultureInfo]::InvariantCulture) }
+        $actual | Should -BeExactly $Expected
+        if ($null -ne $result) { $result.Kind | Should -Be ([System.DateTimeKind]::Utc) }
+    }
+
+    It 'denies <Label> with CHILD_RECOVERY_COMMAND_SHAPE' -ForEach @(
+        @{ Label = 'a -C selector naming another worktree'; Command = 'git -C /synthetic-worktrees/other-9999 add -- scripts/powershell/A.ps1 tests/powershell/A.Tests.ps1' }
+        @{ Label = 'git add without -C'; Command = 'git add -- scripts/powershell/A.ps1 tests/powershell/A.Tests.ps1' }
+    ) {
+        # Arrange
+        $receipt = [pscustomobject]@{ paths = $script:Paths; message_file = $script:MessageFile }
+
+        # Act
+        $failure = Get-OrchestrationChildRecoveryShapeFailure -Command $Command -SessionRoot $script:SessionRoot -WorktreeRoot $script:ChildRoot -Receipt $receipt
+
+        # Assert
+        $failure.Code | Should -BeExactly 'CHILD_RECOVERY_COMMAND_SHAPE'
+        $failure.Detail | Should -BeExactly 'the command is not git -C <worktree> add or commit'
+    }
+}
