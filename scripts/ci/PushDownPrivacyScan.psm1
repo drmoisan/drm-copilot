@@ -12,15 +12,17 @@
     PD1 to PD4 are regular expressions. PD4 matches are allowed when the local part or the domain
     contains noreply (allow rule "noreply"). PD5 reports the git user name: the name and the text are
     both passed through ConvertTo-PushDownPrivacyComparableText (explicit trim set, Unicode NFC
-    skipped for text that holds an unpaired surrogate or U+FFFE, and per-code-point lowering with
-    U+0130 mapped to U+0069, A to Z lowered arithmetically, and every other code point mapped
-    through the pinned data file push-down-privacy-lowercase.json), and PD5 is reported when the
-    normalized name is non-empty and the normalized text contains it by ordinal comparison (issue
-    #1272). The TypeScript guard normalizePrivacyComparableText applies the same normalization and
-    reads the same data file, so both guards report the same PD5 result.
+    skipped for text that holds an unpaired surrogate, U+FFFE, or a code point of the pinned skip
+    set push-down-privacy-nfc-skip.json, and per-code-point lowering with U+0130 mapped to U+0069,
+    A to Z lowered arithmetically, and every other code point mapped through the pinned data file
+    push-down-privacy-lowercase.json), and PD5 is reported when the normalized name is non-empty
+    and the normalized text contains it by ordinal comparison (issue #1272). The TypeScript guard
+    normalizePrivacyComparableText applies the same normalization and reads the same data files,
+    so both guards report the same PD5 result on every runtime whose normalization data is at the
+    baseline Unicode version of the skip set or later.
 
-    The data file is read at import from the extension source tree relative to this module, so the
-    module runs only in this repository.
+    Both data files are read at import from the extension source tree relative to this module, so
+    the module runs only in this repository.
 #>
 
 Set-StrictMode -Version Latest
@@ -36,10 +38,15 @@ $script:PrivacyTrimCodePoint = [System.Collections.Generic.HashSet[int]]::new([i
 function Test-PushDownPrivacyNfcSkipped {
     <#
     .SYNOPSIS
-        Return true when NFC is skipped for the text: it holds an unpaired surrogate or U+FFFE.
+        Return true when NFC is skipped for the text: it holds an unpaired surrogate, U+FFFE, or a
+        code point of the pinned skip set push-down-privacy-nfc-skip.json.
     .DESCRIPTION
         String.Normalize throws for text that holds U+FFFE or an unpaired surrogate, while the
-        JavaScript normalize does not, so both guards skip NFC for such text (issue #1272).
+        JavaScript normalize does not, and the normalization data of runtimes differs for the code
+        points of the skip set (code points unassigned in Unicode 17.0, and code points newer than
+        its baseline Unicode version whose decomposition, composition, or combining class could
+        differ), so both guards skip NFC for such text (issue #1272). A supplementary code point is
+        read through ConvertToUtf32 and looked up in the ranges by binary search.
     .PARAMETER Text
         The text to inspect.
     #>
@@ -49,18 +56,99 @@ function Test-PushDownPrivacyNfcSkipped {
         [Parameter(Mandatory)][AllowEmptyString()][string] $Text
     )
 
+    $range = $script:PrivacyNfcSkipRange
     $index = 0
     while ($index -lt $Text.Length) {
         if ([char]::IsSurrogatePair($Text, $index)) {
+            $value = [char]::ConvertToUtf32($Text[$index], $Text[$index + 1])
             $index += 2
-            continue
-        }
-        if ([char]::IsSurrogate($Text[$index]) -or [int]$Text[$index] -eq 0xFFFE) {
+        } elseif ([char]::IsSurrogate($Text[$index]) -or [int]$Text[$index] -eq 0xFFFE) {
             return $true
+        } else {
+            $value = [int]$Text[$index]
+            $index++
         }
-        $index++
+        $low = 0
+        $high = $range.Length - 1
+        while ($low -le $high) {
+            $middle = [int](($low + $high) -shr 1)
+            if ($value -lt $range[$middle][0]) {
+                $high = $middle - 1
+            } elseif ($value -gt $range[$middle][1]) {
+                $low = $middle + 1
+            } else {
+                return $true
+            }
+        }
     }
     return $false
+}
+
+function ConvertFrom-PushDownPrivacyNfcSkipData {
+    <#
+    .SYNOPSIS
+        Parse the text of push-down-privacy-nfc-skip.json into code point ranges (issue #1272).
+    .DESCRIPTION
+        Applies the checks of parsePrivacyNfcSkipData in the TypeScript module
+        push-down-privacy-nfc-skip.ts and throws on a violation: schema_version 1; a non-empty
+        description, unicode_version, generator, and age_source; a major.minor
+        baseline_unicode_version; an age_source_sha256 of 64 lowercase hexadecimal digits; and a
+        non-empty ranges array of XXXX-YYYY strings of 4 to 6 uppercase hexadecimal digits, each
+        with its start not above its end, its end not above U+10FFFF, no surrogate, and every range
+        ascending and merged.
+    .PARAMETER Text
+        The JSON text of the data file.
+    .OUTPUTS
+        An array of two-element integer arrays (start, end), ascending.
+    #>
+    [CmdletBinding()]
+    [OutputType([int[][]], [object[]])]
+    param(
+        [Parameter(Mandatory)][string] $Text
+    )
+
+    $prefix = 'push-down privacy NFC skip data:'
+    $document = $Text | ConvertFrom-Json -AsHashtable -ErrorAction Stop
+    if ($document -isnot [System.Collections.IDictionary]) {
+        throw "$prefix the document is not an object."
+    }
+    $schema = $document['schema_version']
+    if (-not ($schema -is [long] -or $schema -is [int] -or $schema -is [double] -or $schema -is [decimal]) -or $schema -ne 1) {
+        throw "$prefix schema_version must be 1."
+    }
+    foreach ($name in @('description', 'unicode_version', 'generator', 'age_source')) {
+        if ($document[$name] -isnot [string] -or $document[$name].Length -eq 0) {
+            throw "$prefix $name must be non-empty."
+        }
+    }
+    if ($document['baseline_unicode_version'] -isnot [string] -or $document['baseline_unicode_version'] -cnotmatch '^[0-9]+\.[0-9]+\z') {
+        throw "$prefix baseline_unicode_version must be a major.minor version."
+    }
+    if ($document['age_source_sha256'] -isnot [string] -or $document['age_source_sha256'] -cnotmatch '^[0-9a-f]{64}\z') {
+        throw "$prefix age_source_sha256 must be 64 lowercase hexadecimal digits."
+    }
+    $ranges = $document['ranges']
+    if ($ranges -isnot [System.Collections.IList] -or $ranges.Count -eq 0) {
+        throw "$prefix ranges must be a non-empty array."
+    }
+    $pattern = [regex]::new('^([0-9A-F]{4,6})-([0-9A-F]{4,6})\z', [System.Text.RegularExpressions.RegexOptions]::CultureInvariant)
+    $result = [System.Collections.Generic.List[int[]]]::new()
+    $previousEnd = -2
+    foreach ($entry in $ranges) {
+        $match = if ($entry -is [string]) { $pattern.Match($entry) } else { $null }
+        if ($null -eq $match -or -not $match.Success) {
+            throw "$prefix a range is not two code points of 4 to 6 uppercase hexadecimal digits."
+        }
+        $start = [System.Convert]::ToInt32($match.Groups[1].Value, 16)
+        $end = [System.Convert]::ToInt32($match.Groups[2].Value, 16)
+        if ($start -gt $end) { throw "$prefix a range start is above its end." }
+        if ($end -gt 0x10FFFF) { throw "$prefix a range end is above U+10FFFF." }
+        if ($start -le 0xDFFF -and $end -ge 0xD800) { throw "$prefix a range touches the surrogates." }
+        if ($start -le $previousEnd + 1) { throw "$prefix the ranges are not ascending and merged." }
+        $result.Add([int[]]@($start, $end))
+        $previousEnd = $end
+    }
+    return , $result.ToArray()
 }
 
 function ConvertFrom-PushDownPrivacyLowercaseData {
@@ -107,7 +195,7 @@ function ConvertFrom-PushDownPrivacyLowercaseData {
         $codePoint = @{}
         foreach ($role in @('key', 'value')) {
             $text = if ($role -eq 'key') { $key } else { $mappings[$key] }
-            if ($text -isnot [string] -or $text -cnotmatch '^[0-9A-F]{4,6}$') {
+            if ($text -isnot [string] -or $text -cnotmatch '^[0-9A-F]{4,6}\z') {
                 throw "$prefix a mapping $role is not 4 to 6 uppercase hexadecimal digits."
             }
             $number = [System.Convert]::ToInt32($text, 16)
@@ -135,6 +223,11 @@ function ConvertFrom-PushDownPrivacyLowercaseData {
 $script:PrivacyLowercaseMap = ConvertFrom-PushDownPrivacyLowercaseData -Text (Get-Content -Raw -LiteralPath (
         Join-Path $PSScriptRoot '../../extensions/drm-copilot/src/lib/push-down/push-down-privacy-lowercase.json'))
 
+# The pinned NFC skip set of the PD5 normalization (issue #1272), read once at import from the same
+# folder. Test-PushDownPrivacyNfcSkipped searches these ranges.
+$script:PrivacyNfcSkipRange = ConvertFrom-PushDownPrivacyNfcSkipData -Text (Get-Content -Raw -LiteralPath (
+        Join-Path $PSScriptRoot '../../extensions/drm-copilot/src/lib/push-down/push-down-privacy-nfc-skip.json'))
+
 function ConvertTo-PushDownPrivacyComparableText {
     <#
     .SYNOPSIS
@@ -142,7 +235,10 @@ function ConvertTo-PushDownPrivacyComparableText {
     .DESCRIPTION
         Applies three steps, identical to normalizePrivacyComparableText in the TypeScript guard:
         (1) strip leading and trailing code points of the explicit trim set; (2) Unicode NFC,
-        skipped when the text holds an unpaired surrogate or U+FFFE; (3) per-code-point lowering
+        skipped when Test-PushDownPrivacyNfcSkipped is true: the text holds an unpaired surrogate,
+        U+FFFE, or a code point of the pinned skip set push-down-privacy-nfc-skip.json (code points
+        unassigned in Unicode 17.0, and code points newer than its baseline Unicode version whose
+        decomposition, composition, or combining class could differ); (3) per-code-point lowering
         that reads no runtime case data: U+0130 maps to U+0069, A to Z map to a to z, every other
         code point maps through the pinned Unicode 17.0 data file push-down-privacy-lowercase.json
         and is kept when the file does not list it, and unpaired surrogates pass through. No full
@@ -350,4 +446,4 @@ function Get-PushDownPrivacyFileList {
     return , $sorted
 }
 
-Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, ConvertFrom-PushDownPrivacyLowercaseData, Test-PushDownPrivacyNoreplyAddress, ConvertTo-PushDownPrivacyComparableText, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList
+Export-ModuleMember -Function ConvertFrom-PushDownPrivacyPatternText, ConvertFrom-PushDownPrivacyLowercaseData, ConvertFrom-PushDownPrivacyNfcSkipData, Test-PushDownPrivacyNoreplyAddress, ConvertTo-PushDownPrivacyComparableText, Find-PushDownPrivacyFinding, Get-PushDownPrivacyFileList

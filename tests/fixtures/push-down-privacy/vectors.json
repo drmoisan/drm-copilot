@@ -200,6 +200,36 @@
       "expected_ids": []
     },
     {
+      "name": "pd5-u16-composition-nfc-skipped",
+      "text": "written by example \ud801\uddd2\u0307x",
+      "gitUserName": "Example \ud801\uddc9x",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-kirat-rai-composition-nfc-skipped",
+      "text": "written by example \ud81b\udd67\ud81b\udd67x",
+      "gitUserName": "Example \ud81b\udd68x",
+      "expected_ids": []
+    },
+    {
+      "name": "pd5-skip-list-character-with-ordinary-text",
+      "text": "written by Exa\u0308mple Author \ud801\uddc9",
+      "gitUserName": "Ex\u00e4mple Author",
+      "expected_ids": []
+    },
+    {
+      "name": "pd2-nel-in-segment",
+      "text": "/Users/example\u0085c/x",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
+      "name": "pd3-bom-in-segment",
+      "text": "/home/example\ufeffc/x",
+      "gitUserName": "",
+      "expected_ids": []
+    },
+    {
       "name": "pd5-added-capital-u10d50",
       "text": "written by example \ud803\udd70uthor",
       "gitUserName": "Example \ud803\udd50uthor",
@@ -270,6 +300,41 @@
       "name": "added-capital-u1c89-lowered",
       "input": "\u1c89",
       "expected": "\u1c8a"
+    },
+    {
+      "name": "u16-composition-nfc-skipped",
+      "input": "\ud801\uddd2\u0307",
+      "expected": "\ud801\uddd2\u0307"
+    },
+    {
+      "name": "kirat-rai-pair-nfc-skipped",
+      "input": "\ud81b\udd67\ud81b\udd67",
+      "expected": "\ud81b\udd67\ud81b\udd67"
+    },
+    {
+      "name": "u16-mark-reorder-nfc-skipped",
+      "input": "a\u0897\u0323",
+      "expected": "a\u0897\u0323"
+    },
+    {
+      "name": "unassigned-code-point-skips-nfc",
+      "input": "A\u0308\u0378",
+      "expected": "a\u0308\u0378"
+    },
+    {
+      "name": "b-witness-composition-1",
+      "input": "\ud806\udd35\ud806\udd30",
+      "expected": "\ud806\udd38"
+    },
+    {
+      "name": "b-witness-reorder-1",
+      "input": "a\u0898\u0323",
+      "expected": "\u1ea1\u0898"
+    },
+    {
+      "name": "b-witness-reorder-2",
+      "input": "a\u1ac1\u0323",
+      "expected": "\u1ea1\u1ac1"
     },
     {
       "name": "added-capital-u10d50-lowered",

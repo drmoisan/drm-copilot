@@ -17,15 +17,25 @@
  *       `normalizePrivacyComparableText`, which the PowerShell scanner
  *       `ConvertTo-PushDownPrivacyComparableText` implements identically, so
  *       both guards report the same PD5 result (issue #1272).
- *     - NFC is skipped for text that holds an unpaired surrogate or U+FFFE,
- *       and lowering reads the pinned data file
+ *     - NFC is skipped for text that holds an unpaired surrogate, U+FFFE, or
+ *       a code point of the pinned skip set `push-down-privacy-nfc-skip.json`
+ *       (`PRIVACY_NFC_SKIP_RANGES`), so both guards compose identically on
+ *       every runtime whose normalization data is at the baseline Unicode
+ *       version of that file or later. Lowering reads the pinned data file
  *       `push-down-privacy-lowercase.json` through `PRIVACY_LOWERCASE_MAP`,
  *       never the case data of the running runtime, so both guards lower
  *       every code point identically on every runtime.
+ *     - The PD2 and PD3 name segment excludes an explicit whitespace class
+ *       equal to the PD5 trim set instead of `\s`, whose members differ
+ *       between JavaScript and .NET; every pattern has empty flags.
  */
 
 import { type CommandRunner } from "../subprocess-runner";
 import { PRIVACY_LOWERCASE_MAP } from "./push-down-privacy-lowercase";
+import {
+  holdsNfcSkipCodePoint,
+  PRIVACY_NFC_SKIP_RANGES,
+} from "./push-down-privacy-nfc-skip";
 
 /** One privacy pattern; PD5 (`git-user-name`) has no regular expression. */
 export interface PrivacyPatternDefinition {
@@ -46,13 +56,15 @@ export const PRIVACY_PATTERNS: ReadonlyArray<PrivacyPatternDefinition> = [
   {
     id: "PD2",
     kind: "regex",
-    source: "/Users/[A-Za-z0-9][^/\\s]*/",
+    source:
+      "/Users/[A-Za-z0-9][^/\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]*/",
     flags: "",
   },
   {
     id: "PD3",
     kind: "regex",
-    source: "/home/[A-Za-z0-9][^/\\s]*/",
+    source:
+      "/home/[A-Za-z0-9][^/\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]*/",
     flags: "",
   },
   {
@@ -125,9 +137,11 @@ const PRIVACY_TRIM_CODE_POINTS: ReadonlySet<number> = new Set([
 ]);
 
 /**
- * Matches text for which NFC is skipped: an unpaired surrogate code unit
- * (paired surrogates are code points under the u flag) or U+FFFE, which the
- * .NET `String.Normalize` rejects.
+ * Matches text for which NFC is skipped by structure: an unpaired surrogate
+ * code unit (paired surrogates are code points under the u flag) or U+FFFE,
+ * which the .NET `String.Normalize` rejects. Text holding a code point of
+ * `PRIVACY_NFC_SKIP_RANGES` is also skipped (see
+ * `normalizePrivacyComparableText`).
  */
 const NFC_SKIPPED = /[\p{Cs}\uFFFE]/u;
 
@@ -159,7 +173,11 @@ function lowerPrivacyCodePoint(char: string): string {
  * Three steps, identical to `ConvertTo-PushDownPrivacyComparableText` in
  * `scripts/ci/PushDownPrivacyScan.psm1`: (1) strip leading and trailing code
  * points of the explicit trim set; (2) Unicode NFC, skipped when the text
- * holds an unpaired surrogate or U+FFFE; (3) per-code-point lowering that
+ * holds an unpaired surrogate, U+FFFE, or a code point of the pinned skip
+ * set `push-down-privacy-nfc-skip.json` (code points unassigned in Unicode
+ * 17.0, and code points newer than its baseline Unicode version whose
+ * decomposition, composition, or combining class could differ between
+ * runtimes); (3) per-code-point lowering that
  * reads no runtime case data: U+0130 maps to U+0069, `A` to `Z` map to `a`
  * to `z`, and every other code point maps through the pinned Unicode 17.0
  * data file `push-down-privacy-lowercase.json` and is otherwise kept. No full
@@ -183,9 +201,11 @@ export function normalizePrivacyComparableText(text: string): string {
     end -= 1;
   }
   const trimmed = text.slice(start, end);
-  const composed = NFC_SKIPPED.test(trimmed)
-    ? trimmed
-    : trimmed.normalize("NFC");
+  const composed =
+    NFC_SKIPPED.test(trimmed) ||
+    holdsNfcSkipCodePoint(trimmed, PRIVACY_NFC_SKIP_RANGES)
+      ? trimmed
+      : trimmed.normalize("NFC");
   let lowered = "";
   for (const char of composed) {
     lowered += lowerPrivacyCodePoint(char);

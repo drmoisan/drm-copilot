@@ -36,6 +36,14 @@ BeforeAll {
         param([string] $Name, [bool] $IsDirectory)
         [pscustomobject]@{ Name = $Name; PSIsContainer = $IsDirectory }
     }
+
+    # Render a text as its UTF-16 code units in hexadecimal. String comparison in PowerShell and in
+    # Should -BeExactly is culture-aware and treats canonically equivalent texts as equal, so the
+    # normalization cases compare these renderings instead (issue #1272).
+    function Get-TestCodeUnitText {
+        param([AllowEmptyString()][string] $Text)
+        ($Text.ToCharArray() | ForEach-Object { ([int]$_).ToString('X4') }) -join ' '
+    }
 }
 
 AfterAll {
@@ -60,7 +68,27 @@ Describe 'config/push-down-privacy-patterns.json schema' {
             $entry['kind'] | Should -Be 'regex' -Because "$($entry['id']) is a regex rule"
             [string]::IsNullOrEmpty($entry['source']) | Should -BeFalse -Because "$($entry['id']) needs a source"
             $entry.ContainsKey('flags') | Should -BeTrue -Because "$($entry['id']) needs flags"
+            $entry['flags'] | Should -BeExactly '' -Because "$($entry['id']) uses no flag, so no runtime case data applies"
             [string]::IsNullOrWhiteSpace($entry['description']) | Should -BeFalse
+        }
+
+        # The PD2 and PD3 path segment class excludes exactly the PD5 trim set, never the runtime \s
+        # set (issue #1272): every BMP code unit except / is probed in the segment position.
+        $trimSet = @(
+            0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x0020, 0x0085, 0x00A0, 0x1680,
+            0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200A,
+            0x2028, 0x2029, 0x202F, 0x205F, 0x3000, 0xFEFF
+        )
+        foreach ($probe in @(@{ Id = 'PD2'; Prefix = '/Users/a' }, @{ Id = 'PD3'; Prefix = '/home/a' })) {
+            $entry = @($script:Document['patterns'] | Where-Object { $_['id'] -eq $probe.Id })[0]
+            $regex = [regex]::new([string]$entry['source'], [System.Text.RegularExpressions.RegexOptions]::CultureInvariant)
+            $excluded = [System.Collections.Generic.List[int]]::new()
+            for ($unit = 0; $unit -le 0xFFFF; $unit++) {
+                if ($unit -ne 0x2F -and -not $regex.IsMatch($probe.Prefix + [string][char]$unit + 'x/')) {
+                    $excluded.Add($unit)
+                }
+            }
+            ($excluded -join ',') | Should -BeExactly ($trimSet -join ',') -Because "the $($probe.Id) segment class excludes exactly the PD5 trim set"
         }
     }
 
@@ -78,6 +106,7 @@ Describe 'config/push-down-privacy-patterns.json schema' {
         $normalization.Contains('U+0130') | Should -BeTrue -Because 'the normalization names the U+0130 override'
         $normalization.Contains('U+FFFE') | Should -BeTrue -Because 'the normalization names the U+FFFE NFC skip'
         $normalization.Contains('push-down-privacy-lowercase.json') | Should -BeTrue -Because 'the normalization names the pinned data file'
+        $normalization.Contains('push-down-privacy-nfc-skip.json') | Should -BeTrue -Because 'the normalization names the pinned NFC skip data file'
     }
 
     It 'declares exactly one allow rule: PD4 noreply with a reason' {
@@ -109,8 +138,29 @@ Describe 'ConvertTo-PushDownPrivacyComparableText' {
         # Act
         $actual = ConvertTo-PushDownPrivacyComparableText -Text $Source -ErrorAction Stop
 
+        # Assert: code units, because a culture-aware comparison equates canonically equivalent texts.
+        (Get-TestCodeUnitText -Text $actual) | Should -BeExactly (Get-TestCodeUnitText -Text $ExpectedText)
+    }
+
+    It 'normalizes the B-witness vectors as the shared corpus expects' {
+        # Arrange: the b-witness vectors hold compositions and combining-class orderings assigned at or
+        # just below the baseline Unicode version B of push-down-privacy-nfc-skip.json, so a runtime
+        # whose normalization data is older than B fails this case (issue #1272).
+        $corpus = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'tests/fixtures/push-down-privacy/vectors.json') -Raw | ConvertFrom-Json -AsHashtable
+        $witness = @($corpus['normalization_vectors'] | Where-Object { $_['name'] -like 'b-witness-*' })
+        @($witness | Where-Object { $_['name'] -like 'b-witness-composition-*' }).Count | Should -BeGreaterThan 0
+        @($witness | Where-Object { $_['name'] -like 'b-witness-reorder-*' }).Count | Should -BeGreaterThan 0
+
+        # Act
+        $mismatch = @(foreach ($vector in $witness) {
+                $actual = ConvertTo-PushDownPrivacyComparableText -Text ([string]$vector['input']) -ErrorAction Stop
+                if ((Get-TestCodeUnitText -Text $actual) -cne (Get-TestCodeUnitText -Text ([string]$vector['expected']))) {
+                    "$($vector['name']) gave $(Get-TestCodeUnitText -Text $actual)"
+                }
+            })
+
         # Assert
-        $actual | Should -BeExactly $ExpectedText
+        ($mismatch -join '; ') | Should -BeExactly '' -Because 'the runtime normalization data must be at the baseline Unicode version B or later'
     }
 
     It 'passes an unpaired surrogate through and leaves the text uncomposed' {
@@ -183,6 +233,7 @@ Describe 'ConvertFrom-PushDownPrivacyLowercaseData' {
         @{ Label = 'a surrogate value'; Text = 'mappings:{"00C0":"DC00"}' }
         @{ Label = 'a key at U+007F'; Text = 'mappings:{"007F":"00E0"}' }
         @{ Label = 'a value equal to its key'; Text = 'mappings:{"00C0":"00C0"}' }
+        @{ Label = 'a key with a trailing line feed'; Text = 'mappings:{"00C0\n":"00E0"}' }
     ) {
         # Arrange: Text is a raw document or one field override of the valid document.
         $document = switch -Regex ($Text) {
@@ -210,6 +261,83 @@ Describe 'ConvertFrom-PushDownPrivacyLowercaseData' {
         $map[0x10D50] | Should -Be 0x10D70
         $map.ContainsKey(0x0130) | Should -BeFalse -Because 'U+0130 is handled by the override'
         @($map.Keys | Where-Object { $_ -le 0x7F }).Count | Should -Be 0
+    }
+}
+
+Describe 'ConvertFrom-PushDownPrivacyNfcSkipData' {
+    BeforeAll {
+        $script:NfcSkipDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/src/lib/push-down/push-down-privacy-nfc-skip.json') -Raw
+
+        function Get-NfcSkipDataText {
+            param([hashtable] $Override = @{})
+            $document = [ordered]@{
+                schema_version = 1; description = 'synthetic'; unicode_version = '17.0'; baseline_unicode_version = '14.0'
+                generator = 'synthetic-generator.ts'; age_source = 'synthetic-age.txt'; age_source_sha256 = '0123456789abcdef' * 4
+                ranges = @('0378-0379', '105C9-105D2')
+            }
+            foreach ($key in $Override.Keys) { $document[$key] = $Override[$key] }
+            ConvertTo-Json -InputObject $document -Compress -Depth 5
+        }
+
+        function Test-NfcSkipRangeHold {
+            param([object[]] $Range, [int] $CodePoint)
+            @($Range | Where-Object { $CodePoint -ge $_[0] -and $CodePoint -le $_[1] }).Count -gt 0
+        }
+    }
+
+    It 'returns ranges for a valid document' {
+        # Act
+        $ranges = ConvertFrom-PushDownPrivacyNfcSkipData -Text (Get-NfcSkipDataText)
+
+        # Assert
+        $ranges.Count | Should -Be 2
+        $ranges[0][0] | Should -Be 0x0378
+        $ranges[0][1] | Should -Be 0x0379
+        $ranges[1][0] | Should -Be 0x105C9
+        $ranges[1][1] | Should -Be 0x105D2
+    }
+
+    It 'rejects <Label>' -ForEach @(
+        @{ Label = 'a non-object document'; Raw = '[1]'; Override = @{} }
+        @{ Label = 'schema_version 2'; Override = @{ schema_version = 2 } }
+        @{ Label = 'an empty description'; Override = @{ description = '' } }
+        @{ Label = 'an empty unicode_version'; Override = @{ unicode_version = '' } }
+        @{ Label = 'a malformed baseline_unicode_version'; Override = @{ baseline_unicode_version = '14' } }
+        @{ Label = 'an empty generator'; Override = @{ generator = '' } }
+        @{ Label = 'an empty age_source'; Override = @{ age_source = '' } }
+        @{ Label = 'an uppercase age_source_sha256'; Override = @{ age_source_sha256 = '0123456789ABCDEF' * 4 } }
+        @{ Label = 'a short age_source_sha256'; Override = @{ age_source_sha256 = ('0123456789abcdef' * 4).Substring(1) } }
+        @{ Label = 'an empty ranges array'; Override = @{ ranges = @() } }
+        @{ Label = 'a non-string range'; Override = @{ ranges = @(888) } }
+        @{ Label = 'a lowercase range'; Override = @{ ranges = @('0378-037a') } }
+        @{ Label = 'a three-digit range'; Override = @{ ranges = @('378-0379') } }
+        @{ Label = 'a range with a trailing line feed'; Override = @{ ranges = @("0378-0379`n") } }
+        @{ Label = 'a range start above its end'; Override = @{ ranges = @('0379-0378') } }
+        @{ Label = 'a range end above U+10FFFF'; Override = @{ ranges = @('10FFFF-110000') } }
+        @{ Label = 'a range touching the surrogates'; Override = @{ ranges = @('D7FF-D800') } }
+        @{ Label = 'ranges out of order'; Override = @{ ranges = @('105C9-105D2', '0378-0379') } }
+        @{ Label = 'adjacent ranges left unmerged'; Override = @{ ranges = @('0378-0379', '037A-037A') } }
+    ) {
+        # Arrange: Raw is a raw document; otherwise Override replaces fields of the valid document.
+        $document = if ($_.ContainsKey('Raw')) { $Raw } else { Get-NfcSkipDataText -Override $Override }
+
+        # Act and Assert
+        { ConvertFrom-PushDownPrivacyNfcSkipData -Text $document } | Should -Throw 'push-down privacy NFC skip data:*'
+    }
+
+    It 'pins the NFC skip data facts' {
+        # Arrange
+        $document = $script:NfcSkipDataText | ConvertFrom-Json -AsHashtable
+
+        # Act
+        $ranges = ConvertFrom-PushDownPrivacyNfcSkipData -Text $script:NfcSkipDataText
+
+        # Assert: facts of the committed file only, never of the running runtime.
+        $document['unicode_version'] | Should -BeExactly '17.0'
+        $missing = @(0x105C9, 0x105D2, 0x16D67, 0x16D68, 0x0897, 0x0378, 0xFFFE | Where-Object { -not (Test-NfcSkipRangeHold -Range $ranges -CodePoint $_) })
+        $missing.Count | Should -Be 0 -Because 'the P1-T5 inclusions are in the skip set'
+        $held = @(0x0041, 0x0061, 0x00E4, 0x0308, 0x0323 | Where-Object { Test-NfcSkipRangeHold -Range $ranges -CodePoint $_ })
+        $held.Count | Should -Be 0 -Because 'the P1-T5 exclusions are outside the skip set'
     }
 }
 

@@ -203,6 +203,10 @@ describe("parsePrivacyLowercaseData", () => {
       "a value equal to its key",
       validDocument({ mappings: { "00C0": "00C0" } }),
     ],
+    [
+      "a key with a trailing line feed",
+      validDocument({ mappings: { "00C0\n": "00E0" } }),
+    ],
   ];
 
   it.each(violations)("throws for %s", (_label, document) => {

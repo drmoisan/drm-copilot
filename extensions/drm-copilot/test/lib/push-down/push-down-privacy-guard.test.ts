@@ -77,6 +77,16 @@ const CORPUS = JSON.parse(
 const VECTORS = CORPUS.vectors;
 const NORMALIZATION_VECTORS = CORPUS.normalization_vectors;
 
+/**
+ * The PD5 trim set (`PRIVACY_TRIM_CODE_POINTS` of the guard), listed here so
+ * that the PD2 and PD3 segment class is checked against an explicit list.
+ */
+const PD5_TRIM_CODE_POINTS: ReadonlyArray<number> = [
+  0x0009, 0x000a, 0x000b, 0x000c, 0x000d, 0x0020, 0x0085, 0x00a0, 0x1680,
+  0x2000, 0x2001, 0x2002, 0x2003, 0x2004, 0x2005, 0x2006, 0x2007, 0x2008,
+  0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff,
+];
+
 const PAYLOAD_ROOTS = [
   "claude-customizations",
   "codex-and-agents-customizations",
@@ -127,6 +137,46 @@ describe("privacy pattern constants", () => {
         rule: rule.rule,
       })),
     );
+  });
+
+  it("declare empty flags for every regex constant", () => {
+    const regexPatterns = PRIVACY_PATTERNS.filter(
+      (pattern) => pattern.kind === "regex",
+    );
+    expect(regexPatterns.map((pattern) => [pattern.id, pattern.flags])).toEqual(
+      [
+        ["PD1", ""],
+        ["PD2", ""],
+        ["PD3", ""],
+        ["PD4", ""],
+      ],
+    );
+  });
+
+  it("exclude exactly the PD5 trim set from the PD2 and PD3 segment class", () => {
+    // Arrange: every BMP code unit except / is probed in the segment position.
+    const probes: ReadonlyArray<readonly [string, string]> = [
+      ["PD2", "/Users/a"],
+      ["PD3", "/home/a"],
+    ];
+
+    for (const [id, prefix] of probes) {
+      // Act
+      const pattern = PRIVACY_PATTERNS.find((entry) => entry.id === id);
+      const regex = new RegExp(pattern?.source ?? "", pattern?.flags ?? "");
+      const excluded: number[] = [];
+      for (let unit = 0; unit <= 0xffff; unit += 1) {
+        if (
+          unit !== 0x2f &&
+          !regex.test(`${prefix}${String.fromCharCode(unit)}x/`)
+        ) {
+          excluded.push(unit);
+        }
+      }
+
+      // Assert
+      expect({ id, excluded }).toEqual({ id, excluded: PD5_TRIM_CODE_POINTS });
+    }
   });
 });
 
