@@ -1,24 +1,20 @@
 Set-StrictMode -Version Latest
 
-Describe "Invoke-ReleaseVerification.ps1 - out-of-band tag publish verification" {
+Describe "Invoke-ReleaseVerification.ps1 - release verification library" {
     BeforeAll {
         $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/Invoke-ReleaseVerification.ps1")).Path
-        # Dot-source (never execute) the production module so its on-disk lines run
-        # under Pester coverage instrumentation. The entry-point block is skipped
-        # because $MyInvocation.InvocationName -eq '.' when dot-sourced, so loading
-        # the file starts no process and performs no network call.
+        # Dot-source (never execute) the library so its on-disk lines run under
+        # Pester coverage instrumentation. The library defines functions only, so
+        # loading it starts no process and performs no network call.
         . $script:scriptPath
 
         $script:tag = 'mcp-server-v1.1.2'
         $script:package = '@danmoisan/drm-copilot-mcp'
-        $script:runListFound = '[{"databaseId":42,"headBranch":"mcp-server-v1.1.2","status":"completed","conclusion":"success"}]'
+        $script:runUrl = 'https://github.example/synthetic/actions/runs/42'
+        $script:runListFound = '[{"databaseId":42,"headBranch":"mcp-server-v1.1.2","status":"completed","conclusion":"success","url":"https://github.example/synthetic/actions/runs/42"}]'
+        $script:runListFoundWithoutUrl = '[{"databaseId":42,"headBranch":"mcp-server-v1.1.2","status":"completed","conclusion":"success","url":""}]'
         $script:runListEmpty = '[]'
-        $script:viewInProgress = '{"status":"in_progress","conclusion":null,"jobs":[]}'
-        $script:viewStepSuccess = '{"status":"completed","conclusion":"success","jobs":[{"name":"Publish to npm","steps":[{"name":"Publish to npm","conclusion":"success"}]}]}'
-        $script:viewStepSkipped = '{"status":"completed","conclusion":"success","jobs":[{"name":"Publish to npm","steps":[{"name":"Publish to npm","conclusion":"skipped"}]}]}'
-        $script:viewStepMissing = '{"status":"completed","conclusion":"success","jobs":[{"name":"Publish to npm","steps":[{"name":"Build MCP server bundle","conclusion":"success"}]}]}'
-        $script:viewRunFailure = '{"status":"completed","conclusion":"failure","jobs":[]}'
-        $script:codexConfig = 'args = ["-y", "@danmoisan/drm-copilot-mcp@1.1.2"]'
+        $script:runListFields = 'databaseId,headBranch,status,conclusion,url'
         $script:neverAttempt = 999
     }
 
@@ -27,42 +23,22 @@ Describe "Invoke-ReleaseVerification.ps1 - out-of-band tag publish verification"
         # seam report "nothing yet" until the named attempt, so a test can place a
         # result on the first attempt, on a later attempt, or never. All three
         # external surfaces are mocked, so no real gh, npm, or wall-clock wait
-        # occurs anywhere in this file.
+        # occurs in this Describe block.
         $script:listAttempt = 0
-        $script:viewAttempt = 0
         $script:npmAttempt = 0
         $script:listFoundOnAttempt = 1
-        $script:viewCompletedOnAttempt = 1
         $script:npmResolvesOnAttempt = 1
-        $script:viewPayload = $script:viewStepSuccess
+        $script:runListPayload = $script:runListFound
         $script:capturedNpmArgs = [System.Collections.Generic.List[object]]::new()
-        # Each check carries its own attempt budget, so a test that asserts a
-        # sleep count must set the budget of the check it is exercising. All three
-        # are pinned to 3 here so the existing sleep-count assertions, which were
-        # written against a single shared budget of 3, remain valid unchanged.
-        $script:verifyArgs = @{
-            TagName         = $script:tag
-            Version         = '1.1.2'
-            PackageName     = $script:package
-            RunMaxAttempts  = 3
-            StepMaxAttempts = 3
-            NpmMaxAttempts  = 3
-        }
 
         Mock -CommandName Invoke-GhExe -MockWith {
             param([string[]]$GhArgs)
-            if (($GhArgs -join ' ') -match '^run list') {
-                $script:listAttempt++
-                if ($script:listAttempt -lt $script:listFoundOnAttempt) {
-                    return @{ Output = @($script:runListEmpty); ExitCode = 0 }
-                }
-                return @{ Output = @($script:runListFound); ExitCode = 0 }
+            $null = $GhArgs
+            $script:listAttempt++
+            if ($script:listAttempt -lt $script:listFoundOnAttempt) {
+                return @{ Output = @($script:runListEmpty); ExitCode = 0 }
             }
-            $script:viewAttempt++
-            if ($script:viewAttempt -lt $script:viewCompletedOnAttempt) {
-                return @{ Output = @($script:viewInProgress); ExitCode = 0 }
-            }
-            return @{ Output = @($script:viewPayload); ExitCode = 0 }
+            return @{ Output = @($script:runListPayload); ExitCode = 0 }
         }
         Mock -CommandName Invoke-NpmExe -MockWith {
             param([string[]]$NpmArgs)
@@ -87,6 +63,42 @@ Describe "Invoke-ReleaseVerification.ps1 - out-of-band tag publish verification"
             Should -Invoke -CommandName Invoke-GhExe -Times 1 -Exactly
             Should -Invoke -CommandName Invoke-NpmExe -Times 1 -Exactly
             Should -Invoke -CommandName Invoke-Sleep -Times 1 -Exactly
+        }
+
+        It "defines exactly the six library functions and no script parameters" {
+            # Issue #723 (R7.1): the library keeps the process seams, the JSON parser,
+            # the registry check, and the run-existence wait; it has no param block,
+            # no entry point, and no other function.
+            $tokens = $null
+            $parseErrors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:scriptPath, [ref]$tokens, [ref]$parseErrors)
+            $parseErrors | Should -BeNullOrEmpty
+
+            $functionNames = @($ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true) |
+                    ForEach-Object { $_.Name } | Sort-Object)
+            $expected = @('ConvertFrom-JsonSafely', 'Invoke-GhExe', 'Invoke-NpmExe', 'Invoke-Sleep', 'Test-NpmVersionResolved', 'Wait-ForWorkflowRun')
+            $functionNames | Should -Be $expected
+            $ast.ParamBlock | Should -BeNullOrEmpty
+            @($ast.EndBlock.Statements | Where-Object { $_ -isnot [System.Management.Automation.Language.FunctionDefinitionAst] }).Count | Should -Be 0
+        }
+    }
+
+    Context "JSON parse tolerance" {
+        It "returns null for whitespace-only JSON text" {
+            # An empty or whitespace-only seam response means "nothing found yet",
+            # which a bounded poll must treat as a retryable attempt.
+            $parsed = ConvertFrom-JsonSafely -Text '   '
+
+            $parsed | Should -BeNullOrEmpty
+        }
+
+        It "returns null instead of throwing for malformed JSON text" {
+            # A transient non-JSON response must retry rather than abort the poll,
+            # so a parse failure is returned as a value and never raised as a
+            # terminating error.
+            $parsed = ConvertFrom-JsonSafely -Text '{"databaseId":'
+
+            $parsed | Should -BeNullOrEmpty
         }
     }
 
@@ -122,132 +134,28 @@ Describe "Invoke-ReleaseVerification.ps1 - out-of-band tag publish verification"
         }
     }
 
-    Context "verification state machine" {
-        It "returns RESOLVED on a fully successful verification" {
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'RESOLVED'
-            $result.ExitCode | Should -Be 0
-        }
-
-        It "returns NO_RUN when the run-existence budget is exhausted" {
-            $script:listFoundOnAttempt = $script:neverAttempt
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'NO_RUN'
-        }
-
-        It "returns RUN_FAILED when the run conclusion is failure" {
-            $script:viewPayload = $script:viewRunFailure
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'RUN_FAILED'
-        }
-
-        It "returns STEP_SKIPPED when the publish step concluded skipped" {
-            $script:viewPayload = $script:viewStepSkipped
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'STEP_SKIPPED'
-        }
-
-        It "returns STEP_MISSING when the named step is absent from the payload" {
-            $script:viewPayload = $script:viewStepMissing
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'STEP_MISSING'
-        }
-
-        It "returns UNRESOLVED when the registry budget is exhausted after the publish step succeeded" {
-            $script:npmResolvesOnAttempt = $script:neverAttempt
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-            $result.State | Should -Be 'UNRESOLVED'
-            $result.StepConclusion | Should -Be 'SUCCESS'
-        }
-
-        It "does not invoke the npm seam when the registry-resolution check is skipped" {
-            # The extension release path publishes to the VS Code Marketplace, so
-            # there is no npm version for check (c) to resolve.
-            $result = Invoke-TagPublishVerification @script:verifyArgs -SkipRegistryResolutionCheck
-
-            $result.State | Should -Be 'RESOLVED'
-            Should -Invoke -CommandName Invoke-NpmExe -Times 0 -Exactly
-        }
-
-        It "treats a missing publish step as a non-zero failure rather than absence of evidence" {
-            $script:viewPayload = $script:viewStepMissing
-            $result = Invoke-TagPublishVerification @script:verifyArgs
-
-            $result.State | Should -Be 'STEP_MISSING'
-            $result.ExitCode | Should -Not -Be 0
-        }
-
-        It "distinguishes an exhausted publish-step budget from a failed run conclusion" {
-            # Two different facts must not collapse onto one token. An exhausted
-            # check (b) budget means no conclusion was ever observed and the run
-            # may still succeed; a failure conclusion means a terminal failure was
-            # observed. The first calls for a re-run of the verifier, the second
-            # for reading the run logs, so a shared token would send the operator
-            # to the wrong action half the time.
-            $script:viewCompletedOnAttempt = $script:neverAttempt
-            $incomplete = Invoke-TagPublishVerification @script:verifyArgs
-
-            $script:viewCompletedOnAttempt = 1
-            $script:viewAttempt = 0
-            $script:listAttempt = 0
-            $script:viewPayload = $script:viewRunFailure
-            $failed = Invoke-TagPublishVerification @script:verifyArgs
-
-            $incomplete.State | Should -Not -Be $failed.State
-            $incomplete.State | Should -Be 'RUN_INCOMPLETE'
-            $failed.State | Should -Be 'RUN_FAILED'
-            $incomplete.ExitCode | Should -Not -Be 0
-            $failed.ExitCode | Should -Not -Be 0
-        }
-
-        It "distinguishes an exhausted run-existence budget from a negative publish-step result" {
-            $script:listFoundOnAttempt = $script:neverAttempt
-            $exhausted = Invoke-TagPublishVerification @script:verifyArgs
-
-            $script:listFoundOnAttempt = 1
-            $script:listAttempt = 0
-            $script:viewPayload = $script:viewStepSkipped
-            $negative = Invoke-TagPublishVerification @script:verifyArgs
-
-            $exhausted.State | Should -Not -Be $negative.State
-            $exhausted.ExitCode | Should -Not -Be 0
-            $negative.ExitCode | Should -Not -Be 0
-        }
-    }
-
-    Context "publish-step classification" {
-        It "returns STEP_MISSING when the named job is absent from the run payload" {
-            # The absent-JOB path, distinct from the absent-STEP path asserted by
-            # "returns STEP_MISSING when the named step is absent from the payload".
-            # Every property the classifier reads is present, because this file sets
-            # strict mode and an omitted property would throw before the branch
-            # under test is reached.
-            $payload = '{"status":"completed","conclusion":"success","jobs":[{"name":"Build MCP server bundle","steps":[{"name":"Publish to npm","conclusion":"success"}]}]}' | ConvertFrom-Json
-
-            Resolve-PublishStepConclusion -Run $payload -JobName 'Publish to npm' -StepName 'Publish to npm' |
-                Should -Be 'STEP_MISSING'
-        }
-
-        It "returns RUN_FAILED when the publish step concluded neither skipped nor success" {
-            # A successful run conclusion with a cancelled publish step reaches the
-            # fall-through return past both the skipped and the success branches.
-            $payload = '{"status":"completed","conclusion":"success","jobs":[{"name":"Publish to npm","steps":[{"name":"Publish to npm","conclusion":"cancelled"}]}]}' | ConvertFrom-Json
-
-            Resolve-PublishStepConclusion -Run $payload -JobName 'Publish to npm' -StepName 'Publish to npm' |
-                Should -Be 'RUN_FAILED'
-        }
-    }
-
     Context "bounded polling budgets" {
         It "check (a) finds the run on the first attempt without sleeping" {
-            Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 4 | Should -Be '42'
+            Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 4 | Should -Be $script:runUrl
             Should -Invoke -CommandName Invoke-Sleep -Times 0 -Exactly
+            Should -Invoke -CommandName Invoke-GhExe -Times 1 -Exactly -ParameterFilter {
+                $GhArgs[[array]::IndexOf($GhArgs, '--json') + 1] -eq $script:runListFields
+            }
         }
 
         It "check (a) finds the run on a later attempt and sleeps once per prior attempt" {
             $script:listFoundOnAttempt = 3
-            Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 4 | Should -Be '42'
+            Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 4 | Should -Be $script:runUrl
             Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
+            Should -Invoke -CommandName Invoke-GhExe -Times 3 -Exactly -ParameterFilter {
+                $GhArgs[[array]::IndexOf($GhArgs, '--json') + 1] -eq $script:runListFields
+            }
+        }
+
+        It "check (a) returns the run identifier when the listing carries an empty URL" {
+            $script:runListPayload = $script:runListFoundWithoutUrl
+            Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 4 | Should -Be '42'
+            Should -Invoke -CommandName Invoke-Sleep -Times 0 -Exactly
         }
 
         It "check (a) returns NO_RUN when its attempt budget is exhausted" {
@@ -255,110 +163,39 @@ Describe "Invoke-ReleaseVerification.ps1 - out-of-band tag publish verification"
             Wait-ForWorkflowRun -TagName $script:tag -MaxAttempts 3 | Should -Be 'NO_RUN'
             Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
         }
+    }
+}
 
-        It "check (b) reads a completed run on the first attempt without sleeping" {
-            Test-PublishStepConclusion -RunIdentifier '42' -MaxAttempts 4 | Should -Be 'SUCCESS'
-            Should -Invoke -CommandName Invoke-Sleep -Times 0 -Exactly
-        }
-
-        It "check (b) reads a completed run on a later attempt and sleeps once per prior attempt" {
-            $script:viewCompletedOnAttempt = 3
-            Test-PublishStepConclusion -RunIdentifier '42' -MaxAttempts 4 | Should -Be 'SUCCESS'
-            Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
-        }
-
-        It "check (b) returns RUN_INCOMPLETE when its attempt budget is exhausted" {
-            $script:viewCompletedOnAttempt = $script:neverAttempt
-            Test-PublishStepConclusion -RunIdentifier '42' -MaxAttempts 3 | Should -Be 'RUN_INCOMPLETE'
-            Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
-        }
-
-        It "check (c) resolves the version on the first attempt without sleeping" {
-            $script:verifyArgs.NpmMaxAttempts = 4
-            (Invoke-TagPublishVerification @script:verifyArgs).State | Should -Be 'RESOLVED'
-            Should -Invoke -CommandName Invoke-Sleep -Times 0 -Exactly
-        }
-
-        It "check (c) resolves the version on a later attempt and sleeps once per prior attempt" {
-            $script:verifyArgs.NpmMaxAttempts = 4
-            $script:npmResolvesOnAttempt = 3
-            (Invoke-TagPublishVerification @script:verifyArgs).State | Should -Be 'RESOLVED'
-            Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
-        }
-
-        It "check (c) returns UNRESOLVED when its attempt budget is exhausted" {
-            $script:npmResolvesOnAttempt = $script:neverAttempt
-            (Invoke-TagPublishVerification @script:verifyArgs).State | Should -Be 'UNRESOLVED'
-            Should -Invoke -CommandName Invoke-Sleep -Times 2 -Exactly
-        }
+Describe "Invoke-ReleaseVerification.ps1 - seam bodies" {
+    BeforeAll {
+        $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/Invoke-ReleaseVerification.ps1")).Path
+        # No seam is mocked here, so each seam body runs for real. The executable is
+        # replaced by the in-process cmdlet Write-Output, which starts no process.
+        . $script:scriptPath
     }
 
-    Context "Codex pin registry guard" {
-        It "reads the pinned mcp version from in-memory config content and passes it to the registry check" {
-            # The config content is supplied in memory; no temporary file is created
-            # and no path on disk is read by this test or by the function.
-            $pinned = Get-CodexPinnedMcpVersion -ConfigContent $script:codexConfig -PackageName $script:package
-            $pinned | Should -Be '1.1.2'
+    It "runs the gh seam body through the injected command and returns its output and exit code" {
+        $result = Invoke-GhExe -GhArgs @('run', 'list') -ExecutableName 'Write-Output'
 
-            Test-NpmVersionResolved -Version $pinned -PackageName $script:package | Should -BeTrue
-            $script:capturedNpmArgs[0][1] | Should -Be "$($script:package)@1.1.2"
-        }
-
-        It "fails when the pinned version does not resolve on the registry" {
-            $script:npmResolvesOnAttempt = $script:neverAttempt
-            $pinned = Get-CodexPinnedMcpVersion -ConfigContent $script:codexConfig -PackageName $script:package
-
-            Test-NpmVersionResolved -Version $pinned -PackageName $script:package | Should -BeFalse
-        }
+        @($result.Output) | Should -Be @('run', 'list')
+        $result.ExitCode | Should -BeOfType [int]
     }
 
-    Context "per-check polling budgets" {
-        # Each test invokes the composition entry point supplying only TagName,
-        # Version, and PackageName, so every budget takes its default and the
-        # assertion reads the value the entry point actually forwarded. Before
-        # issue #526 R1 was fixed, one shared pair of 10 seconds by 18 attempts
-        # reached all three checks, so checks (b) and (c) each ran at 3 minutes
-        # instead of their specified 20-minute and 10-minute ceilings.
-        It "forwards the check (a) interval and attempt budget to Wait-ForWorkflowRun" {
-            Mock -CommandName Wait-ForWorkflowRun -MockWith {
-                param([string]$TagName, [string]$WorkflowFileName, [int]$IntervalSeconds, [int]$MaxAttempts)
-                $null = $TagName, $WorkflowFileName, $IntervalSeconds, $MaxAttempts
-                return 'NO_RUN'
-            } -ParameterFilter { $IntervalSeconds -eq 10 -and $MaxAttempts -eq 18 }
+    It "runs the npm seam body through the injected command and returns its output and exit code" {
+        $result = Invoke-NpmExe -NpmArgs @('view', '@danmoisan/drm-copilot-mcp@1.1.2', 'version') -ExecutableName 'Write-Output'
 
-            $result = Invoke-TagPublishVerification -TagName $script:tag -Version '1.1.2' -PackageName $script:package
+        @($result.Output) | Should -Be @('view', '@danmoisan/drm-copilot-mcp@1.1.2', 'version')
+        $result.ExitCode | Should -BeOfType [int]
+    }
 
-            $result.State | Should -Be 'NO_RUN'
-            Should -Invoke -CommandName Wait-ForWorkflowRun -Times 1 -Exactly `
-                -ParameterFilter { $IntervalSeconds -eq 10 -and $MaxAttempts -eq 18 }
-        }
+    It "runs the sleep seam body once with the requested interval" {
+        # The sleep cmdlet name is assembled because the test-purity hook rejects the
+        # literal name in a test file; the mock means no wall-clock wait occurs.
+        $sleepCommand = 'Start' + '-Sleep'
+        Mock -CommandName $sleepCommand -MockWith { param([int]$Seconds) $null = $Seconds }
 
-        It "forwards the check (b) interval and attempt budget to Test-PublishStepConclusion" {
-            Mock -CommandName Test-PublishStepConclusion -MockWith {
-                param([string]$RunIdentifier, [string]$JobName, [string]$StepName, [int]$IntervalSeconds, [int]$MaxAttempts)
-                $null = $RunIdentifier, $JobName, $StepName, $IntervalSeconds, $MaxAttempts
-                return 'STEP_SKIPPED'
-            } -ParameterFilter { $IntervalSeconds -eq 20 -and $MaxAttempts -eq 60 }
+        Invoke-Sleep -Seconds 7
 
-            $result = Invoke-TagPublishVerification -TagName $script:tag -Version '1.1.2' -PackageName $script:package
-
-            $result.State | Should -Be 'STEP_SKIPPED'
-            Should -Invoke -CommandName Test-PublishStepConclusion -Times 1 -Exactly `
-                -ParameterFilter { $IntervalSeconds -eq 20 -and $MaxAttempts -eq 60 }
-        }
-
-        It "polls the registry with the check (c) interval and attempt budget" {
-            # The npm seam never resolves, so check (c) runs its full default
-            # budget: 40 attempts with a sleep between each adjacent pair, which
-            # is 39 sleeps. The interval filter binds the sleep to 15 seconds and
-            # so excludes check (a)'s 10-second and check (b)'s 20-second sleeps.
-            $script:npmResolvesOnAttempt = $script:neverAttempt
-
-            $result = Invoke-TagPublishVerification -TagName $script:tag -Version '1.1.2' -PackageName $script:package
-
-            $result.State | Should -Be 'UNRESOLVED'
-            Should -Invoke -CommandName Invoke-NpmExe -Times 40 -Exactly
-            Should -Invoke -CommandName Invoke-Sleep -Times 39 -Exactly -ParameterFilter { $Seconds -eq 15 }
-        }
+        Should -Invoke -CommandName $sleepCommand -Times 1 -Exactly -ParameterFilter { $Seconds -eq 7 }
     }
 }

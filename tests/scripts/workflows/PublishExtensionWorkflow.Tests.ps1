@@ -58,15 +58,37 @@ Describe "publish-extension.yml workflow invariants" {
             }
         }
         $steps = @{}
+        $stepOrder = [System.Collections.Generic.List[string]]::new()
         for ($j = 0; $j -lt $stepStarts.Count; $j++) {
             $start = $stepStarts[$j]
             $end = if ($j -lt ($stepStarts.Count - 1)) { $stepStarts[$j + 1] - 1 } else { $script:publishJobLines.Count - 1 }
             $name = ([regex]::Match($script:publishJobLines[$start], $stepPattern)).Groups['StepName'].Value
             $steps[$name] = (($script:publishJobLines[$start..$end]) -join "`n")
+            $stepOrder.Add($name)
         }
         $script:publishStepText = [string]$steps['Publish to Marketplace']
         $script:nodeStepText = [string]$steps['Set up Node.js']
         $script:packageStepText = [string]$steps['Package extension']
+        $script:gateStepText = [string]$steps['Wait for the pinned MCP server version on npm']
+        $script:publishStepOrder = @($stepOrder)
+
+        # The top-level trigger block: every line after the 'on:' key up to the next
+        # column-zero key, without comment and blank lines.
+        $triggerLines = [System.Collections.Generic.List[string]]::new()
+        $inTriggerBlock = $false
+        foreach ($line in $script:workflowLines) {
+            if ($line -match '^on:\s*$') {
+                $inTriggerBlock = $true
+                continue
+            }
+            if ($inTriggerBlock -and $line -match '^\S') {
+                break
+            }
+            if ($inTriggerBlock -and $line.Trim() -ne '' -and $line -notmatch '^\s*#') {
+                $triggerLines.Add($line.TrimEnd())
+            }
+        }
+        $script:triggerLines = @($triggerLines)
 
         # The job-level permissions mapping: the lines after a four-space 'permissions:'
         # key that are indented deeper than the key, up to the next four-space key.
@@ -145,5 +167,83 @@ Describe "publish-extension.yml workflow invariants" {
         $script:publishJobLines.Count | Should -BeGreaterThan 0
         $environmentKeys = @($script:publishJobLines | Where-Object { $_ -match '^\s{4}environment:' })
         $environmentKeys.Count | Should -Be 0
+    }
+
+    # Issue #723: the extension pins an exact MCP server version in its bundled Codex
+    # configuration, so the Marketplace publish runs only after npm lists that version. A
+    # tag-guarded gate step immediately before the publish step enforces the order.
+    It "places the npm gate step immediately before the Marketplace publish step" {
+        $gateIndex = [array]::IndexOf([object[]]$script:publishStepOrder, [object]'Wait for the pinned MCP server version on npm')
+        $publishIndex = [array]::IndexOf([object[]]$script:publishStepOrder, [object]'Publish to Marketplace')
+        $gateIndex | Should -BeGreaterOrEqual 0 -Because 'the publish job must contain the npm gate step'
+        $publishIndex | Should -Be ($gateIndex + 1)
+    }
+
+    It "guards the npm gate step with the same tag condition as the publish step" {
+        $script:gateStepText | Should -Not -BeNullOrEmpty
+        $script:gateStepText | Should -Match "(?m)^\s+if:\s*startsWith\(github\.ref,\s*'refs/tags/v'\)\s*$"
+    }
+
+    It "runs the gate script with the explicit schedule and the bundled pin path default" {
+        $script:gateStepText | Should -Not -BeNullOrEmpty
+        $script:gateStepText | Should -Match '(?m)^\s+shell:\s*pwsh\s*$'
+        $script:gateStepText | Should -Match '(?m)^\s+pwsh -NoProfile -File \./scripts/ci/Wait-PinnedMcpServerVersion\.ps1 -IntervalSeconds 60 -MaxAttempts 245\s*$'
+        $script:gateStepText | Should -Not -Match '-ConfigPath'
+        $scriptPath = Join-Path -Path $PSScriptRoot -ChildPath '../../../scripts/ci/Wait-PinnedMcpServerVersion.ps1'
+        Test-Path -LiteralPath $scriptPath -PathType Leaf | Should -BeTrue
+    }
+
+    It "propagates the gate script exit code explicitly" {
+        $script:gateStepText | Should -Not -BeNullOrEmpty
+        $script:gateStepText | Should -Match '(?m)^\s+exit \$LASTEXITCODE\s*$'
+    }
+
+    It "schedules at least four hours of npm polling" {
+        $intervalMatch = [regex]::Match($script:gateStepText, '-IntervalSeconds\s+(?<Value>\d+)')
+        $attemptsMatch = [regex]::Match($script:gateStepText, '-MaxAttempts\s+(?<Value>\d+)')
+        $intervalMatch.Success | Should -BeTrue -Because 'the gate step must pass -IntervalSeconds'
+        $attemptsMatch.Success | Should -BeTrue -Because 'the gate step must pass -MaxAttempts'
+        $waitSeconds = ([int]$attemptsMatch.Groups['Value'].Value - 1) * [int]$intervalMatch.Groups['Value'].Value
+        $waitSeconds | Should -BeGreaterOrEqual 14400
+    }
+
+    It "bounds the gate step and publish job timeouts by the schedule and the runner limit" {
+        $intervalMatch = [regex]::Match($script:gateStepText, '-IntervalSeconds\s+(?<Value>\d+)')
+        $attemptsMatch = [regex]::Match($script:gateStepText, '-MaxAttempts\s+(?<Value>\d+)')
+        $stepTimeoutMatch = [regex]::Match($script:gateStepText, '(?m)^\s{8}timeout-minutes:\s*(?<Value>\d+)\s*$')
+        $jobTimeoutLines = @($script:publishJobLines | Where-Object { $_ -match '^\s{4}timeout-minutes:\s*\d+\s*$' })
+        $stepTimeoutMatch.Success | Should -BeTrue -Because 'the gate step must declare timeout-minutes'
+        $jobTimeoutLines.Count | Should -Be 1 -Because 'the publish job must declare timeout-minutes'
+
+        $scheduleMinutes = (([int]$attemptsMatch.Groups['Value'].Value - 1) * [int]$intervalMatch.Groups['Value'].Value) / 60
+        $stepTimeout = [int]$stepTimeoutMatch.Groups['Value'].Value
+        $jobTimeout = [int]([regex]::Match($jobTimeoutLines[0], '\d+').Value)
+
+        $stepTimeout | Should -BeGreaterThan $scheduleMinutes
+        $stepTimeout | Should -BeLessOrEqual 360
+        $jobTimeout | Should -BeGreaterOrEqual $stepTimeout
+        $jobTimeout | Should -BeLessOrEqual 360
+    }
+
+    It "lets a gate failure fail the job before the publish step" {
+        $script:gateStepText | Should -Not -BeNullOrEmpty
+        $script:gateStepText | Should -Not -Match 'continue-on-error'
+    }
+
+    It "keeps the trigger set of tag pushes, manual dispatch, and scoped pull requests" {
+        $expected = @(
+            '  push:'
+            '    tags:'
+            '      - "v*"'
+            '  workflow_dispatch:'
+            '  pull_request:'
+            '    paths:'
+            '      - "extensions/drm-copilot/**"'
+            '      - ".github/workflows/publish-extension.yml"'
+        )
+        $script:triggerLines.Count | Should -Be $expected.Count
+        for ($i = 0; $i -lt $expected.Count; $i++) {
+            $script:triggerLines[$i] | Should -BeExactly $expected[$i]
+        }
     }
 }
