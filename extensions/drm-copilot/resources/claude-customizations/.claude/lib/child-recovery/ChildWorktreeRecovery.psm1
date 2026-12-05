@@ -12,17 +12,21 @@
       merge_status and a non-empty branch_name.
     - CR-3: resolves the child worktree W through Resolve-AgentTargetWorktree by branch with policy
       FailClosedOnIdentity; worktree_path is never read.
-    - CR-4: lists every modified, added, deleted, staged, and untracked path of W from
-      git status --porcelain=v1 -z --untracked-files=all, excluding .claude/agent-memory/.
-    - CR-5: scans the content of every listed path that exists with the host-token pattern set
+    - CR-4: builds two sets from git status --porcelain=v1 -z --untracked-files=all of W, both
+      excluding .claude/agent-memory/: the full path set (every changed, staged, deleted, and
+      untracked path, with the source of a rename) and the add operand set, which omits the paths
+      whose index status is already final (an index deletion and the source of a rename). The
+      source of a copy is unchanged and joins neither set.
+    - CR-5: scans the content of every listed path present in the worktree with the host-token pattern set
       child-recovery-host-tokens-v1, whose ids HT1 to HT6 equal those of preserve_scan_host_tokens
       in cleanup_worktrees_preserve_lib.sh. A finding names the path and pattern id, never the text.
-    - CR-6 to CR-8: writes the receipt and the message file under
+    - CR-6 to CR-8: writes the receipt (paths and add_paths) and the message file under
       artifacts/orchestration/recovery/ at the session root and returns the add, commit, and push
-      commands. No absolute path is written to either file.
+      commands; the add line is omitted when the add operand set is empty. No absolute path is
+      written to either file.
 
     The result carries ExitCode (0 planned, 2 input, checkpoint, record, worktree, or write failure,
-    3 privacy finding, 4 nothing to commit), Code, Detail, Output (the three command lines), and
+    3 privacy finding, 4 nothing to commit), Code, Detail, Output (the command lines), and
     Error (the CHILD_RECOVERY_* lines for standard error).
 
     Limits: the receipt is a policy-level control, not a security control.
@@ -151,9 +155,14 @@ function Get-ChildRecoveryPathList {
     .SYNOPSIS
         Parse git status --porcelain=v1 -z text into the recovery path list (CR-4).
     .DESCRIPTION
-        Pure. Every entry contributes its path, and a rename or copy contributes both paths. Paths
-        under .claude/agent-memory/ are excluded; the rest are converted to forward slashes,
-        de-duplicated, and sorted ordinally. Returns Paths and Deleted (paths whose status is D).
+        Pure. A rename or copy entry carries its destination in the entry field and its source in
+        the next field. An index-column D path and the source of an index-column R join the full
+        set only; the source of an index-column C joins neither set; every other path (including
+        the destination of a rename or copy) joins both sets. A path in several entries joins the
+        add set when any entry adds it, and is reported in Deleted (absent from the worktree, so
+        not scanned) only when no entry shows it present. Paths under .claude/agent-memory/ are
+        excluded from all three; each set is converted to forward slashes, de-duplicated, and
+        sorted ordinally. Returns Paths (full set), AddPaths (add operand set), and Deleted.
     .PARAMETER PorcelainText
         The NUL-separated porcelain text.
     #>
@@ -163,25 +172,36 @@ function Get-ChildRecoveryPathList {
 
     $fields = @(([string] $PorcelainText).Split([char] 0) | Where-Object { $_ -ne '' })
     $all = [System.Collections.Generic.SortedSet[string]]::new([System.StringComparer]::Ordinal)
-    $deleted = [System.Collections.Generic.SortedSet[string]]::new([System.StringComparer]::Ordinal)
+    $add = [System.Collections.Generic.SortedSet[string]]::new([System.StringComparer]::Ordinal)
+    $absent = [System.Collections.Generic.SortedSet[string]]::new([System.StringComparer]::Ordinal)
+    $present = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
     for ($index = 0; $index -lt $fields.Count; $index++) {
         $field = $fields[$index].TrimStart("`n")
         if ($field.Length -lt 4) { continue }
-        $status = $field.Substring(0, 2)
-        $paths = [System.Collections.Generic.List[string]]::new()
-        $paths.Add($field.Substring(3))
-        if ($status.Contains('R') -or $status.Contains('C')) {
+        $indexColumn = $field[0]
+        $worktreeColumn = $field[1]
+        # Each member: Path, Full (joins the full set), Add (joins the add set), Absent (not in the worktree).
+        $members = [System.Collections.Generic.List[object]]::new()
+        $entryFinal = $indexColumn -ceq 'D'
+        $members.Add(@{ Path = $field.Substring(3); Full = $true; Add = -not $entryFinal; Absent = ($entryFinal -or $worktreeColumn -ceq 'D') })
+        if ($indexColumn -ceq 'R' -or $indexColumn -ceq 'C' -or $worktreeColumn -ceq 'R' -or $worktreeColumn -ceq 'C') {
             $index++
-            if ($index -lt $fields.Count) { $paths.Add($fields[$index]) }
+            # The source of an index-column C is unchanged (neither set); of an index-column R it is
+            # an index deletion (full set only); a worktree-column rename source stays in both sets.
+            $isCopy = $indexColumn -ceq 'C'
+            if ($index -lt $fields.Count) { $members.Add(@{ Path = $fields[$index]; Full = -not $isCopy; Add = ($indexColumn -cne 'R' -and -not $isCopy); Absent = -not $isCopy }) }
         }
-        foreach ($path in $paths) {
-            $normalized = $path.Replace('\', '/')
+        foreach ($member in $members) {
+            $normalized = ([string] $member.Path).Replace('\', '/')
             if ($normalized.StartsWith($script:ChildRecoveryExcludedPrefix, [System.StringComparison]::Ordinal) -or $normalized -ceq '.claude/agent-memory') { continue }
+            if (-not $member.Full) { continue }
             $null = $all.Add($normalized)
-            if ($status.Contains('D') -and $paths.Count -eq 1) { $null = $deleted.Add($normalized) }
+            if ($member.Add) { $null = $add.Add($normalized) }
+            if ($member.Absent) { $null = $absent.Add($normalized) } else { $null = $present.Add($normalized) }
         }
     }
-    return [pscustomobject]@{ Paths = [string[]] @($all); Deleted = [string[]] @($deleted) }
+    $deleted = @($absent | Where-Object { -not $present.Contains($_) })
+    return [pscustomobject]@{ Paths = [string[]] @($all); AddPaths = [string[]] @($add); Deleted = [string[]] $deleted }
 }
 
 function Find-ChildRecoveryPrivacyFinding {
@@ -238,6 +258,9 @@ function New-ChildRecoveryReceipt {
     <#
     .SYNOPSIS
         Return the receipt JSON text (CR-6); no field holds an absolute path.
+    .DESCRIPTION
+        paths is the full path set, bound by paths_sha256; add_paths, written directly after it, is
+        the add operand set and may be empty.
     #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Pure text factory that changes no system state.')]
     [CmdletBinding()]
@@ -247,6 +270,7 @@ function New-ChildRecoveryReceipt {
         [Parameter(Mandatory)] [string] $Branch,
         [Parameter(Mandatory)] [string] $HeadSha,
         [Parameter(Mandatory)] [string[]] $Path,
+        [Parameter(Mandatory)] [AllowEmptyCollection()] [string[]] $AddPath,
         [Parameter(Mandatory)] [datetime] $CreatedAt
     )
 
@@ -256,6 +280,7 @@ function New-ChildRecoveryReceipt {
         branch            = $Branch
         worktree_head_sha = $HeadSha
         paths             = [string[]] $Path
+        add_paths         = [string[]] @($AddPath)
         paths_sha256      = (Get-ChildRecoveryPathHash -Path $Path)
         message_file      = "$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.message.txt"
         scan              = [ordered]@{ pattern_set = $script:ChildRecoveryPatternSet; pattern_ids = (Get-ChildRecoveryHostTokenPatternId); result = 'clean' }
@@ -287,6 +312,9 @@ function Format-ChildRecoveryCommand {
     <#
     .SYNOPSIS
         Return the add, commit, and push command lines, in that order (CR-8).
+    .DESCRIPTION
+        Path is the add operand set; when it is empty the add line is omitted and only the commit
+        and push lines are returned.
     #>
     [CmdletBinding()]
     [OutputType([string[]])]
@@ -295,15 +323,15 @@ function Format-ChildRecoveryCommand {
         [Parameter(Mandatory)] [string] $SessionRoot,
         [Parameter(Mandatory)] [long] $IssueNumber,
         [Parameter(Mandatory)] [string] $Branch,
-        [Parameter(Mandatory)] [string[]] $Path
+        [Parameter(Mandatory)] [AllowEmptyCollection()] [string[]] $Path
     )
 
     $quoted = @($Path | ForEach-Object { "'" + $_.Replace("'", "'\''") + "'" })
-    return [string[]] @(
-        "git -C $WorktreeRoot add -- $($quoted -join ' ')"
-        "git -C $WorktreeRoot commit -F $SessionRoot/$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.message.txt"
-        "git -C $WorktreeRoot push -u origin $Branch"
-    )
+    $lines = [System.Collections.Generic.List[string]]::new()
+    if ($quoted.Count -gt 0) { $lines.Add("git -C $WorktreeRoot add -- $($quoted -join ' ')") }
+    $lines.Add("git -C $WorktreeRoot commit -F $SessionRoot/$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.message.txt")
+    $lines.Add("git -C $WorktreeRoot push -u origin $Branch")
+    return [string[]] $lines.ToArray()
 }
 
 function Invoke-ChildRecoveryPlan {
@@ -367,7 +395,7 @@ function Invoke-ChildRecoveryPlan {
     if ($head.ExitCode -ne 0 -or $headSha -notmatch '^[0-9a-f]{40}([0-9a-f]{24})?$') {
         return (New-ChildRecoveryOutcome -ExitCode 2 -Code 'CHILD_RECOVERY_WORKTREE_UNRESOLVED' -Detail 'the child worktree HEAD cannot be read')
     }
-    $receipt = New-ChildRecoveryReceipt -IssueNumber $IssueNumber -Branch $branch -HeadSha $headSha -Path $list.Paths -CreatedAt (& $Clock)
+    $receipt = New-ChildRecoveryReceipt -IssueNumber $IssueNumber -Branch $branch -HeadSha $headSha -Path $list.Paths -AddPath $list.AddPaths -CreatedAt (& $Clock)
     $message = New-ChildRecoveryMessage -IssueNumber $IssueNumber -Branch $branch -HeadSha $headSha
     try {
         & $WriteText "$session/$($script:ChildRecoveryFolder)/recovery.issue-$IssueNumber.json" $receipt
@@ -375,7 +403,7 @@ function Invoke-ChildRecoveryPlan {
     } catch {
         return (New-ChildRecoveryOutcome -ExitCode 2 -Code 'CHILD_RECOVERY_WRITE_FAILED' -Detail 'the receipt or message file could not be written')
     }
-    $commands = Format-ChildRecoveryCommand -WorktreeRoot $worktree -SessionRoot $session -IssueNumber $IssueNumber -Branch $branch -Path $list.Paths
+    $commands = Format-ChildRecoveryCommand -WorktreeRoot $worktree -SessionRoot $session -IssueNumber $IssueNumber -Branch $branch -Path $list.AddPaths
     return (New-ChildRecoveryOutcome -ExitCode 0 -Output $commands)
 }
 

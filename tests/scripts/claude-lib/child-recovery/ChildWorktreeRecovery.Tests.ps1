@@ -180,7 +180,7 @@ Describe 'Get-ChildRecoveryPathList (CR-4)' {
 
     It 'lists <Label>' -ForEach @(
         @{ Label = 'both paths of a rename'; Text = "R  new/B.ps1$([char] 0)old/B.ps1$([char] 0)"; Expected = @('new/B.ps1', 'old/B.ps1') }
-        @{ Label = 'both paths of a copy'; Text = "C  copy/B.ps1$([char] 0)src/B.ps1$([char] 0)"; Expected = @('copy/B.ps1', 'src/B.ps1') }
+        @{ Label = 'the copy target and not its unchanged source'; Text = "C  copy/B.ps1$([char] 0)src/B.ps1$([char] 0)"; Expected = @('copy/B.ps1') }
         @{ Label = 'a deleted path'; Text = " D gone/C.ps1$([char] 0)"; Expected = @('gone/C.ps1') }
         @{ Label = 'a staged path'; Text = "A  staged/D.ps1$([char] 0)"; Expected = @('staged/D.ps1') }
         @{ Label = 'an untracked path'; Text = "?? untracked/E.ps1$([char] 0)"; Expected = @('untracked/E.ps1') }
@@ -192,6 +192,27 @@ Describe 'Get-ChildRecoveryPathList (CR-4)' {
 
         # Assert
         $result.Paths | Should -Be $Expected -Because "CR-4 lists $Label"
+    }
+
+    It 'splits <Label> into the full and add sets' -ForEach @(
+        @{ Label = 'a staged deletion'; Text = "D  gone/B.ps1$([char] 0)"; Full = @('gone/B.ps1'); Add = @(); Deleted = @('gone/B.ps1') }
+        @{ Label = 'a staged rename'; Text = "R  new/B.ps1$([char] 0)old/B.ps1$([char] 0)"; Full = @('new/B.ps1', 'old/B.ps1'); Add = @('new/B.ps1'); Deleted = @('old/B.ps1') }
+        @{ Label = 'an unstaged deletion'; Text = " D unstaged/C.ps1$([char] 0)"; Full = @('unstaged/C.ps1'); Add = @('unstaged/C.ps1'); Deleted = @('unstaged/C.ps1') }
+        @{ Label = 'a modification'; Text = " M mod/D.ps1$([char] 0)"; Full = @('mod/D.ps1'); Add = @('mod/D.ps1'); Deleted = @() }
+        @{ Label = 'an untracked path'; Text = "?? untracked/E.ps1$([char] 0)"; Full = @('untracked/E.ps1'); Add = @('untracked/E.ps1'); Deleted = @() }
+        @{ Label = 'a staged copy'; Text = "C  copy/B.ps1$([char] 0)src/B.ps1$([char] 0)"; Full = @('copy/B.ps1'); Add = @('copy/B.ps1'); Deleted = @() }
+        @{ Label = 'the five entries together'; Text = "D  gone/B.ps1$([char] 0)R  new/B.ps1$([char] 0)old/B.ps1$([char] 0) D unstaged/C.ps1$([char] 0) M mod/D.ps1$([char] 0)?? untracked/E.ps1$([char] 0)"; Full = @('gone/B.ps1', 'mod/D.ps1', 'new/B.ps1', 'old/B.ps1', 'unstaged/C.ps1', 'untracked/E.ps1'); Add = @('mod/D.ps1', 'new/B.ps1', 'unstaged/C.ps1', 'untracked/E.ps1'); Deleted = @('gone/B.ps1', 'old/B.ps1', 'unstaged/C.ps1') }
+        @{ Label = 'a rename source that is also untracked'; Text = "R  new/B.ps1$([char] 0)old/B.ps1$([char] 0)?? old/B.ps1$([char] 0)"; Full = @('new/B.ps1', 'old/B.ps1'); Add = @('new/B.ps1', 'old/B.ps1'); Deleted = @() }
+        @{ Label = 'a copy source that is also untracked'; Text = "C  copy/B.ps1$([char] 0)src/B.ps1$([char] 0)?? src/B.ps1$([char] 0)"; Full = @('copy/B.ps1', 'src/B.ps1'); Add = @('copy/B.ps1', 'src/B.ps1'); Deleted = @() }
+        @{ Label = 'an agent-memory path beside a modification'; Text = "?? .claude/agent-memory/atomic-executor/note.md$([char] 0) M kept/F.ps1$([char] 0)"; Full = @('kept/F.ps1'); Add = @('kept/F.ps1'); Deleted = @() }
+    ) {
+        # Act
+        $result = Get-ChildRecoveryPathList -PorcelainText $Text
+
+        # Assert
+        (@($result.Paths) -join ' ') | Should -BeExactly ($Full -join ' ') -Because "CR-4 puts every changed path of $Label in the full set"
+        (@($result.AddPaths) -join ' ') | Should -BeExactly ($Add -join ' ') -Because "CR-4 omits the paths of $Label whose index status is already final"
+        (@($result.Deleted) -join ' ') | Should -BeExactly ($Deleted -join ' ') -Because "CR-5 skips the paths of $Label that are absent from the worktree"
     }
 
     It 'reports CHILD_RECOVERY_NOTHING_TO_COMMIT with exit 4 for a clean worktree' {
@@ -283,6 +304,33 @@ Describe 'Find-ChildRecoveryPrivacyFinding and the privacy outcome (CR-5)' {
         @($seam.State.Reads | Where-Object { $_ -like '*gone/C.ps1' }).Count | Should -Be 0
     }
 
+    It 'does not scan a staged deletion or a rename source' {
+        # Arrange
+        Set-RecoveryResolver
+        $seam = Get-RecoverySeam -File (Get-EpicFile) -Porcelain "D  gone/B.ps1$([char] 0)R  new/B.ps1$([char] 0)old/B.ps1$([char] 0)"
+
+        # Act
+        $result = Invoke-RecoveryPlan -Seam $seam
+
+        # Assert
+        $result.ExitCode | Should -Be 0
+        @($seam.State.Reads | Where-Object { $_ -like '*/gone/B.ps1' -or $_ -like '*/old/B.ps1' }).Count | Should -Be 0 -Because 'CR-5 does not scan paths absent from the worktree'
+        @($seam.State.Reads | Where-Object { $_ -like '*/new/B.ps1' }).Count | Should -Be 1 -Because 'the rename destination is present and is scanned'
+    }
+
+    It 'scans a rename source that is also an untracked path' {
+        # Arrange
+        Set-RecoveryResolver
+        $seam = Get-RecoverySeam -File (Get-EpicFile) -Porcelain "R  new/B.ps1$([char] 0)old/B.ps1$([char] 0)?? old/B.ps1$([char] 0)"
+
+        # Act
+        $result = Invoke-RecoveryPlan -Seam $seam
+
+        # Assert
+        $result.ExitCode | Should -Be 0
+        @($seam.State.Reads | Where-Object { $_ -like '*/old/B.ps1' }).Count | Should -Be 1 -Because 'an untracked entry shows the rename source present in the worktree'
+    }
+
     It 'keeps the host-token pattern ids equal to preserve_scan_host_tokens' {
         # Arrange
         $text = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot '.claude/skills/cleanup-merged-worktrees/scripts/cleanup_worktrees_preserve_lib.sh')
@@ -318,6 +366,7 @@ Describe 'Receipt, message, and commands (CR-6 to CR-8)' {
         $receipt.branch | Should -BeExactly 'feature/child-4242'
         $receipt.worktree_head_sha | Should -BeExactly $script:HeadSha
         $receipt.paths | Should -Be @('scripts/powershell/A.ps1', 'tests/powershell/A.Tests.ps1')
+        $receipt.add_paths | Should -Be @('scripts/powershell/A.ps1', 'tests/powershell/A.Tests.ps1') -Because 'no path of this worktree is already staged as final'
         $receipt.message_file | Should -BeExactly 'artifacts/orchestration/recovery/recovery.issue-4242.message.txt'
         $receipt.scan.pattern_set | Should -BeExactly 'child-recovery-host-tokens-v1'
         $receipt.scan.result | Should -BeExactly 'clean'
@@ -379,5 +428,42 @@ Describe 'Receipt, message, and commands (CR-6 to CR-8)' {
             'git -C /synthetic-worktrees/child-4242 push -u origin feature/child-4242'
         )
         @($script:Result.Error).Count | Should -Be 0
+    }
+
+    It 'writes add_paths and prints the add line with the add operands only' {
+        # Arrange
+        $seam = Get-RecoverySeam -File (Get-EpicFile) -Porcelain "D  gone/B.ps1$([char] 0)R  new/B.ps1$([char] 0)old/B.ps1$([char] 0) D unstaged/C.ps1$([char] 0) M mod/D.ps1$([char] 0)?? untracked/E.ps1$([char] 0)"
+
+        # Act
+        $result = Invoke-RecoveryPlan -Seam $seam
+        $receipt = $seam.State.Writes[$script:ReceiptPath] | ConvertFrom-Json
+
+        # Assert
+        $result.ExitCode | Should -Be 0
+        @($receipt.paths).Count | Should -Be 6 -Because 'the full path set holds the staged deletion and both rename paths'
+        @($receipt.add_paths) | Should -Be @('mod/D.ps1', 'new/B.ps1', 'unstaged/C.ps1', 'untracked/E.ps1')
+        $lines = @($result.Output)
+        $lines.Count | Should -Be 3
+        $lines[0] | Should -Match ' add -- '
+        $lines[0] | Should -BeLike "* -- 'mod/D.ps1' 'new/B.ps1' 'unstaged/C.ps1' 'untracked/E.ps1'"
+        $lines[0] | Should -Not -Match 'gone/B\.ps1|old/B\.ps1' -Because 'git rejects an add of a path in neither the index nor the worktree'
+        $lines[1] | Should -Match ' commit -F '
+        $lines[2] | Should -Match ' push -u origin '
+    }
+
+    It 'prints no add line when every path is already staged as final' {
+        # Arrange
+        $seam = Get-RecoverySeam -File (Get-EpicFile) -Porcelain "D  gone/B.ps1$([char] 0)"
+
+        # Act
+        $result = Invoke-RecoveryPlan -Seam $seam
+
+        # Assert
+        $result.ExitCode | Should -Be 0
+        $lines = @($result.Output)
+        $lines.Count | Should -Be 2 -Because 'an empty add operand set prints the commit and push lines only'
+        $lines[0] | Should -Match ' commit -F '
+        $lines[1] | Should -Match ' push -u origin '
+        $seam.State.Writes[$script:ReceiptPath] | Should -Match ([regex]::Escape('"add_paths": []'))
     }
 }
