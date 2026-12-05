@@ -333,3 +333,19 @@ wrapper_apply() { # wrapper_apply <scenario> [extra-flag...]
     # Only the original removal attempt; the retry is not reached.
     [ "$(count_of 'worktree remove')" -eq 1 ]
 }
+
+@test "dirt_agent_memory_only: with no verified preserve record the clear refuses with the existing refusal line (issue #1273, spec AC-21)" {
+    local memlib="${REPO_ROOT}/.claude/skills/cleanup-merged-worktrees/scripts/cleanup_worktrees_memory_lib.sh"
+    # Without the memory library a MEMORY_ONLY aggregate is not ALL_DISPOSABLE.
+    clear_candidate dirt_agent_memory_only
+    [[ "$output" == *'ACTION|dirt-clear|/repo-wt/dirt|REFUSED-UNIQUE'* ]]
+    [ "$(count_of 'reset --hard')" -eq 0 ]
+    [ "$(count_of 'clean -fd')" -eq 0 ]
+    # With the memory library, a memory home that holds no relocated note refuses the same way.
+    run env CLEANUP_WT_GIT_BIN="${STUB}" CLEANUP_WT_STUB_SCENARIO="${SCEN}/dirt_agent_memory_only" \
+        CLEANUP_WT_CLEAR_DISPOSABLE=1 CLEANUP_WT_CONSOLIDATION_PATH=/nonexistent-memory-home \
+        bash -c "source '${ELIB}'; source '${LIB}'; source '${ALIB}'; source '${DIRTLIB}'; source '${memlib}'; delete_candidate feature-dirt /repo-wt/dirt MERGED_CLEAN"
+    [[ "$output" == *'ACTION|dirt-clear|/repo-wt/dirt|REFUSED-UNIQUE'* ]]
+    [ "$(count_of 'reset --hard')" -eq 0 ]
+    [ "$(count_of 'clean -fd')" -eq 0 ]
+}
