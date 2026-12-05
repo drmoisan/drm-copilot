@@ -52,6 +52,7 @@ BeforeAll {
             branch            = 'feature/child-4242'
             worktree_head_sha = $script:HeadSha
             paths             = $script:Paths
+            add_paths         = $script:Paths
             paths_sha256      = (Get-RecoveryPathHash -Path $script:Paths)
             message_file      = $script:MessageFile
             scan              = [ordered]@{ pattern_set = 'child-recovery-host-tokens-v1'; pattern_ids = @('HT1', 'HT2', 'HT3', 'HT4', 'HT5', 'HT6'); result = 'clean' }
@@ -216,6 +217,91 @@ Describe 'Get-OrchestrationChildRecoveryResult (issue #1274)' {
         $result.Status | Should -Be 'Denied' -Because "$Label fails a recovery-leg condition"
         $result.Code | Should -BeExactly "CHILD_RECOVERY_$Code"
         $result.Detail | Should -Not -BeNullOrEmpty
+    }
+
+    It 'denies a receipt whose add_paths is <Label> with CHILD_RECOVERY_RECEIPT_INVALID' -ForEach @(
+        @{ Label = 'absent'; Remove = @('add_paths'); Override = @{} }
+        @{ Label = 'a string equal to a member of paths'; Remove = @(); Override = @{ add_paths = 'scripts/powershell/A.ps1' } }
+        @{ Label = 'holding a path not in paths'; Remove = @(); Override = @{ add_paths = @('scripts/powershell/A.ps1', 'scripts/powershell/Other.ps1') } }
+        @{ Label = 'holding one member of paths twice'; Remove = @(); Override = @{ add_paths = @('scripts/powershell/A.ps1', 'scripts/powershell/A.ps1') } }
+    ) {
+        # Arrange
+        Set-RecoverySeam -Receipt (Get-RecoveryReceiptText -Override $Override -Remove $Remove)
+
+        # Act
+        $result = Invoke-RecoveryLeg -Command (Get-RecoveryAdd)
+
+        # Assert
+        $result.Status | Should -Be 'Denied' -Because "RL-2 rejects add_paths $Label"
+        $result.Code | Should -BeExactly 'CHILD_RECOVERY_RECEIPT_INVALID'
+    }
+
+    Context 'a receipt with a staged deletion and a rename' {
+
+        BeforeAll {
+            # Full set: a staged deletion, both rename paths, and a modification; add set: the rename destination and the modification.
+            $script:FullSet = @('gone/B.ps1', 'mod/D.ps1', 'new/B.ps1', 'old/B.ps1')
+            $script:SplitReceipt = Get-RecoveryReceiptText -Override @{ paths = $script:FullSet; add_paths = @('mod/D.ps1', 'new/B.ps1'); paths_sha256 = (Get-RecoveryPathHash -Path $script:FullSet) }
+            $script:EmptyAddReceipt = Get-RecoveryReceiptText -Override @{ paths = @('gone/B.ps1'); add_paths = @(); paths_sha256 = (Get-RecoveryPathHash -Path @('gone/B.ps1')) }
+            $script:Commit = 'git -C /synthetic-worktrees/child-4242 commit -F /synthetic-worktrees/epic-coordinator/artifacts/orchestration/recovery/recovery.issue-4242.message.txt'
+        }
+
+        It 'allows the add of the add_paths operands for a receipt with a staged deletion and a rename' {
+            # Arrange
+            Set-RecoverySeam -Receipt $script:SplitReceipt
+
+            # Act
+            $result = Invoke-RecoveryLeg -Command (Get-RecoveryAdd -Operand @('mod/D.ps1', 'new/B.ps1'))
+
+            # Assert
+            $result.Status | Should -Be 'Allowed' -Because 'RL-6 compares the add operands with add_paths'
+        }
+
+        It 'denies the full path set as add operands with CHILD_RECOVERY_PATHS_MISMATCH' {
+            # Arrange
+            Set-RecoverySeam -Receipt $script:SplitReceipt
+
+            # Act
+            $result = Invoke-RecoveryLeg -Command (Get-RecoveryAdd -Operand $script:FullSet)
+
+            # Assert
+            $result.Status | Should -Be 'Denied' -Because 'the deleted path and the rename source are not add operands'
+            $result.Code | Should -BeExactly 'CHILD_RECOVERY_PATHS_MISMATCH'
+        }
+
+        It 'denies an add when add_paths is empty with CHILD_RECOVERY_PATHS_MISMATCH' {
+            # Arrange
+            Set-RecoverySeam -Receipt $script:EmptyAddReceipt -Staged @('gone/B.ps1')
+
+            # Act
+            $result = Invoke-RecoveryLeg -Command (Get-RecoveryAdd -Operand @('gone/B.ps1'))
+
+            # Assert
+            $result.Status | Should -Be 'Denied' -Because 'RL-6 admits no add for an empty add_paths'
+            $result.Code | Should -BeExactly 'CHILD_RECOVERY_PATHS_MISMATCH'
+        }
+
+        It 'allows the commit on the staged-index binding alone when add_paths is empty' {
+            # Arrange
+            Set-RecoverySeam -Receipt $script:EmptyAddReceipt -Staged @('gone/B.ps1')
+
+            # Act
+            $result = Invoke-RecoveryLeg -Command $script:Commit
+
+            # Assert
+            $result.Status | Should -Be 'Allowed' -Because 'RL-8 binds the commit to a staged index equal to paths'
+        }
+
+        It 'allows the commit when the staged index holds the deletion and both rename paths' {
+            # Arrange
+            Set-RecoverySeam -Receipt $script:SplitReceipt -Staged $script:FullSet
+
+            # Act
+            $result = Invoke-RecoveryLeg -Command $script:Commit
+
+            # Assert
+            $result.Status | Should -Be 'Allowed' -Because 'the staged index read with --no-renames lists the deletion and both rename paths'
+        }
     }
 
     It 'reports NotApplicable for <Label>' -ForEach @(

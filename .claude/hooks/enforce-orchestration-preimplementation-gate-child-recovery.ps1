@@ -14,11 +14,13 @@
       is unchanged.
     - RL-2 to RL-4: the receipt artifacts/orchestration/recovery/recovery.issue-<N>.json at the
       session root parses, has schema_version 1, issue N, branch equal to W's HEAD branch, scan
-      result clean, a matching paths_sha256, a created_at no later than the clock and no older than
+      result clean, a matching paths_sha256, an add_paths array of non-empty, duplicate-free
+      members of paths, a created_at no later than the clock and no older than
       $script:ChildRecoveryReceiptMaxAgeMinutes, and a worktree_head_sha equal to W's HEAD.
-    - RL-5 to RL-8: the command is one segment: git -C <W> add -- <the receipt paths>, or
-      git -C <W> commit -F <session root>/<message_file> (or --file) with no other option and no
-      pathspec, and W's staged index equals the receipt paths.
+    - RL-5 to RL-8: the command is one segment: git -C <W> add -- <the receipt add_paths> (with an
+      empty add_paths every add is denied), or git -C <W> commit -F <session root>/<message_file>
+      (or --file) with no other option and no pathspec, and W's staged index equals the receipt
+      paths; with an empty add_paths the commit is admitted on that binding alone.
     - RL-9: any caller may use the leg; the receipt is the control.
 
     A failure of RL-2 to RL-8 returns Denied with a CHILD_RECOVERY_<CODE>, which the epic-scope
@@ -106,6 +108,21 @@ function Test-OrchestrationChildRecoveryPathSet {
     return $true
 }
 
+function Test-OrchestrationChildRecoveryAddPathList {
+    # Pure: true when the receipt add_paths is an array of non-empty strings, each in paths, with no duplicate (RL-2).
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param([Parameter(Mandatory)] [object] $Receipt, [Parameter(Mandatory)] [AllowEmptyCollection()] [string[]] $Path)
+
+    $property = $Receipt.PSObject.Properties['add_paths']
+    if ($null -eq $property -or $property.Value -isnot [System.Array]) { return $false }
+    $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($item in $property.Value) {
+        if ($item -isnot [string] -or [string]::IsNullOrEmpty($item) -or $Path -cnotcontains $item -or -not $seen.Add($item)) { return $false }
+    }
+    return $true
+}
+
 function Get-OrchestrationChildRecoveryFailure {
     # Pure: one leg failure record; Receipt is always $null on a failure.
     [CmdletBinding()]
@@ -135,6 +152,9 @@ function Read-OrchestrationChildRecoveryReceipt {
     $paths.Count -gt 0 -and @($paths | Where-Object { $_ -isnot [string] -or [string]::IsNullOrEmpty($_) }).Count -eq 0 -and
     -not [string]::IsNullOrEmpty([string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'message_file'))
     if (-not $valid) { return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_INVALID' -Detail "$relative is not a schema_version 1 receipt for issue $Issue") }
+    if (-not (Test-OrchestrationChildRecoveryAddPathList -Receipt $receipt -Path ([string[]] $paths))) {
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_INVALID' -Detail 'add_paths is not a duplicate-free array of receipt paths')
+    }
     if ([string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'branch') -cne $Branch) {
         return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_BRANCH_MISMATCH' -Detail "the receipt branch is not the worktree branch '$Branch'")
     }
@@ -183,9 +203,10 @@ function Get-OrchestrationChildRecoveryShapeFailure {
     $paths = [string[]] @($Receipt.paths)
     $rest = [string[]] @($tokens | Select-Object -Skip 4)
     if ($tokens[3] -ceq 'add') {
-        if ($rest.Count -lt 2 -or $rest[0] -cne '--') { return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'git add takes only -- and the receipt paths') }
-        if (-not (Test-OrchestrationChildRecoveryPathSet -Operand ([string[]] @($rest | Select-Object -Skip 1)) -Expected $paths)) {
-            return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_PATHS_MISMATCH' -Detail 'the git add operands are not the receipt paths')
+        if ($rest.Count -lt 2 -or $rest[0] -cne '--') { return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'git add takes only -- and the receipt add_paths') }
+        # RL-6: the add operands equal add_paths; an empty add_paths admits no add.
+        if (-not (Test-OrchestrationChildRecoveryPathSet -Operand ([string[]] @($rest | Select-Object -Skip 1)) -Expected ([string[]] @($Receipt.add_paths)))) {
+            return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_PATHS_MISMATCH' -Detail 'the git add operands are not the receipt add_paths')
         }
         return $null
     }
