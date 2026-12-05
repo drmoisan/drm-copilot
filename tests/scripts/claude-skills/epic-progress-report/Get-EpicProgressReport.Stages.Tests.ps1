@@ -155,6 +155,45 @@ Describe 'Get-EpicProgressBlockage' {
         $result.Reason | Should -Be 'blocked_conflict_loop_limit'
     }
 
+    It 'renders policy_hold with the gate reason and the recovery step' {
+        $json = '{"blocked_reason":"policy_hold","gate_denial":{"code":"PREIMPLEMENTATION_GATE_BLOCKED","reason_code":"target-mixed","detail":"<W>","recovery":"/child-worktree-recovery"}}'
+
+        $result = Get-EpicProgressBlockage -Checkpoint (ConvertFrom-TestJson -Json $json)
+
+        $result.Blocked | Should -BeTrue
+        $result.Reason | Should -BeExactly 'policy_hold (gate: target-mixed; recovery: /child-worktree-recovery)' -Because 'GD-4 names the gate reason and the recovery step'
+    }
+
+    It 'renders policy_hold with the gate reason when recovery is empty' {
+        $json = '{"blocked_reason":"policy_hold","gate_denial":{"code":"PREIMPLEMENTATION_GATE_BLOCKED","reason_code":"target-mixed","detail":"<W>","recovery":""}}'
+
+        $result = Get-EpicProgressBlockage -Checkpoint (ConvertFrom-TestJson -Json $json)
+
+        $result.Reason | Should -BeExactly 'policy_hold (gate: target-mixed)' -Because 'GD-4 omits an empty recovery step'
+    }
+
+    It 'renders plain policy_hold when gate_denial is <Label>' -ForEach @(
+        @{ Label = 'absent'; Json = '{"blocked_reason":"policy_hold"}' }
+        @{ Label = 'not an object'; Json = '{"blocked_reason":"policy_hold","gate_denial":"target-mixed"}' }
+        @{ Label = 'missing a reason_code'; Json = '{"blocked_reason":"policy_hold","gate_denial":{"code":"PREIMPLEMENTATION_GATE_BLOCKED","reason_code":"","recovery":"/child-worktree-recovery"}}' }
+    ) {
+        $result = Get-EpicProgressBlockage -Checkpoint (ConvertFrom-TestJson -Json $Json)
+
+        $result.Blocked | Should -BeTrue
+        $result.Reason | Should -BeExactly 'policy_hold' -Because "GD-4 renders plain policy_hold when gate_denial is $Label"
+    }
+
+    It 'leaves <Reason> unchanged when gate_denial is present' -ForEach @(
+        @{ Reason = 'external_dependency' }
+        @{ Reason = 'scope_change' }
+    ) {
+        $json = '{"blocked_reason":"' + $Reason + '","gate_denial":{"code":"PREIMPLEMENTATION_GATE_BLOCKED","reason_code":"target-mixed","recovery":"/child-worktree-recovery"}}'
+
+        $result = Get-EpicProgressBlockage -Checkpoint (ConvertFrom-TestJson -Json $json)
+
+        $result.Reason | Should -BeExactly $Reason -Because 'GD-4 changes the policy_hold rendering only'
+    }
+
     It 'does not mark an item blocked when no task was checked between runs' {
         # The same in-progress checkpoint is evaluated for two runs whose checked-task counts are
         # equal (a zero tick rate); D1 reads recorded state only, so neither run is blocked.
