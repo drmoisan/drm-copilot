@@ -127,13 +127,16 @@ function Test-ReviewVerdictFeatureFolder {
 function Test-ReviewVerdictRecordsOnlyPath {
     <#
     .SYNOPSIS
-        Return true when a listed path lies under the feature folder, the records-only rule of D4.
+        Return true when a listed path lies under the feature folder, the records-only rule of D4,
+        or strictly below .claude/agent-memory/, where agent memory is a record (issue #1273).
     #>
     [CmdletBinding()]
     [OutputType([bool])]
     param([string] $Path, [string] $FeatureFolder)
 
     $prefix = "$FeatureFolder/"
+    $memoryRoot = '.claude/agent-memory/'
+    if ($Path.Length -gt $memoryRoot.Length -and $Path.StartsWith($memoryRoot, [System.StringComparison]::Ordinal)) { return $true }
     return $Path.Length -gt $prefix.Length -and $Path.StartsWith($prefix, [System.StringComparison]::Ordinal)
 }
 

@@ -260,6 +260,21 @@ Describe 'hook-planner-worktree-removal.ps1 (<HelperPath>)' -ForEach @(
             $facts = Get-PlannerFactFixture -Override @{ StatusOutput = ' M a.txt'; IntegrationAncestorExitCode = 1; BranchAncestorExitCode = 1 }
             (Get-PlannerWorktreeRemovalDecision -Facts $facts).Code | Should -BeExactly 'DIRTY'
         }
+        It 'names the paths when every dirty entry is agent memory (issue #1273, spec AC-22)' {
+            $facts = Get-PlannerFactFixture -Override @{ StatusOutput = "?? .claude/agent-memory/example-agent/MEMORY.md`n M .claude/agent-memory/example-agent/notes.md" }
+            $refusal = Get-PlannerWorktreeRemovalDecision -Facts $facts
+            $refusal.Code | Should -BeExactly 'DIRTY'
+            $refusal.Detail | Should -BeExactly "branch 'feature/alpha-1' has uncommitted or untracked changes; every change is agent memory under .claude/agent-memory/: .claude/agent-memory/example-agent/MEMORY.md, .claude/agent-memory/example-agent/notes.md"
+        }
+        It 'keeps the plain dirty detail for <Label> (issue #1273, spec AC-22)' -ForEach @(
+            @{ Label = 'memory mixed with a production path'; Status = "?? .claude/agent-memory/example-agent/MEMORY.md`n M src/app.ps1" }
+            @{ Label = 'a rename out of the memory root'; Status = 'R  .claude/agent-memory/example-agent/a.md -> src/a.md' }
+            @{ Label = 'a production path only'; Status = ' M a.txt' }
+        ) {
+            $refusal = Get-PlannerWorktreeRemovalDecision -Facts (Get-PlannerFactFixture -Override @{ StatusOutput = $Status })
+            $refusal.Code | Should -BeExactly 'DIRTY'
+            $refusal.Detail | Should -BeExactly "branch 'feature/alpha-1' has uncommitted or untracked changes"
+        }
         It 'asks for <Pending> while that fact is missing' -ForEach @(
             @{ Pending = 'Status'; Override = @{ StatusExitCode = $null } }
             @{ Pending = 'Head'; Override = @{ HeadExitCode = $null } }
