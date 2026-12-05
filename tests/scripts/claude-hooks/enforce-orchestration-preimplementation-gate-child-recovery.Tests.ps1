@@ -119,6 +119,10 @@ BeforeAll {
         return "git -C $($script:ChildRoot) add -- $($Operand -join ' ')"
     }
 
+    # The run-checkpoint seam of the interception probe, mocked in its own module scope.
+    Import-Module (Join-Path $script:HookRoot 'lib/worktree-resolution/WorktreeRunResolution.psm1')
+    Mock Get-WorktreeRunCheckpointText -ModuleName WorktreeRunResolution { $null }
+    Mock Get-WorktreeItemLiveRoot -ModuleName WorktreeRunResolution { , [string[]] @() }
 }
 
 Describe 'enforce-orchestration-preimplementation-gate-child-recovery.ps1 baseline isolation (issue #1274)' {
