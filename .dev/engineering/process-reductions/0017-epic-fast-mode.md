@@ -234,6 +234,13 @@ The run gates `enforce-orchestration-preimplementation-gate.ps1` and `enforce-ep
 ````Current
    merge is accepted only with a green `CI` run on that new head (issue #1130).
 
+Additive index pass (issue #1273): when the conflicted file list names
+`.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
+`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+remediation loop. Note files are never passed to it, and a same-note conflict follows the
+existing conflict procedure. Until the installed extension carries the tool, today's procedure
+runs unchanged.
+
 Fast mode (issue #1246): a conflicting direct merge is never resolved on the integration branch.
 The epic orchestrator runs `git merge --abort` in the integration worktree, records
 `merge_status: "merge_conflict"` for the child, and resumes the child at S9 with the conflict as a
@@ -245,6 +252,13 @@ re-established at the new head before the direct merge is retried.
 
 ````Prior
    merge is accepted only with a green `CI` run on that new head (issue #1130).
+
+Additive index pass (issue #1273): when the conflicted file list names
+`.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
+`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+remediation loop. Note files are never passed to it, and a same-note conflict follows the
+existing conflict procedure. Until the installed extension carries the tool, today's procedure
+runs unchanged.
 
 ## Wave Barrier (Two-Layer Design)
 ````
@@ -355,11 +369,41 @@ The epic orchestrator runs `git merge --abort` in the integration worktree, reco
 synthetic Blocking finding; after the child syncs, its concurrent review and `local_qc_gate` are
 re-established at the new head before the direct merge is retried.
 
+Additive index pass (issue #1273): when the conflicted file list names
+`.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
+`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+remediation loop. Note files are never passed to it, and a same-note conflict follows the
+existing conflict procedure. Until the installed extension carries the tool, today's procedure
+runs unchanged.
+
+Agent memory (issue #1273): `epic-orchestrator` commits its own `.claude/agent-memory/` notes on
+`epic/<epic-slug>-integration` in the integration worktree with each status-document or sync
+commit, after each child merge (each fan-in commit), and at halt or completion, using the
+commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill
+(`Invoke-AgentMemoryCommitCheck.ps1`, then `git add -- <paths>`). Ignored mode records
+"ignored, nothing to commit" and continues; a privacy finding or invalid configuration stages
+nothing and halts. It never commits memory directly to the trunk (`main`).
+
 ## Worktree Cleanup
 ````
 
 ````Prior
 `CI` run that the repository workflow triggers on `epic/**`; that run is not a merge condition.
+
+Additive index pass (issue #1273): when the conflicted file list names
+`.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
+`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+remediation loop. Note files are never passed to it, and a same-note conflict follows the
+existing conflict procedure. Until the installed extension carries the tool, today's procedure
+runs unchanged.
+
+Agent memory (issue #1273): `epic-orchestrator` commits its own `.claude/agent-memory/` notes on
+`epic/<epic-slug>-integration` in the integration worktree with each status-document or sync
+commit, after each child merge (each fan-in commit), and at halt or completion, using the
+commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill
+(`Invoke-AgentMemoryCommitCheck.ps1`, then `git add -- <paths>`). Ignored mode records
+"ignored, nothing to commit" and continues; a privacy finding or invalid configuration stages
+nothing and halts. It never commits memory directly to the trunk (`main`).
 
 ## Worktree Cleanup
 ````
@@ -645,11 +689,13 @@ Honest disclosure: the release pull-request legs are a policy-level control, not
 ````Current
 - Child-CI opt-out (#1233): `tests/scripts/claude-runtime/child-ci-opt-out-skill-contract.Tests.ps1`: the labeled child CI opt-out units of issue #1233 in the orchestrate, epic-orchestrate, epic-run, and epic-plan skills, the orchestrator-state rule, and this brief, and the `child_ci` key of the epic manifest template, in every copy.
 - Fast mode (#1246): `tests/scripts/claude-runtime/fast-mode-skill-contract.Tests.ps1`: the labeled fast-mode units of issue #1246 in the orchestrate, epic-orchestrate, epic-run, and epic-plan skills, the orchestrator-state rule, this brief, and the epic manifest template, in every copy; `tests/scripts/claude-hooks/enforce-epic-merge-gate-direct.Parity.Tests.ps1`: byte identity of the four copies of `enforce-epic-merge-gate-direct.ps1`, its `core.json` listings, its guarded dot-source in both merge gates, and its 700-line bound.
+- `tests/scripts/claude-runtime/agent-memory-skill-contract.Tests.ps1`: the agent memory commit-point text of issue #1273 in the orchestrate, epic, parallel, and cleanup skills, the five coordinator agents, the `agent-memory` rule, and this brief, with their mirror and bundle copies.
 - `test_quality_checks_workflow_contracts.py`: workflow step conditions.
 ````
 
 ````Prior
 - Child-CI opt-out (#1233): `tests/scripts/claude-runtime/child-ci-opt-out-skill-contract.Tests.ps1`: the labeled child CI opt-out units of issue #1233 in the orchestrate, epic-orchestrate, epic-run, and epic-plan skills, the orchestrator-state rule, and this brief, and the `child_ci` key of the epic manifest template, in every copy.
+- `tests/scripts/claude-runtime/agent-memory-skill-contract.Tests.ps1`: the agent memory commit-point text of issue #1273 in the orchestrate, epic, parallel, and cleanup skills, the five coordinator agents, the `agent-memory` rule, and this brief, with their mirror and bundle copies.
 - `test_quality_checks_workflow_contracts.py`: workflow step conditions.
 ````
 
@@ -1963,14 +2009,25 @@ Describe 'Test-CompletionFastMode (Codex helpers, issue #1246)' {
 # agent's `## Delegation Model` section state that every child delegation prompt
 # carries the resolved marker line. Both digests moved, and the pin stays live for
 # both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
-        "3747be1048fb96324e51e1573f6a0a4cee5da1ecb073fe9f36f541c68e7a7660",
+        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",
-        "c01b735ab5329eb7d8965bef915fcd116340425398785eec006de79c0440ba5b",
+        "465003ac0867c3d7681065d84c9d31ae849a37bbac75b8697e78d0b32bba709e",
 ````
 
 ````Prior
@@ -1991,10 +2048,21 @@ PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
 # agent's `## Delegation Model` section state that every child delegation prompt
 # carries the resolved marker line. Both digests moved, and the pin stays live for
 # both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
-        "3747be1048fb96324e51e1573f6a0a4cee5da1ecb073fe9f36f541c68e7a7660",
+        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",

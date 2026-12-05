@@ -15,6 +15,8 @@
 #   CONTENT_IN_HISTORY           <- dirt_unique (find-object returns nothing)
 #   STAGED_TREE_IS_COMMIT        <- dirt_build_artifact (an unstaged X column)
 #   UNIQUE                       <- every scenario whose entry classifies disposable
+# The seventh token, AGENT_MEMORY (issue #1273), is pinned in both directions by
+# tests/shell/test_cleanup_worktrees_dirt_agent_memory.bats.
 #
 # Tests 1 through 18 drive classify_worktree_dirt directly through the
 # CLEANUP_WT_GIT_BIN plus CLEANUP_WT_STUB_SCENARIO seam. Test 19 drives run_report
@@ -251,13 +253,14 @@ argv_log() { # argv_log -> only the stub's argv lines from the merged $output
     [[ "$output" != *"ALL_DISPOSABLE"* ]]
 }
 
-@test "every verdict emitted across the checked-in dirt scenarios is one of the six defined tokens" {
+@test "every verdict emitted across the checked-in dirt scenarios is one of the seven defined tokens" {
     local s out line v offenders="" seen=0 iterated=0 on_disk
     # The list names every scenario directory under scenarios/ whose name begins `dirt_`.
     # It is written out rather than globbed so that the file records which scenarios the
     # membership check covers; the on-disk count assertion below is what stops the list
     # silently falling behind the directory.
-    for s in dirt_build_artifact dirt_build_artifact_added_file \
+    for s in dirt_agent_memory_mixed dirt_agent_memory_only \
+        dirt_build_artifact dirt_build_artifact_added_file \
         dirt_build_artifact_empty_diff dirt_build_artifact_mixed \
         dirt_build_artifact_plus_content dirt_classifier_read_error \
         dirt_clear_all_disposable dirt_clear_clean_failed dirt_clear_reset_failed \
@@ -278,7 +281,7 @@ argv_log() { # argv_log -> only the stub's argv lines from the merged $output
             v="$(printf '%s\n' "$line" | cut -d'|' -f3)"
             seen=$((seen + 1))
             case "$v" in
-            DISPOSABLE_BUILD_ARTIFACT | DISPOSABLE_SESSION_ARTIFACT | CONTENT_ON_MAIN | CONTENT_IN_HISTORY | STAGED_TREE_IS_COMMIT | UNIQUE) ;;
+            DISPOSABLE_BUILD_ARTIFACT | DISPOSABLE_SESSION_ARTIFACT | CONTENT_ON_MAIN | CONTENT_IN_HISTORY | STAGED_TREE_IS_COMMIT | AGENT_MEMORY | UNIQUE) ;;
             *) offenders="${offenders}${s}:${v} " ;;
             esac
         done <<<"$out"
@@ -288,11 +291,11 @@ argv_log() { # argv_log -> only the stub's argv lines from the merged $output
     # above, and its verdicts would never be checked for membership.
     on_disk="$(find "${SCEN}" -maxdepth 1 -type d -name 'dirt_*' | wc -l)"
     [ "$iterated" -eq "$on_disk" ]
-    # The union must be exactly the thirty-nine records these scenarios produce:
-    # thirty scenarios, of which six carry two status entries each and one carries
+    # The union must be exactly the forty-three records these scenarios produce:
+    # thirty-two scenarios, of which eight carry two status entries each and one carries
     # four. Without this count the membership check would pass vacuously over an empty
     # union.
-    [ "$seen" -eq 39 ]
+    [ "$seen" -eq 43 ]
     [ -z "$offenders" ]
 }
 

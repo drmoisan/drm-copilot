@@ -476,3 +476,26 @@ preserve_drive_plan() {
     [[ "$output" == *"|PATTERN-SET-MISMATCH"* ]]
     [[ "$output" == *"|HOST-TOKEN-BLOCKED"* ]]
 }
+
+@test "a memory note and its index line are preserved into an integration worktree named by CLEANUP_WT_CONSOLIDATION_PATH (issue #1273, spec AC-20)" {
+    # An epic preparation child's memory home is the integration worktree; the skill names it
+    # through CLEANUP_WT_CONSOLIDATION_PATH. The read-only phase plans the copy and the index
+    # append there and writes nothing.
+    local integ="${PRES}/agent-memory-integration/integration"
+    export CLEANUP_WT_GIT_BIN="${STUB}"
+    export CLEANUP_WT_JQ_BIN="${JQSTUB}"
+    export CLEANUP_WT_STUB_SCENARIO="${PRES}/agent-memory-integration"
+    export CLEANUP_WT_MANIFEST_PATH="${PRES}/agent-memory-integration/manifest.json"
+    export CLEANUP_WT_CONSOLIDATION_PATH="${integ}"
+    run preserve_plan
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"PRESERVE|tests/fixtures/cleanup_worktrees/preserve/agent-memory-integration/wt|.claude/agent-memory/example-agent/lesson.md|GENUINELY_NEW"* ]]
+    [[ "$output" == *"ACTION|preserve-index|${integ}/.claude/agent-memory/example-agent/MEMORY.md|OK"* ]]
+    # The plan stream names the integration worktree as the destination of the note.
+    preserve_plan >/dev/null 2>&1
+    [[ "${PRESERVE_PLAN_STREAM[0]}" == *"${integ}/.claude/agent-memory/example-agent/lesson.md"* ]]
+    # The checked-in integration index is unchanged: the read-only phase wrote nothing to it.
+    run grep -c -F -- "Integration lesson" "${integ}/.claude/agent-memory/example-agent/MEMORY.md"
+    [ "$status" -eq 1 ]
+    [ ! -e "${integ}/.claude/agent-memory/example-agent/lesson.md" ]
+}

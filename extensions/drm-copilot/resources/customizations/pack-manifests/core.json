@@ -45,6 +45,7 @@
     ".github/hooks/discovery-planning.ps1",
     ".github/hooks/discovery-pre-tool.ps1",
     ".github/hooks/discovery.json",
+    ".github/instructions/agent-memory.instructions.md",
     ".github/instructions/bash-command-shape.instructions.md",
     ".github/instructions/general-code-change.instructions.md",
     ".github/instructions/general-unit-test.instructions.md",

@@ -11,7 +11,9 @@
       - existing-denial rows (spec AC-2, AC-13) must stay classified and deny with the
         generic final deny text, byte-equal and with no suffix;
       - false-positive rows (spec AC-1) must be unclassified and allowed;
-      - declared non-goal rows (spec AC-3) must stay unclassified.
+      - declared non-goal rows (spec AC-3) must stay unclassified;
+      - declared-root memory rows (issue #1273, spec AC-04) are unclassified exactly when the
+        exemption admits them and keep the generic deny text when they are refused.
 
     Every decision is driven through the pure seam
     Invoke-OrchestrationPreimplementationGateDecision with an injected NOT-ready
@@ -81,6 +83,25 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 classification corpus
             $decision = Get-ClassificationDecisionForCommand -Command $Command
 
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because "row $Id does not begin implementation work"
+        }
+    }
+
+    Context 'declared-root exemption decisions (issue #1273, spec AC-04)' {
+        BeforeEach {
+            Mock Get-OrchestrationGateBookkeepingConfigText { $null }
+        }
+
+        It 'classifies memory row <Id> as the inverse of the exemption' -ForEach $script:ClassificationMemoryExemptionCase {
+            Test-ImplementationCommand -Command $Command | Should -Be (-not $Expected) -Because "row $Id is exempt only when the declared-root predicate admits it"
+        }
+
+        It 'decides memory row <Id> with a not-ready checkpoint' -ForEach $script:ClassificationMemoryExemptionCase {
+            $memoryDecision = Get-ClassificationDecisionForCommand -Command $Command
+
+            $memoryDecision.hookSpecificOutput.permissionDecision | Should -Be $Decision -Because "row $Id"
+            if ($Decision -eq 'deny') {
+                $memoryDecision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly $script:GenericDenyText -Because "row $Id keeps the generic deny text"
+            }
         }
     }
 

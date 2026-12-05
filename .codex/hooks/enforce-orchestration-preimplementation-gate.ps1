@@ -192,7 +192,7 @@ function Test-ImplementationCommand {
         # loop continues rather than returning, so a chained line carrying any non-git
         # implementation segment still classifies as implementation. The apply_patch marker
         # legs above are upstream of this loop and are unmodified.
-        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand)) {
+        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand -AdditionalTree (Get-OrchestrationBookkeepingDeclaredRoot))) {
             continue
         }
         return $true

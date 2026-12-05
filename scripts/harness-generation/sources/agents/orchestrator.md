@@ -160,6 +160,8 @@ Update `artifacts/orchestration/orchestrator-state.json` after every completed s
 - Each `delegation_receipts.promotion.*` field stores the raw MCP receipt payload from the matching promotion operation.
 - `stage_timing` (issue #1097): a top-level list of `{ stage, attempt, started_at, ended_at }` entries (ISO-8601 UTC strings; `ended_at` is null while a stage is open), written at every transition where `last_updated` is rewritten and committed before the merge as `FEATURE/evidence/other/stage-timing.<timestamp>.json`. Figures are wall-clock time and include queueing. The merge stage is not captured. The writer protocol is in the orchestrate skill under `## Checkpoint Handling`.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on the item branch at each commit point (the preparation or runtime-tier evidence commit, the pre-review commit, the review-records commit, the pre-R4 commit, the stage-timing commit, and every halt); a standalone main session on the trunk commits memory only through the `documentationandmemories` consolidation branch, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 <!-- harness-section: completion-requirements -->
 ## Completion Requirements
 
@@ -332,6 +334,8 @@ Update it after every completed step with:
 - raw promotion MCP receipts under `delegation_receipts.promotion.potential_entry`, `delegation_receipts.promotion.issue`, and `delegation_receipts.promotion.feature_folder`
 
 Each required skill in the selected route must have a `skill_receipts[]` entry with `required = true` and non-empty `evidence`. Each required MCP tool must have an `mcp_call_receipts[]` entry with `ok = true` and non-empty `evidence` unless a valid `issue_adoption` record waives it. `local_execution_overrides` and `delegation_bypasses` must remain empty at completion. Any lifecycle operation recorded in `lifecycle_operations[]` must use `surface = "mcp"`.
+
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on the item branch at each commit point (the preparation or runtime-tier evidence commit, the pre-review commit, the review-records commit, the pre-R4 commit, the stage-timing commit, and every halt); a standalone main session on the trunk commits memory only through the `documentationandmemories` consolidation branch, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
 
 <!-- harness-section: native-automation-surface -->
 ## Native Automation Surface

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../../config/harness-generation/rule-source.schema.json",
+  "targets": [
+    {
+      "frontmatter": [
+        {
+          "key": "paths",
+          "value": "\n  - \".claude/agent-memory/**\""
+        },
+        {
+          "key": "description",
+          "value": " Owner rule for committing agent memory notes."
+        }
+      ],
+      "kind": "claude",
+      "path": ".claude/rules/agent-memory.md",
+      "sections": [
+        "head",
+        "owner-rule",
+        "how-the-rule-is-applied"
+      ]
+    },
+    {
+      "frontmatter": [
+        {
+          "key": "applyTo",
+          "value": " \".claude/agent-memory/**\""
+        },
+        {
+          "key": "name",
+          "value": " \"agent-memory\""
+        },
+        {
+          "key": "description",
+          "value": " \"Owner rule for committing agent memory notes\""
+        }
+      ],
+      "kind": "copilot",
+      "path": ".github/instructions/agent-memory.instructions.md",
+      "sections": [
+        "head",
+        "owner-rule",
+        "how-the-rule-is-applied"
+      ]
+    },
+    {
+      "frontmatter": [
+        {
+          "key": "name",
+          "value": " agent-memory"
+        },
+        {
+          "key": "description",
+          "value": " Owner rule for committing agent memory notes."
+        }
+      ],
+      "kind": "codex",
+      "path": ".agents/skills/agent-memory/SKILL.md",
+      "sections": [
+        "head",
+        "owner-rule",
+        "how-the-rule-is-applied"
+      ]
+    }
+  ]
+}

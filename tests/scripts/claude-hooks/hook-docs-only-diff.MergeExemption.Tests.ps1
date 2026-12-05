@@ -237,6 +237,17 @@ Describe 'Get-DocsOnlyMergeExemption (issue #927)' {
             $result.Reason | Should -BeNullOrEmpty
         }
 
+        It 'keeps M9 for a records diff that carries an agent memory note (issue #1273, spec AC-09)' {
+            # Arrange
+            Mock Invoke-DocsOnlyGitExe -ParameterFilter { $GitArgs[0] -eq 'diff' } -MockWith { [pscustomobject]@{ ExitCode = 0; Output = "docs/a.md`0.claude/agent-memory/example-agent/MEMORY.md`0" } }
+
+            # Act
+            $result = Get-DocsOnlyMergeExemption -CommandText $script:Merge -PrNumber 5 -WorktreeRoot $PSScriptRoot
+
+            # Assert
+            $result.Exempt | Should -BeTrue -Because "reason: $($result.Reason)"
+        }
+
         It 'runs the diff with -z, --no-renames, and the base...head range (issue #927)' {
             # Arrange: the BeforeEach mocks resolve the base commit and the head commit.
 
