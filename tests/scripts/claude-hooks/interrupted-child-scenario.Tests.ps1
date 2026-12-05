@@ -66,9 +66,10 @@ BeforeAll {
 
     function Invoke-ScenarioPlan {
         # Plan the recovery of issue 4242 with in-memory seams; returns the result and the written files.
+        param([string] $Porcelain = $script:Porcelain)
         $writes = [ordered]@{}
         $files = @{ "$($script:Session)/artifacts/orchestration/epic-orchestrator-state.json" = ('{"route_id":"epic","features":[{"issue_num":4242,"branch_name":"feature/child-4242","merge_status":"worktree_created"}]}') }
-        $porcelain = $script:Porcelain
+        $porcelain = $Porcelain
         $sha = $script:HeadSha
         $listing = $script:Listing
         $now = $script:Now
@@ -169,6 +170,28 @@ Describe 'interrupted child scenario (issue #1274)' {
 
         # Assert
         $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because 'the staged index equals the receipt paths'
+    }
+
+    It 'admits the recovery add and commit for a staged deletion, a rename, an unstaged deletion, a modification, and an untracked file' {
+        # Arrange
+        Set-ScenarioSeam
+        $nul = [string] [char] 0
+        $plan = Invoke-ScenarioPlan -Porcelain ("D  gone/B.ps1${nul}R  new/B.ps1${nul}old/B.ps1${nul} D unstaged/C.ps1${nul} M mod/D.ps1${nul}?? untracked/E.ps1${nul}")
+        $receipt = $plan.Writes["$($script:Session)/artifacts/orchestration/recovery/recovery.issue-4242.json"]
+        Mock Get-CheckpointContent { $receipt }.GetNewClosure()
+        $full = (@('gone/B.ps1', 'mod/D.ps1', 'new/B.ps1', 'old/B.ps1', 'unstaged/C.ps1', 'untracked/E.ps1') | ForEach-Object { "$_$nul" }) -join ''
+        Mock Get-OrchestrationGateStagedIndex { [pscustomobject]@{ ExitCode = 0; Output = $full } }.GetNewClosure()
+        $add = @($plan.Result.Output)[0]
+
+        # Act
+        $addDecision = Get-ScenarioDecision -Command $add
+        $commitDecision = Get-ScenarioDecision -Command @($plan.Result.Output)[1]
+
+        # Assert
+        $add | Should -Match ' add -- '
+        $add | Should -Not -Match 'gone/B\.ps1|old/B\.ps1' -Because 'the printed add omits the staged deletion and the rename source'
+        $addDecision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because 'RL-6 admits the add of the receipt add_paths'
+        $commitDecision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because 'the staged index equals the full receipt path set'
     }
 
     It 'resolves one child checkpoint by branch among duplicates' {
