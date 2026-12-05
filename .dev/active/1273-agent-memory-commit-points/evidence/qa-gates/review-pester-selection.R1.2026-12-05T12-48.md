@@ -1,0 +1,16 @@
+# review-pester-selection.R1
+
+Timestamp: 2026-12-05T12-48
+Head: f30b8d5361f504e855c7ac17be56d2a689ce3fe8 (worktree clean before the run)
+Command: sh SCRATCH/rv2-pester.sh, which runs env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath <28 files: the 22 Pester test files added or changed on the branch against the merge base 8d1e71ce3b8ef7c72499f36fe3d6b798c3b37fda, plus enforce-orchestration-preimplementation-gate-bookkeeping.Parity.Tests.ps1, enforce-epic-merge-gate.ReviewGuard.Tests.ps1, codex-hooks/enforce-epic-merge-gate-review.Tests.ps1, codex-hooks/cross-tree-helper-identity.Tests.ps1, and the two #1272 suites tests/scripts/ci/PushDownPrivacyScan.Tests.ps1 and tests/scripts/ci/PushDownPrivacy.RepoGate.Tests.ps1 brought by the second origin/main merge> from the item worktree, with a retry on exit 75
+EXIT_CODE: 1
+Output Summary:
+- Pass type: selection (run scope selection; no figure here is a repository-wide figure).
+- Reason: the merge commit f30b8d536 is the newest commit that touches PowerShell files (it brought scripts/ci/PushDownPrivacyScan.psm1 and config/push-down-privacy-patterns.json from issue #1272), so the review re-ran the branch's Pester selection at the committed head.
+- Result: attempt 1, Invoke-PoshQCParallelTest workers=8, wall-clock 172.56 s, exit 1; shard JUnit totals 2939 testcases, 1 failure, 0 errors. Shards 1 to 7 exited 0; shard 8 exited 1.
+- Failure: tests/scripts/claude-lib/agent-memory/AgentMemoryCommit.Tests.ps1 line 303, "push-down privacy pattern parity (spec AC-15).parses config/push-down-privacy-patterns.json with the ids of ConvertFrom-PushDownPrivacyPatternText": Expected $true, because patterns entry 4 has the unknown key 'normalization', but got $false.
+- Cause: commit 1eef84d19 (#1272, on origin/main, merged into the branch by f30b8d536) added the key "normalization" to pattern PD5 of config/push-down-privacy-patterns.json. ConvertFrom-AgentMemoryPatternText accepts only the entry keys id, kind, source, flags, and description ($script:AgentMemoryPatternEntryKey), so it rejects the repository's own pattern file. ConvertFrom-PushDownPrivacyPatternText ignores keys it does not read. The same suite passed at 7f44f99d6 (phase-gate.R1-P1.2026-12-05T12-28.md), before the merge.
+- Merged report: the launcher wrote no merged artifact because a shard failed; artifacts/pester/powershell-coverage.xml and pester-junit.xml are unchanged (byte comparison with a pre-run snapshot) and remain the cycle 1 remediation-gate report.
+- Per-file line coverage, union of the eight shard reports: .claude/lib/agent-memory/AgentMemoryCommit.psm1 137/137 (100.00%); .claude/lib/agent-memory/Invoke-AgentMemoryCommitCheck.ps1 72/74 (97.30%, uncovered: the default -StartProcess and -ReadFile bodies); .claude/hooks/validate-agent-memory-committed.ps1 49/53 (92.45%). Equal to the cycle 1 gate figures.
+- Changed lines: every added line of the 13 modified PowerShell production files under .claude/ and .codex/ that the reports instrument is covered in this run (0 uncovered changed lines).
+- Per-file figures of the gate, docs-only, and ReviewVerdictEligibility files are lower in this selection because their other suites are not selected; the final-QC full-run figures stand for those files.

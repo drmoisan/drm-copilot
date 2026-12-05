@@ -6,6 +6,7 @@
     ".agents/skills/README.md",
     ".agents/skills/acceptance-criteria-tracking/SKILL.md",
     ".agents/skills/adjudicate-unspecified-behavior/SKILL.md",
+    ".agents/skills/agent-memory/SKILL.md",
     ".agents/skills/atomic-executor/SKILL.md",
     ".agents/skills/atomic-plan-contract/SKILL.md",
     ".agents/skills/atomic-planner/SKILL.md",

@@ -84,9 +84,9 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
   `git status --porcelain` entry in a dirty worktree, emitted by report mode in porcelain
   order immediately after that worktree's `WORKTREE|` record. `verdict` is exactly one of
   `DISPOSABLE_BUILD_ARTIFACT | DISPOSABLE_SESSION_ARTIFACT | CONTENT_ON_MAIN |
-  CONTENT_IN_HISTORY | STAGED_TREE_IS_COMMIT | UNIQUE`, and no other verdict token is ever
+  CONTENT_IN_HISTORY | STAGED_TREE_IS_COMMIT | AGENT_MEMORY | UNIQUE`, and no other verdict token is ever
   produced. `detail` carries the commit SHA that justifies the verdict for
-  `STAGED_TREE_IS_COMMIT` and `CONTENT_IN_HISTORY`, and is empty for the other four
+  `STAGED_TREE_IS_COMMIT` and `CONTENT_IN_HISTORY`, and is empty for the other five
   verdicts. `xy` is the porcelain two-character status field, preserved verbatim including
   its space. The file path is the last field, so a path containing a pipe character cannot
   shift any later field. A classification read that fails maps its entry to `UNIQUE`: that
@@ -102,11 +102,14 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
   that gitignores `artifacts/` — which drm-copilot does at `.gitignore:6` — because the
   status read never carries `--ignored`; the verdict is retained for consumer checkouts
   where those paths are not ignored, and it must not be made reachable by adding
-  `--ignored`.
+  `--ignored`. `AGENT_MEMORY` (issue #1273) is decided by path alone for an entry strictly
+  below `.claude/agent-memory/`; it issues no read and is never disposable.
 - `DIRTSUM|<worktree-path>|<aggregate>|<detail>` — exactly one record per dirty worktree,
   emitted by report mode immediately after that worktree's `DIRTFILE|` records.
   `aggregate` is `ALL_DISPOSABLE` if and only if the worktree has at least one status
-  entry and none of them is `UNIQUE`, and `HAS_UNIQUE` otherwise. `detail` carries the
+  entry and none of them is `UNIQUE`, and `HAS_UNIQUE` otherwise. The one exception (issue
+  #1273) is `MEMORY_ONLY`, emitted when every status entry is `AGENT_MEMORY`; in mixed dirt each
+  `AGENT_MEMORY` entry counts as unique, so the aggregate is `HAS_UNIQUE`. `detail` carries the
   first non-empty per-entry detail. A worktree with zero status entries emits neither this
   record nor any `DIRTFILE|` record. Both records are read-only: an `ALL_DISPOSABLE`
   aggregate unlocks nothing on its own, and clearing happens only when the operator
@@ -310,6 +313,22 @@ giving that entry's verdict, and one `DIRTSUM|` record per worktree giving the a
 `ALL_DISPOSABLE` or `HAS_UNIQUE`. Steps 1-9 below apply to the worktrees carrying at
 least one `UNIQUE` verdict, which are exactly the ones the classifier could not establish
 as disposable and which therefore still require human editorial judgement.
+
+**Agent memory (issue #1273).** An entry strictly below `.claude/agent-memory/` is reported
+`AGENT_MEMORY`, and a worktree whose every entry is agent memory is reported `MEMORY_ONLY`.
+Agent memory is never discarded: preserve mode relocates each note and its `MEMORY.md` index
+line to the memory home through a `preserved_files[]` record, and apply mode with
+`--clear-disposable` clears a `MEMORY_ONLY` worktree only after `clear_agent_memory_dirt`
+verifies each note's content and each index line at the memory home; otherwise it refuses
+with `ACTION|dirt-clear|<path>|REFUSED-UNIQUE` and the worktree stays. The memory home is
+chosen as follows: for an epic preparation child, the operator sets
+`CLEANUP_WT_CONSOLIDATION_PATH` to the epic's integration worktree before preserve and apply
+mode; otherwise the memory home is the `documentationandmemories` consolidation worktree that
+`consolidation_worktree_path` derives. Trunk rule: a standalone main session on the trunk
+never commits memory to `main`; it commits memory through the `documentationandmemories`
+consolidation branch. Ignored-mode limitation: in a checkout that ignores
+`.claude/agent-memory/`, the notes are not status entries, so the notes in a removed child
+worktree are deleted with it.
 
 Steps 1-7 are read-only investigation. Run them per worktree, or fan out one
 `Agent(general-purpose)` investigation per worktree (or small batch) concurrently per

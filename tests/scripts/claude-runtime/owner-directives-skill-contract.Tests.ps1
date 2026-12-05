@@ -151,6 +151,29 @@ Describe 'owner-directives skill statements' {
         $found | Should -BeTrue -Because "the owner-directives skill must state '$Token'"
     }
 
+    It 'AC-35 places ## Standing Repository Rules directly after ## Framing (normative) with the standing-rule statement (issue #1273)' {
+        # Arrange
+        $fullPath = Join-Path -Path $script:RepoRoot -ChildPath $script:SkillPath
+        $lines = @(([System.IO.File]::ReadAllText($fullPath, [System.Text.Encoding]::UTF8)).Replace("`r`n", "`n").Split("`n"))
+        $headings = @($lines | Where-Object { $_.StartsWith('## ', [System.StringComparison]::Ordinal) })
+        $framing = [Array]::IndexOf($headings, '## Framing (normative)')
+        $start = [Array]::IndexOf($lines, '## Standing Repository Rules')
+        $section = ''
+        if ($start -ge 0) {
+            $end = $start + 1
+            while ($end -lt $lines.Count -and -not $lines[$end].StartsWith('## ', [System.StringComparison]::Ordinal)) { $end++ }
+            $section = (($lines[($start + 1)..($end - 1)]) -join ' ') -replace '\s+', ' '
+        }
+
+        # Act
+        $missing = @(@('A standing repository rule is not an owner directive', 'commit agent memory notes together with the work that produced them', 'is not recorded as `unclassified`', '`policy_or_settings_edit`') | Where-Object { -not $section.Contains($_) })
+
+        # Assert
+        $framing | Should -BeGreaterOrEqual 0 -Because 'the skill keeps ## Framing (normative)'
+        $headings[$framing + 1] | Should -BeExactly '## Standing Repository Rules' -Because 'the standing-rule section follows the framing section'
+        $missing.Count | Should -Be 0 -Because "missing: $($missing -join ' | ')"
+    }
+
     It 'U4 names the directive class <Class>' -ForEach $script:ClassName {
         # Arrange
         $text = Get-OwnerDirectiveRepoText -RelativePath $script:SkillPath

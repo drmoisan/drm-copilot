@@ -115,6 +115,9 @@ Describe 'Codex hook-docs-only-diff copy (issue #927)' {
         @{ Name = '.dev/active and .dev/engineering paths (issue #1035)'; Text = ".dev/active/x/spec.md`0.dev/engineering/x.md`0"; Expected = 'NONE' }
         @{ Name = 'the bare .dev directory (issue #1035)'; Text = ".dev`0"; Expected = 'DOCS_ONLY_EXEMPTION_NON_DOCS_PATH*' }
         @{ Name = 'a .devx path (issue #1035)'; Text = ".devx/a.md`0"; Expected = 'DOCS_ONLY_EXEMPTION_NON_DOCS_PATH*' }
+        @{ Name = 'docs paths plus an agent memory note (issue #1273)'; Text = "docs/a.md`0.claude/agent-memory/example-agent/MEMORY.md`0"; Expected = 'NONE' }
+        @{ Name = 'the bare agent memory root (issue #1273)'; Text = ".claude/agent-memory/`0"; Expected = 'DOCS_ONLY_EXEMPTION_NON_DOCS_PATH*' }
+        @{ Name = 'an agent memory note plus a production path (issue #1273)'; Text = ".claude/agent-memory/example-agent/MEMORY.md`0src/b.ps1`0"; Expected = 'DOCS_ONLY_EXEMPTION_NON_DOCS_PATH*' }
     ) {
         # Arrange: the row supplies the diff text and the expected result.
 

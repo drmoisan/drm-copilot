@@ -156,6 +156,14 @@ When a feature carries `cross_epic_depends_on`, `epic-orchestrator` runs
 on release the main sync runs first (step 3), and the check is re-run immediately before
 `gh pr merge` (`## Cross-Epic Dependencies (cross_epic_depends_on)`).
 
+Agent memory (issue #1273): `epic-orchestrator` commits its own `.claude/agent-memory/` notes on
+`epic/<epic-slug>-integration` in the integration worktree with each status-document or sync
+commit, after each child merge (each fan-in commit), and at halt or completion, using the
+commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill
+(`Invoke-AgentMemoryCommitCheck.ps1`, then `git add -- <paths>`). Ignored mode records
+"ignored, nothing to commit" and continues; a privacy finding or invalid configuration stages
+nothing and halts. It never commits memory directly to the trunk (`main`).
+
 ## Merge-on-Green Kickoff Parameter
 
 When `epic-orchestrator` delegates a child feature to `Agent(orchestrator)`, the prompt includes
@@ -334,6 +342,13 @@ Procedure, triggered by S9 step 6's merge failure:
    the epic checkpoint's per-feature `merge_status: "blocked_conflict_loop_limit"` field.
 6. A resolved conflict produces a new child head, so S9 runs again against it, and the fan-in
    merge is accepted only with a green `CI` run on that new head (issue #1130).
+
+Additive index pass (issue #1273): when the conflicted file list names
+`.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
+`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+remediation loop. Note files are never passed to it, and a same-note conflict follows the
+existing conflict procedure. Until the installed extension carries the tool, today's procedure
+runs unchanged.
 
 Fast mode (issue #1246): a conflicting direct merge is never resolved on the integration branch.
 The epic orchestrator runs `git merge --abort` in the integration worktree, records

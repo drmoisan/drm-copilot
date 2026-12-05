@@ -172,6 +172,20 @@ Describe 'hook-docs-only-diff shared helper (issue #927)' {
         }
     }
 
+    Context 'agent memory records (issue #1273, spec AC-09)' {
+        It 'returns null for a records diff carrying a memory note' {
+            Get-DocsOnlyPathViolation -Path @('docs/a.md', '.claude/agent-memory/example-agent/MEMORY.md') | Should -BeNullOrEmpty -Because 'agent memory is a record'
+        }
+
+        It 'returns NON_DOCS_PATH for <Path> with the message unchanged' -ForEach @(
+            @{ Path = '.claude/agent-memory/' }
+            @{ Path = '.claude/agent-memoryx/a.md' }
+            @{ Path = '.claude/hooks/a.ps1' }
+        ) {
+            Get-DocsOnlyPathViolation -Path @('.claude/agent-memory/example-agent/MEMORY.md', $Path) | Should -BeExactly "DOCS_ONLY_EXEMPTION_NON_DOCS_PATH: '$Path' is outside docs/."
+        }
+    }
+
     Context 'ConvertFrom-DocsOnlyNameList' {
         It 'splits a NUL list with spaces and non-ASCII names' {
             # Arrange

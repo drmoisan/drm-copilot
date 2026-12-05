@@ -197,6 +197,8 @@ Update `artifacts/orchestration/orchestrator-state.json` after every completed s
 - Each `delegation_receipts.promotion.*` field stores the raw MCP receipt payload from the matching promotion operation.
 - `stage_timing` (issue #1097): a top-level list of `{ stage, attempt, started_at, ended_at }` entries (ISO-8601 UTC strings; `ended_at` is null while a stage is open), written at every transition where `last_updated` is rewritten and committed before the merge as `FEATURE/evidence/other/stage-timing.<timestamp>.json`. Figures are wall-clock time and include queueing. The merge stage is not captured. The writer protocol is in the orchestrate skill under `## Checkpoint Handling`.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on the item branch at each commit point (the preparation or runtime-tier evidence commit, the pre-review commit, the review-records commit, the pre-R4 commit, the stage-timing commit, and every halt); a standalone main session on the trunk commits memory only through the `documentationandmemories` consolidation branch, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 ## Completion Requirements
 
 Do not report completion until:

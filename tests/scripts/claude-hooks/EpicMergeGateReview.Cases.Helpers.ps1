@@ -315,6 +315,10 @@ function Get-EpicMergeGateReviewCaseRow {
         @{ Name = 'mixed-paths'; Diff = (Get-EpicMergeGateReviewListing -Path $inFolder, 'src/app.ts'); Expected = 'REVIEW_GATE_HEAD_STALE'; ReasonNames = 'src/app.ts' }
         @{ Name = 'sibling-folder-prefix'; Diff = (Get-EpicMergeGateReviewListing -Path "$folder-sibling/notes.md"); Expected = 'REVIEW_GATE_HEAD_STALE'; ReasonNames = "$folder-sibling/notes.md" }
         @{ Name = 'predecessor-feature-folder-only'; Diff = (Get-EpicMergeGateReviewListing -Path $inFolder); Expected = 'allow' }
+        # Issue #1273: agent memory under .claude/agent-memory/ is a record; the bare root is not.
+        @{ Name = 'agent-memory-only'; Diff = (Get-EpicMergeGateReviewListing -Path '.claude/agent-memory/example-agent/MEMORY.md'); Expected = 'allow' }
+        @{ Name = 'agent-memory-and-code'; Diff = (Get-EpicMergeGateReviewListing -Path '.claude/agent-memory/example-agent/MEMORY.md', 'src/app.ts'); Expected = 'REVIEW_GATE_HEAD_STALE'; ReasonNames = 'src/app.ts' }
+        @{ Name = 'agent-memory-bare-root'; Diff = (Get-EpicMergeGateReviewListing -Path '.claude/agent-memory/'); Expected = 'REVIEW_GATE_HEAD_STALE'; ReasonNames = '.claude/agent-memory/' }
         @{ Name = 'predecessor-empty-diff'; Expected = 'allow' }
         @{ Name = 'unbound-pr-number'; Command = 'gh pr merge 99 --merge'; Ancestor = 1; Expected = 'REVIEW_GATE_HEAD_STALE' }
     )

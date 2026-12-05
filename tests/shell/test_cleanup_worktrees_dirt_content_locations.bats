@@ -29,12 +29,16 @@
 # swap with the stderr side tagged, because a merged stream would let a file path that
 # appears only in a record be read as a path named by an invocation.
 #
-# TWO VERDICTS ARE EXCLUDED, BY NAME AND WITH THE REASON STATED.
+# THREE VERDICTS ARE EXCLUDED, BY NAME AND WITH THE REASON STATED.
 #
 #   DISPOSABLE_SESSION_ARTIFACT is resolved at rung 2 by exact string comparison against
 #   the hard-coded CLEANUP_WT_SESSION_ARTIFACT_PATHS array and issues NO read at all. It
 #   is a path authorization, not a content inference, so there is no comparison for it
 #   to be missing.
+#
+#   AGENT_MEMORY (issue #1273) is resolved by the .claude/agent-memory/ path prefix and
+#   issues NO read at all. It is a path authorization with no content inference, and it
+#   is never disposable, so there is no comparison for it to be missing.
 #
 #   UNIQUE is excluded because it is the fail-closed direction. It asserts nothing about
 #   recoverability, so there is no claim for a read to have to support.
@@ -121,7 +125,7 @@ has_worktree_probe() { # has_worktree_probe <path> -> 0 when a worktree read cov
             [[ "$line" == DIRTFILE\|* ]] || continue
             verdict="$(printf '%s\n' "$line" | cut -d'|' -f3)"
             case "$verdict" in
-            UNIQUE | DISPOSABLE_SESSION_ARTIFACT) continue ;;
+            UNIQUE | DISPOSABLE_SESSION_ARTIFACT | AGENT_MEMORY) continue ;;
             esac
             # Field 5 is the status code and field 6 onward is the path, so a path
             # containing the record delimiter is recovered intact.

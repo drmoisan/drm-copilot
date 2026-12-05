@@ -17,6 +17,7 @@
 
 BeforeDiscovery {
     $script:ValidatorRows = @(
+        @{ Hook = '.claude/hooks/validate-agent-memory-committed.ps1'; Parameters = @{}; Prefix = 'validate-agent-memory-committed:' }
         @{ Hook = '.claude/hooks/validate-discovery-artifact-gate.ps1'; Parameters = @{}; Prefix = 'DISCOVERY_ARTIFACT_GATE_BLOCKED:' }
         @{ Hook = '.claude/hooks/validate-docs-role-output.ps1'; Parameters = @{}; Prefix = 'DOCS_ROLE_OUTPUT_BLOCKED:' }
         @{ Hook = '.claude/hooks/validate-executor-output.ps1'; Parameters = @{}; Prefix = 'validate-executor-output:' }

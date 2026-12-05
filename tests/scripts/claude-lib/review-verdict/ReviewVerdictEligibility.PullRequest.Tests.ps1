@@ -256,3 +256,15 @@ Describe 'Get-ReviewVerdictPromotionPrDecision' {
         (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact (Get-PromotionFact -Entry $entry)).Code | Should -Be 'REVIEW_VERDICT_NOT_PROMOTION_RECORD'
     }
 }
+
+Describe 'Test-ReviewVerdictRecordsOnlyPath agent memory (issue #1273, spec AC-08)' {
+    It 'returns <Expected> for <Label>' -ForEach @(
+        @{ Label = 'a memory note'; Path = '.claude/agent-memory/example-agent/MEMORY.md'; Expected = $true }
+        @{ Label = 'the bare memory root'; Path = '.claude/agent-memory/'; Expected = $false }
+        @{ Label = 'a production path'; Path = 'src/app.ps1'; Expected = $false }
+        @{ Label = 'a sibling of the memory root'; Path = '.claude/agent-memoryx/a.md'; Expected = $false }
+        @{ Label = 'a feature-folder path'; Path = 'docs/features/active/x-1/notes.md'; Expected = $true }
+    ) {
+        Test-ReviewVerdictRecordsOnlyPath -Path $Path -FeatureFolder 'docs/features/active/x-1' | Should -Be $Expected
+    }
+}

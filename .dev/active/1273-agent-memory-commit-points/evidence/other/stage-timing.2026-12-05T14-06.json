@@ -1,0 +1,22 @@
+[
+  {"stage": "S2_research", "attempt": 1, "started_at": "2026-12-04T12:33:22Z", "ended_at": "2026-12-04T12:47:46Z"},
+  {"stage": "S3_feature_documents", "attempt": 1, "started_at": "2026-12-04T12:47:46Z", "ended_at": "2026-12-04T12:54:52Z"},
+  {"stage": "S4_atomic_planning", "attempt": 1, "started_at": "2026-12-04T12:54:52Z", "ended_at": "2026-12-04T13:14:56Z"},
+  {"stage": "S4_preflight", "attempt": 1, "started_at": "2026-12-04T13:14:56Z", "ended_at": "2026-12-05T02:29:16Z"},
+  {"stage": "S4_preflight", "attempt": 2, "started_at": "2026-12-05T02:29:16Z", "ended_at": "2026-12-05T02:49:42Z"},
+  {"stage": "S4_planner_revision", "attempt": 1, "started_at": "2026-12-05T02:49:42Z", "ended_at": "2026-12-05T02:57:13Z"},
+  {"stage": "S4_preflight", "attempt": 3, "started_at": "2026-12-05T02:57:13Z", "ended_at": "2026-12-05T03:09:13Z"},
+  {"stage": "S4_planner_revision_2", "attempt": 1, "started_at": "2026-12-05T03:09:13Z", "ended_at": "2026-12-05T03:12:28Z"},
+  {"stage": "S4_preflight", "attempt": 4, "started_at": "2026-12-05T03:12:28Z", "ended_at": "2026-12-05T03:25:29Z"},
+  {"stage": "S5_atomic_execution", "attempt": 1, "started_at": "2026-12-05T03:25:29Z", "ended_at": "2026-12-05T11:15:12Z"},
+  {"stage": "S6_pre_review_commit", "attempt": 1, "started_at": "2026-12-05T11:15:12Z", "ended_at": "2026-12-05T11:16:29Z"},
+  {"stage": "S7_feature_review", "attempt": 1, "started_at": "2026-12-05T11:16:29Z", "ended_at": "2026-12-05T11:43:14Z"},
+  {"stage": "remediation.cycle_1.plan", "attempt": 1, "started_at": "2026-12-05T11:43:14Z", "ended_at": "2026-12-05T11:54:00Z"},
+  {"stage": "remediation.cycle_1.execute", "attempt": 1, "started_at": "2026-12-05T11:54:00Z", "ended_at": "2026-12-05T12:33:37Z"},
+  {"stage": "remediation.cycle_1.reaudit", "attempt": 1, "started_at": "2026-12-05T12:33:37Z", "ended_at": "2026-12-05T13:07:30Z"},
+  {"stage": "remediation.cycle_2.execute", "attempt": 1, "started_at": "2026-12-05T13:07:30Z", "ended_at": "2026-12-05T13:22:32Z"},
+  {"stage": "remediation.cycle_2.reaudit", "attempt": 1, "started_at": "2026-12-05T13:22:32Z", "ended_at": "2026-12-05T13:41:23Z"},
+  {"stage": "S8_create_pr", "attempt": 1, "started_at": "2026-12-05T13:41:23Z", "ended_at": "2026-12-05T13:46:16Z"},
+  {"stage": "S9_ci_gate", "attempt": 1, "started_at": "2026-12-05T13:46:16Z", "ended_at": "2026-12-05T14:05:46Z"},
+  {"stage": "S9_ci_gate", "attempt": 2, "started_at": "2026-12-05T14:06:13Z", "ended_at": null}
+]

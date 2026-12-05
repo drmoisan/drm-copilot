@@ -47,6 +47,7 @@ BeforeAll {
     $script:Step3 = ConvertTo-NormalizedText -Text (Get-SkillStepText -Section $workflow -Step 3)
     $script:Step4 = ConvertTo-NormalizedText -Text (Get-SkillStepText -Section $workflow -Step 4)
     $script:Manifest = ConvertTo-NormalizedText -Text (Get-SkillSectionText -Text $skill -Heading '## Sanctioned Removal Manifest')
+    $script:Triage = ConvertTo-NormalizedText -Text (Get-SkillSectionText -Text $skill -Heading '## Dirty Worktree Triage Procedure')
     $brief = Get-Content -Raw -LiteralPath (Join-Path $repoRoot '.claude/skills/execution-environment/SKILL.md')
     $script:HookContext = ConvertTo-NormalizedText -Text (Get-SkillSectionText -Text $brief -Heading '## Hook Execution Context')
 }
@@ -102,6 +103,12 @@ Describe 'cleanup-merged-worktrees skill text (issue #1026)' {
 
         It 'states that an Edit of the manifest is not supported without a checkpoint' {
             $script:Manifest | Should -Match ([regex]::Escape('An Edit of the manifest is not supported without a checkpoint'))
+        }
+    }
+
+    Context 'Dirty Worktree Triage Procedure (issue #1273)' {
+        It 'states the trunk rule: memory reaches main only through the documentationandmemories consolidation branch (spec AC-28)' {
+            $script:Triage | Should -Match ([regex]::Escape('a standalone main session on the trunk never commits memory to `main`; it commits memory through the `documentationandmemories` consolidation branch'))
         }
     }
 

@@ -1,0 +1,22 @@
+{
+  "tool": "cleanup-merged-worktrees",
+  "schema_version": 1,
+  "removals": [],
+  "preserved_files": [
+    {
+      "worktree_path": "tests/fixtures/cleanup_worktrees/preserve/agent-memory-integration/wt",
+      "source_path": ".claude/agent-memory/example-agent/lesson.md",
+      "change_class": "untracked",
+      "disposition": "PRESERVE",
+      "verdict": "GENUINELY_NEW",
+      "target_path": ".claude/agent-memory/example-agent/lesson.md",
+      "memory_index_line": "- [Integration lesson](lesson.md) - relocated to the integration worktree",
+      "line_ending": "lf",
+      "host_token_scan": {
+        "result": "clean",
+        "pattern_set_id": "cleanup-wt-host-tokens-v1"
+      },
+      "evidence": "preserve/agent-memory-integration fixture: an epic preparation child preserves a note and its index line into the integration worktree"
+    }
+  ]
+}

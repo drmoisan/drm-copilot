@@ -161,6 +161,28 @@ Describe 'Codex preimplementation gate post-fan-in allowance (issue #1136)' {
         }
     }
 
+    Context 'agent memory in epic scope (issue #1273, spec AC-04)' {
+        BeforeEach {
+            Mock Get-OrchestrationGateBookkeepingConfigText { $null }
+            Set-EpicScopeSeam -CheckpointText (Get-FanInFixtureText -Kind 'pr-open')
+            Set-StagedIndexSeam
+        }
+
+        It 'allows git add -- of a memory path when the readiness failure is merge-in-progress' {
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw (@{ command = 'git add -- .claude/agent-memory/example-agent/MEMORY.md' } | ConvertTo-Json -Compress) -CheckpointRaw $script:NotReadySingleFeature
+
+            $reason = [string]$decision.hookSpecificOutput.permissionDecisionReason
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because "a declared-root staging command is unclassified (decision reason: $reason)"
+        }
+
+        It 'denies git add -- of a production path and names merge-in-progress' {
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw (@{ command = 'git add -- scripts/powershell/Sample.ps1' } | ConvertTo-Json -Compress) -CheckpointRaw $script:NotReadySingleFeature
+
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $decision.hookSpecificOutput.permissionDecisionReason.Contains("'merge-in-progress'") | Should -BeTrue
+        }
+    }
+
     Context 'regeneration allowance wiring (issue #1156)' {
         BeforeAll {
             $script:EpicScopeAst = [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $script:RepoRoot '.codex/hooks/enforce-orchestration-preimplementation-gate-epic-scope.ps1'), [ref]$null, [ref]$null)

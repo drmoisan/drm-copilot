@@ -50,6 +50,8 @@ by `parallel-planner` on the planner-owned branch `parallel/<slug>-plan`. That b
 integration branch: no item branch merges into it, it merges into no item branch, and it holds
 only run-level artifacts under `.dev/parallel/<slug>/`.
 
+The one other permitted tree is `.claude/agent-memory/` (issue #1273): `parallel-orchestrator` commits its own agent memory notes on `parallel/<slug>-plan` at each halt and in Run Closing substep 3, using the commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill (`Invoke-AgentMemoryCommitCheck.ps1`, then `git add -- <paths>`). Ignored mode records "ignored, nothing to commit" and continues; a privacy finding or invalid configuration stages nothing and halts. It never commits memory directly to the trunk (`main`).
+
 **This section is not a schema authority.** The manifest schema, the checkpoint schema, and all
 nine parallel enums are defined once as prose invariants in
 `.claude/rules/parallel-orchestration.md` (manifest invariants M1 through M7) and are enforced by
@@ -677,11 +679,11 @@ repeat: a substep whose outcome already holds is skipped. The five substeps run 
    `git add -- .dev/parallel/<slug>/parallel-status.md .dev/potential/promoted/<promoted-file>.md`
    and
    `git commit -m "docs(parallel): close run <slug>" -- .dev/parallel/<slug>/parallel-status.md .dev/potential/promoted/<promoted-file>.md`,
-   in which every pathspec begins with `.dev/`. The `artifacts/` tree is gitignored, so Run
+   in which every pathspec begins with `.dev/`. The one exception is agent memory (issue #1273): run the commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill (`Invoke-AgentMemoryCommitCheck.ps1`) and add each listed path to both commands, as in `git add -- .claude/agent-memory/<agent>/<note>.md`; ignored mode records "ignored, nothing to commit" and continues, and a privacy finding or invalid configuration stages nothing and halts. The `artifacts/` tree is gitignored, so Run
    Closing never stages it. Never use
    `git add -A` or `git add .`, and never stage a `.dev/active/<item>/` folder: each item
    folder lands through that item's own pull request. Before pushing, require that
-   `git diff --name-only origin/main...HEAD` lists only `docs/` paths; when it lists any other
+   `git diff --name-only origin/main...HEAD` lists only `docs/` paths and `.claude/agent-memory/` paths, the one other permitted tree; when it lists any other
    path, stop and report without forcing, rebasing, or splitting the branch. The coordinator holds
    no `artifacts/orchestration/orchestrator-state.json`, so the existing documentation-only
    exemptions apply to these commands. Push the branch. Before the delegation, refresh the PR
