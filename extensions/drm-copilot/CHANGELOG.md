@@ -112,6 +112,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   probe of `.venv/Scripts` and `.venv/bin`. Setup is now fail-fast: it stops at the first failed
   step and does not launch the agent, where previously every line ran regardless of earlier
   failures. Each step prints a progress banner, and the 5-second launch delay is removed.
+- A stopped epic child can be resumed and its uncommitted work recovered (#1274). The Claude
+  preimplementation gate admits a worker call bound to one epic child worktree by its delegation
+  prompt's `branch:` and canonical issue lines (the bound-child step-aside), and admits the
+  receipt-bound add and commit printed by the new `child-worktree-recovery` skill and its script
+  (the child recovery leg). The atomic executor commits each task during execution and pushes
+  after each phase gate, the stop hook resolves an item worktree by branch plus issue, and the
+  epic progress report renders a recorded `gate_denial` as `policy_hold (gate: <reason_code>;
+  recovery: <recovery>)`.
 
 ### Removed
 
