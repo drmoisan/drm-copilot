@@ -427,7 +427,7 @@ function Get-OrchestrationEpicScopeDecision {
     if ($outcome.Outcome -eq 'deny') {
         $reason = $outcome.Reason
         if ($verdict.Verdict -eq 'deny' -and $verdict.ReasonCode -ceq 'target-mixed') {
-            $sessionScope = & $scopeResolver ''
+            $sessionScope = Resolve-EpicScopeCheckpoint -Text $epicScopeText -SessionRoot $epicScopeSessionRoot -WorktreeSelector '' -MatchWorktreeHead
             $admission = Get-OrchestrationEpicBoundChildAdmission -Verdict $verdict -TargetResult $targetResult -SessionRoot $epicScopeSessionRoot -SessionScope $sessionScope -Envelope $Envelope
             if ($admission.Admitted) {
                 return $null

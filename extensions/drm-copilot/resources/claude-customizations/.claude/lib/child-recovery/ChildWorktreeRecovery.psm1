@@ -97,6 +97,15 @@ function Get-ChildRecoveryHostTokenPatternId {
     return [string[]] @($script:ChildRecoveryHostTokenPattern.Keys)
 }
 
+function Get-ChildRecoveryRecordFailure {
+    # Pure: one record-selection failure; Kind and Record are $null on a failure.
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param([Parameter(Mandatory)] [string] $Code, [Parameter(Mandatory)] [string] $Detail)
+
+    return [pscustomobject]@{ Code = $Code; Detail = $Detail; Kind = $null; Record = $null }
+}
+
 function Get-ChildRecoveryRecord {
     <#
     .SYNOPSIS
@@ -114,26 +123,25 @@ function Get-ChildRecoveryRecord {
     [OutputType([pscustomobject])]
     param([Parameter(Mandatory)] [string] $SessionRoot, [Parameter(Mandatory)] [long] $IssueNumber, [Parameter(Mandatory)] [scriptblock] $ReadText)
 
-    $fail = { param([string] $Code, [string] $Detail) [pscustomobject]@{ Code = $Code; Detail = $Detail; Kind = $null; Record = $null } }
     $kind = 'epic'
     $text = & $ReadText "$SessionRoot/$($script:ChildRecoveryEpicCheckpoint)"
     if ($null -eq $text) {
         $kind = 'parallel'
         $text = & $ReadText "$SessionRoot/$($script:ChildRecoveryParallelCheckpoint)"
     }
-    if ($null -eq $text) { return (& $fail 'CHILD_RECOVERY_CHECKPOINT_MISSING' 'no epic or parallel checkpoint at the session root') }
+    if ($null -eq $text) { return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_CHECKPOINT_MISSING' -Detail 'no epic or parallel checkpoint at the session root') }
     try { $checkpoint = ConvertFrom-Json -InputObject ([string] $text) -ErrorAction Stop } catch { $checkpoint = $null }
-    if ($checkpoint -isnot [System.Management.Automation.PSCustomObject]) { return (& $fail 'CHILD_RECOVERY_CHECKPOINT_INVALID' "the $kind checkpoint does not parse as an object") }
+    if ($checkpoint -isnot [System.Management.Automation.PSCustomObject]) { return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_CHECKPOINT_INVALID' -Detail "the $kind checkpoint does not parse as an object") }
     $key = if ($kind -eq 'epic') { 'features' } else { 'items' }
     $records = @(@(Get-ChildRecoveryValue -InputObject $checkpoint -Name $key) | Where-Object {
             ([string] (Get-ChildRecoveryValue -InputObject $_ -Name 'issue_num')).TrimStart('#') -ceq [string] $IssueNumber
         })
-    if ($records.Count -eq 0) { return (& $fail 'CHILD_RECOVERY_RECORD_NOT_FOUND' "no $key record for issue $IssueNumber") }
-    if ($records.Count -gt 1) { return (& $fail 'CHILD_RECOVERY_RECORD_AMBIGUOUS' "$($records.Count) $key records for issue $IssueNumber") }
+    if ($records.Count -eq 0) { return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_RECORD_NOT_FOUND' -Detail "no $key record for issue $IssueNumber") }
+    if ($records.Count -gt 1) { return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_RECORD_AMBIGUOUS' -Detail "$($records.Count) $key records for issue $IssueNumber") }
     $status = [string] (Get-ChildRecoveryValue -InputObject $records[0] -Name 'merge_status')
-    if ($script:ChildRecoveryTerminalStatus -ccontains $status) { return (& $fail 'CHILD_RECOVERY_RECORD_TERMINAL' "the record merge_status is $status") }
+    if ($script:ChildRecoveryTerminalStatus -ccontains $status) { return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_RECORD_TERMINAL' -Detail "the record merge_status is $status") }
     if ([string]::IsNullOrWhiteSpace([string] (Get-ChildRecoveryValue -InputObject $records[0] -Name 'branch_name'))) {
-        return (& $fail 'CHILD_RECOVERY_BRANCH_MISSING' "the record for issue $IssueNumber has no branch_name")
+        return (Get-ChildRecoveryRecordFailure -Code 'CHILD_RECOVERY_BRANCH_MISSING' -Detail "the record for issue $IssueNumber has no branch_name")
     }
     return [pscustomobject]@{ Code = $null; Detail = $null; Kind = $kind; Record = $records[0] }
 }
@@ -331,8 +339,7 @@ function Invoke-ChildRecoveryPlan {
     if ($null -ne $selection.Code) { return (New-ChildRecoveryOutcome -ExitCode 2 -Code $selection.Code -Detail $selection.Detail) }
     $branch = [string] (Get-ChildRecoveryValue -InputObject $selection.Record -Name 'branch_name')
 
-    $git = $GitInvoker
-    $listInvoker = { param($Root) [string] (& $git $Root @('worktree', 'list', '--porcelain')).Output }.GetNewClosure()
+    $listInvoker = { param($Root) [string] (& $GitInvoker $Root @('worktree', 'list', '--porcelain')).Output }.GetNewClosure()
     $resolved = Resolve-AgentTargetWorktree -SessionRoot $session -CommandBranch $branch -Policy FailClosedOnIdentity -WorktreeListInvoker $listInvoker
     if ($resolved.Unresolved -or [string]::IsNullOrEmpty([string] $resolved.WorktreeRoot)) {
         return (New-ChildRecoveryOutcome -ExitCode 2 -Code 'CHILD_RECOVERY_WORKTREE_UNRESOLVED' -Detail ([string] $resolved.ReasonCode))

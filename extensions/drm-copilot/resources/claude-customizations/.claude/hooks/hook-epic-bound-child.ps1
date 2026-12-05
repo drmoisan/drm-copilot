@@ -194,6 +194,15 @@ function Get-OrchestrationBoundChildCandidate {
     return (New-OrchestrationBoundChildCandidate -WorktreeRoot $worktree -Branch $head -Issue $issue)
 }
 
+function Get-OrchestrationBoundChildRefusal {
+    # Pure: one refusal record; the Failure value is internal and never printed.
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param([Parameter(Mandatory)] [string] $Failure, [AllowNull()] [object] $WorktreeRoot = $null)
+
+    return [pscustomobject]@{ Admitted = $false; Failure = $Failure; WorktreeRoot = $WorktreeRoot; Issue = $null }
+}
+
 function Get-OrchestrationEpicBoundChildAdmission {
     <#
     .SYNOPSIS
@@ -225,19 +234,18 @@ function Get-OrchestrationEpicBoundChildAdmission {
         [AllowNull()] [object] $Envelope
     )
 
-    $refuse = { param([string] $Failure, $Root = $null) [pscustomobject]@{ Admitted = $false; Failure = $Failure; WorktreeRoot = $Root; Issue = $null } }
-    if ([string] $Verdict.Verdict -cne 'deny' -or [string] $Verdict.ReasonCode -cne 'target-mixed') { return (& $refuse 'not-target-mixed') }
-    if ([string]::IsNullOrEmpty((Get-OrchestrationBoundChildEnvelopeText -Envelope $Envelope -Name 'agent_id'))) { return (& $refuse 'no-agent-id') }
+    if ([string] $Verdict.Verdict -cne 'deny' -or [string] $Verdict.ReasonCode -cne 'target-mixed') { return (Get-OrchestrationBoundChildRefusal -Failure 'not-target-mixed') }
+    if ([string]::IsNullOrEmpty((Get-OrchestrationBoundChildEnvelopeText -Envelope $Envelope -Name 'agent_id'))) { return (Get-OrchestrationBoundChildRefusal -Failure 'no-agent-id') }
     $candidate = Get-OrchestrationBoundChildCandidate -SessionRoot $SessionRoot -TargetResult $TargetResult -SessionScope $SessionScope
-    if ($null -ne $candidate.Failure) { return (& $refuse $candidate.Failure $candidate.WorktreeRoot) }
+    if ($null -ne $candidate.Failure) { return (Get-OrchestrationBoundChildRefusal -Failure $candidate.Failure -WorktreeRoot $candidate.WorktreeRoot) }
 
     $prompt = [string] (Get-OrchestrationBoundChildPromptText -Envelope $Envelope)
-    if ([string]::IsNullOrWhiteSpace($prompt)) { return (& $refuse 'transcript-unreadable' $candidate.WorktreeRoot) }
+    if ([string]::IsNullOrWhiteSpace($prompt)) { return (Get-OrchestrationBoundChildRefusal -Failure 'transcript-unreadable' -WorktreeRoot $candidate.WorktreeRoot) }
     $branches = @([regex]::Matches($prompt, '(?m)^[ \t]*branch:[ \t]*(?<name>[A-Za-z0-9][A-Za-z0-9._/-]*)[ \t]*\r?$') | ForEach-Object { $_.Groups['name'].Value })
-    if ($branches.Count -ne 1) { return (& $refuse 'branch-label-count' $candidate.WorktreeRoot) }
+    if ($branches.Count -ne 1) { return (Get-OrchestrationBoundChildRefusal -Failure 'branch-label-count' -WorktreeRoot $candidate.WorktreeRoot) }
     $issues = @([regex]::Matches($prompt, 'Canonical issue number for this feature is #?(?<number>\d+)\.') | ForEach-Object { [long] $_.Groups['number'].Value })
-    if ($issues.Count -ne 1) { return (& $refuse 'issue-line-count' $candidate.WorktreeRoot) }
-    if ($branches[0] -cne $candidate.Branch) { return (& $refuse 'head-branch-mismatch' $candidate.WorktreeRoot) }
-    if ($null -eq $candidate.Issue -or $issues[0] -ne $candidate.Issue) { return (& $refuse 'issue-mismatch' $candidate.WorktreeRoot) }
+    if ($issues.Count -ne 1) { return (Get-OrchestrationBoundChildRefusal -Failure 'issue-line-count' -WorktreeRoot $candidate.WorktreeRoot) }
+    if ($branches[0] -cne $candidate.Branch) { return (Get-OrchestrationBoundChildRefusal -Failure 'head-branch-mismatch' -WorktreeRoot $candidate.WorktreeRoot) }
+    if ($null -eq $candidate.Issue -or $issues[0] -ne $candidate.Issue) { return (Get-OrchestrationBoundChildRefusal -Failure 'issue-mismatch' -WorktreeRoot $candidate.WorktreeRoot) }
     return [pscustomobject]@{ Admitted = $true; Failure = $null; WorktreeRoot = $candidate.WorktreeRoot; Issue = $candidate.Issue }
 }

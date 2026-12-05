@@ -106,6 +106,15 @@ function Test-OrchestrationChildRecoveryPathSet {
     return $true
 }
 
+function Get-OrchestrationChildRecoveryFailure {
+    # Pure: one leg failure record; Receipt is always $null on a failure.
+    [CmdletBinding()]
+    [OutputType([pscustomobject])]
+    param([Parameter(Mandatory)] [string] $Code, [Parameter(Mandatory)] [string] $Detail)
+
+    return [pscustomobject]@{ Code = $Code; Detail = $Detail; Receipt = $null }
+}
+
 function Read-OrchestrationChildRecoveryReceipt {
     <#
     .SYNOPSIS
@@ -115,10 +124,9 @@ function Read-OrchestrationChildRecoveryReceipt {
     [OutputType([pscustomobject])]
     param([Parameter(Mandatory)] [string] $SessionRoot, [Parameter(Mandatory)] [long] $Issue, [Parameter(Mandatory)] [string] $Branch)
 
-    $fail = { param([string] $Code, [string] $Detail) [pscustomobject]@{ Code = $Code; Detail = $Detail; Receipt = $null } }
     $relative = "artifacts/orchestration/recovery/recovery.issue-$Issue.json"
     $text = [string] (Get-CheckpointContent -Path ((ConvertTo-HookTargetWorktreeNormalizedPath -Path $SessionRoot) + '/' + $relative))
-    if ([string]::IsNullOrWhiteSpace($text)) { return (& $fail 'CHILD_RECOVERY_RECEIPT_MISSING' "no receipt $relative at the session root") }
+    if ([string]::IsNullOrWhiteSpace($text)) { return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_MISSING' -Detail "no receipt $relative at the session root") }
     try { $receipt = ConvertFrom-Json -InputObject $text -ErrorAction Stop } catch { $receipt = $null }
     $paths = @(Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'paths')
     $valid = $receipt -is [System.Management.Automation.PSCustomObject] -and
@@ -126,22 +134,22 @@ function Read-OrchestrationChildRecoveryReceipt {
     [string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'issue') -ceq [string] $Issue -and
     $paths.Count -gt 0 -and @($paths | Where-Object { $_ -isnot [string] -or [string]::IsNullOrEmpty($_) }).Count -eq 0 -and
     -not [string]::IsNullOrEmpty([string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'message_file'))
-    if (-not $valid) { return (& $fail 'CHILD_RECOVERY_RECEIPT_INVALID' "$relative is not a schema_version 1 receipt for issue $Issue") }
+    if (-not $valid) { return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_INVALID' -Detail "$relative is not a schema_version 1 receipt for issue $Issue") }
     if ([string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'branch') -cne $Branch) {
-        return (& $fail 'CHILD_RECOVERY_BRANCH_MISMATCH' "the receipt branch is not the worktree branch '$Branch'")
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_BRANCH_MISMATCH' -Detail "the receipt branch is not the worktree branch '$Branch'")
     }
     if ([string] (Get-OrchestrationBoundChildValue -InputObject (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'scan') -Name 'result') -cne 'clean') {
-        return (& $fail 'CHILD_RECOVERY_SCAN_NOT_CLEAN' 'the receipt privacy scan result is not clean')
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_SCAN_NOT_CLEAN' -Detail 'the receipt privacy scan result is not clean')
     }
     if ([string] (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'paths_sha256') -cne (Get-OrchestrationChildRecoveryPathHash -Path ([string[]] $paths))) {
-        return (& $fail 'CHILD_RECOVERY_PATH_HASH_MISMATCH' 'paths_sha256 does not match the receipt paths')
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_PATH_HASH_MISMATCH' -Detail 'paths_sha256 does not match the receipt paths')
     }
     $created = ConvertTo-OrchestrationChildRecoveryUtc -Value (Get-OrchestrationBoundChildValue -InputObject $receipt -Name 'created_at')
-    if ($null -eq $created) { return (& $fail 'CHILD_RECOVERY_RECEIPT_INVALID' 'created_at is not a date-time') }
+    if ($null -eq $created) { return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_INVALID' -Detail 'created_at is not a date-time') }
     $now = Get-OrchestrationChildRecoveryUtcNow
-    if ($created -gt $now) { return (& $fail 'CHILD_RECOVERY_RECEIPT_FUTURE' 'created_at is later than the clock') }
+    if ($created -gt $now) { return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_FUTURE' -Detail 'created_at is later than the clock') }
     if (($now - $created).TotalMinutes -gt $script:ChildRecoveryReceiptMaxAgeMinutes) {
-        return (& $fail 'CHILD_RECOVERY_RECEIPT_STALE' "the receipt is older than $($script:ChildRecoveryReceiptMaxAgeMinutes) minutes")
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_RECEIPT_STALE' -Detail "the receipt is older than $($script:ChildRecoveryReceiptMaxAgeMinutes) minutes")
     }
     return [pscustomobject]@{ Code = $null; Detail = $null; Receipt = $receipt }
 }
@@ -160,41 +168,40 @@ function Get-OrchestrationChildRecoveryShapeFailure {
         [Parameter(Mandatory)] [object] $Receipt
     )
 
-    $fail = { param([string] $Code, [string] $Detail) [pscustomobject]@{ Code = $Code; Detail = $Detail } }
     $shape = 'CHILD_RECOVERY_COMMAND_SHAPE'
     $records = @(Read-CommandLineSegment -CommandText $Command)
     if ($records.Count -ne 1 -or [string] $records[0].Delimiter -ne '' -or $records[0].Unbalanced -or $records[0].HasLiveSubstitution) {
-        return (& $fail $shape 'the command is not exactly one segment')
+        return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'the command is not exactly one segment')
     }
     $tokens = [string[]] @($records[0].Tokens)
     $literal = @($tokens | Where-Object { -not (Test-CommandLineTokenLiteral -Token $_) }).Count -eq 0
     $root = ConvertTo-HookTargetWorktreeNormalizedPath -Path $WorktreeRoot
     if (-not $literal -or $tokens.Count -lt 4 -or $tokens[0] -cne 'git' -or $tokens[1] -cne '-C' -or $tokens[2].Contains('\') -or
         -not [string]::Equals((ConvertTo-HookTargetWorktreeNormalizedPath -Path $tokens[2]), $root, [System.StringComparison]::OrdinalIgnoreCase)) {
-        return (& $fail $shape 'the command is not git -C <worktree> add or commit')
+        return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'the command is not git -C <worktree> add or commit')
     }
     $paths = [string[]] @($Receipt.paths)
     $rest = [string[]] @($tokens | Select-Object -Skip 4)
     if ($tokens[3] -ceq 'add') {
-        if ($rest.Count -lt 2 -or $rest[0] -cne '--') { return (& $fail $shape 'git add takes only -- and the receipt paths') }
+        if ($rest.Count -lt 2 -or $rest[0] -cne '--') { return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'git add takes only -- and the receipt paths') }
         if (-not (Test-OrchestrationChildRecoveryPathSet -Operand ([string[]] @($rest | Select-Object -Skip 1)) -Expected $paths)) {
-            return (& $fail 'CHILD_RECOVERY_PATHS_MISMATCH' 'the git add operands are not the receipt paths')
+            return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_PATHS_MISMATCH' -Detail 'the git add operands are not the receipt paths')
         }
         return $null
     }
-    if ($tokens[3] -cne 'commit') { return (& $fail $shape 'the subcommand is not add or commit') }
+    if ($tokens[3] -cne 'commit') { return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'the subcommand is not add or commit') }
     $file = $null
     if ($rest.Count -eq 2 -and ($rest[0] -ceq '-F' -or $rest[0] -ceq '--file')) { $file = $rest[1] }
     elseif ($rest.Count -eq 1 -and $rest[0].StartsWith('--file=', [System.StringComparison]::Ordinal)) { $file = $rest[0].Substring(7) }
-    if ([string]::IsNullOrEmpty($file)) { return (& $fail $shape 'git commit takes only -F or --file and no pathspec') }
+    if ([string]::IsNullOrEmpty($file)) { return (Get-OrchestrationChildRecoveryFailure -Code $shape -Detail 'git commit takes only -F or --file and no pathspec') }
     $expected = (ConvertTo-HookTargetWorktreeNormalizedPath -Path $SessionRoot) + '/' + [string] $Receipt.message_file
     if ($file.Contains('\') -or -not [string]::Equals((ConvertTo-HookTargetWorktreeNormalizedPath -Path $file), $expected, [System.StringComparison]::OrdinalIgnoreCase)) {
-        return (& $fail 'CHILD_RECOVERY_MESSAGE_FILE_MISMATCH' 'the commit message file is not the receipt message_file at the session root')
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_MESSAGE_FILE_MISMATCH' -Detail 'the commit message file is not the receipt message_file at the session root')
     }
     $index = Get-OrchestrationGateStagedIndex -WorktreeRoot $WorktreeRoot
     $staged = [string[]] @(if ($index.ExitCode -eq 0) { ([string] $index.Output).Split([char] 0, [System.StringSplitOptions]::RemoveEmptyEntries) })
     if ($index.ExitCode -ne 0 -or -not (Test-OrchestrationChildRecoveryPathSet -Operand $staged -Expected $paths)) {
-        return (& $fail 'CHILD_RECOVERY_INDEX_MISMATCH' 'the staged index is not the receipt paths')
+        return (Get-OrchestrationChildRecoveryFailure -Code 'CHILD_RECOVERY_INDEX_MISMATCH' -Detail 'the staged index is not the receipt paths')
     }
     return $null
 }
