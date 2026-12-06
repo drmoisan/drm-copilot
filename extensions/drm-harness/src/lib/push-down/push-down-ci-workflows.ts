@@ -18,6 +18,7 @@
  */
 
 import { assertSingleCsharpToolchain } from "./claude-pack-selection";
+import { toLegacyName } from "./legacy-name-mapping";
 import { type DestinationManifest } from "./push-down-destination-manifest";
 
 /** Values of the `ci_workflows` input, default first. */
@@ -158,6 +159,42 @@ export function ciFragmentSource(stem: CiStem): string {
 }
 
 /**
+ * Return the legacy and renamed destination CI paths (issue #1253, spec B6):
+ * the caller, the data file, the command, and every copy, each paired with
+ * its legacy form derived through `toLegacyName`.
+ *
+ * @returns `[legacy, renamed]` pairs in caller, data, command, copy order.
+ */
+export function legacyCiPathPairs(): Array<readonly [string, string]> {
+  return [
+    CI_CALLER_RELATIVE_PATH,
+    CI_DATA_FILE_RELATIVE_PATH,
+    CI_COMMAND_RELATIVE_PATH,
+    ...CI_STEMS.map(ciCopyRelativePath),
+  ].map((renamed) => [toLegacyName(renamed), renamed] as const);
+}
+
+/**
+ * Return whether a destination-relative path is a legacy CI path.
+ *
+ * @param path Destination-relative POSIX path.
+ * @returns True for the legacy form of a destination CI path.
+ */
+export function isLegacyCiPath(path: string): boolean {
+  return renamedCiPath(path) !== undefined;
+}
+
+/**
+ * Return the renamed path of a legacy CI path.
+ *
+ * @param path Destination-relative POSIX path.
+ * @returns The renamed path, or undefined when the path is not legacy.
+ */
+export function renamedCiPath(path: string): string | undefined {
+  return legacyCiPathPairs().find(([legacy]) => legacy === path)?.[1];
+}
+
+/**
  * Parse a `ci_workflows` value.
  *
  * @param value Raw value.
@@ -181,15 +218,18 @@ export function parseCiWorkflowsMode(value: unknown): CiWorkflowsMode {
  * @param manifest Destination manifest, when present.
  * @returns `off` without a data-file entry; `copy` with the data-file entry
  *   and at least one `drm-harness-<stem>.yml` entry; otherwise `reference`.
+ *   A legacy entry counts as the renamed entry (issue #1253).
  */
 export function inferCiWorkflowsMode(
   manifest: DestinationManifest | undefined,
 ): CiWorkflowsMode {
   const files = manifest?.files ?? {};
-  if (files[CI_DATA_FILE_RELATIVE_PATH] === undefined) {
+  const recorded = (path: string): boolean =>
+    files[path] !== undefined || files[toLegacyName(path)] !== undefined;
+  if (!recorded(CI_DATA_FILE_RELATIVE_PATH)) {
     return "off";
   }
-  return CI_STEMS.some((stem) => files[ciCopyRelativePath(stem)] !== undefined)
+  return CI_STEMS.some((stem) => recorded(ciCopyRelativePath(stem)))
     ? "copy"
     : "reference";
 }

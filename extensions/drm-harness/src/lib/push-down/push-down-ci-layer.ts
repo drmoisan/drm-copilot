@@ -41,6 +41,7 @@ import {
   renderCiCaller,
   resolveCiPackJobs,
 } from "./push-down-ci-workflows";
+import { toLegacyName } from "./legacy-name-mapping";
 
 /** Destination folder whose workflow names are checked for a collision. */
 const WORKFLOWS_DIRECTORY = ".github/workflows";
@@ -105,7 +106,8 @@ export function findCiWorkflowNameCollisions(
       name === "" ||
       name.includes("/") ||
       !/\.ya?ml$/.test(name) ||
-      relativePath === CI_CALLER_RELATIVE_PATH
+      relativePath === CI_CALLER_RELATIVE_PATH ||
+      relativePath === toLegacyName(CI_CALLER_RELATIVE_PATH)
     ) {
       continue;
     }
