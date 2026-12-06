@@ -42,7 +42,7 @@
   - Acceptance: the artifact carries `Timestamp:`, `Command:`, `EXIT_CODE:`, and `Output Summary:` with both counts.
 - [x] [P0-T2] Run the Pester `Phase 0 baseline`: one `Invoke-PoshQCParallelTest` run through the test-execution launcher `pester` suite, recorded in `<FEATURE>/evidence/baseline/pester.<timestamp>.md`.
   - Acceptance: `Output Summary:` records pass and fail counts from `artifacts/pester/pester-junit.xml` and repo-wide line coverage from `artifacts/pester/powershell-coverage.xml`; it states that no existing PowerShell production file is in scope and that the five new files have no pre-change run. A launcher exit 75 is recorded as a queue timeout and re-run.
-- [ ] [P0-T3] Run the pytest `Phase 0 baseline`: one `pytest -n auto` run with coverage through the launcher `pytest` suite (in scope because the task selections include `tests/scripts/dev_tools/` contract tests), recorded in `<FEATURE>/evidence/baseline/pytest.<timestamp>.md`.
+- [x] [P0-T3] Run the pytest `Phase 0 baseline`: one `pytest -n auto` run with coverage through the launcher `pytest` suite (in scope because the task selections include `tests/scripts/dev_tools/` contract tests), recorded in `<FEATURE>/evidence/baseline/pytest.<timestamp>.md`.
   - Acceptance: `Output Summary:` records pass and fail counts and repo-wide line and branch coverage; no Python production file is in scope.
 
 ### Phase 1 — Data and Pure Modules
