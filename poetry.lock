@@ -596,11 +596,11 @@ files = [
 ]
 
 [[package]]
-name = "drm-copilot-discovery"
+name = "drm-harness-discovery"
 version = "2.0.0"
 description = "Local, domain-neutral legacy discovery and parity artifact tooling."
 optional = false
-python-versions = ">=3.10,<4.0"
+python-versions = ">=3.11,<4.0"
 groups = ["main"]
 files = []
 develop = true
@@ -3624,4 +3624,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<4.0"
-content-hash = "7d59d3b6298c2370d17d8f32765eaf25e064ba1d25c55c91f1d0628c40056ac7"
+content-hash = "e52c75b1c860a00105c8e0f2ff8d4ef211dac555b79d21d6b8967a424913b0c7"
