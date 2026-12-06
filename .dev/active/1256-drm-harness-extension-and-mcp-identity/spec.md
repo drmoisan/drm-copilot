@@ -175,7 +175,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [x] AC-30: A registrar test shows each alias writes an output-channel line.
 - [x] AC-31: No `drmCopilotExtension.` id appears in `contributes.commands`.
 - [x] AC-32: A registrar test shows that when `DanMoisan.drm-copilot` is installed, no alias is registered and an output-channel line states the reason.
-- [ ] AC-33: `extension.test.ts` covers activation with the old extension present and absent.
+- [x] AC-33: `extension.test.ts` covers activation with the old extension present and absent.
 - [ ] AC-34: `jest.legacy-identity-coverage.json` holds an entry at `lines: 85, branches: 75` for each new production file under `src/legacy-identity/`, and the extension `jest.config.cjs` merges it.
 - [ ] AC-35: The coverage gate run passes every per-file threshold, including `src/extension.ts`.
 - [ ] AC-36: Every test file that calls `activate` passes with in-memory mementos and an `inspect`-capable configuration mock, and no test creates a temporary file.

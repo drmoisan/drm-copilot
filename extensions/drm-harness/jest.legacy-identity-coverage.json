@@ -1,4 +1,8 @@
 {
+  "./src/legacy-identity/legacy-identity-activation.ts": {
+    "lines": 85,
+    "branches": 75
+  },
   "./src/legacy-identity/legacy-identity-map.ts": {
     "lines": 85,
     "branches": 75

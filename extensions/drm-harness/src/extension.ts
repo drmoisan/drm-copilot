@@ -23,6 +23,7 @@ import { registerDiscoveryCommands } from "./discovery-command-registration";
 import { registerDocumentWorkflowCommands } from "./document-workflow-commands";
 import { RealFileSystem } from "./lib/file-system";
 import { writeHelloMessage } from "./lib/hello-message";
+import { activateLegacyIdentity } from "./legacy-identity/legacy-identity-activation";
 import {
   promptForChoice,
   promptForWorkspaceScanFolders,
@@ -416,6 +417,16 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const showSubagentTreeDisposable = registerSubagentTreeCommand({ output });
 
+  // Issue #1256: after every new command id is registered, start the settings
+  // migration and register the deprecated command aliases.
+  const legacyIdentity = activateLegacyIdentity({
+    host: vscode,
+    globalState: context.globalState,
+    workspaceState: context.workspaceState,
+    output,
+  });
+  void legacyIdentity.migration;
+
   context.subscriptions.push(
     helloPythonDisposable,
     helloPowerShellDisposable,
@@ -434,6 +445,7 @@ export function activate(context: vscode.ExtensionContext): void {
     ...repoAutomationDisposables,
     ...mcpDisposables,
     ...discoveryDisposables,
+    ...legacyIdentity.disposables,
     output,
   );
 }

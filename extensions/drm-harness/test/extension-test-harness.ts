@@ -1,4 +1,9 @@
 import { jest } from "@jest/globals";
+import { LEGACY_EXTENSION_ID } from "../src/legacy-identity/legacy-identity-map";
+import {
+  TEST_CONFIGURATION_TARGET,
+  createContextMementos,
+} from "./legacy-identity/activation-test-doubles";
 import {
   createMockProcess,
   createMockProcessWithStderr,
@@ -67,8 +72,17 @@ let preClaudeScriptPathConfig: string | undefined = undefined;
 let postCodexScriptPathConfig: string | undefined = undefined;
 let codexExecutablePathConfig: string | undefined = undefined;
 let installedCodexExtensionRoots: ReadonlyArray<string> = [];
+let legacyExtensionInstalled = false;
+
+const configurationUpdateMock =
+  jest.fn<(key: string, value: unknown, target?: unknown) => Promise<void>>();
+const executeCommandMock =
+  jest.fn<(command: string, ...args: unknown[]) => Promise<unknown>>();
 
 const getConfigurationMock = jest.fn((section?: string) => ({
+  // Issue #1256: the settings migration inspects and updates full keys.
+  inspect: (): undefined => undefined,
+  update: configurationUpdateMock,
   get: <T>(key: string): T | undefined => {
     if (
       section === "drmHarnessExtension.newClaudeWorktreeSession" &&
@@ -97,7 +111,9 @@ jest.mock(
   () => ({
     commands: {
       registerCommand: registerCommandMock,
+      executeCommand: executeCommandMock,
     },
+    ConfigurationTarget: TEST_CONFIGURATION_TARGET,
     window: {
       createOutputChannel: jest.fn(() => ({
         appendLine: appendLineMock,
@@ -118,9 +134,13 @@ jest.mock(
       },
       openTextDocument: openTextDocumentMock,
       getConfiguration: getConfigurationMock,
+      workspaceFile: undefined,
     },
     extensions: {
       getExtension: jest.fn((extensionId: string) => {
+        if (legacyExtensionInstalled && extensionId === LEGACY_EXTENSION_ID) {
+          return { id: extensionId };
+        }
         const openAiCodexExtensionIds = new Set([
           "openai.chatgpt",
           "openai.codex",
@@ -358,6 +378,42 @@ export function setCodexExecutablePathConfig(value: string | undefined): void {
   codexExecutablePathConfig = value;
 }
 
+/**
+ * Controls whether `vscode.extensions.getExtension(LEGACY_EXTENSION_ID)`
+ * reports the previous extension as installed (issue #1256).
+ *
+ * @param value `true` to report the previous extension as installed.
+ */
+export function setLegacyExtensionInstalled(value: boolean): void {
+  legacyExtensionInstalled = value;
+}
+
+/** Creates an `ExtensionContext` double with in-memory mementos. */
+export function createExtensionContext(): {
+  extensionUri: { fsPath: string };
+  subscriptions: Array<{ dispose(): void }>;
+  globalState: ReturnType<typeof createContextMementos>["globalState"];
+  workspaceState: ReturnType<typeof createContextMementos>["workspaceState"];
+} {
+  return {
+    extensionUri: { fsPath: "C:/extension" },
+    subscriptions: [],
+    ...createContextMementos(),
+  };
+}
+
+/**
+ * Activates the primary extension module with the supplied context.
+ *
+ * @param context The context double, usually from `createExtensionContext`.
+ * @returns The value `activate` returns.
+ */
+export function activateExtension(
+  context: ReturnType<typeof createExtensionContext>,
+): unknown {
+  return getExtensionModule().activate(context as never) as unknown;
+}
+
 export function setInstalledCodexExtensionRoots(
   value: ReadonlyArray<string>,
 ): void {
@@ -376,6 +432,10 @@ export function resetExtensionHarnessState(): void {
   postCodexScriptPathConfig = undefined;
   codexExecutablePathConfig = undefined;
   installedCodexExtensionRoots = [];
+  legacyExtensionInstalled = false;
+  configurationUpdateMock.mockReset();
+  configurationUpdateMock.mockResolvedValue(undefined);
+  executeCommandMock.mockReset();
   childProcessMock.spawn.mockReset();
   childProcessMock.spawnSync.mockReset();
   fsMock.readFileSync.mockReset();
@@ -417,10 +477,7 @@ export function resetExtensionHarnessState(): void {
 
 export function activateAndGetHandler(commandId: string): CommandHandler {
   const extensionModule = getExtensionModule();
-  const context = {
-    extensionUri: { fsPath: "C:/extension" },
-    subscriptions: [] as Array<{ dispose(): void }>,
-  };
+  const context = createExtensionContext();
 
   extensionModule.activate(context as never);
   const handler = commandHandlers.get(commandId);
@@ -436,10 +493,7 @@ export async function activateFreshHandlerWithPosixPathResolve(
 ): Promise<CommandHandler> {
   // A fresh require, so the module graph of the caller's isolated registry is used.
   const extensionModule = requireExtensionModule();
-  const context = {
-    extensionUri: { fsPath: "C:/extension" },
-    subscriptions: [] as Array<{ dispose(): void }>,
-  };
+  const context = createExtensionContext();
   extensionModule.activate(context as never);
   const handler = commandHandlers.get(commandId);
   if (!handler) {
@@ -475,7 +529,9 @@ export {
   commandHandlers,
   createMockProcess,
   createMockProcessWithStderr,
+  configurationUpdateMock,
   createTerminalMock,
+  executeCommandMock,
   fsMock,
   getConfigurationMock,
   getFreshChildProcessMock,

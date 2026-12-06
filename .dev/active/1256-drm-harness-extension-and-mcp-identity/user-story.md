@@ -58,7 +58,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [x] US-AC-8: Invoking any old command id runs the matching `drmHarnessExtension.` command with the same arguments and returns its result.
 - [x] US-AC-9: Invoking an old command id shows a non-modal warning naming the old and new id.
 - [x] US-AC-10: No old command id appears in the Command Palette contributions.
-- [ ] US-AC-11: With `DanMoisan.drm-copilot` installed, activation registers no old command id and completes without error.
+- [x] US-AC-11: With `DanMoisan.drm-copilot` installed, activation registers no old command id and completes without error.
 - [ ] US-AC-12: The extension README states that the old command ids are deprecated and removed in the next release.
 - [ ] US-AC-13: The spec records the server-key transition decision, its rationale, and its consequences for the push-down, harness, release, and runbook children.
 - [ ] US-AC-14: The spec states the downstream identity contract values for folder, extension id, npm package, server key, command prefix, and settings prefix.

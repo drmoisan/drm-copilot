@@ -25,11 +25,16 @@ import {
   resolveCodexExecutable,
   setExecutablePresence,
   setFreshExecutablePresence,
+  setLegacyExtensionInstalled,
   setWorkspaceFolders,
   showWarningMessageMock,
   showInformationMessageMock,
   showErrorMessageMock,
 } from "./extension-test-harness";
+import {
+  LEGACY_COMMAND_IDS,
+  LEGACY_EXTENSION_ID,
+} from "../src/legacy-identity/legacy-identity-map";
 
 const expectedPathResolvedCodexExecutable =
   process.platform === "win32" ? "C:/bin/codex.EXE" : "C/codex";
@@ -41,6 +46,39 @@ describe("drm-harness core command behavior", () => {
 
   afterEach(() => {
     jest.clearAllMocks();
+  });
+
+  it("activates with the legacy extension absent", () => {
+    // Arrange
+    setLegacyExtensionInstalled(false);
+
+    // Act
+    activateAndGetHandler("drmHarnessExtension.helloPython");
+
+    // Assert: every deprecated alias is registered beside the new ids.
+    expect(LEGACY_COMMAND_IDS.length).toBeGreaterThan(0);
+    for (const pair of LEGACY_COMMAND_IDS) {
+      expect(commandHandlers.has(pair.oldId)).toBe(true);
+      expect(commandHandlers.has(pair.newId)).toBe(true);
+    }
+  });
+
+  it("activates with the legacy extension present", () => {
+    // Arrange
+    setLegacyExtensionInstalled(true);
+
+    // Act
+    activateAndGetHandler("drmHarnessExtension.helloPython");
+
+    // Assert: no deprecated alias is registered and one reason line is written.
+    expect(LEGACY_COMMAND_IDS.length).toBeGreaterThan(0);
+    for (const pair of LEGACY_COMMAND_IDS) {
+      expect(commandHandlers.has(pair.oldId)).toBe(false);
+    }
+    const reasonLines = appendLineMock.mock.calls.filter(([line]) =>
+      line.includes(LEGACY_EXTENSION_ID),
+    );
+    expect(reasonLines).toHaveLength(1);
   });
 
   it("activate registers drmHarnessExtension.helloPython", () => {
