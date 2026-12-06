@@ -54,7 +54,7 @@ Without legacy recognition, an old destination also loses its CI refresh (the CI
 - [ ] A present, manifest-recorded legacy CI path is reported as one `legacy-path` item with detail key `new_path` and options `remove-legacy-file`, `keep-legacy-file`, and is not also reported as `legacy-name`.
 - [ ] The server-key transition follows `MCP_SERVER_KEY_ALIASES`: with the empty list an old server key is reported; with `["drm-copilot"]` the alias key is accepted only when its server starts `@danmoisan/drm-harness-mcp`.
 - [ ] An old destination keeps its CI refresh: the CI mode is inferred from legacy manifest entries, the legacy caller does not withhold the new caller, and the legacy caller and copies raise `legacy-path` items rather than collision, job-overlap, or version items.
-- [ ] After a legacy CI file is removed, the next push-down drops its orphaned manifest entry, and the push-down deletes no file; orphaned entries whose file is present, or whose path is not a legacy path, are kept.
+- [x] After a legacy CI file is removed, the next push-down drops its orphaned manifest entry, and the push-down deletes no file; orphaned entries whose file is present, or whose path is not a legacy path, are kept.
 - [ ] The `.gitignore` legacy managed block is replaced in place with no second block, idempotently, and no logic is added to the Python gitignore twin.
 - [x] `Set-CiRequiredChecks.ps1` recognizes an existing ruleset with the legacy name, so `-Apply` creates no second ruleset.
 - [ ] A dry run and an apply run produce the same item list, and detect reports the same items with `source: detect`.
