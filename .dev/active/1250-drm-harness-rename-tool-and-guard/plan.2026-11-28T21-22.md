@@ -114,7 +114,7 @@
   - Acceptance: zero differing files and zero analyzer findings among changed files with no increase over [P0-T1]; the leak scan exits 0 with no new `config/poshqc-leak-allowlist.json` entry; each step records command, exit code, and finding count. A failure or rewrite restarts the loop from formatting.
 - [x] [P4-T2] Run the final Pester gate: one `Invoke-PoshQCParallelTest` run with coverage through the launcher `pester` suite, recorded in `<FEATURE>/evidence/qa-gates/pester-final.<timestamp>.md`.
   - Acceptance: zero failures and no test failing that passed in [P0-T2]; pass and fail counts and repo-wide line coverage recorded.
-- [ ] [P4-T3] Run the final pytest gate: one `pytest -n auto` run with coverage through the launcher `pytest` suite, recorded in `<FEATURE>/evidence/qa-gates/pytest-final.<timestamp>.md`.
+- [x] [P4-T3] Run the final pytest gate: one `pytest -n auto` run with coverage through the launcher `pytest` suite, recorded in `<FEATURE>/evidence/qa-gates/pytest-final.<timestamp>.md`.
   - Acceptance: zero failures; repo-wide line and branch coverage not below [P0-T3].
 - [ ] [P4-T4] Verify coverage in `<FEATURE>/evidence/qa-gates/coverage-comparison.<timestamp>.md` from `artifacts/pester/powershell-coverage.xml` of the [P4-T2] run.
   - Acceptance: line coverage >= 85% for each of the five new production files (`ProductRename.Mapping.psm1`, `ProductRename.Surface.psm1`, `ProductRename.Report.psm1`, `Invoke-ProductRename.ps1`, `Invoke-ProductRenameGuard.ps1`), each judged against the threshold (no pre-change run); repo-wide Pester and pytest coverage not below the `Phase 0 baseline`; any shortfall is remediation-required, never PASS.
