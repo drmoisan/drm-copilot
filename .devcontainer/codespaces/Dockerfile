@@ -176,7 +176,7 @@ ARG POETRY_VERSION=2.5.1
 RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install "poetry==${POETRY_VERSION}"
 
 # Set working directory
-WORKDIR /workspaces/drm-copilot
+WORKDIR /workspaces/drm-harness
 
 # Install the selected PowerShell modules for every container user.
 ARG PESTER_VERSION=6.2.0

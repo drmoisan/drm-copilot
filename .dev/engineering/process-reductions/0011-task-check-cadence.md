@@ -862,13 +862,13 @@ Required toolchain for C# tasks:
 ````Current
 
 Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
-1) Format (`mcp__drm-copilot__run_poshqc_format`)
+1) Format (`mcp__drm-harness__run_poshqc_format`)
 ````
 
 ````Prior
 
 Required toolchain for PowerShell tasks:
-1) Format (`mcp__drm-copilot__run_poshqc_format`)
+1) Format (`mcp__drm-harness__run_poshqc_format`)
 ````
 
 ### Revert Block: .github/agents/powershell-atomic-planning.agent.md

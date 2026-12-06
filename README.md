@@ -1,6 +1,6 @@
-# drm-copilot
+# drm-harness
 
-`drm-copilot` is a mixed Python + VS Code extension workspace for packaging, publishing, and validating agentic development customizations. It provides a runtime that maps a single orchestration model onto three coding-agent ecosystems — GitHub Copilot, Claude Code, and Codex — and ships the tooling needed to author, distribute, and enforce that model.
+`drm-harness` is a mixed Python + VS Code extension workspace for packaging, publishing, and validating agentic development customizations. It provides a runtime that maps a single orchestration model onto three coding-agent ecosystems — GitHub Copilot, Claude Code, and Codex — and ships the tooling needed to author, distribute, and enforce that model.
 
 The repository contains four primary deliverables:
 
@@ -15,7 +15,7 @@ The repository contains four primary deliverables:
 - [scripts/powershell/](scripts/powershell/) — PowerShell tooling, including the PoshQC quality module.
 - [scripts/bash/](scripts/bash/) — shell tooling validated by `bash scripts/bash/shell-qc.sh`.
 - [extensions/drm-harness/](extensions/drm-harness/) — the VS Code extension that bundles and executes workspace-facing helpers and hosts the MCP server.
-- [packages/mcp-server/](packages/mcp-server/) — the standalone npm package for the `drm-copilot` stdio MCP server.
+- [packages/mcp-server/](packages/mcp-server/) — the standalone npm package for the `drm-harness` stdio MCP server.
 - [.github/](.github/) — GitHub Copilot customization surface: `copilot-instructions.md`, `instructions/`, `prompts/`, `skills/`, `agents/`, `codex/`, and CI workflows.
 - [.claude/](.claude/) — the Claude Code runtime surface: `rules/`, `skills/`, `agents/`, `hooks/`, `agent-memory/`, and `settings.json`.
 - [.codex/](.codex/) and [.agents/](.agents/) — the Codex-native runtime surface: prompts and skills.
@@ -51,7 +51,7 @@ The `.github/` directory mirrors this model for GitHub Copilot (`copilot-instruc
 
 ## Root Python tooling
 
-The Poetry project (`drm-copilot`, see [pyproject.toml](pyproject.toml)) provides CLI entrypoints and supporting modules for tasks such as:
+The Poetry project (`drm-harness`, see [pyproject.toml](pyproject.toml)) provides CLI entrypoints and supporting modules for tasks such as:
 
 - collecting commit context and PR context;
 - converting customization trees between ecosystems (Codex-native converter);
@@ -77,7 +77,7 @@ Selected CLI entrypoints exposed by Poetry:
 
 ## Codex-native converter
 
-The Codex-native converter reviews or applies a deterministic migration from GitHub Copilot or Claude runtime customization surfaces into the native Codex layout. It has two implementations that are kept in parity: the extension command `drmCopilotExtension.runCodexNativeConverter` and the MCP tool `run_codex_native_converter` run the in-process TypeScript port in [extensions/drm-harness/src/lib/codex-native-converter/](extensions/drm-harness/src/lib/codex-native-converter/), and the Poetry script `codex-native-converter` runs the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/). For the same input, both produce the same mapping, generated output, and report disposition.
+The Codex-native converter reviews or applies a deterministic migration from GitHub Copilot or Claude runtime customization surfaces into the native Codex layout. It has two implementations that are kept in parity: the extension command `drmHarnessExtension.runCodexNativeConverter` and the MCP tool `run_codex_native_converter` run the in-process TypeScript port in [extensions/drm-harness/src/lib/codex-native-converter/](extensions/drm-harness/src/lib/codex-native-converter/), and the Poetry script `codex-native-converter` runs the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/). For the same input, both produce the same mapping, generated output, and report disposition.
 
 ### Review and apply commands
 
@@ -109,66 +109,66 @@ The converter blocks destination writes when it finds unresolved hard-gate mappi
 
 ## VS Code extension
 
-The active extension package lives in [extensions/drm-harness/](extensions/drm-harness/). It contributes a VS Code command surface and a Codex-facing stdio MCP server named `drm-copilot` (contributed through an `mcpServerDefinitionProviders` entry). The extension is the authoritative development surface; [packages/mcp-server/](packages/mcp-server/) provides an external distribution channel for the same MCP server source.
+The active extension package lives in [extensions/drm-harness/](extensions/drm-harness/). It contributes a VS Code command surface and a Codex-facing stdio MCP server named `drm-harness` (contributed through an `mcpServerDefinitionProviders` entry). The extension is the authoritative development surface; [packages/mcp-server/](packages/mcp-server/) provides an external distribution channel for the same MCP server source.
 
 ### Contributed commands
 
 Context collection:
 
-- `drmCopilotExtension.collectCommitContext`
-- `drmCopilotExtension.collectPrContext`
+- `drmHarnessExtension.collectCommitContext`
+- `drmHarnessExtension.collectPrContext`
 
 Feature and issue workflows:
 
-- `drmCopilotExtension.newActiveFeatureFolder`
-- `drmCopilotExtension.newPotentialEntry`
-- `drmCopilotExtension.newPotentialBugEntry`
-- `drmCopilotExtension.potentialToIssue`
-- `drmCopilotExtension.linkParentChild`
+- `drmHarnessExtension.newActiveFeatureFolder`
+- `drmHarnessExtension.newPotentialEntry`
+- `drmHarnessExtension.newPotentialBugEntry`
+- `drmHarnessExtension.potentialToIssue`
+- `drmHarnessExtension.linkParentChild`
 
 Customization conversion and publishing:
 
-- `drmCopilotExtension.runCodexNativeConverter`
-- `drmCopilotExtension.pushDownCopilotCustomizations`
-- `drmCopilotExtension.pushDownCodexAndAgentsCustomizations`
-- `drmCopilotExtension.pushDownClaudeCustomizations`
+- `drmHarnessExtension.runCodexNativeConverter`
+- `drmHarnessExtension.pushDownCopilotCustomizations`
+- `drmHarnessExtension.pushDownCodexAndAgentsCustomizations`
+- `drmHarnessExtension.pushDownClaudeCustomizations`
 
 PowerShell quality control (PoshQC):
 
-- `drmCopilotExtension.runPoshQCSuite`
-- `drmCopilotExtension.runPoshQCFormat`
-- `drmCopilotExtension.runPoshQCAnalyze`
-- `drmCopilotExtension.runPoshQCTest`
-- `drmCopilotExtension.runPoshQCAnalyzeAutofix`
+- `drmHarnessExtension.runPoshQCSuite`
+- `drmHarnessExtension.runPoshQCFormat`
+- `drmHarnessExtension.runPoshQCAnalyze`
+- `drmHarnessExtension.runPoshQCTest`
+- `drmHarnessExtension.runPoshQCAnalyzeAutofix`
 
 Orchestration assets and templates:
 
-- `drmCopilotExtension.resolvePolicyAuditTemplateAsset`
-- `drmCopilotExtension.resolveExecuteHardLockPrompt`
-- `drmCopilotExtension.resolveAtomicPlanPrompt`
+- `drmHarnessExtension.resolvePolicyAuditTemplateAsset`
+- `drmHarnessExtension.resolveExecuteHardLockPrompt`
+- `drmHarnessExtension.resolveAtomicPlanPrompt`
 
 Worktree sessions:
 
-- `drmCopilotExtension.newClaudeWorktreeSession`
-- `drmCopilotExtension.newCodexWorktreeSession`
-- `drmCopilotExtension.removeSecondaryWorktrees`
+- `drmHarnessExtension.newClaudeWorktreeSession`
+- `drmHarnessExtension.newCodexWorktreeSession`
+- `drmHarnessExtension.removeSecondaryWorktrees`
 
 Diagnostics:
 
-- `drmCopilotExtension.helloPython`
-- `drmCopilotExtension.helloPowerShell`
-- `drmCopilotExtension.listMcpTools`
-- `drmCopilotExtension.showSubagentTree`
+- `drmHarnessExtension.helloPython`
+- `drmHarnessExtension.helloPowerShell`
+- `drmHarnessExtension.listMcpTools`
+- `drmHarnessExtension.showSubagentTree`
 
 ### Worktree session commands
 
-- `newClaudeWorktreeSession` creates or reuses a git worktree, optionally activates the workspace Poetry environment, runs an optional pre-session PowerShell script, and starts `claude` in an integrated terminal. The pre-session script path defaults to `.claude/hooks/pre-claude-session.ps1` and is configurable via `drmCopilotExtension.newClaudeWorktreeSession.preClaudeScriptPath`. A missing script at that path is not an error.
-- `newCodexWorktreeSession` performs the equivalent flow for Codex: it adds the worktree to the Codex trusted-projects list, runs an optional post-session script (default `.codex/scripts/post-codex-worktree-session.ps1`, configurable via `drmCopilotExtension.newCodexWorktreeSession.postCodexScriptPath`), and starts `codex`.
+- `newClaudeWorktreeSession` creates or reuses a git worktree, optionally activates the workspace Poetry environment, runs an optional pre-session PowerShell script, and starts `claude` in an integrated terminal. The pre-session script path defaults to `.claude/hooks/pre-claude-session.ps1` and is configurable via `drmHarnessExtension.newClaudeWorktreeSession.preClaudeScriptPath`. A missing script at that path is not an error.
+- `newCodexWorktreeSession` performs the equivalent flow for Codex: it adds the worktree to the Codex trusted-projects list, runs an optional post-session script (default `.codex/scripts/post-codex-worktree-session.ps1`, configurable via `drmHarnessExtension.newCodexWorktreeSession.postCodexScriptPath`), and starts `codex`.
 - `removeSecondaryWorktrees` removes secondary git worktrees created by these commands.
 
 ### MCP tool surface
 
-The `drm-copilot` MCP server exposes the following repo-automation tools (tool prefix `mcp__drm-copilot__` when consumed by Claude Code):
+The `drm-harness` MCP server exposes the following repo-automation tools (tool prefix `mcp__drm-harness__` when consumed by Claude Code):
 
 - `collect_commit_context`
 - `collect_pr_context`
@@ -191,7 +191,7 @@ The `drm-copilot` MCP server exposes the following repo-automation tools (tool p
 - `resolve_atomic_plan_prompt`
 - `validate_orchestration_artifacts`
 
-Every tool requires a `workspace_root` argument. The MCP server cannot infer the calling agent's checkout, so callers must pass the absolute worktree/checkout root explicitly; an omitted value returns a structured `ok: false` error rather than silently defaulting. Downstream skills should depend on the MCP server name `drm-copilot` rather than on raw VS Code command IDs. The same tool surface is available through the published npm package `@danmoisan/drm-copilot-mcp`.
+Every tool requires a `workspace_root` argument. The MCP server cannot infer the calling agent's checkout, so callers must pass the absolute worktree/checkout root explicitly; an omitted value returns a structured `ok: false` error rather than silently defaulting. Downstream skills should depend on the MCP server name `drm-harness` rather than on raw VS Code command IDs. The same tool surface is available through the published npm package `@danmoisan/drm-harness-mcp`.
 
 ## Standalone npm MCP package
 
@@ -199,9 +199,9 @@ Every tool requires a `workspace_root` argument. The MCP server cannot infer the
 
 ### Consumer usage
 
-- `npx -y @danmoisan/drm-copilot-mcp`
-- `npm install -g @danmoisan/drm-copilot-mcp`
-- `drm-copilot-mcp`
+- `npx -y @danmoisan/drm-harness-mcp`
+- `npm install -g @danmoisan/drm-harness-mcp`
+- `drm-harness-mcp`
 
 ### MCP client configuration
 
@@ -210,9 +210,9 @@ Add the following to an MCP client configuration file such as `claude_desktop_co
 ```json
 {
   "mcpServers": {
-    "drm-copilot": {
+    "drm-harness": {
       "command": "npx",
-      "args": ["-y", "@danmoisan/drm-copilot-mcp"],
+      "args": ["-y", "@danmoisan/drm-harness-mcp"],
       "cwd": "/absolute/path/to/your/workspace"
     }
   }
@@ -223,7 +223,7 @@ Set `cwd` to the absolute path of the destination workspace root. Tool callers m
 
 ### Package behavior and contents
 
-- The published package name is `@danmoisan/drm-copilot-mcp`.
+- The published package name is `@danmoisan/drm-harness-mcp`.
 - The package bundles `extensions/drm-harness/src/mcp-server.ts` into `packages/mcp-server/out/mcp-server.js` as a CommonJS executable with a `#!/usr/bin/env node` shebang.
 - The `prepack` flow copies `extensions/drm-harness/resources/` into `packages/mcp-server/resources/` so the published tarball contains the script-backed tools and templates required at runtime.
 - The npm tarball intentionally includes only `out/mcp-server.js` and `resources/`.
@@ -273,7 +273,7 @@ A matched payload path is not written. Each skipped path and each entry that mat
 - `push-down exclusion conflict: destination file present, not overwritten: <path> (entry <normalized>, line <n>)` when the destination already holds a file at the path. The destination bytes are unchanged and the run still succeeds.
 - `push-down exclusion: entry matched no payload path: <normalized> (line <n>)` for a stale or out-of-scope entry. This is not an error.
 
-These lines appear in the summary artifact's `exclusions` object (with `conflict_count`, `entries`, `manifest_path`, `skipped`, `skipped_count`, and `unmatched_entries`), in the MCP result's `warnings` field, in the drm-copilot output channel, and on Python CLI stdout after the `Wrote push-down summary artifact to:` line. The VS Code command additionally shows a warning notification when at least one conflict is reported. When no manifest exists, behavior is unchanged: no `exclusions` key, no `warnings` field, no additional lines, and no notification.
+These lines appear in the summary artifact's `exclusions` object (with `conflict_count`, `entries`, `manifest_path`, `skipped`, `skipped_count`, and `unmatched_entries`), in the MCP result's `warnings` field, in the drm-harness output channel, and on Python CLI stdout after the `Wrote push-down summary artifact to:` line. The VS Code command additionally shows a warning notification when at least one conflict is reported. When no manifest exists, behavior is unchanged: no `exclusions` key, no `warnings` field, no additional lines, and no notification.
 
 Limitations: the push-down never deletes destination files, so a file already present at an excluded path is removed by the destination once. Detection of dangling references (an excluded file that other pushed-down content still cites) is a non-goal of this feature and is not reported.
 
@@ -382,10 +382,10 @@ The bundled VS Code extension uses the same format/lint/type-check stages with a
 
 Canonical rule: [.claude/rules/powershell.md](.claude/rules/powershell.md). All scripts target PowerShell 7+. The toolchain runs through the bundled PoshQC module ([scripts/powershell/PoshQC/](scripts/powershell/PoshQC/)), invoked either via the MCP tools or directly:
 
-- format: `mcp__drm-copilot__run_poshqc_format` (or `Invoke-PoshQCFormat`)
-- analyze: `mcp__drm-copilot__run_poshqc_analyze` (autofix: `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-- test (Pester v6): `mcp__drm-copilot__run_poshqc_test` (or `Invoke-PoshQCTest`)
-- full suite: `mcp__drm-copilot__run_poshqc_suite`
+- format: `mcp__drm-harness__run_poshqc_format` (or `Invoke-PoshQCFormat`)
+- analyze: `mcp__drm-harness__run_poshqc_analyze` (autofix: `mcp__drm-harness__run_poshqc_analyze_autofix`)
+- test (Pester v6): `mcp__drm-harness__run_poshqc_test` (or `Invoke-PoshQCTest`)
+- full suite: `mcp__drm-harness__run_poshqc_suite`
 
 There is no type-check stage for PowerShell. Pester runs use the repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
 
@@ -428,9 +428,9 @@ CI builds `kcov` from source and uploads the Bash coverage artifacts.
 
 To activate the workspace virtual environment and replace the default PowerShell prompt with a repo-relative prompt, run:
 
-- `& ./scripts/dev-tools/Enter-DrmCopilotShell.ps1`
+- `& ./scripts/dev-tools/Enter-DrmHarnessShell.ps1`
 
-When the current directory is inside this repository, the prompt renders as `(drm-copilot):\` plus the relative path from the repo root.
+When the current directory is inside this repository, the prompt renders as `(drm-harness):\` plus the relative path from the repo root.
 
 ### Fix-all helper
 
@@ -441,7 +441,7 @@ When the current directory is inside this repository, the prompt renders as `(dr
 The repository uses the following GitHub Actions workflows under [.github/workflows/](.github/workflows/):
 
 - `ci.yml` — Python quality and tests across Python 3.11–3.13 (coverage measured on 3.13 only), security scanning, documentation validation (README and LICENSE presence), package build/install verification, PowerShell formatting/analysis/tests (PoshQC on Windows), shell coverage (Bats + kcov), and `extensions/drm-harness` tests on Ubuntu and Windows.
-- `publish-mcp-npm.yml` — tag-driven npm publication of `@danmoisan/drm-copilot-mcp`, gated on the extension test matrix.
+- `publish-mcp-npm.yml` — tag-driven npm publication of `@danmoisan/drm-harness-mcp`, gated on the extension test matrix.
 - `publish-extension.yml` — tag-driven publication of the VS Code extension to the Marketplace, gated on the extension test matrix; pull requests that touch the extension build and package without publishing.
 - `npm-audit-gate.yml` — npm dependency audit gate.
 

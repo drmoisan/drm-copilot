@@ -536,7 +536,7 @@ All steps in this remediation are automatable with the available toolchain:
 | Extend `validate-orchestrator-output.ps1` | PowerShell/PoshQC | Yes | Subprocess seam follows existing injectable scriptblock pattern. |
 | Extend `enforce-completion-consistency.ps1` | PowerShell/PoshQC | Yes | Helper functions follow existing `Get-CheckpointStringValue` pattern. |
 | Extend `enforce-orchestration-preimplementation-gate.ps1` | PowerShell/PoshQC | Yes | Remove hardcoded constants; generalize messages. |
-| Write Pester tests | Pester v5 / `mcp__drm-copilot__run_poshqc_test` | Yes | Mock seams are injectable per established pattern. |
+| Write Pester tests | Pester v5 / `mcp__drm-harness__run_poshqc_test` | Yes | Mock seams are injectable per established pattern. |
 | Write Python tests | Pytest / `poetry run pytest` | Yes | Match existing test structure in `test_validate_orchestrator_state*.py`. |
 
 No third-party UI interaction, browser automation, or human-in-the-loop approval is required for any

@@ -245,17 +245,17 @@ Simple textual replacement: strip `scripts.` prefix from all absolute imports.
 
 | Old ID | New ID |
 |--------|--------|
-| `drmCopilotExtension.newActiveFeatureFolderPlaceholder` | `drmCopilotExtension.newActiveFeatureFolder` |
-| `drmCopilotExtension.potentialToIssuePlaceholder` | `drmCopilotExtension.potentialToIssue` |
-| `drmCopilotExtension.newPotentialBugEntryPyPlaceholder` | `drmCopilotExtension.newPotentialBugEntry` |
-| `drmCopilotExtension.newPotentialEntryPsPlaceholder` | `drmCopilotExtension.newPotentialEntry` |
+| `drmHarnessExtension.newActiveFeatureFolderPlaceholder` | `drmHarnessExtension.newActiveFeatureFolder` |
+| `drmHarnessExtension.potentialToIssuePlaceholder` | `drmHarnessExtension.potentialToIssue` |
+| `drmHarnessExtension.newPotentialBugEntryPyPlaceholder` | `drmHarnessExtension.newPotentialBugEntry` |
+| `drmHarnessExtension.newPotentialEntryPsPlaceholder` | `drmHarnessExtension.newPotentialEntry` |
 
 **New titles:**
 
-- `drm-copilot: New Active Feature Folder`
-- `drm-copilot: Potential To Issue`
-- `drm-copilot: New Potential Bug Entry`
-- `drm-copilot: New Potential Entry`
+- `drm-harness: New Active Feature Folder`
+- `drm-harness: Potential To Issue`
+- `drm-harness: New Potential Bug Entry`
+- `drm-harness: New Potential Entry`
 
 ### Test Pattern Analysis
 
@@ -292,10 +292,10 @@ Simple textual replacement: strip `scripts.` prefix from all absolute imports.
 Replace placeholder contributions:
 
 ```json
-{ "command": "drmCopilotExtension.newActiveFeatureFolder", "title": "drm-copilot: New Active Feature Folder" },
-{ "command": "drmCopilotExtension.potentialToIssue", "title": "drm-copilot: Potential To Issue" },
-{ "command": "drmCopilotExtension.newPotentialBugEntry", "title": "drm-copilot: New Potential Bug Entry" },
-{ "command": "drmCopilotExtension.newPotentialEntry", "title": "drm-copilot: New Potential Entry" }
+{ "command": "drmHarnessExtension.newActiveFeatureFolder", "title": "drm-harness: New Active Feature Folder" },
+{ "command": "drmHarnessExtension.potentialToIssue", "title": "drm-harness: Potential To Issue" },
+{ "command": "drmHarnessExtension.newPotentialBugEntry", "title": "drm-harness: New Potential Bug Entry" },
+{ "command": "drmHarnessExtension.newPotentialEntry", "title": "drm-harness: New Potential Entry" }
 ```
 
 ### Project Conventions

@@ -11,7 +11,7 @@ session_id: session-alpha
 agent_id: null
 agent_type: null
 parent_agent_id: root
-tool_name: mcp__drm-copilot__discovery_capability_sentinel
+tool_name: mcp__drm-harness__discovery_capability_sentinel
 tool_use_id_present: false
 decision: maybe
 code: sentinel

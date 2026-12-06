@@ -519,7 +519,7 @@ items:
     state: "prepared"
     blast_radius:
       paths:
-        - ".github/workflows/_drm-copilot-extension-tests.yml"
+        - ".github/workflows/_drm-harness-extension-tests.yml"
         - "docs/features/active/2026-09-07-test-tree-typecheck-not-gated-647/**"
         - "docs/features/active/2026-09-07-test-tree-typecheck-not-gated-647/evidence/other/preflight-round-1.2026-09-29T21-15.md"
         - "docs/features/active/2026-09-07-test-tree-typecheck-not-gated-647/issue.md"
@@ -608,7 +608,7 @@ items:
       modules: []
       shared_surfaces: []
       contracts:
-        - "drm-copilot-extension-tests"
+        - "drm-harness-extension-tests"
         - "typecheck"
       source: "declared"
       computed_at: "2026-09-30T01:28:50Z"
@@ -878,7 +878,7 @@ items:
         - ".claude/skills/atomic-plan-contract/SKILL.md"
         - ".codex/scripts/epic-child-sandbox-preflight.ps1:33"
         - ".codex/scripts/launch-epic-child-wave.ps1:153"
-        - ".github/workflows/_drm-copilot-extension-tests.yml"
+        - ".github/workflows/_drm-harness-extension-tests.yml"
         - ".github/workflows/_poshqc.yml"
         - ".github/workflows/_quality-checks.yml"
         - ".github/workflows/_shell-coverage.yml"

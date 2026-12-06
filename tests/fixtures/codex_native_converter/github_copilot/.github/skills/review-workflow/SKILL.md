@@ -1,3 +1,3 @@
 # Review workflow fixture
 
-Use `drmCopilotExtension.collectPrContext` before review.
+Use `drmHarnessExtension.collectPrContext` before review.

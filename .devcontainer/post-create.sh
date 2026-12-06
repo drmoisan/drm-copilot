@@ -71,7 +71,7 @@ echo ""
 echo "Creating PowerShell profile..."
 mkdir -p ~/.config/powershell
 cat >~/.config/powershell/Microsoft.PowerShell_profile.ps1 <<'PROFILE_END'
-$env:WORKSPACE_DIR = '/workspaces/drm-copilot'
+$env:WORKSPACE_DIR = '/workspaces/drm-harness'
 
 # Activate venv silently (suppress all output)
 $activateScript = "$env:WORKSPACE_DIR/.venv/bin/Activate.ps1"

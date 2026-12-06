@@ -249,7 +249,7 @@ index 425a117c9..a72446825 100644
       5. coverage (mandatory for every language that has changed files)
          - TypeScript: `sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh jest --coverage` (the launcher `jest` suite) → artifact: `coverage/lcov.info`
 -        - Python: `poetry run pytest --cov` → artifact: `artifacts/python/lcov.info`
--        - PowerShell: `mcp__drm-copilot__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
+-        - PowerShell: `mcp__drm-harness__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
 +        - Python: `env -u VIRTUAL_ENV sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov-report=term-missing --cov` (the launcher runs `poetry run pytest -n auto`) → artifact: `artifacts/python/lcov.info`
 +        - PowerShell: one `Invoke-PoshQCParallelTest` run through the launcher `pester` suite (`sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pester`) → artifact: `artifacts/pester/powershell-coverage.xml`
          - C#: `vstest.console.exe <test-assembly-paths> /EnableCodeCoverage` → artifact: `artifacts/csharp/coverage.xml`
@@ -426,9 +426,9 @@ index d37f4635b..c4b15c710 100644
  
 @@ -29,39 +29,38 @@ Run the full toolchain in this exact order. If any step fails or modifies files,
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
--3. `mcp__drm-copilot__run_poshqc_test`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
+-3. `mcp__drm-harness__run_poshqc_test`
 -4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output from step 3 or the repo coverage task.
 +3. One `Invoke-PoshQCParallelTest` run, through the route in the `execution-environment` brief. Read `ExitCode` first.
 +4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output of the run in step 3.
@@ -591,8 +591,8 @@ index 867c9004b..b376e183c 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1093,7 +1093,7 @@ index 6aaaaea98..123c9a6a1 100644
       5. coverage (mandatory for every language that has changed files)
          - TypeScript: `sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest --coverage` (the launcher `jest` suite) → artifact: `coverage/lcov.info`
 -        - Python: `poetry run pytest --cov` → artifact: `artifacts/python/lcov.info`
--        - PowerShell: `mcp__drm-copilot__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
+-        - PowerShell: `mcp__drm-harness__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
 +        - Python: `env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov-report=term-missing --cov` (the launcher runs `poetry run pytest -n auto`) → artifact: `artifacts/python/lcov.info`
 +        - PowerShell: one `Invoke-PoshQCParallelTest` run through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`) → artifact: `artifacts/pester/powershell-coverage.xml`
          - C#: `dotnet test --collect:"XPlat Code Coverage"` → artifact: `artifacts/csharp/coverage.xml`
@@ -1253,9 +1253,9 @@ index 23140e2d5..e3b90f30a 100644
  
 @@ -29,39 +29,38 @@ Run the full toolchain in this exact order. If any step fails or modifies files,
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
--3. `mcp__drm-copilot__run_poshqc_test`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
+-3. `mcp__drm-harness__run_poshqc_test`
 -4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output from step 3 or the repo coverage task.
 +3. One `Invoke-PoshQCParallelTest` run, through the route in the `execution-environment` brief. Read `ExitCode` first.
 +4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output of the run in step 3.
@@ -1420,8 +1420,8 @@ index f80112d1f..c1a039de4 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1436,8 +1436,8 @@ index 4464c31f9..d105a767a 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1452,8 +1452,8 @@ index f1bb06a14..b4908bb79 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1468,8 +1468,8 @@ index 092b0c85d..0b57102cc 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1484,8 +1484,8 @@ index f634c47d3..7aa91892e 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1500,8 +1500,8 @@ index 5ccea44fc..7d32673e0 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -1920,8 +1920,8 @@ index 37e465e9b..904f0cc7e 100644
 +++ b/.codex/agents/powershell-atomic-executor.toml
 @@ -1,5 +1,5 @@
  name = "powershell-atomic-executor"
--description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, DI and mocking rules, and zero-regression deltas."
-+description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, and DI and mocking rules."
+-description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, DI and mocking rules, and zero-regression deltas."
++description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, and DI and mocking rules."
  
  developer_instructions = """
  You are a PowerShell-aware execution wrapper for atomic-plan execution in Codex.
@@ -2595,7 +2595,7 @@ index 78786b613..057751cc6 100644
 +description: Plan + implement minimal DI seams and Pester v6 unit tests with correct mocking (esp. external executables), while enforcing strict scope, analyzer cleanliness, and the parallel test gates.
 +argument-hint: "Provide the exact script/module under test + the failing tests (or desired behaviors). I will capture the static baseline → plan → implement in small batches with analyzer/test/coverage gates."
  tools:
-   [vscode/runCommand, vscode/vscodeAPI, execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+   [vscode/runCommand, vscode/vscodeAPI, execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  
 @@ -12,11 +12,11 @@ handoffs:
      send: false
@@ -2642,7 +2642,7 @@ index 78786b613..057751cc6 100644
  
 -### Baseline runs (required before edits)
 +### Static baseline runs (required before edits)
- - Analyzer baseline (repo standard): `mcp__drm-copilot__run_poshqc_analyze`
+ - Analyzer baseline (repo standard): `mcp__drm-harness__run_poshqc_analyze`
 -- Test baseline (targeted): run only the relevant Pester file(s) or tag/filter used by the repo
 -- Coverage baseline: capture per-file coverage for the touched file(s), and overall if applicable
  
@@ -2731,8 +2731,8 @@ index 3abf62c9c..1fa8ec1a9 100644
  - When completing a task or a plan, report the toolchain status explicitly: 
    - For python, this is Black, Ruff, Pyright, Pytest, and coverage.
    - For bash, this is shell QC and bats testing.
--  - For powershell, this is `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and `mcp_drmcopilotext_run_poshqc_test`.
-+  - For powershell, this is `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+-  - For powershell, this is `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and `mcp_drmharnessext_run_poshqc_test`.
++  - For powershell, this is `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
    - For json, this is json formatting and json linting.
  - Always end with the updated checklist so the user can see progress.
  
@@ -2911,7 +2911,7 @@ index 0e2a4c513..d59627150 100644
 -argument-hint: "Provide: (1) objective, (2) exact C# project/file and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will baseline → design → plan → implement in small batches with gates."
 +description: Design and implement small, highly testable, idiomatic C# code with deterministic MSTest coverage, strict .NET analyzer hygiene, minimal DI seams, and quality gates read from the single gate run.
 +argument-hint: "Provide: (1) objective, (2) exact C# project/file and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will capture the static baseline → design → plan → implement in small batches with gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, 'drmcopilotextension/*', search, web, todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, 'drmharnessextension/*', search, web, todo]
  handoffs:
    - label: Architecture + testability plan only (no edits)
 @@ -10,11 +10,11 @@ handoffs:
@@ -3124,10 +3124,10 @@ index e8bbc92b3..215a37ac5 100644
 @@ -1,6 +1,6 @@
  ---
  name: powershell_atomic_executor
--description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp_drmcopilotext_run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas.
-+description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, and DI/mocking rules.
+-description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp_drmharnessext_run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas.
++description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, and DI/mocking rules.
  argument-hint: "Provide the approved atomic plan text or path. I will run preflight validation, then execute tasks in order with strict acceptance checks and PowerShell-specific QA gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  ---
 @@ -85,7 +85,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
@@ -3153,16 +3153,16 @@ index e8bbc92b3..215a37ac5 100644
  - Be concise but exact.
  - Do not paste large code blocks unless the user asks.
  - Always show the commands/tasks you run and summarize results (pass/fail, key errors).
--- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and `mcp_drmcopilotext_run_poshqc_test`.
-+- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+-- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and `mcp_drmharnessext_run_poshqc_test`.
++- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
  - Always end with the updated checklist so the user can see progress.
  
  ---
 @@ -261,7 +261,7 @@ Always enforce repo policy order:
  Required toolchain for PowerShell tasks:
- 1) Format (`mcp__drm-copilot__run_poshqc_format`)
- 2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
--3) Test (`mcp_drmcopilotext_run_poshqc_test`)
+ 1) Format (`mcp__drm-harness__run_poshqc_format`)
+ 2) Analyze (`mcp__drm-harness__run_poshqc_analyze`)
+-3) Test (`mcp_drmharnessext_run_poshqc_test`)
 +3) Test (one `Invoke-PoshQCParallelTest` run)
  4) Coverage (when enforced)
  
@@ -3295,7 +3295,7 @@ index 6e8f4ac76..f6dacad07 100644
 -argument-hint: "Provide: (1) objective, (2) exact script/module and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will baseline → design → plan → implement in small batches with gates."
 +description: Design and implement small, highly testable, idiomatic PowerShell scripts/modules with deterministic Pester coverage, strict PSScriptAnalyzer hygiene, minimal DI seams, and quality gates read from the single gate run.
 +argument-hint: "Provide: (1) objective, (2) exact script/module and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will capture the static baseline → design → plan → implement in small batches with gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  handoffs:
    - label: Architecture + testability plan only (no edits)
 @@ -10,11 +10,11 @@ handoffs:
@@ -3341,9 +3341,9 @@ index 6e8f4ac76..f6dacad07 100644
  
 @@ -175,20 +175,18 @@ Run the repo-standard PowerShell toolchain in this order:
  
- 1) **Format** (`mcp__drm-copilot__run_poshqc_format`)
- 2) **Analyze** (`mcp__drm-copilot__run_poshqc_analyze`)
--3) **Test** (`mcp_drmcopilotext_run_poshqc_test`)
+ 1) **Format** (`mcp__drm-harness__run_poshqc_format`)
+ 2) **Analyze** (`mcp__drm-harness__run_poshqc_analyze`)
+-3) **Test** (`mcp_drmharnessext_run_poshqc_test`)
 +3) **Test** (one `Invoke-PoshQCParallelTest` run)
  4) **Coverage** (when enforced by task/repo flow)
  
@@ -3415,7 +3415,7 @@ index 55859d9e5..c3f32c4cf 100644
 +description: Write fast, deterministic Pytest unit tests (and only the minimal production seams needed for testability) while enforcing strict scope, quality gates read from the single gate run, and repo policies.
 +argument-hint: "Provide: (1) exact file(s) under test, (2) desired behaviors or failing errors, (3) how tests are run in this repo (command or task). I will capture the static baseline → plan → implement in small batches with lint/type/test gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -11,11 +11,11 @@ handoffs:
      send: false
@@ -3505,7 +3505,7 @@ index 2e07f666b..99963ffb9 100644
 -description: Execute atomic_planner plans verbatim with atomic_executor rigor and Python-specialized quality gates (Black, Ruff, Pyright, Pytest, and zero-regression deltas).
 +description: Execute atomic_planner plans verbatim with atomic_executor rigor and Python-specialized quality gates (Black, Ruff, Pyright, and `pytest -n auto`).
  argument-hint: "Provide the approved atomic plan text or path. I will run preflight validation, then execute tasks in order with strict acceptance checks and Python-specific QA gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  ---
 @@ -85,7 +85,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
@@ -3595,7 +3595,7 @@ index f55411ece..a20f144d7 100644
 +description: Implement small, highly testable, pythonic modules and classes with strong typing (Pyright), repo-standard formatting/linting (Black+Ruff), and deterministic Pytest coverage—while enforcing strict scope and the parallel test gates.
 +argument-hint: "Provide: (1) objective, (2) files/entrypoints, (3) constraints (APIs to preserve), (4) how to run the toolchain here (tasks/commands). I will capture the static baseline → design → plan → implement in small batches with gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -47,14 +47,14 @@ If any instructions conflict, **halt and notify the user**.
    - runtime filesystem temp files (explicitly prohibited)
@@ -3740,7 +3740,7 @@ index f708d87a7..51ca83154 100644
 +description: Design and implement small, highly testable, pythonic modules and classes with strong typing (Pyright), repo-standard formatting/linting (Black+Ruff), and deterministic Pytest coverage—while enforcing strict scope and the parallel test gates.
 +argument-hint: "Provide: (1) objective, (2) files/entrypoints, (3) constraints (APIs to preserve), (4) how to run the toolchain here (tasks/commands). I will capture the static baseline → design → plan → implement in small batches with gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -11,11 +11,11 @@ handoffs:
      send: false
@@ -3905,7 +3905,7 @@ diff --git a/.github/agents/typescript-engineer.agent.md b/.github/agents/typesc
 index 8f56b8286..f09adb1a7 100644
 --- a/.github/agents/typescript-engineer.agent.md
 +++ b/.github/agents/typescript-engineer.agent.md
-@@ -5,7 +5,7 @@ tools: [vscode, execute, read, agent, edit, search, web, 'drmcopilotextension/*'
+@@ -5,7 +5,7 @@ tools: [vscode, execute, read, agent, edit, search, web, 'drmharnessextension/*'
  handoffs:
    - label: TDD Red Phase (write failing tests first)
      agent: "TDD Red Phase - Write Failing Tests First"
@@ -4433,8 +4433,8 @@ index 867c9004b..b376e183c 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -4935,7 +4935,7 @@ index 6aaaaea98..123c9a6a1 100644
       5. coverage (mandatory for every language that has changed files)
          - TypeScript: `sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest --coverage` (the launcher `jest` suite) → artifact: `coverage/lcov.info`
 -        - Python: `poetry run pytest --cov` → artifact: `artifacts/python/lcov.info`
--        - PowerShell: `mcp__drm-copilot__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
+-        - PowerShell: `mcp__drm-harness__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
 +        - Python: `env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov-report=term-missing --cov` (the launcher runs `poetry run pytest -n auto`) → artifact: `artifacts/python/lcov.info`
 +        - PowerShell: one `Invoke-PoshQCParallelTest` run through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`) → artifact: `artifacts/pester/powershell-coverage.xml`
          - C#: `dotnet test --collect:"XPlat Code Coverage"` → artifact: `artifacts/csharp/coverage.xml`
@@ -5095,9 +5095,9 @@ index 23140e2d5..e3b90f30a 100644
  
 @@ -29,39 +29,38 @@ Run the full toolchain in this exact order. If any step fails or modifies files,
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
--3. `mcp__drm-copilot__run_poshqc_test`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
+-3. `mcp__drm-harness__run_poshqc_test`
 -4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output from step 3 or the repo coverage task.
 +3. One `Invoke-PoshQCParallelTest` run, through the route in the `execution-environment` brief. Read `ExitCode` first.
 +4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output of the run in step 3.
@@ -5616,7 +5616,7 @@ index 425a117c9..a72446825 100644
       5. coverage (mandatory for every language that has changed files)
          - TypeScript: `sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh jest --coverage` (the launcher `jest` suite) → artifact: `coverage/lcov.info`
 -        - Python: `poetry run pytest --cov` → artifact: `artifacts/python/lcov.info`
--        - PowerShell: `mcp__drm-copilot__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
+-        - PowerShell: `mcp__drm-harness__run_poshqc_test` → artifact: `artifacts/pester/powershell-coverage.xml`
 +        - Python: `env -u VIRTUAL_ENV sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov-report=term-missing --cov` (the launcher runs `poetry run pytest -n auto`) → artifact: `artifacts/python/lcov.info`
 +        - PowerShell: one `Invoke-PoshQCParallelTest` run through the launcher `pester` suite (`sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pester`) → artifact: `artifacts/pester/powershell-coverage.xml`
          - C#: `vstest.console.exe <test-assembly-paths> /EnableCodeCoverage` → artifact: `artifacts/csharp/coverage.xml`
@@ -5793,9 +5793,9 @@ index d37f4635b..c4b15c710 100644
  
 @@ -29,39 +29,38 @@ Run the full toolchain in this exact order. If any step fails or modifies files,
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
--3. `mcp__drm-copilot__run_poshqc_test`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
+-3. `mcp__drm-harness__run_poshqc_test`
 -4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output from step 3 or the repo coverage task.
 +3. One `Invoke-PoshQCParallelTest` run, through the route in the `execution-environment` brief. Read `ExitCode` first.
 +4. Coverage check (when enforced by task/repo flow) — use the Pester coverage output of the run in step 3.
@@ -5995,8 +5995,8 @@ index f80112d1f..c1a039de4 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6011,8 +6011,8 @@ index 4464c31f9..d105a767a 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6027,8 +6027,8 @@ index f1bb06a14..b4908bb79 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6043,8 +6043,8 @@ index 092b0c85d..0b57102cc 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6059,8 +6059,8 @@ index f634c47d3..7aa91892e 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6075,8 +6075,8 @@ index 5ccea44fc..7d32673e0 100644
 -- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, `poetry run pytest`
 +- **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
  - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
--- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`)
-+- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+-- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`)
++- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -6495,8 +6495,8 @@ index 37e465e9b..904f0cc7e 100644
 +++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
 @@ -1,5 +1,5 @@
  name = "powershell-atomic-executor"
--description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, DI and mocking rules, and zero-regression deltas."
-+description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, and DI and mocking rules."
+-description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, DI and mocking rules, and zero-regression deltas."
++description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, and DI and mocking rules."
  
  developer_instructions = """
  You are a PowerShell-aware execution wrapper for atomic-plan execution in Codex.
@@ -7170,7 +7170,7 @@ index 78786b613..057751cc6 100644
 +description: Plan + implement minimal DI seams and Pester v6 unit tests with correct mocking (esp. external executables), while enforcing strict scope, analyzer cleanliness, and the parallel test gates.
 +argument-hint: "Provide the exact script/module under test + the failing tests (or desired behaviors). I will capture the static baseline → plan → implement in small batches with analyzer/test/coverage gates."
  tools:
-   [vscode/runCommand, vscode/vscodeAPI, execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+   [vscode/runCommand, vscode/vscodeAPI, execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  
 @@ -12,11 +12,11 @@ handoffs:
      send: false
@@ -7217,7 +7217,7 @@ index 78786b613..057751cc6 100644
  
 -### Baseline runs (required before edits)
 +### Static baseline runs (required before edits)
- - Analyzer baseline (repo standard): `mcp__drm-copilot__run_poshqc_analyze`
+ - Analyzer baseline (repo standard): `mcp__drm-harness__run_poshqc_analyze`
 -- Test baseline (targeted): run only the relevant Pester file(s) or tag/filter used by the repo
 -- Coverage baseline: capture per-file coverage for the touched file(s), and overall if applicable
  
@@ -7306,8 +7306,8 @@ index 3abf62c9c..1fa8ec1a9 100644
  - When completing a task or a plan, report the toolchain status explicitly: 
    - For python, this is Black, Ruff, Pyright, Pytest, and coverage.
    - For bash, this is shell QC and bats testing.
--  - For powershell, this is `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and `mcp_drmcopilotext_run_poshqc_test`.
-+  - For powershell, this is `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+-  - For powershell, this is `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and `mcp_drmharnessext_run_poshqc_test`.
++  - For powershell, this is `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
    - For json, this is json formatting and json linting.
  - Always end with the updated checklist so the user can see progress.
  
@@ -7486,7 +7486,7 @@ index 0e2a4c513..d59627150 100644
 -argument-hint: "Provide: (1) objective, (2) exact C# project/file and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will baseline → design → plan → implement in small batches with gates."
 +description: Design and implement small, highly testable, idiomatic C# code with deterministic MSTest coverage, strict .NET analyzer hygiene, minimal DI seams, and quality gates read from the single gate run.
 +argument-hint: "Provide: (1) objective, (2) exact C# project/file and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will capture the static baseline → design → plan → implement in small batches with gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, 'drmcopilotextension/*', search, web, todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, 'drmharnessextension/*', search, web, todo]
  handoffs:
    - label: Architecture + testability plan only (no edits)
 @@ -10,11 +10,11 @@ handoffs:
@@ -7699,10 +7699,10 @@ index e8bbc92b3..215a37ac5 100644
 @@ -1,6 +1,6 @@
  ---
  name: powershell_atomic_executor
--description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp_drmcopilotext_run_poshqc_test`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas.
-+description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, and DI/mocking rules.
+-description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp_drmharnessext_run_poshqc_test`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas.
++description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, and DI/mocking rules.
  argument-hint: "Provide the approved atomic plan text or path. I will run preflight validation, then execute tasks in order with strict acceptance checks and PowerShell-specific QA gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  ---
 @@ -85,7 +85,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
@@ -7728,16 +7728,16 @@ index e8bbc92b3..215a37ac5 100644
  - Be concise but exact.
  - Do not paste large code blocks unless the user asks.
  - Always show the commands/tasks you run and summarize results (pass/fail, key errors).
--- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and `mcp_drmcopilotext_run_poshqc_test`.
-+- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+-- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and `mcp_drmharnessext_run_poshqc_test`.
++- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
  - Always end with the updated checklist so the user can see progress.
  
  ---
 @@ -261,7 +261,7 @@ Always enforce repo policy order:
  Required toolchain for PowerShell tasks:
- 1) Format (`mcp__drm-copilot__run_poshqc_format`)
- 2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
--3) Test (`mcp_drmcopilotext_run_poshqc_test`)
+ 1) Format (`mcp__drm-harness__run_poshqc_format`)
+ 2) Analyze (`mcp__drm-harness__run_poshqc_analyze`)
+-3) Test (`mcp_drmharnessext_run_poshqc_test`)
 +3) Test (one `Invoke-PoshQCParallelTest` run)
  4) Coverage (when enforced)
  
@@ -7870,7 +7870,7 @@ index 6e8f4ac76..f6dacad07 100644
 -argument-hint: "Provide: (1) objective, (2) exact script/module and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will baseline → design → plan → implement in small batches with gates."
 +description: Design and implement small, highly testable, idiomatic PowerShell scripts/modules with deterministic Pester coverage, strict PSScriptAnalyzer hygiene, minimal DI seams, and quality gates read from the single gate run.
 +argument-hint: "Provide: (1) objective, (2) exact script/module and test entrypoints, (3) constraints/APIs to preserve, (4) repo tasks/commands to run. I will capture the static baseline → design → plan → implement in small batches with gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  handoffs:
    - label: Architecture + testability plan only (no edits)
 @@ -10,11 +10,11 @@ handoffs:
@@ -7916,9 +7916,9 @@ index 6e8f4ac76..f6dacad07 100644
  
 @@ -175,20 +175,18 @@ Run the repo-standard PowerShell toolchain in this order:
  
- 1) **Format** (`mcp__drm-copilot__run_poshqc_format`)
- 2) **Analyze** (`mcp__drm-copilot__run_poshqc_analyze`)
--3) **Test** (`mcp_drmcopilotext_run_poshqc_test`)
+ 1) **Format** (`mcp__drm-harness__run_poshqc_format`)
+ 2) **Analyze** (`mcp__drm-harness__run_poshqc_analyze`)
+-3) **Test** (`mcp_drmharnessext_run_poshqc_test`)
 +3) **Test** (one `Invoke-PoshQCParallelTest` run)
  4) **Coverage** (when enforced by task/repo flow)
  
@@ -7990,7 +7990,7 @@ index 55859d9e5..c3f32c4cf 100644
 +description: Write fast, deterministic Pytest unit tests (and only the minimal production seams needed for testability) while enforcing strict scope, quality gates read from the single gate run, and repo policies.
 +argument-hint: "Provide: (1) exact file(s) under test, (2) desired behaviors or failing errors, (3) how tests are run in this repo (command or task). I will capture the static baseline → plan → implement in small batches with lint/type/test gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -11,11 +11,11 @@ handoffs:
      send: false
@@ -8080,7 +8080,7 @@ index 2e07f666b..99963ffb9 100644
 -description: Execute atomic_planner plans verbatim with atomic_executor rigor and Python-specialized quality gates (Black, Ruff, Pyright, Pytest, and zero-regression deltas).
 +description: Execute atomic_planner plans verbatim with atomic_executor rigor and Python-specialized quality gates (Black, Ruff, Pyright, and `pytest -n auto`).
  argument-hint: "Provide the approved atomic plan text or path. I will run preflight validation, then execute tasks in order with strict acceptance checks and Python-specific QA gates."
- tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+ tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
  ---
 @@ -85,7 +85,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
@@ -8170,7 +8170,7 @@ index f55411ece..a20f144d7 100644
 +description: Implement small, highly testable, pythonic modules and classes with strong typing (Pyright), repo-standard formatting/linting (Black+Ruff), and deterministic Pytest coverage—while enforcing strict scope and the parallel test gates.
 +argument-hint: "Provide: (1) objective, (2) files/entrypoints, (3) constraints (APIs to preserve), (4) how to run the toolchain here (tasks/commands). I will capture the static baseline → design → plan → implement in small batches with gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -47,14 +47,14 @@ If any instructions conflict, **halt and notify the user**.
    - runtime filesystem temp files (explicitly prohibited)
@@ -8315,7 +8315,7 @@ index f708d87a7..51ca83154 100644
 +description: Design and implement small, highly testable, pythonic modules and classes with strong typing (Pyright), repo-standard formatting/linting (Black+Ruff), and deterministic Pytest coverage—while enforcing strict scope and the parallel test gates.
 +argument-hint: "Provide: (1) objective, (2) files/entrypoints, (3) constraints (APIs to preserve), (4) how to run the toolchain here (tasks/commands). I will capture the static baseline → design → plan → implement in small batches with gates."
  tools:
-   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmcopilotextension/*', todo]
+   [execute/testFailure, execute/getTerminalOutput, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, read/getTaskOutput, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, 'drmharnessextension/*', todo]
  handoffs:
 @@ -11,11 +11,11 @@ handoffs:
      send: false
@@ -8480,7 +8480,7 @@ diff --git a/extensions/drm-harness/resources/customizations/.github/agents/type
 index 8f56b8286..f09adb1a7 100644
 --- a/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md
 +++ b/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md
-@@ -5,7 +5,7 @@ tools: [vscode, execute, read, agent, edit, search, web, 'drmcopilotextension/*'
+@@ -5,7 +5,7 @@ tools: [vscode, execute, read, agent, edit, search, web, 'drmharnessextension/*'
  handoffs:
    - label: TDD Red Phase (write failing tests first)
      agent: "TDD Red Phase - Write Failing Tests First"
@@ -9004,13 +9004,13 @@ index 000000000..38ee6ccec
 +    $script:ReviewRequired = @('debugging only', 'N/A - no pre-change run')
 +    $script:ReviewForbidden = @('smallest relevant subset', 'regression on changed lines')
 +    $script:ReviewCommandForbidden = $script:ReviewForbidden + @('run_poshqc_test')
-+    $script:ExecutorListForbidden = @('`mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_test`')
++    $script:ExecutorListForbidden = @('`mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_test`')
 +    $script:D13Required = @('CI integration and golden lanes are evidence', 'non-blocking deviation', 'machine test-suite lock')
 +    # Finding F1 of the #1158 review: the direct pytest toolchain commands that the launcher pytest suite replaces.
 +    $script:DirectPytestForbidden = @('`poetry run pyright`, `poetry run pytest ', '4. `poetry run pytest ', 'Test (`poetry run pytest ')
 +    $script:ExecutorRouteForbidden = $script:ExecutorListForbidden + @('Bash(poetry run pytest', 'Bash(npx jest')
 +    $script:ReviewLauncherForbidden = $script:ReviewCommandForbidden + @('npm run test:unit:coverage')
-+    $script:CopilotPesterForbidden = @('mcp_drmcopilotext_run_poshqc_test')
++    $script:CopilotPesterForbidden = @('mcp_drmharnessext_run_poshqc_test')
 +    $script:CopilotFocusedForbidden = @('-k slug_extraction')
 +    $script:AuditRequired = @('N/A - no pre-change run', 'poetry run pytest -n auto', 'Invoke-PoshQCParallelTest')
 +    $script:AuditForbidden = @('numeric baseline', 'Baseline (pre-development)', 'Invoke-PoshQCTest')

@@ -13,7 +13,7 @@ Lane statement: Local test gates exclude the integration and golden lanes: CI in
 
 ## Reason and Evidence
 
-Several features ran full test suites at the same time on one machine, each with one worker per core and each including the slow integration and golden suites under coverage. Load reached about four to five times the core count, and suite runs that take a few minutes alone took over 100 minutes (spec `## Overview` of `docs/features/active/2026-11-09-test-execution-policy-machine-lock-1158/spec.md`). The lanes keep running in CI, so their results remain evidence: `poshqc / PowerShell QC`, `poshqc / PowerShell hook suites (Linux)` (which runs `tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1`), `quality-checks7 / Code Quality & Tests (3.13)`, and `drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)`.
+Several features ran full test suites at the same time on one machine, each with one worker per core and each including the slow integration and golden suites under coverage. Load reached about four to five times the core count, and suite runs that take a few minutes alone took over 100 minutes (spec `## Overview` of `docs/features/active/2026-11-09-test-execution-policy-machine-lock-1158/spec.md`). The lanes keep running in CI, so their results remain evidence: `poshqc / PowerShell QC`, `poshqc / PowerShell hook suites (Linux)` (which runs `tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1`), `quality-checks7 / Code Quality & Tests (3.13)`, and `drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)`.
 
 ## Files Changed
 

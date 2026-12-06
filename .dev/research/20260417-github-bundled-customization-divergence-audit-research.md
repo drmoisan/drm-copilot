@@ -11,7 +11,7 @@
 - `.github/agents/csharp-typed-engineer.agent.md`
   - Compared against bundled mirror; bundle retains `execute/awaitTerminal` while root does not.
 - `.github/agents/mentor.agent.md`
-  - Compared against bundled mirror; root adds `'drmcopilotextension/*'` while the bundle remains read-only.
+  - Compared against bundled mirror; root adds `'drmharnessextension/*'` while the bundle remains read-only.
 - `.github/agents/staged-review.agent.md`
   - Compared against bundled mirror; root references MCP-based policy-audit template resolution while bundle references a repo-local template path.
 - `.github/codex/execute-hard-lock.prompt.md`
@@ -90,7 +90,7 @@ The substantive divergences are not random. They fall into these groups:
 
 ```diff
 diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/staged-review.agent.md
--   - MCP server `drmCopilotExtension` tool `resolve_policy_audit_template_asset` with the selector appropriate to the needed artifact:
+-   - MCP server `drmHarnessExtension` tool `resolve_policy_audit_template_asset` with the selector appropriate to the needed artifact:
 -      - `asset: template` for `policy-audit.yyyy-MM-ddTHH-mm.md`
 -      - `asset: code-review-template` for `code-review.yyyy-MM-ddTHH-mm.md`
 -      - `asset: feature-audit-template` for `feature-audit.yyyy-MM-ddTHH-mm.md`
@@ -101,7 +101,7 @@ diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-harness/reso
 ```diff
 diff --git a/.github/skills/pr-base-branch-merge-base/SKILL.md b/extensions/drm-harness/resources/customizations/.github/skills/pr-base-branch-merge-base/SKILL.md
 - Use this skill when:
-- - running via MCP server `drmCopilotExtension` tool `collect_pr_context`,
+- - running via MCP server `drmHarnessExtension` tool `collect_pr_context`,
 + Use this skill when:
 + - running `scripts.dev_tools.pr_context.collector`,
 ```
@@ -147,7 +147,7 @@ Use the root `.github` copy as the preferred source for most substantive diverge
 |---|---|---|---|
 | `agents/atomic_planning.agent.md` | Root has a revised, more granular tool list; bundle still has an older broader tool list. | **Root is likely correct.** | Recent in-scope history shows a newer synchronization commit touching this file. The root copy reads like an updated contract, while the bundle still carries a superset from an older state. |
 | `agents/csharp-typed-engineer.agent.md` | Bundle still includes `execute/awaitTerminal`; root does not. | **Root is likely correct.** | The root contract is narrower and appears to be the current edited state from the latest synchronization commit in this file’s history. |
-| `agents/mentor.agent.md` | Root adds `'drmcopilotextension/*'`; bundle remains read-only. | **Bundle is likely correct.** | Inside this file alone, the role is mentorship/guidance, not automation. The narrower bundled tool contract is more aligned with the described role. |
+| `agents/mentor.agent.md` | Root adds `'drmharnessextension/*'`; bundle remains read-only. | **Bundle is likely correct.** | Inside this file alone, the role is mentorship/guidance, not automation. The narrower bundled tool contract is more aligned with the described role. |
 | `agents/staged-review.agent.md` | Root uses MCP policy-audit template resolution; bundle regresses to a repo-local path. | **Root is correct.** | Root is the newer wording in the in-scope history, and the MCP-based phrasing is more structured and explicit than the single bundled local-path reference. |
 | `codex/execute-hard-lock.prompt.md` | Trailing newline only. | **Neither side is materially more correct.** | No semantic content difference exists. |
 | `copilot-instructions.md` | Trailing blank line only. | **Neither side is materially more correct.** | No semantic content difference exists. |

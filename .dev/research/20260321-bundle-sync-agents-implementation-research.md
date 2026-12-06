@@ -140,9 +140,9 @@ This means the feature is not only an extension exposure task; it is also a corr
 // Current live-command pattern used by the extension.
 // Source: extensions/drm-harness/src/extension.ts
 const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
-  "drmCopilotExtension.pushDownCopilotCustomizations",
+  "drmHarnessExtension.pushDownCopilotCustomizations",
   async () => {
-    const commandId = "drmCopilotExtension.pushDownCopilotCustomizations";
+    const commandId = "drmHarnessExtension.pushDownCopilotCustomizations";
     const workspaceRoot = getWorkspaceRoot();
 
     await executeBundledScript(context, output, {
@@ -158,8 +158,8 @@ const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
 ### API and Schema Documentation
 
 - **Recommended extension command contract**
-  - Command ID: `drmCopilotExtension.syncAgentsFromInstructions`
-  - Command title: `drm-copilot: Sync AGENTS.md from Instructions`
+  - Command ID: `drmHarnessExtension.syncAgentsFromInstructions`
+  - Command title: `drm-harness: Sync AGENTS.md from Instructions`
   - Runtime: PowerShell
   - Bundled template path: `resources/templates/sync-agents-from-instructions.ps1`
   - Arguments: `-RepoRoot <workspaceRoot>`
@@ -204,8 +204,8 @@ const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
   "contributes": {
     "commands": [
       {
-        "command": "drmCopilotExtension.syncAgentsFromInstructions",
-        "title": "drm-copilot: Sync AGENTS.md from Instructions"
+        "command": "drmHarnessExtension.syncAgentsFromInstructions",
+        "title": "drm-harness: Sync AGENTS.md from Instructions"
       }
     ]
   }
@@ -306,14 +306,14 @@ Rejected alternatives (brief, non-exhaustive):
 - **Key Tasks**:
   - Update `scripts/dev-tools/sync-agents-from-instructions.ps1` to discover instruction files and derive output from the discovered list.
   - Add bundled template `extensions/drm-harness/resources/templates/sync-agents-from-instructions.ps1`.
-  - Add `drmCopilotExtension.syncAgentsFromInstructions` to `extensions/drm-harness/package.json` and `extensions/drm-harness/src/extension.ts`.
+  - Add `drmHarnessExtension.syncAgentsFromInstructions` to `extensions/drm-harness/package.json` and `extensions/drm-harness/src/extension.ts`.
   - Extend Pester tests for discovery, missing inputs, deterministic output, and bundled parity.
   - Extend Jest tests for command registration and bundled execution/argument forwarding.
   - Optionally extend rewrite-catalog logic and tests if pushed-down docs should prefer the new live command reference.
   - Update `README.md` and `extensions/drm-harness/README.md` if the implemented command is intended to be documented alongside the existing command surface.
 - **Dependencies**: no new runtime dependencies are required; the design can use existing PowerShell, TypeScript, Pester, and Jest infrastructure.
 - **Success Criteria**:
-  - The extension contributes and registers `drmCopilotExtension.syncAgentsFromInstructions`.
+  - The extension contributes and registers `drmHarnessExtension.syncAgentsFromInstructions`.
   - Invoking the command runs the bundled PowerShell script with the active workspace as `cwd` and forwards that workspace as `-RepoRoot`.
   - The generator fails when `.github/copilot-instructions.md` is missing or no instruction files are discovered.
   - A newly added `*.instructions.md` file appears automatically in generated `AGENTS.md` without code changes.

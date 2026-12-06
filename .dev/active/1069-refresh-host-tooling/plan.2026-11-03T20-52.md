@@ -76,7 +76,7 @@ Both containers provide Node.js 26.13.0/npm 11.20.0, PowerShell 7.6.9, Poetry 2.
 
 ### Phase 3 — Development CI, documentation, and formatting
 
-- [x] [P3-T1] Update development Node pins in `.github/workflows/_root-typescript-tests.yml`, `_drm-copilot-extension-tests.yml`, and `_npm-audit-gate.yml` to 26.13.0; pin Poetry 2.3.2 in `_quality-checks.yml`, `_build-check.yml`, `_security-scan.yml`; synchronize shfmt 3.14.1/ShellCheck 0.11.0 installation in `_shell-coverage.yml`.
+- [x] [P3-T1] Update development Node pins in `.github/workflows/_root-typescript-tests.yml`, `_drm-harness-extension-tests.yml`, and `_npm-audit-gate.yml` to 26.13.0; pin Poetry 2.3.2 in `_quality-checks.yml`, `_build-check.yml`, `_security-scan.yml`; synchronize shfmt 3.14.1/ShellCheck 0.11.0 installation in `_shell-coverage.yml`.
   - Acceptance: new environment contracts, existing workflow contracts, and actionlint pass; job identities, Python compatibility/coverage conditions, and publishing workflows remain unchanged.
 
 - [x] [P3-T2] Update developer guidance in `README.md`, `.devcontainer/README.md`, `.devcontainer/CONFIG-GUIDE.md`, `.devcontainer/CODESPACES-SETUP.md`, `.devcontainer/RECREATE-CODESPACE.md`, `.devcontainer/QUICKSTART.md`, and `.devcontainer/TROUBLESHOOTING.md` where affected by the baseline/config paths.

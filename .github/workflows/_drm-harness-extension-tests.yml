@@ -1,4 +1,4 @@
-name: drm-copilot Extension Tests (reusable)
+name: drm-harness Extension Tests (reusable)
 
 on:
   workflow_call:
@@ -17,8 +17,8 @@ on:
         default: true
 
 jobs:
-  drm-copilot-extension-tests:
-    name: drm-copilot Extension Tests (${{ matrix.os }})
+  drm-harness-extension-tests:
+    name: drm-harness Extension Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:

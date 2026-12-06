@@ -6,15 +6,15 @@
 
 ### File Analysis
 
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-01-28-scaffold-extension-16\spec.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-01-28-scaffold-extension-16\spec.md
   - Confirms the required target architecture: scripts execute from extension resources, artifacts are written to destination workspace, and hello scripts must never be copied to workspace root.
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-01-28-scaffold-extension-16\user-story.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-01-28-scaffold-extension-16\user-story.md
   - Defines the user-facing contract and acceptance criteria for self-contained extension behavior and no-copy invariants.
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-01-28-scaffold-extension-16\research.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-01-28-scaffold-extension-16\research.md
   - Contains earlier strategy notes that still describe template-copy behavior; this is superseded by current spec/user-story requirements.
-- c:\Users\DanMoisan\repos\drm-copilot\package.json
+- c:\Users\DanMoisan\repos\drm-harness\package.json
   - Shows the repository already has TypeScript/Jest/ESLint/Prettier tooling and `@types/vscode`, providing a baseline to host extension code and tests.
-- c:\Users\DanMoisan\repos\drm-copilot\src\hello-typescript.ts
+- c:\Users\DanMoisan\repos\drm-harness\src\hello-typescript.ts
   - Indicates no existing extension entrypoint or runtime orchestration code; extension scaffold must be added.
 
 ### Code Search Results
@@ -181,7 +181,7 @@ function execProcess(
   "name": "scaffold-extension",
   "displayName": "Scaffold Extension",
   "version": "0.0.1",
-  "publisher": "drm-copilot",
+  "publisher": "drm-harness",
   "engines": {
     "vscode": "^1.100.0"
   },

@@ -1,10 +1,10 @@
 Set-StrictMode -Version Latest
 
-Describe "DrmCopilotPromptSupport.ps1" {
+Describe "DrmHarnessPromptSupport.ps1" {
     BeforeAll {
         $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $PSCommandPath }
-        $script:supportScriptPath = Join-Path -Path $scriptRoot -ChildPath "../../../scripts/dev-tools/DrmCopilotPromptSupport.ps1"
-        # Capture the global prompt before the support script can replace it; Set-DrmCopilotPrompt
+        $script:supportScriptPath = Join-Path -Path $scriptRoot -ChildPath "../../../scripts/dev-tools/DrmHarnessPromptSupport.ps1"
+        # Capture the global prompt before the support script can replace it; Set-DrmHarnessPrompt
         # writes Function:\global:prompt, so the restore below targets the same global function.
         $originalPromptFunction = Get-Item -LiteralPath Function:\prompt -ErrorAction SilentlyContinue
         $script:originalPrompt = if ($null -ne $originalPromptFunction) { $originalPromptFunction.ScriptBlock } else { $null }
@@ -12,15 +12,15 @@ Describe "DrmCopilotPromptSupport.ps1" {
 
         # The support script defines these functions in the global scope; AfterAll removes them.
         $script:SupportGlobalFunctions = @(
-            'Get-DrmCopilotNormalizedPath', 'Test-DrmCopilotPathWithinRepo', 'Get-DrmCopilotPromptPath',
-            'Get-DrmCopilotPromptText', 'Set-DrmCopilotPrompt', 'Resolve-DrmCopilotActivationScriptPath',
-            'Start-DrmCopilotPromptSession'
+            'Get-DrmHarnessNormalizedPath', 'Test-DrmHarnessPathWithinRepo', 'Get-DrmHarnessPromptPath',
+            'Get-DrmHarnessPromptText', 'Set-DrmHarnessPrompt', 'Resolve-DrmHarnessActivationScriptPath',
+            'Start-DrmHarnessPromptSession'
         )
 
         # Portable fixture root: fully qualified on every host (the checkout drive on Windows,
         # '/' elsewhere) and never created; every repository and environment path joins from it.
-        $script:FixtureRoot = Join-Path ([System.IO.Path]::GetPathRoot($scriptRoot)) 'enter-drmcopilotshell-root'
-        $script:RepoRoot = Join-Path $script:FixtureRoot 'drm-copilot'
+        $script:FixtureRoot = Join-Path ([System.IO.Path]::GetPathRoot($scriptRoot)) 'enter-drmharnessshell-root'
+        $script:RepoRoot = Join-Path $script:FixtureRoot 'drm-harness'
         $script:VenvPath = Join-Path $script:RepoRoot '.venv'
     }
 
@@ -39,9 +39,9 @@ Describe "DrmCopilotPromptSupport.ps1" {
         }
     }
 
-    Context "Get-DrmCopilotPromptPath" {
+    Context "Get-DrmHarnessPromptPath" {
         It "returns a root marker when the current location is the repo root" {
-            $result = Get-DrmCopilotPromptPath `
+            $result = Get-DrmHarnessPromptPath `
                 -RepoRootPath $script:RepoRoot `
                 -LocationPath $script:RepoRoot
 
@@ -49,7 +49,7 @@ Describe "DrmCopilotPromptSupport.ps1" {
         }
 
         It "returns a repo-relative path with a leading backslash for nested folders" {
-            $result = Get-DrmCopilotPromptPath `
+            $result = Get-DrmHarnessPromptPath `
                 -RepoRootPath $script:RepoRoot `
                 -LocationPath (Join-Path -Path $script:RepoRoot -ChildPath 'scripts' -AdditionalChildPath 'dev-tools')
 
@@ -57,7 +57,7 @@ Describe "DrmCopilotPromptSupport.ps1" {
         }
 
         It "falls back to the absolute path when the location is outside the repo root" {
-            $result = Get-DrmCopilotPromptPath `
+            $result = Get-DrmHarnessPromptPath `
                 -RepoRootPath $script:RepoRoot `
                 -LocationPath $script:FixtureRoot
 
@@ -65,23 +65,23 @@ Describe "DrmCopilotPromptSupport.ps1" {
         }
     }
 
-    Context "Set-DrmCopilotPrompt" {
+    Context "Set-DrmHarnessPrompt" {
         It "renders the requested prompt name with the repo-relative folder" {
             # The location delegate is built from literal text so it keeps its value after the
             # production code re-binds it with GetNewClosure.
             $docsPath = Join-Path $script:RepoRoot 'docs'
             # The escape keeps the single-quoted literal valid for any path, including one with a quote.
             $escapedDocsPath = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($docsPath)
-            Set-DrmCopilotPrompt `
+            Set-DrmHarnessPrompt `
                 -RepoRootPath $script:RepoRoot `
-                -PromptName "drm-copilot" `
+                -PromptName "drm-harness" `
                 -GetLocationPath ([scriptblock]::Create("'$escapedDocsPath'"))
 
-            (& $function:prompt) | Should -Be "(drm-copilot):\docs> "
+            (& $function:prompt) | Should -Be "(drm-harness):\docs> "
         }
     }
 
-    Context "Start-DrmCopilotPromptSession" {
+    Context "Start-DrmHarnessPromptSession" {
         It "activates the virtual environment with the requested prompt name and installs the custom prompt" {
             $script:capturedActivationScriptPath = $null
             $script:capturedPromptName = $null
@@ -89,10 +89,10 @@ Describe "DrmCopilotPromptSupport.ps1" {
             # The escape keeps the single-quoted literal valid for any path, including one with a quote.
             $escapedScriptsPath = [System.Management.Automation.Language.CodeGeneration]::EscapeSingleQuotedStringContent($scriptsPath)
 
-            Start-DrmCopilotPromptSession `
+            Start-DrmHarnessPromptSession `
                 -RepoRootPath $script:RepoRoot `
                 -VirtualEnvironmentPath $script:VenvPath `
-                -PromptName "drm-copilot" `
+                -PromptName "drm-harness" `
                 -ActivateEnvironment {
                 param(
                     [string]$ActivationScriptPath,
@@ -110,19 +110,19 @@ Describe "DrmCopilotPromptSupport.ps1" {
             }
 
             $script:capturedActivationScriptPath | Should -Be (Join-Path -Path $script:VenvPath -ChildPath "Scripts\Activate.ps1")
-            $script:capturedPromptName | Should -Be "drm-copilot"
-            (& $function:prompt) | Should -Be "(drm-copilot):\scripts> "
+            $script:capturedPromptName | Should -Be "drm-harness"
+            (& $function:prompt) | Should -Be "(drm-harness):\scripts> "
         }
     }
 
-    Context "Get-DrmCopilotNormalizedPath" {
+    Context "Get-DrmHarnessNormalizedPath" {
         It "resolves a relative path against the PowerShell location, not the process directory" {
             # Arrange: the location seam supplies a fixture base, so neither the PowerShell location nor
             # the process directory is read or changed (issue #1096).
             $base = $script:FixtureRoot
 
             # Act
-            $result = Get-DrmCopilotNormalizedPath -Path 'relative-repo' -GetLocationPath { $base }.GetNewClosure()
+            $result = Get-DrmHarnessNormalizedPath -Path 'relative-repo' -GetLocationPath { $base }.GetNewClosure()
 
             # Assert
             $result | Should -BeExactly (Join-Path $script:FixtureRoot 'relative-repo')
@@ -130,20 +130,20 @@ Describe "DrmCopilotPromptSupport.ps1" {
 
         It "resolves a relative path against the current PowerShell location by default" {
             # Act: the default seam reads the PowerShell location.
-            $result = Get-DrmCopilotNormalizedPath -Path 'relative-repo'
+            $result = Get-DrmHarnessNormalizedPath -Path 'relative-repo'
 
             # Assert
             $result | Should -BeExactly (Join-Path $PWD.ProviderPath 'relative-repo')
         }
 
         It "returns an absolute path unchanged apart from a trimmed trailing separator" {
-            $result = Get-DrmCopilotNormalizedPath -Path ($script:RepoRoot + [System.IO.Path]::DirectorySeparatorChar)
+            $result = Get-DrmHarnessNormalizedPath -Path ($script:RepoRoot + [System.IO.Path]::DirectorySeparatorChar)
 
             $result | Should -BeExactly $script:RepoRoot
         }
     }
 
-    Context "Resolve-DrmCopilotActivationScriptPath" {
+    Context "Resolve-DrmHarnessActivationScriptPath" {
         It "resolves a relative virtual environment path against the PowerShell location, not the process directory" {
             # Arrange: no real path is read; the existence probe is mocked and the location seam supplies
             # a fixture base (issue #1096).
@@ -152,7 +152,7 @@ Describe "DrmCopilotPromptSupport.ps1" {
             $expected = Join-Path $script:FixtureRoot (Join-Path -Path 'relative-venv' -ChildPath "Scripts\Activate.ps1")
 
             # Act
-            $result = Resolve-DrmCopilotActivationScriptPath -RepoRootPath $script:RepoRoot -VirtualEnvironmentPath 'relative-venv' -GetLocationPath { $base }.GetNewClosure()
+            $result = Resolve-DrmHarnessActivationScriptPath -RepoRootPath $script:RepoRoot -VirtualEnvironmentPath 'relative-venv' -GetLocationPath { $base }.GetNewClosure()
 
             # Assert
             $result | Should -BeExactly $expected
@@ -164,7 +164,7 @@ Describe "DrmCopilotPromptSupport.ps1" {
             $expected = Join-Path $PWD.ProviderPath (Join-Path -Path 'relative-venv' -ChildPath "Scripts\Activate.ps1")
 
             # Act
-            $result = Resolve-DrmCopilotActivationScriptPath -RepoRootPath $script:RepoRoot -VirtualEnvironmentPath 'relative-venv'
+            $result = Resolve-DrmHarnessActivationScriptPath -RepoRootPath $script:RepoRoot -VirtualEnvironmentPath 'relative-venv'
 
             # Assert
             $result | Should -BeExactly $expected
@@ -173,7 +173,7 @@ Describe "DrmCopilotPromptSupport.ps1" {
         It "throws when the activation script is absent" {
             Mock Test-Path { $false }
 
-            { Resolve-DrmCopilotActivationScriptPath -RepoRootPath $script:RepoRoot } |
+            { Resolve-DrmHarnessActivationScriptPath -RepoRootPath $script:RepoRoot } |
                 Should -Throw "*Virtual environment activation script not found*"
         }
     }

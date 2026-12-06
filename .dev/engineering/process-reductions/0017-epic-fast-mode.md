@@ -236,7 +236,7 @@ The run gates `enforce-orchestration-preimplementation-gate.ps1` and `enforce-ep
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -255,7 +255,7 @@ re-established at the new head before the direct merge is retried.
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -371,7 +371,7 @@ re-established at the new head before the direct merge is retried.
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -392,7 +392,7 @@ nothing and halts. It never commits memory directly to the trunk (`main`).
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -663,12 +663,12 @@ Honest disclosure: the release pull-request legs are a policy-level control, not
 ### Revert Block: .claude/skills/execution-environment/SKILL.md
 
 ````Current
-- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-harness__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 - Fast mode (#1246): installed MCP applies the fast-mode completion rules (no `pr_gate` and no pr-author receipt for a fast-mode child, and the error `Checkpoint completion validation failed: fast_mode requires child_ci integration_only.`) only after the extension release that carries the TypeScript port is installed. Until then a Claude run validates a fast-mode child checkpoint through `scripts/dev_tools/validate_orchestration_artifacts.py` in its `orchestrator-state` subcommand with `--require-complete`, and on Codex, whose orchestrator requires the installed MCP validator, fast mode is unavailable.
 ````
 
 ````Prior
-- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-harness__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 ````
 
 ### Revert Block: .claude/skills/execution-environment/SKILL.md

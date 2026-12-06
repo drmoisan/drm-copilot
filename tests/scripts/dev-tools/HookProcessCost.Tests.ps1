@@ -90,7 +90,7 @@ Describe 'Test-HookCostMatcher' {
     }
 
     It 'treats a Claude matcher with regex characters as an unanchored regex' {
-        Test-HookCostMatcher -Runtime claude -Matcher 'mcp__.*' -ToolName 'mcp__drm-copilot__x' | Should -BeTrue
+        Test-HookCostMatcher -Runtime claude -Matcher 'mcp__.*' -ToolName 'mcp__drm-harness__x' | Should -BeTrue
         Test-HookCostMatcher -Runtime claude -Matcher 'Bash|mcp__.*' -ToolName 'XBashY' | Should -BeTrue
     }
 

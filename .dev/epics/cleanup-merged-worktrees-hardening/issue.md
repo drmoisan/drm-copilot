@@ -27,7 +27,7 @@ The fixes span four surfaces (bash script libraries, PowerShell gate hooks, the 
 
 ## Proposed Behavior
 
-Deliver every fix in `drm-copilot` so the next push-down carries it; do not patch consumer-repository copies. The skill, the bash scripts, and the PowerShell hooks push down together. After the epic merges, a `/cleanup-merged-worktrees` run on a large checkout can be carried from report through apply, consolidation, and merge without hand-written scripts, manual consolidation commits, or hook workarounds.
+Deliver every fix in `drm-harness` so the next push-down carries it; do not patch consumer-repository copies. The skill, the bash scripts, and the PowerShell hooks push down together. After the epic merges, a `/cleanup-merged-worktrees` run on a large checkout can be carried from report through apply, consolidation, and merge without hand-written scripts, manual consolidation commits, or hook workarounds.
 
 ## Acceptance Criteria (early draft)
 

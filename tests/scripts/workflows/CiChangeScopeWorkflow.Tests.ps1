@@ -14,7 +14,7 @@ Describe 'issue #962 change-scope workflow gating' {
     BeforeAll {
         $workflowRoot = Join-Path -Path $PSScriptRoot -ChildPath '../../../.github/workflows'
         $script:Workflow = @{}
-        foreach ($fileName in @('ci.yml', '_quality-checks.yml', '_security-scan.yml', '_build-check.yml', '_shell-coverage.yml', '_drm-copilot-extension-tests.yml', '_poshqc.yml')) {
+        foreach ($fileName in @('ci.yml', '_quality-checks.yml', '_security-scan.yml', '_build-check.yml', '_shell-coverage.yml', '_drm-harness-extension-tests.yml', '_poshqc.yml')) {
             $path = Join-Path -Path $workflowRoot -ChildPath $fileName
             $script:Workflow[$fileName] = [string[]]@(Get-Content -LiteralPath $path -ErrorAction Stop | ForEach-Object { $_.TrimEnd() })
         }
@@ -175,7 +175,7 @@ Describe 'issue #962 change-scope workflow gating' {
             @{ Caller = 'build-check' }
             @{ Caller = 'poshqc' }
             @{ Caller = 'shell-coverage' }
-            @{ Caller = 'drm-copilot-extension-tests' }
+            @{ Caller = 'drm-harness-extension-tests' }
         ) {
             $job = Get-TestJobLine -FileName 'ci.yml' -JobId $Caller
 
@@ -212,7 +212,7 @@ Describe 'issue #962 change-scope workflow gating' {
             @{ File = '_security-scan.yml' }
             @{ File = '_build-check.yml' }
             @{ File = '_shell-coverage.yml' }
-            @{ File = '_drm-copilot-extension-tests.yml' }
+            @{ File = '_drm-harness-extension-tests.yml' }
             @{ File = '_poshqc.yml' }
         ) {
             $lines = $script:Workflow[$File]
@@ -229,7 +229,7 @@ Describe 'issue #962 change-scope workflow gating' {
             @{ File = '_security-scan.yml'; Job = 'security-scan' }
             @{ File = '_build-check.yml'; Job = 'build-check' }
             @{ File = '_shell-coverage.yml'; Job = 'shell-coverage' }
-            @{ File = '_drm-copilot-extension-tests.yml'; Job = 'drm-copilot-extension-tests' }
+            @{ File = '_drm-harness-extension-tests.yml'; Job = 'drm-harness-extension-tests' }
             @{ File = '_poshqc.yml'; Job = 'poshqc' }
         ) {
             $jobLines = Get-TestJobLine -FileName $File -JobId $Job
@@ -271,7 +271,7 @@ Describe 'issue #962 change-scope workflow gating' {
             @{ File = '_security-scan.yml' }
             @{ File = '_build-check.yml' }
             @{ File = '_shell-coverage.yml' }
-            @{ File = '_drm-copilot-extension-tests.yml' }
+            @{ File = '_drm-harness-extension-tests.yml' }
             @{ File = '_poshqc.yml' }
         ) {
             $blocks = Get-TestJobBlock -Lines $script:Workflow[$File]

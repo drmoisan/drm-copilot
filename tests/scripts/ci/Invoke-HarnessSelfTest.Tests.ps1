@@ -187,7 +187,7 @@ Describe 'Invoke-HarnessSelfTest.ps1 -Mode VerifyPackage' {
 Describe 'Invoke-HarnessSelfTest.ps1 environment seam' {
     It 'Get-HarnessSelfTestVariable returns nothing for a variable that no process sets' {
         # Act
-        $value = Get-HarnessSelfTestVariable -Name 'DRM_COPILOT_HARNESS_SELF_TEST_UNSET_VARIABLE'
+        $value = Get-HarnessSelfTestVariable -Name 'DRM_HARNESS_HARNESS_SELF_TEST_UNSET_VARIABLE'
 
         # Assert
         $value | Should -BeNullOrEmpty

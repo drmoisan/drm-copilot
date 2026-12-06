@@ -144,7 +144,7 @@ artifacts at `-Base`, a full revision or a branch or ref name. The `result` has 
 ## MCP Tools
 
 The docs MCP tools wrap the subcommands for agents. Their MCP names are
-`mcp__drm-copilot__<tool>`. Every tool requires `workspace_root`, the absolute path of the
+`mcp__drm-harness__<tool>`. Every tool requires `workspace_root`, the absolute path of the
 repository. `init`, `validate-profile` and `surface-delta` have no MCP tool. `update_docs_ledger` is
 the only mutating tool, and it writes only with `write: true`. `validate_docs_artifacts` never
 persists a receipt.

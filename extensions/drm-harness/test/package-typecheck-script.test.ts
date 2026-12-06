@@ -20,7 +20,7 @@ const WORKFLOW_PATH = path.resolve(
   "..",
   ".github",
   "workflows",
-  "_drm-copilot-extension-tests.yml",
+  "_drm-harness-extension-tests.yml",
 );
 
 /** Return true when `value` is a non-null, non-array object. */

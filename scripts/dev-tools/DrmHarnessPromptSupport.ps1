@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-function global:Get-DrmCopilotNormalizedPath {
+function global:Get-DrmHarnessNormalizedPath {
     [CmdletBinding()]
     [OutputType([string])]
     param(
@@ -16,7 +16,7 @@ function global:Get-DrmCopilotNormalizedPath {
     return [System.IO.Path]::GetFullPath([System.IO.Path]::Combine((& $GetLocationPath), $Path)).TrimEnd('\', '/')
 }
 
-function global:Test-DrmCopilotPathWithinRepo {
+function global:Test-DrmHarnessPathWithinRepo {
     [CmdletBinding()]
     [OutputType([bool])]
     param(
@@ -35,7 +35,7 @@ function global:Test-DrmCopilotPathWithinRepo {
     )
 }
 
-function global:Get-DrmCopilotPromptPath {
+function global:Get-DrmHarnessPromptPath {
     [CmdletBinding()]
     [OutputType([string])]
     param(
@@ -46,22 +46,22 @@ function global:Get-DrmCopilotPromptPath {
         [string]$LocationPath
     )
 
-    $normalizedRepoRoot = Get-DrmCopilotNormalizedPath -Path $RepoRootPath
-    $normalizedLocation = Get-DrmCopilotNormalizedPath -Path $LocationPath
+    $normalizedRepoRoot = Get-DrmHarnessNormalizedPath -Path $RepoRootPath
+    $normalizedLocation = Get-DrmHarnessNormalizedPath -Path $LocationPath
 
     if ($normalizedLocation -eq $normalizedRepoRoot) {
         return "\"
     }
 
     $relativePath = [System.IO.Path]::GetRelativePath($normalizedRepoRoot, $normalizedLocation)
-    if (-not (Test-DrmCopilotPathWithinRepo -RelativePath $relativePath)) {
+    if (-not (Test-DrmHarnessPathWithinRepo -RelativePath $relativePath)) {
         return $normalizedLocation
     }
 
     return "\" + $relativePath.Replace('/', '\')
 }
 
-function global:Get-DrmCopilotPromptText {
+function global:Get-DrmHarnessPromptText {
     [CmdletBinding()]
     [OutputType([string])]
     param(
@@ -73,14 +73,14 @@ function global:Get-DrmCopilotPromptText {
 
         [Parameter()]
         [ValidateNotNullOrEmpty()]
-        [string]$PromptName = "drm-copilot"
+        [string]$PromptName = "drm-harness"
     )
 
-    $promptPath = Get-DrmCopilotPromptPath -RepoRootPath $RepoRootPath -LocationPath $LocationPath
+    $promptPath = Get-DrmHarnessPromptPath -RepoRootPath $RepoRootPath -LocationPath $LocationPath
     return "($PromptName):$promptPath"
 }
 
-function global:Set-DrmCopilotPrompt {
+function global:Set-DrmHarnessPrompt {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
@@ -88,19 +88,19 @@ function global:Set-DrmCopilotPrompt {
 
         [Parameter()]
         [ValidateNotNullOrEmpty()]
-        [string]$PromptName = "drm-copilot",
+        [string]$PromptName = "drm-harness",
 
         [Parameter()]
         [scriptblock]$GetLocationPath = { (Get-Location).Path }
     )
 
-    $resolvedRepoRoot = Get-DrmCopilotNormalizedPath -Path $RepoRootPath
+    $resolvedRepoRoot = Get-DrmHarnessNormalizedPath -Path $RepoRootPath
     $resolvedPromptName = $PromptName
     $resolvedGetLocationPath = $GetLocationPath.GetNewClosure()
 
     $promptScript = {
         $locationPath = & $resolvedGetLocationPath
-        $promptText = Get-DrmCopilotPromptText `
+        $promptText = Get-DrmHarnessPromptText `
             -RepoRootPath $resolvedRepoRoot `
             -LocationPath $locationPath `
             -PromptName $resolvedPromptName
@@ -110,7 +110,7 @@ function global:Set-DrmCopilotPrompt {
     Set-Item -Path Function:\global:prompt -Value $promptScript
 }
 
-function global:Resolve-DrmCopilotActivationScriptPath {
+function global:Resolve-DrmHarnessActivationScriptPath {
     [CmdletBinding()]
     [OutputType([string])]
     param(
@@ -133,7 +133,7 @@ function global:Resolve-DrmCopilotActivationScriptPath {
     return [System.IO.Path]::GetFullPath([System.IO.Path]::Combine((& $GetLocationPath), $activationScriptPath))
 }
 
-function global:Start-DrmCopilotPromptSession {
+function global:Start-DrmHarnessPromptSession {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
@@ -144,7 +144,7 @@ function global:Start-DrmCopilotPromptSession {
 
         [Parameter()]
         [ValidateNotNullOrEmpty()]
-        [string]$PromptName = "drm-copilot",
+        [string]$PromptName = "drm-harness",
 
         [Parameter()]
         [scriptblock]$ActivateEnvironment = {
@@ -162,7 +162,7 @@ function global:Start-DrmCopilotPromptSession {
         [Parameter()]
         [scriptblock]$ResolveActivationScriptPath = {
             param([string]$RepoRootPath, [string]$VirtualEnvironmentPath)
-            Resolve-DrmCopilotActivationScriptPath `
+            Resolve-DrmHarnessActivationScriptPath `
                 -RepoRootPath $RepoRootPath `
                 -VirtualEnvironmentPath $VirtualEnvironmentPath
         }
@@ -171,5 +171,5 @@ function global:Start-DrmCopilotPromptSession {
     $activationScriptPath = & $ResolveActivationScriptPath $RepoRootPath $VirtualEnvironmentPath
 
     & $ActivateEnvironment $activationScriptPath $PromptName
-    Set-DrmCopilotPrompt -RepoRootPath $RepoRootPath -PromptName $PromptName -GetLocationPath $GetLocationPath
+    Set-DrmHarnessPrompt -RepoRootPath $RepoRootPath -PromptName $PromptName -GetLocationPath $GetLocationPath
 }

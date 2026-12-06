@@ -32,7 +32,7 @@ move each child checkpoint out of preparation mode.
 
 ## Plan validation
 
-Every plan passed `mcp__drm-copilot__validate_orchestration_artifacts` with
+Every plan passed `mcp__drm-harness__validate_orchestration_artifacts` with
 `artifact_type: "plan"`, verified independently by the epic planner after fan-in, not only by the
 child that authored it.
 

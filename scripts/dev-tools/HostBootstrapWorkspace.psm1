@@ -181,9 +181,9 @@ function Resolve-ProjectRepoRoot {
         return $defaultRepoRoot
     }
 
-    $drmProject = $Projects | Where-Object { $_.name -eq "drm-copilot" } | Select-Object -First 1
+    $drmProject = $Projects | Where-Object { $_.name -eq "drm-harness" } | Select-Object -First 1
     if ($drmProject) {
-        $drmTargetPath = if ($drmProject.targetPath) { [string]$drmProject.targetPath } else { "drm-copilot" }
+        $drmTargetPath = if ($drmProject.targetPath) { [string]$drmProject.targetPath } else { "drm-harness" }
         return [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($PWD.ProviderPath, (Join-Path -Path $WorkspaceRootPath -ChildPath $drmTargetPath)))
     }
 

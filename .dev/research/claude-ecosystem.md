@@ -100,7 +100,7 @@ The permission patterns support:
 - `Edit(docs/**)` — allow edits in docs
 - `Edit(scripts/**)` — allow edits in scripts
 - `Write(docs/**)` — allow new files in docs
-- `mcp__drmcopilotextension__*` — allow all MCP tools from the extension
+- `mcp__drmharnessextension__*` — allow all MCP tools from the extension
 
 For truly autonomous operation, `Bash(*)` removes all guardrails. A more measured approach is to allowlist the specific patterns the orchestration needs.
 

@@ -9,15 +9,15 @@ param(
 
     [Parameter()]
     [ValidateNotNullOrEmpty()]
-    [string]$PromptName = "drm-copilot"
+    [string]$PromptName = "drm-harness"
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-. (Join-Path -Path $PSScriptRoot -ChildPath "DrmCopilotPromptSupport.ps1")
+. (Join-Path -Path $PSScriptRoot -ChildPath "DrmHarnessPromptSupport.ps1")
 
-Start-DrmCopilotPromptSession `
+Start-DrmHarnessPromptSession `
     -RepoRootPath $RepoRootPath `
     -VirtualEnvironmentPath $VirtualEnvironmentPath `
     -PromptName $PromptName

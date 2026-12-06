@@ -9,8 +9,8 @@ generic sequence below.
 
 | Package | Carries | Install |
 |---|---|---|
-| Python wheel `drm_copilot_discovery-2.0.0-py3-none-any.whl` | The engine, the thirty-one console scripts, the gateway, the staged version 1 and version 2 schemas and the version 2 templates. | `python -I -m pip install <wheel>` into the trusted interpreter the hosts will use. |
-| VS Code extension (`drm-copilot`) or standalone MCP server (`@danmoisan/drm-copilot-mcp`) | The TypeScript gateway client, the MCP tools, the VS Code commands and the native customization bundles for all three hosts. | Install the VSIX, or run `npx @danmoisan/drm-copilot-mcp` from an MCP client configuration. |
+| Python wheel `drm_harness_discovery-2.0.0-py3-none-any.whl` | The engine, the thirty-one console scripts, the gateway, the staged version 1 and version 2 schemas and the version 2 templates. | `python -I -m pip install <wheel>` into the trusted interpreter the hosts will use. |
+| VS Code extension (`drm-harness`) or standalone MCP server (`@danmoisan/drm-harness-mcp`) | The TypeScript gateway client, the MCP tools, the VS Code commands and the native customization bundles for all three hosts. | Install the VSIX, or run `npx @danmoisan/drm-harness-mcp` from an MCP client configuration. |
 | Native customization bundle (pushed down from the extension or server resources) | For the chosen host: the four role contracts, nine workflows and seven aliases, the discovery hooks and registrations, the shared PowerShell helpers, the routing config and setup templates. | The push-down tools below. |
 
 The wheel carries every schema and template; no asset must be copied from this repository.

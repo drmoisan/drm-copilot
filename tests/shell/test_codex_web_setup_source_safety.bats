@@ -28,8 +28,8 @@ SCRIPT_UNDER_TEST=".github/codex/codex-web-setup.sh"
     [[ "$output" =~ ^[0-9]+: ]]
 }
 
-@test "codex-web-setup.sh naming banner uses drm-copilot" {
-    run grep -n 'drm-copilot setup:' "$SCRIPT_UNDER_TEST"
+@test "codex-web-setup.sh naming banner uses drm-harness" {
+    run grep -n 'drm-harness setup:' "$SCRIPT_UNDER_TEST"
 
     [ "$status" -eq 0 ]
     [[ "$output" =~ ^[0-9]+: ]]

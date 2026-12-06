@@ -1,7 +1,7 @@
 # Research: Remove All Secondary Git Worktrees — Issue #194
 
 **Date:** 2026-06-17
-**Feature:** VS Code command `drmCopilotExtension.removeAllWorktrees`
+**Feature:** VS Code command `drmHarnessExtension.removeAllWorktrees`
 **Canonical issue number:** 194
 
 ---
@@ -98,7 +98,7 @@ All VS Code commands are registered in `activate()` in `extensions/drm-harness/s
 
 ```typescript
 const disposable = vscode.commands.registerCommand(
-  "drmCopilotExtension.<name>",
+  "drmHarnessExtension.<name>",
   async () => { /* handler body */ },
 );
 context.subscriptions.push(disposable);
@@ -191,7 +191,7 @@ Git invocation sequence:
 
 ### VS Code command handler (in `extension.ts`)
 
-Registered as `drmCopilotExtension.removeAllWorktrees`. Handler:
+Registered as `drmHarnessExtension.removeAllWorktrees`. Handler:
 1. `getWorkspaceRoot()`.
 2. `vscode.window.showWarningMessage("Remove all secondary git worktrees?", { modal: true }, "Remove All")` — return if user does not confirm.
 3. Run `removeAllSecondaryWorktrees(workspaceRoot, createGitRunner(), output)`.
@@ -229,7 +229,7 @@ The fake does not spawn processes; it resolves from the `responses` array in ord
 
 The existing harness in `test/extension-test-harness.ts` mocks `node:child_process`. Because `createGitRunner` uses `child_process.spawn`, the existing `childProcessMock.spawn` can be configured to return canned `createMockProcess(exitCode, stdout)` values. The handler test verifies:
 - Confirmation prompt cancellation returns without spawning git.
-- Happy path: `commandHandlers.get("drmCopilotExtension.removeAllWorktrees")` is registered.
+- Happy path: `commandHandlers.get("drmHarnessExtension.removeAllWorktrees")` is registered.
 - Error in `git worktree list` produces `showErrorMessage`.
 
 ---
@@ -242,7 +242,7 @@ Only extension-local files change. No `.claude/`, `.codex/`, or `.github/` runti
 |---|---|
 | `extensions/drm-harness/src/remove-worktrees.ts` | New pure module |
 | `extensions/drm-harness/src/remove-worktrees-runner.ts` | New I/O module with `GitRunner` and `removeAllSecondaryWorktrees` |
-| `extensions/drm-harness/src/extension.ts` | Register `drmCopilotExtension.removeAllWorktrees` handler |
+| `extensions/drm-harness/src/extension.ts` | Register `drmHarnessExtension.removeAllWorktrees` handler |
 | `extensions/drm-harness/package.json` | Add entry under `contributes.commands` |
 | `extensions/drm-harness/README.md` | Add command to command list and prose description |
 | `extensions/drm-harness/test/remove-worktrees.test.ts` | Unit tests for pure module and runner orchestration |
@@ -267,11 +267,11 @@ No `git worktree prune` invocation. Prunable entries are reported as skipped.
 
 ### Output channel (logged via `output.appendLine`)
 
-- `[drmCopilotExtension.removeAllWorktrees] listing worktrees`
-- Per worktree: `[drmCopilotExtension.removeAllWorktrees] skipping <path>: <reason>` or `removing <path>`
-- Per successful remove: `[drmCopilotExtension.removeAllWorktrees] removed <path>`
-- Per failed remove: `[drmCopilotExtension.removeAllWorktrees] failed to remove <path>: <stderr>`
-- `[drmCopilotExtension.removeAllWorktrees] done: removed <N>, skipped <M>`
+- `[drmHarnessExtension.removeAllWorktrees] listing worktrees`
+- Per worktree: `[drmHarnessExtension.removeAllWorktrees] skipping <path>: <reason>` or `removing <path>`
+- Per successful remove: `[drmHarnessExtension.removeAllWorktrees] removed <path>`
+- Per failed remove: `[drmHarnessExtension.removeAllWorktrees] failed to remove <path>: <stderr>`
+- `[drmHarnessExtension.removeAllWorktrees] done: removed <N>, skipped <M>`
 
 ### VS Code notification
 

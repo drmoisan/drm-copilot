@@ -153,7 +153,7 @@ are likewise correctly mirrored. The validator bundle was simply never updated a
 
 ### 4.1 No parity test for the validator bundle currently exists
 
-Searched `tests/extensions/drm_copilot/` for any file containing `validate_orchestration`:
+Searched `tests/extensions/drm_harness/` for any file containing `validate_orchestration`:
 no results. Searched all `tests/` for files matching that pattern: only
 `tests/scripts/dev_tools/test_validate_orchestration_artifacts.py` and related files are
 found. None of those test the bundled copy; they all import from `scripts.dev_tools.*`.
@@ -179,7 +179,7 @@ equivalence test is required instead.
 
 ### 4.3 The functional parity test pattern (extension templates)
 
-`tests/extensions/drm_copilot/resources/templates/test_potential_to_issue.py` and
+`tests/extensions/drm_harness/resources/templates/test_potential_to_issue.py` and
 `test_new_active_feature_folder.py` demonstrate the established pattern for testing
 bundled Python modules that use the `dev_tools.*` import namespace:
 
@@ -209,7 +209,7 @@ applicable to the validator test.
 
 ### 5.1 Template wrapper tests
 
-`tests/extensions/drm_copilot/resources/templates/test_new_active_feature_folder.py`
+`tests/extensions/drm_harness/resources/templates/test_new_active_feature_folder.py`
 (lines 51–62, 66–95) tests:
 - `test_imports_bundled_module`: loads the wrapper template via `importlib.util.spec_from_file_location`,
   asserts it has a `main` attribute. This exercises the import chain transitively.
@@ -331,7 +331,7 @@ five files are resync'd, providing a regression gate for all future drift.
 
 ### 6.4 MCP path acceptance test design
 
-New file: `tests/extensions/drm_copilot/resources/templates/test_validate_orchestration_artifacts.py`
+New file: `tests/extensions/drm_harness/resources/templates/test_validate_orchestration_artifacts.py`
 
 Design mirrors `test_new_active_feature_folder.py`:
 1. `test_imports_bundled_module`: load the wrapper template via `importlib.util.spec_from_file_location`,
@@ -357,7 +357,7 @@ tests the repo-source modules and must not be modified.
 
 New tests:
 - `tests/scripts/dev_tools/test_validate_orchestration_artifacts_bundle_parity.py` — parity gate
-- `tests/extensions/drm_copilot/resources/templates/test_validate_orchestration_artifacts.py` — MCP path smoke
+- `tests/extensions/drm_harness/resources/templates/test_validate_orchestration_artifacts.py` — MCP path smoke
 
 Both new test files must follow existing patterns:
 - `sys.path` manipulation is done via `sys.path.insert(0, ...)` with restoration in `finally`.

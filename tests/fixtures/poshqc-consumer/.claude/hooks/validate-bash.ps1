@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-    Stand-in for a pushed-down drm-copilot hook in the PoshQC consumer fixture.
+    Stand-in for a pushed-down drm-harness hook in the PoshQC consumer fixture.
 
 .DESCRIPTION
     Reproduces the issue #623 item 1 layout: a consumer repository that received
-    drm-copilot hooks under .claude/hooks through push-down. The fixture's tests
+    drm-harness hooks under .claude/hooks through push-down. The fixture's tests
     never execute this file. A PoshQC coverage run over the fixture must not
     measure it as part of the consumer's coverage population.
 #>

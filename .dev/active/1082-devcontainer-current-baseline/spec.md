@@ -115,7 +115,7 @@ Preserve bashdb, Bats, Graphite, GitHub Copilot CLI and existing supporting tool
 
 #### Required configuration keys and defaults:
 
-Both `postCreateCommand` values use `bash .devcontainer/post-create.sh`. Local `workspaceMount` binds `${localWorkspaceFolder}` at `/workspaces/drm-copilot`; dependency volume mounts use `volume-nocopy`. Preserve the background worktree volume and environment path. Set `.NET` telemetry/root and container Python bytecode-cache configuration from the supplied baseline. Disable pinned CLI automatic-update behavior and prepare root-owned Codex system configuration without writing credentials or user state into the image. Prepare `.claude`, claude-swap and `.codex` state directories with the container user's ownership.
+Both `postCreateCommand` values use `bash .devcontainer/post-create.sh`. Local `workspaceMount` binds `${localWorkspaceFolder}` at `/workspaces/drm-harness`; dependency volume mounts use `volume-nocopy`. Preserve the background worktree volume and environment path. Set `.NET` telemetry/root and container Python bytecode-cache configuration from the supplied baseline. Disable pinned CLI automatic-update behavior and prepare root-owned Codex system configuration without writing credentials or user state into the image. Prepare `.claude`, claude-swap and `.codex` state directories with the container user's ownership.
 
 #### Backward-compatibility expectations:
 
