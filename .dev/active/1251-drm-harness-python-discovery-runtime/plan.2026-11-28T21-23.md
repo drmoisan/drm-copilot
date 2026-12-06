@@ -40,7 +40,7 @@
   - Acceptance: the artifact records pass and fail counts, repo-wide line coverage, line and branch coverage of every file under `packages/discovery-runtime/src/drm_copilot_discovery` and `scripts/dev_tools` (branch figures from the JSON report), and the set B of failing node ids read from the JUnit file, with the test file of each.
 
 ### Phase 1 — Sweep, Packaging, Manifest, and Guard
-- [ ] [P1-T1] Delete untracked `__pycache__` directories under `packages/discovery-runtime/src/drm_copilot_discovery` through a `sh` launcher script under `SCRATCH` (PowerShell `Remove-Item` on each such directory); record `<FEATURE>/evidence/other/pycache-removal.<timestamp>.md`.
+- [x] [P1-T1] Delete untracked `__pycache__` directories under `packages/discovery-runtime/src/drm_copilot_discovery` through a `sh` launcher script under `SCRATCH` (PowerShell `Remove-Item` on each such directory); record `<FEATURE>/evidence/other/pycache-removal.<timestamp>.md`.
   - Precondition: `git status --porcelain --ignored -- packages/discovery-runtime/src/drm_copilot_discovery` lists only `__pycache__` directories as untracked or ignored; any other untracked content stops the run with `BLOCKED at P1-T1`.
   - Acceptance: the same status command lists no untracked or ignored entry for that path, and no Python process has run since.
 - [ ] [P1-T2] Run the #1250 tool with `-Surface python` in its dry-run mode (switch resolved in P0-T1) through a `sh` launcher script under `SCRATCH`; store the report in `<FEATURE>/evidence/other/rename-dry-run.<timestamp>.md` with the four required fields. Acceptance: exit 0 and `git status --porcelain` shows no tracked-file change.
