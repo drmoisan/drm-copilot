@@ -145,9 +145,9 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 
 - [x] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
 - [ ] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
-- [ ] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
-- [ ] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
-- [ ] AC-5: Execution evidence records that the committed `rename-mapping.json` holds the X-1 protected spans and that the dry-run report lists no rewrite of a CC-d (X-1) frozen identifier.
+- [x] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
+- [x] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
+- [x] AC-5: Execution evidence records that the committed `rename-mapping.json` holds the X-1 protected spans and that the dry-run report lists no rewrite of a CC-d (X-1) frozen identifier.
 - [ ] AC-6: `git ls-files extensions/drm-copilot` returns no path, and the branch diff records the extension files as renames to `extensions/drm-harness`.
 - [ ] AC-7: `extensions/drm-harness/package.json` has `name` `drm-harness` and `publisher` `DanMoisan`.
 - [ ] AC-8: Every `contributes.commands` id in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
