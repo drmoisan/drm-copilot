@@ -179,7 +179,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [ ] AC-34: `jest.legacy-identity-coverage.json` holds an entry at `lines: 85, branches: 75` for each new production file under `src/legacy-identity/`, and the extension `jest.config.cjs` merges it.
 - [ ] AC-35: The coverage gate run passes every per-file threshold, including `src/extension.ts`.
 - [x] AC-36: Every test file that calls `activate` passes with in-memory mementos and an `inspect`-capable configuration mock, and no test creates a temporary file.
-- [ ] AC-37: The extension `README.md` contains a deprecation note under the heading `Deprecated command ids` that names the old command prefix on at least one line and contains the tokens `removed in the next release` and `installed after the new extension activates`; every README line that names the old prefix lies in that section and contains the word `deprecated` (X-5(b)), and the README holds no other old-name token.
+- [x] AC-37: The extension `README.md` contains a deprecation note under the heading `Deprecated command ids` that names the old command prefix on at least one line and contains the tokens `removed in the next release` and `installed after the new extension activates`; every README line that names the old prefix lies in that section and contains the word `deprecated` (X-5(b)), and the README holds no other old-name token.
 - [ ] AC-38: The branch diff adds no `.py` file.
 - [ ] AC-39: `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
 - [ ] AC-40: `vsce package` produces `DanMoisan.drm-harness` from `extensions/drm-harness` (pending integration CI).

@@ -35,6 +35,17 @@ The extension continues to contribute these stable command IDs:
 
 The interactive VS Code flows keep their current prompts and branch/file pickers, but now delegate through the shared repo-automation service used by the MCP bridge.
 
+## Deprecated command ids
+
+The previous extension contributed its commands under the deprecated prefix `drmCopilotExtension.`. This release keeps those deprecated ids as aliases:
+
+- Each deprecated `drmCopilotExtension.<command>` id runs the matching `drmHarnessExtension.<command>` command with the same arguments, shows a warning that names both ids, and writes a line to the `drm-harness` output channel.
+- The aliases are not listed in the Command Palette; keybindings, tasks, and scripts that use the old ids keep working.
+- The aliases are removed in the next release. Update keybindings, tasks, and scripts to the `drmHarnessExtension.` ids.
+- When the previous extension is still installed after the new extension activates, the aliases are not registered, because the previous extension owns those ids; uninstall it to use the aliases.
+
+Settings stored under the old prefix are copied once to the matching `drmHarnessExtension.` settings at the user and workspace level. Folder-level values in a multi-root workspace are reported in the output channel and are not copied.
+
 ## New Claude Worktree Session
 
 Use the `drm-harness: New Claude Worktree Session` command (command ID: `drmHarnessExtension.newClaudeWorktreeSession`) from the Command Palette to open an integrated PowerShell terminal that creates a new git worktree, navigates into it, optionally installs and activates the poetry environment when the workspace declares poetry, and then starts an interactive `claude` session. The command prompts for an optional objective to pass to `claude` as the initial prompt.
