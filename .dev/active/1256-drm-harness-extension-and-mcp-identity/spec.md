@@ -160,12 +160,12 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [ ] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
 - [x] AC-16: `.github/workflows/_drm-copilot-extension-tests.yml` keeps its file name, workflow `name:`, and job ids, and its path lines name `extensions/drm-harness`.
 - [x] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
-- [ ] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
-- [ ] AC-19: A planner test shows an old value with no new value at `Workspace` produces a `copy` operation for that key and target.
-- [ ] AC-20: A planner test shows a new value with no old value produces no `copy` operation.
-- [ ] AC-21: A planner test shows a target with both values set produces `skip` with reason `new-key-set`.
-- [ ] AC-22: A planner test shows a multi-root `workspaceFolderValue` produces `skip` with reason `folder-window-scope` and a report line, and no write.
-- [ ] AC-23: A planner test shows a scope whose marker is present produces only `skip` with reason `already-migrated`.
+- [x] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
+- [x] AC-19: A planner test shows an old value with no new value at `Workspace` produces a `copy` operation for that key and target.
+- [x] AC-20: A planner test shows a new value with no old value produces no `copy` operation.
+- [x] AC-21: A planner test shows a target with both values set produces `skip` with reason `new-key-set`.
+- [x] AC-22: A planner test shows a multi-root `workspaceFolderValue` produces `skip` with reason `folder-window-scope` and a report line, and no write.
+- [x] AC-23: A planner test shows a scope whose marker is present produces only `skip` with reason `already-migrated`.
 - [ ] AC-24: An adapter test shows no `update` call names an old `drmCopilotExtension.` key.
 - [ ] AC-25: An adapter test shows the Global marker is written to `globalState` and the Workspace marker to `workspaceState` only after every update for that scope succeeds.
 - [ ] AC-26: An adapter test shows an `update` rejection logs the key and target and leaves that scope's marker unset.
