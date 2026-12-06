@@ -48,13 +48,13 @@ Owner decision D1 renames the VS Code extension id and folder, the npm package, 
 
 Criteria marked "pending integration CI" are verified on the integration PR under `child_ci: integration_only`.
 
-- [ ] US-AC-1: Activation with an old Global value and no new Global value results in a Global `update` of the new key with the old value.
-- [ ] US-AC-2: Activation with an old Workspace value and no new Workspace value results in a Workspace `update` of the new key with the old value.
-- [ ] US-AC-3: Activation with both old and new values set at a target leaves the new value unchanged.
-- [ ] US-AC-4: Activation in a multi-root workspace with an old folder-level value writes an output-channel line reporting it as not migrated and performs no folder-level write.
-- [ ] US-AC-5: A second activation after a successful migration performs no settings `update`.
-- [ ] US-AC-6: After an `update` rejection, the next activation retries that scope.
-- [ ] US-AC-7: No activation writes or clears an old `drmCopilotExtension.` settings key.
+- [x] US-AC-1: Activation with an old Global value and no new Global value results in a Global `update` of the new key with the old value.
+- [x] US-AC-2: Activation with an old Workspace value and no new Workspace value results in a Workspace `update` of the new key with the old value.
+- [x] US-AC-3: Activation with both old and new values set at a target leaves the new value unchanged.
+- [x] US-AC-4: Activation in a multi-root workspace with an old folder-level value writes an output-channel line reporting it as not migrated and performs no folder-level write.
+- [x] US-AC-5: A second activation after a successful migration performs no settings `update`.
+- [x] US-AC-6: After an `update` rejection, the next activation retries that scope.
+- [x] US-AC-7: No activation writes or clears an old `drmCopilotExtension.` settings key.
 - [ ] US-AC-8: Invoking any old command id runs the matching `drmHarnessExtension.` command with the same arguments and returns its result.
 - [ ] US-AC-9: Invoking an old command id shows a non-modal warning naming the old and new id.
 - [x] US-AC-10: No old command id appears in the Command Palette contributions.

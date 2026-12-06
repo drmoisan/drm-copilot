@@ -6,5 +6,9 @@
   "./src/legacy-identity/settings-migration-plan.ts": {
     "lines": 85,
     "branches": 75
+  },
+  "./src/legacy-identity/settings-migration.ts": {
+    "lines": 85,
+    "branches": 75
   }
 }
