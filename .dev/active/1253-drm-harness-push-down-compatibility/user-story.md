@@ -63,7 +63,7 @@ Without legacy recognition, an old destination also loses its CI refresh (the CI
 - [x] The compatibility data lives only in `<ext>/src/lib/push-down/legacy-name-mapping.ts`, matches the rename tool's mapping table pair for pair and in order under a Jest parity test, and is a declared exclusion from the sweep and the guard.
 - [x] The push-down surface is swept only by the rename tool run with `-Surface push-down` (dry run, then apply, then a zero-change dry run), and no swept content is edited by hand.
 - [ ] No old-name token remains in the push-down surface outside the exclusion list and compatibility mapping data; the surface's guard marker exists and the guard passes for it (pending integration CI).
-- [ ] Line >= 85% and branch >= 75% coverage on new TypeScript, with entries for both new modules in `<ext>/jest.push-down-coverage.json`.
+- [x] Line >= 85% and branch >= 75% coverage on new TypeScript, with entries for both new modules in `<ext>/jest.push-down-coverage.json`.
 - [ ] The final QA loop passes locally and the full CI run on the epic integration PR is green (pending integration CI).
 
 ## Non-Goals

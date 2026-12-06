@@ -274,7 +274,7 @@ Risks:
 - [x] `VALIDATE_RULE_IDS` and `VALIDATE_NOT_CHECKED` are unchanged, and the V4 regex accepts both `drmoisan/drm-copilot` and `drmoisan/drm-harness` reference forms, each covered by a test.
 - [x] The `push-down-ci-contract.test.ts` brief assertion derives the CI data-file token from `CI_DATA_FILE_RELATIVE_PATH` and accepts its legacy form.
 - [x] The `legacy-name` and `legacy-path` rows are added to `.agents/skills/push-down-integration/SKILL.md`, the generated copies are produced by `Invoke-HarnessGeneration.ps1`, and `push-down-integration-skill.test.ts` and the harness-generation `-Check` pass with no drift.
-- [ ] `<ext>/jest.push-down-coverage.json` contains entries for `./src/lib/push-down/legacy-name-mapping.ts` and `./src/lib/push-down-integration/integration-legacy-names.ts` with lines 85 and branches 75, and both modules meet line >= 85% and branch >= 75% coverage; changed modules do not fall below their Phase 0 baseline.
+- [x] `<ext>/jest.push-down-coverage.json` contains entries for `./src/lib/push-down/legacy-name-mapping.ts` and `./src/lib/push-down-integration/integration-legacy-names.ts` with lines 85 and branches 75, and both modules meet line >= 85% and branch >= 75% coverage; changed modules do not fall below their Phase 0 baseline.
 - [x] No Python logic is added: the Python gitignore twin and its tests change only through the rename tool sweep.
 - [x] Every touched file stays at or below 800 logical lines, and `workflow-yaml-reader.ts` is not modified.
 - [ ] The final QA loop (format, lint, type check, architecture checks, unit tests with parallel workers) passes locally with evidence under `evidence/qa-gates/`, and the full CI run on the epic integration PR is green (pending integration CI).
