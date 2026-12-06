@@ -78,5 +78,9 @@
   "./src/lib/push-down/legacy-name-mapping.ts": {
     "lines": 85,
     "branches": 75
+  },
+  "./src/lib/push-down-integration/integration-legacy-names.ts": {
+    "lines": 85,
+    "branches": 75
   }
 }
