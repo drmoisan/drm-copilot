@@ -1,0 +1,5 @@
+[
+  { "stage": "S5_atomic_execution", "attempt": 1, "started_at": "2026-12-06T05:21:00Z", "ended_at": "2026-12-06T05:30:00Z" },
+  { "stage": "S6_review", "attempt": 1, "started_at": "2026-12-06T05:31:00Z", "ended_at": "2026-12-06T05:35:00Z" },
+  { "stage": "S7_local_qc_gate", "attempt": 1, "started_at": "2026-12-06T05:35:00Z", "ended_at": "2026-12-06T05:38:00Z" }
+]
