@@ -10,7 +10,7 @@
     and asserts that Get-OrchestratorStateRoutingContractError reproduces each
     fixture's expected_errors list exactly, in order. The same corpus is asserted
     by tests/scripts/dev_tools/test_orchestrator_state_promotion_type_parity.py
-    and by extensions/drm-copilot/test/lib/validate/
+    and by extensions/drm-harness/test/lib/validate/
     orchestrator-state-promotion-type-parity.test.ts, so the fixtures are the
     single artifact that pins the three runtimes together; no suite may relax an
     expectation without the others observing the change.

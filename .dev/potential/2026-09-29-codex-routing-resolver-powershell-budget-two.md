@@ -15,7 +15,7 @@
   - `config/orchestration-routing.json:229-234` and its two bundled copies.
   - `scripts/dev_tools/resolve_codex_topology.py:76-80`.
   - `.claude/lib/codex-routing/CodexTopology.psm1:72` and its bundle copies.
-  - `extensions/drm-copilot/src/lib/validate/codex-topology-resolver.ts`.
+  - `extensions/drm-harness/src/lib/validate/codex-topology-resolver.ts`.
   - The parity fixtures and tests listed in the #769 research artifact, Section 3.3.
 - Deferred Codex and `.agents` threshold text, with mirrors:
   - `.agents/skills/powershell-change-budget-router/SKILL.md`.

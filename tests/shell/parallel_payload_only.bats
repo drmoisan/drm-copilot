@@ -2,7 +2,7 @@
 # Payload-only destination-portability proof (issue #462, AC16 bats half).
 #
 # Invokes the four published bash entry points from the bundle root
-# extensions/drm-copilot/resources/claude-customizations/ -- the directory that
+# extensions/drm-harness/resources/claude-customizations/ -- the directory that
 # contains only what a destination workspace receives -- with a restricted PATH
 # that contains no python, python3, or poetry. A passing run demonstrates that
 # the parallel surface's cohort computation, concurrency batching, and manifest
@@ -38,7 +38,7 @@
 
 setup() {
     REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/../.." && pwd)"
-    PAYLOAD_ROOT="${REPO_ROOT}/extensions/drm-copilot/resources/claude-customizations"
+    PAYLOAD_ROOT="${REPO_ROOT}/extensions/drm-harness/resources/claude-customizations"
     PAYLOAD_LIB="${PAYLOAD_ROOT}/.claude/lib/bash"
     FIXTURE_MANIFEST="${REPO_ROOT}/tests/fixtures/parallel_manifest_payload/parallel.md"
     BASH_BIN="$(command -v bash)"

@@ -17,7 +17,7 @@
 
 .NOTES
     Compatible with PowerShell 7+. Mirrored byte-identically under
-    extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    extensions/drm-harness/resources/codex-and-agents-customizations/.
 #>
 
 try { . (Join-Path $PSScriptRoot 'hook-target-worktree.ps1') } catch { Add-HookDependencyFailure -Name 'hook-target-worktree.ps1' -ErrorRecord $_ }

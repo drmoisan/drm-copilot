@@ -49,7 +49,7 @@
     and WorktreeRunResolution.psm1 before EpicScopeResolution.psm1, so the nested import
     inside EpicScopeResolution reuses the same module instance, and HookTargetWorktree.psm1
     (Resolve-HookTargetWorktree, issue #1009) last. Mirrored byte-identically under
-    extensions/drm-copilot/resources/claude-customizations/.
+    extensions/drm-harness/resources/claude-customizations/.
 #>
 
 try { Import-Module (Join-Path $PSScriptRoot '../lib/worktree-resolution/WorktreeResolution.psm1') -ErrorAction Stop } catch { Add-HookDependencyFailure -Name 'WorktreeResolution.psm1' -ErrorRecord $_ }

@@ -1,4 +1,4 @@
 {
-  "extends": "../../extensions/drm-copilot/tsconfig.json",
-  "include": ["../../extensions/drm-copilot/src"]
+  "extends": "../../extensions/drm-harness/tsconfig.json",
+  "include": ["../../extensions/drm-harness/src"]
 }

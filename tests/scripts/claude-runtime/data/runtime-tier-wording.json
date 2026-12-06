@@ -13,12 +13,12 @@
     },
     {
       "id": "SA3",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
       "kind": "copy"
     },
     {
       "id": "SA4",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
       "kind": "copy"
     },
     {
@@ -33,12 +33,12 @@
     },
     {
       "id": "SB3",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
       "kind": "generated"
     },
     {
       "id": "SB4",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
       "kind": "copy"
     },
     {
@@ -53,12 +53,12 @@
     },
     {
       "id": "SC3",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
       "kind": "generated"
     },
     {
       "id": "SC4",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
       "kind": "copy"
     },
     {
@@ -73,12 +73,12 @@
     },
     {
       "id": "SD3",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
       "kind": "generated"
     },
     {
       "id": "SD4",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
       "kind": "copy"
     },
     {
@@ -98,12 +98,12 @@
     },
     {
       "id": "SE4",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md",
       "kind": "generated"
     },
     {
       "id": "SE5",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
       "kind": "generated"
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "id": "SF2",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md",
       "kind": "copy"
     },
     {
@@ -128,7 +128,7 @@
     },
     {
       "id": "SG03",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md",
       "kind": "generated"
     },
     {
@@ -138,7 +138,7 @@
     },
     {
       "id": "SG05",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
       "kind": "generated"
     },
     {
@@ -168,27 +168,27 @@
     },
     {
       "id": "SG11",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
       "kind": "generated"
     },
     {
       "id": "SG12",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
       "kind": "generated"
     },
     {
       "id": "SG13",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
       "kind": "generated"
     },
     {
       "id": "SG14",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
       "kind": "generated"
     },
     {
       "id": "SG15",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
       "kind": "generated"
     },
     {
@@ -203,7 +203,7 @@
     },
     {
       "id": "SH03",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md",
       "kind": "generated"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
       "id": "SH05",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
       "kind": "generated"
     },
     {
@@ -243,27 +243,27 @@
     },
     {
       "id": "SH11",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
       "kind": "generated"
     },
     {
       "id": "SH12",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
       "kind": "generated"
     },
     {
       "id": "SH13",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
       "kind": "generated"
     },
     {
       "id": "SH14",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
       "kind": "generated"
     },
     {
       "id": "SH15",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
       "kind": "generated"
     },
     {
@@ -273,7 +273,7 @@
     },
     {
       "id": "SI2",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
       "kind": "copy"
     },
     {
@@ -288,12 +288,12 @@
     },
     {
       "id": "SJ3",
-      "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
+      "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
       "kind": "copy"
     },
     {
       "id": "SJ4",
-      "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
+      "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
       "kind": "copy"
     },
     {
@@ -313,17 +313,17 @@
     },
     {
       "id": "SK4",
-      "path": "extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+      "path": "extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
       "kind": "copy"
     },
     {
       "id": "SK5",
-      "path": "extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+      "path": "extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
       "kind": "copy"
     },
     {
       "id": "SK6",
-      "path": "extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+      "path": "extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
       "kind": "copy"
     },
     {

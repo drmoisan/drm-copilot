@@ -79,7 +79,7 @@ Describe 'documentation mirror set' {
     It 'keeps the <Hook> bundle copy byte-identical' -ForEach $script:HookRows {
         # Act
         $source = Get-RepoFileHash -RelativePath ".claude/hooks/$Hook"
-        $copy = Get-RepoFileHash -RelativePath "extensions/drm-copilot/resources/claude-customizations/.claude/hooks/$Hook"
+        $copy = Get-RepoFileHash -RelativePath "extensions/drm-harness/resources/claude-customizations/.claude/hooks/$Hook"
 
         # Assert
         $source | Should -Not -BeNullOrEmpty

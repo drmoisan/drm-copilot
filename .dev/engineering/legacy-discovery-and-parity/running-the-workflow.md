@@ -39,7 +39,7 @@ dev.discovery.coverage-report --format markdown --write
 ## MCP tools
 
 Eighteen discovery tools are registered by both MCP hosts
-(`extensions/drm-copilot/src/mcp-discovery-tool-definitions.ts` and
+(`extensions/drm-harness/src/mcp-discovery-tool-definitions.ts` and
 `mcp-discovery-authority-tool-definitions.ts`). Root-only tools (`run_discovery_init`,
 `configure_discovery_workspace`, `transfer_discovery_snapshot`, `import_discovery_inventory`,
 `migrate_discovery_artifacts`, `prepare_discovery_agent`) are rejected for a discovery agent

@@ -154,7 +154,7 @@ Describe "Wait-PinnedMcpServerVersion gate" {
 
     Context "config read seam" {
         It "returns the text of the repository's bundled config" {
-            $bundled = Join-Path -Path $PSScriptRoot -ChildPath '../../../extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml'
+            $bundled = Join-Path -Path $PSScriptRoot -ChildPath '../../../extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml'
             $text = Get-PinnedMcpConfigText -Path $bundled
             $text | Should -Match ([regex]::Escape('@danmoisan/drm-copilot-mcp@'))
             (Get-PinnedMcpServerVersion -ConfigText $text).Error | Should -BeNullOrEmpty

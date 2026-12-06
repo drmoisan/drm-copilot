@@ -16,8 +16,8 @@ Describe 'enforce-orchestration-preimplementation-gate-commands.ps1 surface pari
         $script:SiblingSurfaceRoots = @(
             '.claude/hooks'
             '.codex/hooks'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         )
         $script:SiblingPaths = @(
             foreach ($root in $script:SiblingSurfaceRoots) {

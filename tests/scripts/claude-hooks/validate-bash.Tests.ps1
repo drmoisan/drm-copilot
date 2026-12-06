@@ -186,9 +186,9 @@ Describe "validate-bash.ps1" {
         }
 
         It "returns `$null for a cd chained with a non-read-command (no false positive on common toolchain invocations)" {
-            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-copilot && npm test' | Should -BeNullOrEmpty
-            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-copilot && npm ci' | Should -BeNullOrEmpty
-            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-copilot && npx jest' | Should -BeNullOrEmpty
+            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-harness && npm test' | Should -BeNullOrEmpty
+            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-harness && npm ci' | Should -BeNullOrEmpty
+            Get-CdChainedReadCommandMatch -Command 'cd extensions/drm-harness && npx jest' | Should -BeNullOrEmpty
         }
 
         It "returns `$null for empty or null input" {

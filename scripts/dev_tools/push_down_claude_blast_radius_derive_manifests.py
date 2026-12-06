@@ -2,7 +2,7 @@
 
 Purpose:
     Python port of
-    ``extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive-manifests.ts``.
+    ``extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-manifests.ts``.
     Own the manifest names, the two manifest-suffix families, the exclusion set,
     and the classification step (algorithm step 2). A .NET project or solution
     file is a structure signal that is not a module (issue #643), so the module

@@ -6,7 +6,7 @@
     Manifest and dependency-graph tests for the documentation-estate epic template (issue #1038).
 
 .DESCRIPTION
-    Reads the committed template extensions/drm-copilot/resources/feature-templates/epic/
+    Reads the committed template extensions/drm-harness/resources/feature-templates/epic/
     documentation-estate/epic.md once and checks it with the pure functions of
     EpicManifest.TestSupport.psm1: the frontmatter parses within the supported YAML subset, the
     manifest meets the epic-orchestrate schema rules, every depends_on entry resolves, the waves are
@@ -17,7 +17,7 @@
 
 BeforeAll {
     Import-Module -Name (Join-Path -Path $PSScriptRoot -ChildPath 'EpicManifest.TestSupport.psm1') -Force -ErrorAction Stop
-    $script:TemplateRoot = [System.IO.Path]::GetFullPath((Join-Path -Path $PSScriptRoot -ChildPath '../../../../extensions/drm-copilot/resources/feature-templates/epic/documentation-estate'))
+    $script:TemplateRoot = [System.IO.Path]::GetFullPath((Join-Path -Path $PSScriptRoot -ChildPath '../../../../extensions/drm-harness/resources/feature-templates/epic/documentation-estate'))
     $script:TemplateText = Get-Content -LiteralPath (Join-Path -Path $script:TemplateRoot -ChildPath 'epic.md') -Raw
     $script:Manifest = ConvertFrom-EpicManifestFrontmatter -Text $script:TemplateText
     $script:Foundation = @('900001', '900002', '900003', '900004', '900005')

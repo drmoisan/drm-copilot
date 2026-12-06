@@ -183,7 +183,7 @@ Describe "Invoke-FullReleaseFlow.ps1 - Invoke-FullReleaseFlowGuarded" {
             Mock -CommandName Invoke-GitExe -MockWith {
                 param([string[]]$GitArgs)
                 $script:capturedGitArgsList.Add($GitArgs)
-                return @{ Output = @(' M extensions/drm-copilot/package.json'); ExitCode = 0 }
+                return @{ Output = @(' M extensions/drm-harness/package.json'); ExitCode = 0 }
             }
             Mock -CommandName Invoke-GhExe -MockWith { param([string[]]$GhArgs) $null = $GhArgs; throw "gh wrapper should not be invoked" }
             Mock -CommandName Invoke-ChildPowerShellScript -MockWith {

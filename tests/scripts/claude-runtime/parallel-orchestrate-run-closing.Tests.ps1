@@ -25,7 +25,7 @@
 
 BeforeDiscovery {
     $repoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-    $bundle = Join-Path $repoRoot 'extensions/drm-copilot/resources/claude-customizations/.claude'
+    $bundle = Join-Path $repoRoot 'extensions/drm-harness/resources/claude-customizations/.claude'
     $script:SkillCopies = @(
         @{ Copy = 'repository'; Path = (Join-Path $repoRoot '.claude/skills/parallel-orchestrate/SKILL.md') }
         @{ Copy = 'bundle'; Path = (Join-Path $bundle 'skills/parallel-orchestrate/SKILL.md') }

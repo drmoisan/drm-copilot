@@ -167,15 +167,15 @@ Describe 'Invoke-ProcessReductionHunkRevert' {
 
 Describe 'Get-ProcessReductionDerivedSource' {
     It 'PRC-DERIVED-MAPS-<Case> returns <Expected>' -ForEach @(
-        @{ Case = 'CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/x/SKILL.md'; Source = '.claude/skills/x/SKILL.md'; Same = $true; Expected = '.claude/skills/x/SKILL.md' },
-        @{ Case = 'AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/x/SKILL.md'; Source = '.agents/skills/x/SKILL.md'; Same = $true; Expected = '.agents/skills/x/SKILL.md' },
-        @{ Case = 'GITHUB-BUNDLE'; Path = 'extensions/drm-copilot/resources/customizations/.github/prompts/p.prompt.md'; Source = '.github/prompts/p.prompt.md'; Same = $true; Expected = '.github/prompts/p.prompt.md' },
-        @{ Case = 'FEATURE-TEMPLATES'; Path = 'extensions/drm-copilot/resources/feature-templates/bug/plan.md'; Source = 'docs/features/templates/bug/plan.md'; Same = $true; Expected = 'docs/features/templates/bug/plan.md' },
-        @{ Case = 'TEMPLATES'; Path = 'extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md'; Source = 'docs/features/templates/policy_audit/AGENTS.md'; Same = $true; Expected = 'docs/features/templates/policy_audit/AGENTS.md' },
+        @{ Case = 'CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/x/SKILL.md'; Source = '.claude/skills/x/SKILL.md'; Same = $true; Expected = '.claude/skills/x/SKILL.md' },
+        @{ Case = 'AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/x/SKILL.md'; Source = '.agents/skills/x/SKILL.md'; Same = $true; Expected = '.agents/skills/x/SKILL.md' },
+        @{ Case = 'GITHUB-BUNDLE'; Path = 'extensions/drm-harness/resources/customizations/.github/prompts/p.prompt.md'; Source = '.github/prompts/p.prompt.md'; Same = $true; Expected = '.github/prompts/p.prompt.md' },
+        @{ Case = 'FEATURE-TEMPLATES'; Path = 'extensions/drm-harness/resources/feature-templates/bug/plan.md'; Source = 'docs/features/templates/bug/plan.md'; Same = $true; Expected = 'docs/features/templates/bug/plan.md' },
+        @{ Case = 'TEMPLATES'; Path = 'extensions/drm-harness/resources/templates/policy_audit/AGENTS.md'; Source = 'docs/features/templates/policy_audit/AGENTS.md'; Same = $true; Expected = 'docs/features/templates/policy_audit/AGENTS.md' },
         @{ Case = 'AGENTS-SKILL-MIRROR'; Path = '.agents/skills/x/SKILL.md'; Source = '.claude/skills/x/SKILL.md'; Same = $true; Expected = '.claude/skills/x/SKILL.md' },
         @{ Case = 'GITHUB-SKILL-MIRROR'; Path = '.github/skills/x/SKILL.md'; Source = '.claude/skills/x/SKILL.md'; Same = $true; Expected = '.claude/skills/x/SKILL.md' },
         @{ Case = 'GENERATED-VARIANT'; Path = '.codex/agents/atomic-planner-c3-elevated.toml'; Source = ''; Same = $false; Expected = 'generated' },
-        @{ Case = 'GENERATED-BUNDLE-COPY'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml'; Source = ''; Same = $false; Expected = 'generated' },
+        @{ Case = 'GENERATED-BUNDLE-COPY'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml'; Source = ''; Same = $false; Expected = 'generated' },
         @{ Case = 'NON-IDENTICAL-COPY'; Path = '.agents/skills/x/SKILL.md'; Source = '.claude/skills/x/SKILL.md'; Same = $false; Expected = $null },
         @{ Case = 'MISSING-SOURCE'; Path = '.agents/skills/codex-only/SKILL.md'; Source = ''; Same = $false; Expected = $null },
         @{ Case = 'UNMAPPED'; Path = '.codex/agents/atomic-planner.toml'; Source = ''; Same = $false; Expected = $null }
@@ -324,7 +324,7 @@ Describe 'Invoke-ProcessReductionChain' {
     ) {
         # Arrange: the patch creates a hook and its bundle copy; the live copy equals the source, so the copy is derived
         $source = '.claude/hooks/x.ps1'
-        $copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/x.ps1'
+        $copy = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/x.ps1'
         $patch = @(
             "diff --git a/$source b/$source", 'new file mode 100644', '--- /dev/null', "+++ b/$source", '@@ -0,0 +1 @@', '+created',
             "diff --git a/$copy b/$copy", 'new file mode 100644', '--- /dev/null', "+++ b/$copy", '@@ -0,0 +1 @@', "+$CopyLine"
@@ -346,7 +346,7 @@ Describe 'Invoke-ProcessReductionChain' {
     It 'PRC-CHAIN-DERIVED-MODIFIED-BUNDLE-SKIPPED leaves a bundle copy with a stale modify hunk to revert step 2' {
         # Arrange: the copy's modify hunk is stale, so reverting it would fail
         $source = '.claude/hooks/x.ps1'
-        $copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/x.ps1'
+        $copy = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/x.ps1'
         $patch = Get-TestPatchSection -Path $copy -Start 1 -Removed @('old') -Added @('stale')
         $entry = Get-TestEntry -Name '0001-a.md' -Patch
         $liveText = @{ $source = "new`n"; $copy = "new`n" }
@@ -416,7 +416,7 @@ Describe 'Read-ProcessReductionChainInput' {
     It 'PRC-READ-COLLECTS-INPUT reads patch-only, block-only, and mapped source paths, with $null for a missing file' {
         InModuleScope ProcessReductionChain {
             # Arrange: mock bodies build their own text, because they do not see test variables
-            $bundle = 'extensions/drm-copilot/resources/customizations/.github/prompts/p.prompt.md'
+            $bundle = 'extensions/drm-harness/resources/customizations/.github/prompts/p.prompt.md'
             Mock Read-ProcessReductionLedger {
                 $fence = '`' * 4
                 $text = "## Prior Text`n`n### Revert Block: docs/block-only.md`n`n${fence}Current`nnew`n${fence}`n`n${fence}Prior`nold`n${fence}`n"
@@ -424,7 +424,7 @@ Describe 'Read-ProcessReductionChainInput' {
             }
             Mock Test-Path { $LiteralPath -notlike '*missing*' }
             Mock Get-Content {
-                $path = 'extensions/drm-copilot/resources/customizations/.github/prompts/p.prompt.md'
+                $path = 'extensions/drm-harness/resources/customizations/.github/prompts/p.prompt.md'
                 "diff --git a/$path b/$path`n--- a/$path`n+++ b/$path`n@@ -1 +1 @@`n-old`n+new`ndiff --git a/docs/missing.md b/docs/missing.md`n--- a/docs/missing.md`n+++ b/docs/missing.md`n@@ -1 +1 @@`n-old`n+new"
             } -ParameterFilter { $LiteralPath -like '*.patch' }
             Mock Get-Content { 'live ' + ($LiteralPath -replace '\\', '/') } -ParameterFilter { $LiteralPath -notlike '*.patch' }

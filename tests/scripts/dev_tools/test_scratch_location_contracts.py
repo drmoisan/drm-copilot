@@ -8,7 +8,7 @@ that resolves ``SCRATCH`` to a directory unique to the child.
 The four repository-root persona and skill sources are asserted here, and so
 are the two Codex base agent definitions ``.codex/agents/atomic-planner.toml``
 and ``.codex/agents/atomic-executor.toml`` (issue #932). Bundled copies under
-``extensions/drm-copilot/resources/`` are covered by the push-down parity
+``extensions/drm-harness/resources/`` are covered by the push-down parity
 tests, which require the bundled payload to match the repository.
 
 The normative-surface scan uses the production G10 detector

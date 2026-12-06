@@ -18,7 +18,7 @@ import pytest
 
 # Bundle root (relative to the source root) that holds the pack manifests and
 # the legacy variant subtree, mirroring the repository layout.
-BUNDLE_RELATIVE = "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE_RELATIVE = "extensions/drm-harness/resources/claude-customizations"
 MANIFEST_DIR_RELATIVE = f"{BUNDLE_RELATIVE}/pack-manifests"
 LEGACY_PREFIX = ".claude-variants/csharp-legacy"
 

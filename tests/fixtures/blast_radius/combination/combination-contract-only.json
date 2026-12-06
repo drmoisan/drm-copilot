@@ -15,7 +15,7 @@
       "default_band": "C1",
       "append_only_paths": [
         "**/CHANGELOG.md",
-        "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+        "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json",
         "quality-tiers.yml"
       ],
       "combination_threshold_percent": 400

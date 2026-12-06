@@ -35,72 +35,72 @@ Derivation: the changed paths of the rows of `### Ledger Chain Keys and Ordering
 
 - `.claude/skills/atomic-plan-contract/SKILL.md`, source
 - `.agents/skills/atomic-plan-contract/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, byte-identical copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, byte-identical copy
 - `scripts/harness-generation/sources/rules/general-code-change.md`, source
 - `.claude/rules/general-code-change.md`, generated
 - `.agents/skills/general-code-change/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md`, generated
 - `AGENTS.md`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md`, byte-identical copy
 - `scripts/harness-generation/sources/agents/atomic-executor.md`, source
 - `.claude/agents/atomic-executor.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md`, generated
 - `.codex/agents/atomic-executor.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`, generated
 - `.codex/agents/atomic-executor-c1.toml`, generated
 - `.codex/agents/atomic-executor-c2.toml`, generated
 - `.codex/agents/atomic-executor-c3.toml`, generated
 - `.codex/agents/atomic-executor-c3-elevated.toml`, generated
 - `.codex/agents/atomic-executor-c4.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`, generated
 - `scripts/harness-generation/sources/agents/atomic-planner.md`, source
 - `.claude/agents/atomic-planner.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md`, generated
 - `.codex/agents/atomic-planner.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`, generated
 - `.codex/agents/atomic-planner-c1.toml`, generated
 - `.codex/agents/atomic-planner-c2.toml`, generated
 - `.codex/agents/atomic-planner-c3.toml`, generated
 - `.codex/agents/atomic-planner-c3-elevated.toml`, generated
 - `.codex/agents/atomic-planner-c4.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`, generated
 - `.agents/skills/execution-environment/SKILL.md`, source
 - `.claude/skills/execution-environment/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, byte-identical copy
 - `.agents/skills/test-execution-policy/SKILL.md`, source
 - `.claude/skills/test-execution-policy/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md`, byte-identical copy
 - `.agents/skills/evidence-and-timestamp-conventions/SKILL.md`, source
 - `.claude/skills/evidence-and-timestamp-conventions/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md`, byte-identical copy
 - `.claude/skills/orchestrate/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, byte-identical copy
 - `.claude/skills/feature-review-workflow/SKILL.md`, source
 - `.agents/skills/feature-review-workflow/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`, byte-identical copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`, byte-identical copy
 - `.dev/templates/bug/plan.yyyy-MM-ddTHH-mm.md`, source
 - `.dev/templates/feature/plan.yyyy-MM-ddTHH-mm.md`, source
 - `.dev/templates/refactor/plan.yyyy-MM-ddTHH-mm.md`, source
-- `extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
-- `extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
-- `extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
+- `extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
+- `extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
+- `extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`, byte-identical copy
 - `.github/workflows/_quality-checks.yml`, source
-- `extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json`, source
+- `extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json`, source
+- `extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json`, source
 - `.dev/engineering/process-reductions/README.md`, source
 - `config/test-cadence.json`, source
 - `.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1`, source
@@ -111,14 +111,14 @@ Derivation: the changed paths of the rows of `### Ledger Chain Keys and Ordering
 - `.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1`, generated
 - `.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1`, generated
 - `.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1`, byte-identical copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1`, byte-identical copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1`, byte-identical copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1`, byte-identical copy
 - `tests/scripts/claude-skills/test-execution-policy/TestCadenceTier.Tests.ps1`, source
 - `tests/scripts/claude-skills/test-execution-policy/TestCadenceDiagnostic.Tests.ps1`, source
 - `tests/scripts/claude-skills/test-execution-policy/TestCadenceCoverage.Tests.ps1`, source
@@ -134,8 +134,8 @@ Derivation: the changed paths of the rows of `### Ledger Chain Keys and Ordering
 - `tests/scripts/claude-runtime/data/runtime-tier-ledger.json`, source
 - `.dev/potential/2026-11-28-ci-lane-separation-and-outlier-tests.md`, source
 - `.dev/engineering/process-reductions/0016-runtime-tiered-test-cadence.md`, source
-- `extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts`, source
-- `extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts`, source
+- `extensions/drm-harness/src/lib/push-down/push-down-shared-layer.ts`, source
+- `extensions/drm-harness/test/lib/push-down/push-down-shared-layer.test.ts`, source
 
 ## Prior Text
 
@@ -533,7 +533,7 @@ Runtime-tier coverage source (issue #1244): for a suite at the T6 runtime tier, 
       - name: Enforce Python coverage thresholds
 ````
 
-### Revert Block: extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+### Revert Block: extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
 
 ````Current
     ".claude/skills/test-execution-policy/scripts/Invoke-PesterSuite.ps1",
@@ -549,7 +549,7 @@ Runtime-tier coverage source (issue #1244): for a suite at the T6 runtime tier, 
     ".claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1",
 ````
 
-### Revert Block: extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
+### Revert Block: extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json
 
 ````Current
     ".agents/skills/test-execution-policy/scripts/Invoke-PesterSuite.ps1",
@@ -775,7 +775,7 @@ A Phase 0 test-suite baseline artifact's `Output Summary:` records the pass and 
 If a fail-before run is required but impossible, include a short exception dossier with:
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts
+### Revert Block: extensions/drm-harness/src/lib/push-down/push-down-shared-layer.ts
 
 ````Current
       reason: "runs the sibling Invoke-TestSuite.ps1",
@@ -813,7 +813,7 @@ If a fail-before run is required but impossible, include a short exception dossi
   ] as const);
 ````
 
-### Revert Block: extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts
+### Revert Block: extensions/drm-harness/test/lib/push-down/push-down-shared-layer.test.ts
 
 ````Current
     expect(SHARED_LAYER_ECOSYSTEM_EXCEPTIONS).toHaveLength(7);
@@ -826,7 +826,7 @@ If a fail-before run is required but impossible, include a short exception dossi
 ## Revert Steps
 
 1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, the blocks recorded before generation first and then the blocks recorded after generation; for the three `docs/features/templates/` keys apply the block to the same path under `.dev/templates/`. Then delete each created file listed in `## Files Changed` (`config/test-cadence.json`, the four `.agents/skills/test-execution-policy/scripts/` files with their `.claude` outputs and bundle copies, their pack-manifest entries, the four test files and their data files, the two runtime-tier contract tests and their data files, the potential entry, and this entry), and remove the 0016 row from `README.md`.
-2. Re-copy mirrors and bundles: copy each source listed in `## Files Changed` to every byte-identical copy listed with it, including `AGENTS.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md`, the three plan templates under `.dev/templates/` to `extensions/drm-copilot/resources/feature-templates/`, and `.claude/skills/orchestrate/SKILL.md` to its `claude-customizations` copy.
+2. Re-copy mirrors and bundles: copy each source listed in `## Files Changed` to every byte-identical copy listed with it, including `AGENTS.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md`, the three plan templates under `.dev/templates/` to `extensions/drm-harness/resources/feature-templates/`, and `.claude/skills/orchestrate/SKILL.md` to its `claude-customizations` copy.
 3. Regenerate Codex variants: run `scripts/harness-generation/Invoke-HarnessGeneration.ps1` (write), then `scripts/dev_tools/generate_codex_agent_variants.py` in module form, then `Invoke-HarnessGeneration.ps1 -Check` and the Codex generator `--check`, each reporting no drift.
 4. Restore pinned hashes: not applicable, because no `PINNED_FROZEN_SURFACE_HASHES` entry covers a file this entry changes.
 5. Restore contract-test literals: remove `tests/scripts/claude-runtime/runtime-tier-wording.Tests.ps1`, `tests/scripts/claude-runtime/runtime-tier-ledger.Tests.ps1`, and their data files; no existing contract test was changed.

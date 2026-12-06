@@ -94,7 +94,7 @@ A prunable worktree's directory does not exist. `git worktree remove` without `-
 
 ### Existing command registration pattern (verified)
 
-All VS Code commands are registered in `activate()` in `extensions/drm-copilot/src/extension.ts` (lines 69–291) by calling `vscode.commands.registerCommand(id, asyncHandler)` and pushing the returned disposable into `context.subscriptions`. The pattern is:
+All VS Code commands are registered in `activate()` in `extensions/drm-harness/src/extension.ts` (lines 69–291) by calling `vscode.commands.registerCommand(id, asyncHandler)` and pushing the returned disposable into `context.subscriptions`. The pattern is:
 
 ```typescript
 const disposable = vscode.commands.registerCommand(
@@ -207,7 +207,7 @@ The handler wraps the call in try/catch; if `removeAllSecondaryWorktrees` throws
 
 Per `jest.config.cjs` (line 4), tests match `<rootDir>/test/**/*.test.ts`. The new test file belongs at:
 
-`extensions/drm-copilot/test/remove-worktrees.test.ts`
+`extensions/drm-harness/test/remove-worktrees.test.ts`
 
 ### Pure module tests (`remove-worktrees.test.ts`)
 
@@ -240,12 +240,12 @@ Only extension-local files change. No `.claude/`, `.codex/`, or `.github/` runti
 
 | File | Change |
 |---|---|
-| `extensions/drm-copilot/src/remove-worktrees.ts` | New pure module |
-| `extensions/drm-copilot/src/remove-worktrees-runner.ts` | New I/O module with `GitRunner` and `removeAllSecondaryWorktrees` |
-| `extensions/drm-copilot/src/extension.ts` | Register `drmCopilotExtension.removeAllWorktrees` handler |
-| `extensions/drm-copilot/package.json` | Add entry under `contributes.commands` |
-| `extensions/drm-copilot/README.md` | Add command to command list and prose description |
-| `extensions/drm-copilot/test/remove-worktrees.test.ts` | Unit tests for pure module and runner orchestration |
+| `extensions/drm-harness/src/remove-worktrees.ts` | New pure module |
+| `extensions/drm-harness/src/remove-worktrees-runner.ts` | New I/O module with `GitRunner` and `removeAllSecondaryWorktrees` |
+| `extensions/drm-harness/src/extension.ts` | Register `drmCopilotExtension.removeAllWorktrees` handler |
+| `extensions/drm-harness/package.json` | Add entry under `contributes.commands` |
+| `extensions/drm-harness/README.md` | Add command to command list and prose description |
+| `extensions/drm-harness/test/remove-worktrees.test.ts` | Unit tests for pure module and runner orchestration |
 
 No new runtime dependencies. `node:child_process` is already used by `command-runtime.ts`.
 
@@ -284,7 +284,7 @@ After completion, one `vscode.window.showInformationMessage` (all removed) or `v
 
 ## Automation Feasibility
 
-This feature is entirely local tooling within the VS Code extension. It touches no third-party UI, no external service, no CI pipeline, and no protected branch. All file changes are in `extensions/drm-copilot/` under TypeScript source and the extension manifest. There are no required human interaction steps. Full autonomous implementation is achievable.
+This feature is entirely local tooling within the VS Code extension. It touches no third-party UI, no external service, no CI pipeline, and no protected branch. All file changes are in `extensions/drm-harness/` under TypeScript source and the extension manifest. There are no required human interaction steps. Full autonomous implementation is achievable.
 
 ---
 

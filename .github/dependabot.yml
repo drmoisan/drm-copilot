@@ -23,7 +23,7 @@ updates:
 
   # Extension-side bundled workflow utilities and MCP bridge.
   - package-ecosystem: npm
-    directory: "/extensions/drm-copilot"
+    directory: "/extensions/drm-harness"
     schedule:
       interval: weekly
       day: monday
@@ -37,7 +37,7 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/vscode"
     groups:
-      npm-extensions-drm-copilot:
+      npm-extensions-drm-harness:
         patterns:
           - "*"
 

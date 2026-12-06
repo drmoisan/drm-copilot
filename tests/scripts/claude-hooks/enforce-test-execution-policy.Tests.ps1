@@ -129,8 +129,8 @@ Describe 'enforce-test-execution-policy direct runners (issue #1158)' {
                 @{ Runner = 'npm run test:unit'; Expected = 'run-test-suite.sh jest' }
                 @{ Runner = 'npm run test:unit:coverage'; Expected = 'run-test-suite.sh jest' }
                 @{ Runner = 'npm run-script test:unit'; Expected = 'run-test-suite.sh jest' }
-                @{ Runner = 'npm --prefix extensions/drm-copilot test'; Expected = 'run-test-suite.sh jest' }
-                @{ Runner = 'npm --prefix extensions/drm-copilot run test:coverage'; Expected = 'run-test-suite.sh jest' }
+                @{ Runner = 'npm --prefix extensions/drm-harness test'; Expected = 'run-test-suite.sh jest' }
+                @{ Runner = 'npm --prefix extensions/drm-harness run test:coverage'; Expected = 'run-test-suite.sh jest' }
                 @{ Runner = 'Invoke-Pester'; Expected = 'run-test-suite.sh pester' }
                 @{ Runner = 'Invoke-PoshQCTest'; Expected = 'run-test-suite.sh pester' }
                 @{ Runner = 'Invoke-PoshQCParallelTest'; Expected = 'run-test-suite.sh pester' }

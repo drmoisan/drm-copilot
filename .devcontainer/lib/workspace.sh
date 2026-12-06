@@ -16,7 +16,7 @@ trust_workspace_git() {
 prepare_dependency_mounts() {
 	# Change only mount-root ownership; host dependency trees and contents stay intact.
 	local workspace=$1 dependency_dir
-	for dependency_dir in .venv node_modules extensions/drm-copilot/node_modules packages/mcp-server/node_modules; do
+	for dependency_dir in .venv node_modules extensions/drm-harness/node_modules packages/mcp-server/node_modules; do
 		if mountpoint -q "$workspace/$dependency_dir"; then
 			sudo chown "$(id -u):$(id -g)" "$workspace/$dependency_dir" || return $?
 		fi

@@ -31,7 +31,7 @@ from tests.scripts.dev_tools.test_push_down_claude_parity import (
     TS_CUSTOMIZATIONS,
 )
 
-TS_OVERLAY = "extensions/drm-copilot/src/lib/push-down/claude-blast-radius-overlay.ts"
+TS_OVERLAY = "extensions/drm-harness/src/lib/push-down/claude-blast-radius-overlay.ts"
 CORPUS_DIR = REPO_ROOT / "tests" / "fixtures" / "blast_radius_overlay"
 OVERLAY_PATH = "config/blast-radius.local.json"
 _STRING = re.compile(r"\"([^\"\\]*)\"")
@@ -39,7 +39,7 @@ _OVERLAY_CONSTANT = re.compile(
     r"export\s+const\s+BLAST_RADIUS_OVERLAY_RELATIVE_PATH\s*=\s*\"([^\"\\]*)\""
 )
 TS_OVERLAY_DEMOTE = (
-    "extensions/drm-copilot/src/lib/push-down/claude-blast-radius-overlay-demote.ts"
+    "extensions/drm-harness/src/lib/push-down/claude-blast-radius-overlay-demote.ts"
 )
 _DEMOTE_CONSTANT = re.compile(
     r"export\s+const\s+SHARED_SURFACES_DEMOTE_KEY\s*=\s*\"([^\"\\]*)\""

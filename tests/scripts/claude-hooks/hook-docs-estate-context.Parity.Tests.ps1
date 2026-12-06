@@ -30,8 +30,8 @@ Describe 'docs-estate hook parity (issue #1169)' {
         $copies = @(
             ".claude/hooks/$Leaf"
             ".codex/hooks/$Leaf"
-            "extensions/drm-copilot/resources/claude-customizations/.claude/hooks/$Leaf"
-            "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/$Leaf"
+            "extensions/drm-harness/resources/claude-customizations/.claude/hooks/$Leaf"
+            "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/$Leaf"
         )
 
         # Act

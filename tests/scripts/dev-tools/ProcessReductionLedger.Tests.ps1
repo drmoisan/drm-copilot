@@ -448,8 +448,8 @@ Describe 'Review-side standing rule' {
     It 'PRL-RULE-STATED-IN-EVERY-COPY states the rule in <Copy>' -ForEach @(
         @{ Copy = '.claude/skills/feature-review-workflow/SKILL.md' },
         @{ Copy = '.agents/skills/feature-review-workflow/SKILL.md' },
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md' },
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md' },
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md' }
     ) {
         $normalized = (Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot $Copy)) -replace '\s+', ' '
 
@@ -463,7 +463,7 @@ Describe 'Review-side standing rule' {
         @{ Source = '.agents/skills/feature-review-workflow/SKILL.md'; Bundle = 'codex-and-agents-customizations' }
     ) {
         $sourceHash = Get-FileHash -LiteralPath (Join-Path $script:RepoRoot $Source)
-        $bundleHash = Get-FileHash -LiteralPath (Join-Path $script:RepoRoot "extensions/drm-copilot/resources/$Bundle/$Source")
+        $bundleHash = Get-FileHash -LiteralPath (Join-Path $script:RepoRoot "extensions/drm-harness/resources/$Bundle/$Source")
 
         $bundleHash.Hash | Should -BeExactly $sourceHash.Hash
     }

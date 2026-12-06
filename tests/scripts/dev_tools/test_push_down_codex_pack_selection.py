@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 MANIFEST_DIR_RELATIVE = (
-    "extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests"
+    "extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests"
 )
 
 

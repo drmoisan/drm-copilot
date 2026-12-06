@@ -100,7 +100,7 @@ Describe 'Test-HarnessInventoryPathExcluded exclusion list' {
         @{ Group = 'local-scope settings'; Paths = @('.claude/settings.local.json', '.vscode/settings.json') }
         @{ Group = 'local-scope state'; Paths = @('.claude/agent-memory/x/m.md', '.claude/state/s.json', '.claude/worktrees/w/CLAUDE.md', '.codex/state/s.json', 'artifacts/a.json') }
         @{ Group = 'implementation libraries'; Paths = @('.claude/lib/docs/Invoke-DocsCommand.ps1', '.codex/scripts/helper.ps1') }
-        @{ Group = 'bundle copies'; Paths = @('extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md') }
+        @{ Group = 'bundle copies'; Paths = @('extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md') }
         @{ Group = 'readme files'; Paths = @('.agents/README.md', '.agents/skills/README.md', '.github/skills/README.md') }
         @{ Group = 'skill supporting files'; Paths = @('.claude/skills/mermaid-diagram/references/flow.md', '.agents/skills/orchestrate/references/standard.md', '.claude/skills/cleanup-merged-worktrees/scripts/run.sh') }
     ) {

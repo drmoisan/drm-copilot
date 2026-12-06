@@ -23,7 +23,7 @@ const SOURCE_DIR = path.join(
   "..",
   "..",
   "extensions",
-  "drm-copilot",
+  "drm-harness",
   "resources",
 );
 const DESTINATION_DIR = path.join(__dirname, "resources");

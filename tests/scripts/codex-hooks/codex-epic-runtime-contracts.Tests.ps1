@@ -15,7 +15,7 @@ Describe 'Codex epic runtime configuration and distribution contracts' {
         if (Get-Command Test-CodexEpicChildRoutingLaunchAuthority -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Test-CodexEpicChildRoutingLaunchAuthority' -Surface 'Codex' }
         if (Get-Command Test-EpicPlanningBashAllowed -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Test-EpicPlanningBashAllowed' -Surface 'Codex' }
         $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/codex-and-agents-customizations'
         $script:ConfigPath = Join-Path $script:RepoRoot '.codex/config.toml'
         $script:ManifestPath = Join-Path $script:BundleRoot 'pack-manifests/core.json'
         $script:RuntimePaths = @(

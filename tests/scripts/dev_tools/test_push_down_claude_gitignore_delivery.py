@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 SOURCE = Path("C:/repo")
 DEST = Path("C:/dest")
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 MANIFEST = DEST / ".push-down-exclusions"
 GITIGNORE = DEST / ".gitignore"
 QUALITY = ".claude/rules/quality-tiers.md"

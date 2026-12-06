@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(
 CODEX_BUNDLE_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )

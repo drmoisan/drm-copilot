@@ -108,11 +108,11 @@ Describe 'test-execution-command-form (<Folder>)' -ForEach $script:Copies {
             @{ Command = 'npm run test:unit'; Runner = 'jest' }
             @{ Command = 'npm run test:unit:coverage'; Runner = 'jest' }
             @{ Command = 'npm run-script test:unit'; Runner = 'jest' }
-            @{ Command = 'npm --prefix extensions/drm-copilot test'; Runner = 'jest' }
-            @{ Command = 'npm --prefix extensions/drm-copilot run test:coverage'; Runner = 'jest' }
-            @{ Command = 'npm --prefix=extensions/drm-copilot run test:coverage'; Runner = 'jest' }
+            @{ Command = 'npm --prefix extensions/drm-harness test'; Runner = 'jest' }
+            @{ Command = 'npm --prefix extensions/drm-harness run test:coverage'; Runner = 'jest' }
+            @{ Command = 'npm --prefix=extensions/drm-harness run test:coverage'; Runner = 'jest' }
             @{ Command = 'npm run -s test:unit'; Runner = 'jest' }
-            @{ Command = 'npm -w extensions/drm-copilot test'; Runner = 'jest' }
+            @{ Command = 'npm -w extensions/drm-harness test'; Runner = 'jest' }
             @{ Command = 'bats tests/shell'; Runner = 'bats' }
             @{ Command = 'scripts/bash/shell-qc.sh test'; Runner = 'bats' }
             @{ Command = 'sh scripts/bash/shell-qc.sh test'; Runner = 'bats' }

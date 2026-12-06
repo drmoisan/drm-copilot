@@ -27,7 +27,7 @@ SOURCE = "evidence/qa-gates/gate.md"
 # Each tuple is (shape_id, markdown, expected_result, expected_exit_code,
 # expected_expectation). The identifiers and their ORDER are the contract that
 # makes this table textually diffable against the TypeScript transcription in
-# `extensions/drm-copilot/test/lib/pr-context/verification-evidence.test.ts`
+# `extensions/drm-harness/test/lib/pr-context/verification-evidence.test.ts`
 # (AC8). Shapes 01-05 and 07-11 each carry exactly ONE `EXIT_CODE:` line.
 #
 # shape-06 is the DUPLICATED-`EXIT_CODE` case and therefore carries TWO

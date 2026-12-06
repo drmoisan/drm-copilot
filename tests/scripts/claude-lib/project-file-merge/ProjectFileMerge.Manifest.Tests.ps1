@@ -6,7 +6,7 @@
     Modelled on BlastRadius.Manifest.Tests.ps1. Asserts that every module and
     script under .claude/lib/project-file-merge is listed exactly once in the
     paths array of the core pack manifest and ships a bundled counterpart under
-    extensions/drm-copilot/resources/claude-customizations, and additionally that
+    extensions/drm-harness/resources/claude-customizations, and additionally that
     each bundled counterpart is byte-identical to its self-hosted source.
 
     The hash comparison is the part the blast-radius precedent does not carry: a
@@ -22,7 +22,7 @@ BeforeAll {
     # Resolve the repo root four levels up: project-file-merge -> claude-lib ->
     # scripts -> tests -> repo root.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations'
     $manifestPath = Join-Path $script:BundleRoot 'pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -Path $manifestPath -Raw | ConvertFrom-Json).paths)
 

@@ -24,62 +24,62 @@ Self-declared key (decision D10): `child_ci` is written by the item checkpoint, 
 - `scripts/dev_tools/validate_orchestrator_state.py`: source, the key-gated local-QC selection inside the `route_requires_ci_gate` block
 - `tests/fixtures/orchestrator_state_child_ci/`: created shared corpus (one JSON file per case)
 - `tests/scripts/dev_tools/test_validate_orchestrator_state_completion.py`: extended test
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-child-ci.ts`: created source, the TypeScript port of the selection
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts`: source, the `routeRequiresCiGate` branch calls the selection
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts`: source, `missingObjectKeys` counts JSON `null` as missing
-- `extensions/drm-copilot/jest.config.cjs`: source, the `coverageThreshold` entry of the created source
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-child-ci.test.ts`: created test
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-core.completion.test.ts`: extended test
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-child-ci.ts`: created source, the TypeScript port of the selection
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts`: source, the `routeRequiresCiGate` branch calls the selection
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts`: source, `missingObjectKeys` counts JSON `null` as missing
+- `extensions/drm-harness/jest.config.cjs`: source, the `coverageThreshold` entry of the created source
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-child-ci.test.ts`: created test
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-core.completion.test.ts`: extended test
 - `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`: source, the selection inside `Get-OrchestratorStateCompletionCiGateError` and three private helpers, including the ordinal presence check `Get-MissingOrdinalGateKey`; the local-QC check reads every key through `Get-CheckpointObjectOrdinalMember`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`: byte-identical mirror of `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`: byte-identical mirror of `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateChildCi.Tests.ps1`: created test
 - `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`: source, opt-out stages B, R, L1, L2, and L3, the `EPIC_CHILD_LOCAL_QC_NOT_VERIFIED` prefix, the seam `Get-EpicMergeGateChildCiLivePullRequest`, `-GitRoot`, and the ordinal accessors `Get-EpicMergeGateChildCiOrdinalProperty` and `Get-EpicMergeGateChildLocalQcReviewedHead` through which the opt-out reads its keys
 - `.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`: byte-identical twin of `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`: byte-identical mirror of `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`: byte-identical mirror of `.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`: byte-identical mirror of `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`: byte-identical mirror of `.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`
 - `tests/scripts/codex-hooks/enforce-epic-merge-gate-child-ci-opt-out.Tests.ps1`: created test
 - `.claude/hooks/enforce-epic-merge-gate.ps1`: source, branch 1 passes `-GitRoot $childRoot` and header condition 1 names the opt-out
 - `.codex/hooks/enforce-epic-merge-gate.ps1`: source, header comment only (not identical to the Claude gate)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1`: byte-identical mirror of `.claude/hooks/enforce-epic-merge-gate.ps1`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`: byte-identical mirror of `.codex/hooks/enforce-epic-merge-gate.ps1`
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1`: byte-identical mirror of `.claude/hooks/enforce-epic-merge-gate.ps1`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`: byte-identical mirror of `.codex/hooks/enforce-epic-merge-gate.ps1`
 - `tests/scripts/claude-hooks/enforce-epic-merge-gate.ChildCiOptOut.Tests.ps1`: created test
 - `.claude/hooks/enforce-completion-helpers.ps1`: source, `Test-CompletionChildCiIntegrationOnly` and `Get-CompletionLocalQcGateMissing`
 - `.codex/hooks/enforce-completion-helpers.ps1`: byte-identical twin of `.claude/hooks/enforce-completion-helpers.ps1`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`: byte-identical mirror of `.claude/hooks/enforce-completion-helpers.ps1`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`: byte-identical mirror of `.codex/hooks/enforce-completion-helpers.ps1`
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`: byte-identical mirror of `.claude/hooks/enforce-completion-helpers.ps1`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`: byte-identical mirror of `.codex/hooks/enforce-completion-helpers.ps1`
 - `tests/scripts/codex-hooks/enforce-completion-helpers.Tests.ps1`: extended test
 - `tests/scripts/codex-hooks/enforce-completion-helpers.OrdinalKeys.Tests.ps1`: created test
 - `.claude/hooks/enforce-completion-consistency.ps1`: source, `Get-MissingCompletionEvidence` and the deny reason branch on the opt-out
 - `.codex/hooks/enforce-completion-consistency.ps1`: source, the same change (not identical to the Claude hook)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1`: byte-identical mirror of `.claude/hooks/enforce-completion-consistency.ps1`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`: byte-identical mirror of `.codex/hooks/enforce-completion-consistency.ps1`
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1`: byte-identical mirror of `.claude/hooks/enforce-completion-consistency.ps1`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`: byte-identical mirror of `.codex/hooks/enforce-completion-consistency.ps1`
 - `tests/scripts/claude-hooks/enforce-completion-consistency.Tests.ps1`: extended test
 - `tests/scripts/codex-hooks/codex-completion-consistency-hook.Tests.ps1`: extended test
 - `.claude/skills/orchestrate/SKILL.md`: source, the opt-out paragraphs of `## Step S9 — CI Green Gate`, `## Checkpoint Schema — CI Gate Fields`, and condition 6 of `## PR Creation Gate`
 - `.agents/skills/orchestrate/SKILL.md`: source (separate text), the opt-out paragraphs of `## CI Green Gate` and condition 5 of `## PR Creation Gate`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/orchestrate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/orchestrate/SKILL.md`
 - `.claude/skills/epic-orchestrate/SKILL.md`: source, the opt-out paragraphs of `## Epic Dependency Manifest`, `## Epic Integration Branch Lifecycle`, `## Merge-on-Green Kickoff Parameter`, and `## Epic-Level Checkpoint`
 - `.agents/skills/epic-orchestrate/SKILL.md`: source (separate text), the opt-out paragraphs of `## Manifest Contract`, `## Integration Branch and Child Worktrees`, `## Fan-In and Conflict Handling`, `## Status Projection and Checkpoint`, and `## Final Integration PR`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/epic-orchestrate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/epic-orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/epic-orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/epic-orchestrate/SKILL.md`
 - `.claude/skills/epic-run/SKILL.md`: source, one paragraph at the end of `## Scope`
 - `.agents/skills/epic-run/SKILL.md`: source (separate text), one paragraph at the end of `## Procedure`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md`: byte-identical mirror of `.claude/skills/epic-run/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`: byte-identical mirror of `.agents/skills/epic-run/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md`: byte-identical mirror of `.claude/skills/epic-run/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`: byte-identical mirror of `.agents/skills/epic-run/SKILL.md`
 - `.dev/templates/epic/epic.md`: source, the commented optional `child_ci` key of the manifest frontmatter
-- `extensions/drm-copilot/resources/feature-templates/epic/epic.md`: byte-identical mirror of `.dev/templates/epic/epic.md`
+- `extensions/drm-harness/resources/feature-templates/epic/epic.md`: byte-identical mirror of `.dev/templates/epic/epic.md`
 - `.agents/skills/epic-plan/SKILL.md`: generator source, one list item of `## Decomposition and Wave Design`
 - `.claude/skills/epic-plan/SKILL.md`: generated output of `.agents/skills/epic-plan/SKILL.md` (text differs from its source)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md`: byte-identical mirror of `.claude/skills/epic-plan/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md`: byte-identical mirror of `.agents/skills/epic-plan/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md`: byte-identical mirror of `.claude/skills/epic-plan/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md`: byte-identical mirror of `.agents/skills/epic-plan/SKILL.md`
 - `scripts/harness-generation/sources/rules/orchestrator-state.md`: generator source, the section `epic-child-ci-opt-out-issue-1233` (including its `Known limitation:` paragraph on the whitespace sets) and one `## Enforcement` list item
 - `scripts/harness-generation/sources/rules/orchestrator-state.json`: generator source, the section id in the Claude target `sections` list
 - `.claude/rules/orchestrator-state.md`: generated output of the rule source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md`: byte-identical mirror of `.claude/rules/orchestrator-state.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md`: byte-identical mirror of `.claude/rules/orchestrator-state.md`
 - `.agents/skills/execution-environment/SKILL.md`: generator source of the execution-environment brief, four bullets
 - `.claude/skills/execution-environment/SKILL.md`: generated output, byte-identical to `.agents/skills/execution-environment/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md` and `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`: byte-identical mirrors of the brief
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md` and `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`: byte-identical mirrors of the brief
 - `tests/scripts/claude-runtime/child-ci-opt-out-skill-contract.Tests.ps1`: created contract test, the labeled opt-out units in every copy
 - `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`: pinned hashes, the `.claude/skills/epic-orchestrate/SKILL.md` digest of `PINNED_FROZEN_SURFACE_HASHES` and the `RE-BASELINED by issue #1233` comment paragraph; the agent digest is unchanged
 - `.dev/engineering/process-reductions/0015-epic-child-ci-opt-out.md`: this entry
@@ -387,7 +387,7 @@ def test_require_complete_reports_ci_gate_error_without_opt_out() -> None:
     assert any("missing mandatory phase S3_promotion" in error for error in errors)
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
   PROMOTION_RECEIPT_NAMESPACE_KEY,
@@ -398,7 +398,7 @@ def test_require_complete_reports_ci_gate_error_without_opt_out() -> None:
   validateCompletionCiGate,
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
 } from "./orchestrator-state-routing";
@@ -409,7 +409,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
 } from "./orchestrator-state-routing";
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
     if (routeRequiresCiGate(stateMap, { routingMatrix })) {
@@ -421,7 +421,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
       errors.push(...validateCompletionCiGate(stateMap));
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts
 
 ````Current
  * missing when absent, JSON `null`, or a whitespace-only string.
@@ -431,7 +431,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
  * missing when absent, or present as a whitespace-only string.
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts
 
 ````Current
   // A key is missing when absent, JSON null, or present only as whitespace.
@@ -450,7 +450,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
       item === undefined ||
 ````
 
-### Revert Block: extensions/drm-copilot/test/lib/validate/orchestrator-state-core.completion.test.ts
+### Revert Block: extensions/drm-harness/test/lib/validate/orchestrator-state-core.completion.test.ts
 
 ````Current
 
@@ -491,7 +491,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/jest.config.cjs
+### Revert Block: extensions/drm-harness/jest.config.cjs
 
 ````Current
     },
@@ -2034,12 +2034,12 @@ Known limitation: the three blank-string tests use different whitespace sets. Py
 
 ## Revert Steps
 
-1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, and delete the files this change created: `tests/fixtures/orchestrator_state_child_ci/` (every file), `extensions/drm-copilot/src/lib/validate/orchestrator-state-child-ci.ts`, `extensions/drm-copilot/test/lib/validate/orchestrator-state-child-ci.test.ts`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateChildCi.Tests.ps1`, `tests/scripts/codex-hooks/enforce-epic-merge-gate-child-ci-opt-out.Tests.ps1`, `tests/scripts/claude-hooks/enforce-epic-merge-gate.ChildCiOptOut.Tests.ps1`, `tests/scripts/codex-hooks/enforce-completion-helpers.OrdinalKeys.Tests.ps1`, and `tests/scripts/claude-runtime/child-ci-opt-out-skill-contract.Tests.ps1`.
-2. Re-copy mirrors and bundles: copy `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1` to `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`; copy `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1` to `.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`, `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`, and `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`; copy `.claude/hooks/enforce-epic-merge-gate.ps1` to `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1` and `.codex/hooks/enforce-epic-merge-gate.ps1` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`; copy `.claude/hooks/enforce-completion-helpers.ps1` to `.codex/hooks/enforce-completion-helpers.ps1`, `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`, and `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`; copy `.claude/hooks/enforce-completion-consistency.ps1` to `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1` and `.codex/hooks/enforce-completion-consistency.ps1` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`; copy `.claude/skills/orchestrate/SKILL.md` to `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md` and `.agents/skills/orchestrate/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`; copy `.claude/skills/epic-orchestrate/SKILL.md` to `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md` and `.agents/skills/epic-orchestrate/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`; copy `.claude/skills/epic-run/SKILL.md` to `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md` and `.agents/skills/epic-run/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`; copy `.dev/templates/epic/epic.md` to `extensions/drm-copilot/resources/feature-templates/epic/epic.md`; copy `.agents/skills/epic-plan/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md` and `.agents/skills/execution-environment/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`; then run `scripts/harness-generation/Invoke-HarnessGeneration.ps1` to regenerate `.claude/skills/epic-plan/SKILL.md`, `.claude/skills/execution-environment/SKILL.md`, `.claude/rules/orchestrator-state.md`, and their `claude-customizations` bundle copies, and run it again with `-Check`.
+1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, and delete the files this change created: `tests/fixtures/orchestrator_state_child_ci/` (every file), `extensions/drm-harness/src/lib/validate/orchestrator-state-child-ci.ts`, `extensions/drm-harness/test/lib/validate/orchestrator-state-child-ci.test.ts`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateChildCi.Tests.ps1`, `tests/scripts/codex-hooks/enforce-epic-merge-gate-child-ci-opt-out.Tests.ps1`, `tests/scripts/claude-hooks/enforce-epic-merge-gate.ChildCiOptOut.Tests.ps1`, `tests/scripts/codex-hooks/enforce-completion-helpers.OrdinalKeys.Tests.ps1`, and `tests/scripts/claude-runtime/child-ci-opt-out-skill-contract.Tests.ps1`.
+2. Re-copy mirrors and bundles: copy `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1` to `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`; copy `.claude/hooks/enforce-epic-merge-gate-child-ci.ps1` to `.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`, `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-child-ci.ps1`, and `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-child-ci.ps1`; copy `.claude/hooks/enforce-epic-merge-gate.ps1` to `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1` and `.codex/hooks/enforce-epic-merge-gate.ps1` to `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`; copy `.claude/hooks/enforce-completion-helpers.ps1` to `.codex/hooks/enforce-completion-helpers.ps1`, `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`, and `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`; copy `.claude/hooks/enforce-completion-consistency.ps1` to `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1` and `.codex/hooks/enforce-completion-consistency.ps1` to `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`; copy `.claude/skills/orchestrate/SKILL.md` to `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md` and `.agents/skills/orchestrate/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`; copy `.claude/skills/epic-orchestrate/SKILL.md` to `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md` and `.agents/skills/epic-orchestrate/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`; copy `.claude/skills/epic-run/SKILL.md` to `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md` and `.agents/skills/epic-run/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`; copy `.dev/templates/epic/epic.md` to `extensions/drm-harness/resources/feature-templates/epic/epic.md`; copy `.agents/skills/epic-plan/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md` and `.agents/skills/execution-environment/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`; then run `scripts/harness-generation/Invoke-HarnessGeneration.ps1` to regenerate `.claude/skills/epic-plan/SKILL.md`, `.claude/skills/execution-environment/SKILL.md`, `.claude/rules/orchestrator-state.md`, and their `claude-customizations` bundle copies, and run it again with `-Check`.
 3. Regenerate Codex variants: not applicable; run `scripts/dev_tools/generate_codex_agent_variants.py` in module form with `--check` to confirm no variant changed.
 4. Restore pinned hashes: the revert block of `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py` restores the prior `.claude/skills/epic-orchestrate/SKILL.md` digest in `PINNED_FROZEN_SURFACE_HASHES` and removes the `RE-BASELINED by issue #1233` paragraph; this block is reverted before the hunk of `patches/0010-early-dependent-starts.patch` on the same file.
 5. Restore contract-test literals: not applicable.
-6. Run the contract tests: `extensions/drm-copilot/test/lib/validate/orchestrator-state-core.completion.test.ts`, `tests/scripts/harness-generation/HarnessGeneration.RepoGate.Tests.ps1`, `tests/scripts/dev_tools/test_parallel_orchestrator_surface_contracts.py`, `tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1`, `tests/scripts/dev-tools/ProcessReductionLedger.Tests.ps1`, `tests/scripts/dev-tools/ProcessReductionLedger.Index.Tests.ps1`, `tests/scripts/codex-hooks/cross-tree-helper-identity.Tests.ps1`, the push-down resource and pack-manifest contract tests under `tests/scripts/dev_tools/`, and `tests/scripts/dev_tools/test_validate_orchestrator_state_completion.py`.
+6. Run the contract tests: `extensions/drm-harness/test/lib/validate/orchestrator-state-core.completion.test.ts`, `tests/scripts/harness-generation/HarnessGeneration.RepoGate.Tests.ps1`, `tests/scripts/dev_tools/test_parallel_orchestrator_surface_contracts.py`, `tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1`, `tests/scripts/dev-tools/ProcessReductionLedger.Tests.ps1`, `tests/scripts/dev-tools/ProcessReductionLedger.Index.Tests.ps1`, `tests/scripts/codex-hooks/cross-tree-helper-identity.Tests.ps1`, the push-down resource and pack-manifest contract tests under `tests/scripts/dev_tools/`, and `tests/scripts/dev_tools/test_validate_orchestrator_state_completion.py`.
 
 ## Revert Signals
 

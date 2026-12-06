@@ -67,7 +67,7 @@ Describe 'Committed blast-radius truth table shape' {
         # destination repository. It is a separate committed artifact that can
         # drift from the repo-root copy, so the negative pin below reads both.
         $script:BundledConfigPath = Join-Path $script:RepoRoot `
-            'extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json'
+            'extensions/drm-harness/resources/claude-customizations/config/blast-radius.json'
         $script:BundledConfig = Get-Content -Path $script:BundledConfigPath -Raw | ConvertFrom-Json -AsHashtable
     }
 
@@ -109,7 +109,7 @@ Describe 'Committed blast-radius truth table shape' {
             # The scope is BOTH committed copies. The bundled base document's
             # module map is never read: a destination's map is derived from the
             # destination's OWN layout by assembleModules, and PAYLOAD_MODULES in
-            # extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive-core.ts
+            # extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-core.ts
             # is the live source of a destination's payload modules. The former
             # comment here exempted the bundled copy on the ground that its map
             # describes the destination repository's subsystems, which was not
@@ -138,7 +138,7 @@ Describe 'Committed blast-radius truth table shape' {
             # The bundled modules key set must be a subset of the payload module
             # names the push-down itself creates in a destination. The
             # authoritative source is PAYLOAD_MODULES in
-            # extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive-core.ts.
+            # extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-core.ts.
             # A subset relation rather than equality is asserted so shrinking the
             # payload set does not require editing this test in lockstep.
             # Mirrors test_class_three_bundled_modules_are_payload_modules_only
@@ -379,7 +379,7 @@ Describe 'Committed blast-radius truth table shape' {
                 -FeatureFolder '2026-08-15-example-benchmark-item' `
                 -Config $script:CommittedConfig -ComputedAt '2026-08-15T09-48'
             $extensionRadius = Get-BlastRadius -SpecText '' `
-                -PlanText '- [ ] [P1-T1] Edit `extensions/drm-copilot/src/lib/foo.ts`.' `
+                -PlanText '- [ ] [P1-T1] Edit `extensions/drm-harness/src/lib/foo.ts`.' `
                 -FeatureFolder '2026-08-15-example-extension-item' `
                 -Config $script:CommittedConfig -ComputedAt '2026-08-15T09-48'
 

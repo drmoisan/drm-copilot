@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )
@@ -20,7 +20,7 @@ CANONICAL_ROUTING_CONFIG = REPO_ROOT / "config" / "orchestration-routing.json"
 SHARED_ROUTING_CONFIG = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "config"
     / "orchestration-routing.json"

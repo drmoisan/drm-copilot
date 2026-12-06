@@ -9,32 +9,32 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 ROOT_MIRROR_PAIRS = (
     (
         ".agents/skills/acceptance-criteria-tracking/SKILL.md",
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/acceptance-criteria-tracking/SKILL.md",
     ),
     (
         ".agents/skills/atomic-plan-contract/SKILL.md",
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/atomic-plan-contract/SKILL.md",
     ),
     (
         ".agents/skills/feature-promotion-lifecycle/SKILL.md",
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/feature-promotion-lifecycle/SKILL.md",
     ),
     (
         ".github/prompts/review-feature.prompt.md",
-        "extensions/drm-copilot/resources/customizations/.github/prompts/"
+        "extensions/drm-harness/resources/customizations/.github/prompts/"
         "review-feature.prompt.md",
     ),
     (
         ".github/prompts/orchestrate-work.prompt.md",
-        "extensions/drm-copilot/resources/customizations/.github/prompts/"
+        "extensions/drm-harness/resources/customizations/.github/prompts/"
         "orchestrate-work.prompt.md",
     ),
     (
         ".github/prompts/orchestrate-csharp-work.prompt.md",
-        "extensions/drm-copilot/resources/customizations/.github/prompts/"
+        "extensions/drm-harness/resources/customizations/.github/prompts/"
         "orchestrate-csharp-work.prompt.md",
     ),
 )

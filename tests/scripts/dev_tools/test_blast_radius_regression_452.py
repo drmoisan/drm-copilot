@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 CORPUS_DIR = REPO_ROOT / "tests" / "fixtures" / "blast_radius" / "regression-452"
 CORPUS_PATH = CORPUS_DIR / "under-reporting-corpus.json"
 SELF_HOSTED_CONFIG_PATH = REPO_ROOT / "config" / "blast-radius.json"
-RESOURCES_DIR = REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+RESOURCES_DIR = REPO_ROOT / "extensions" / "drm-harness" / "resources"
 BUNDLED_CONFIG_DIR = RESOURCES_DIR / "claude-customizations" / "config"
 BUNDLED_CONFIG_PATH = BUNDLED_CONFIG_DIR / "blast-radius.json"
 

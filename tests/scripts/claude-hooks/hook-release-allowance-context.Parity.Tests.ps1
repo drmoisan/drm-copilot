@@ -21,8 +21,8 @@ BeforeAll {
     $script:HookRoots = @(
         '.claude/hooks'
         '.codex/hooks'
-        'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-        'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+        'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+        'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
     )
     $script:AllowanceFile = 'release-commit-allowance.json'
 
@@ -98,9 +98,9 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
 
     It 'wires the leg into the <Surface> gate copy under <Root> (AC-21)' -ForEach @(
         @{ Surface = 'Claude'; Root = '.claude/hooks'; Source = '.claude/hooks'; LastLeg = 'Get-OrchestrationParallelRecordsResult' }
-        @{ Surface = 'Claude'; Root = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'; Source = '.claude/hooks'; LastLeg = 'Get-OrchestrationParallelRecordsResult' }
+        @{ Surface = 'Claude'; Root = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks'; Source = '.claude/hooks'; LastLeg = 'Get-OrchestrationParallelRecordsResult' }
         @{ Surface = 'Codex'; Root = '.codex/hooks'; Source = '.codex/hooks'; LastLeg = 'Get-OrchestrationDocsEstateContextResult' }
-        @{ Surface = 'Codex'; Root = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'; Source = '.codex/hooks'; LastLeg = 'Get-OrchestrationDocsEstateContextResult' }
+        @{ Surface = 'Codex'; Root = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'; Source = '.codex/hooks'; LastLeg = 'Get-OrchestrationDocsEstateContextResult' }
     ) {
         # Arrange
         $gateLeaf = 'enforce-orchestration-preimplementation-gate.ps1'
@@ -124,8 +124,8 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
 
     It 'lists the allowance file in no pack manifest and ships it in no root (AC-24)' {
         # Arrange
-        $manifests = @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/resources') -Recurse -Filter '*.json' | Where-Object { $_.Directory.Name -eq 'pack-manifests' })
-        $roots = @('.claude', 'extensions/drm-copilot/resources/claude-customizations/.claude', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.claude')
+        $manifests = @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-harness/resources') -Recurse -Filter '*.json' | Where-Object { $_.Directory.Name -eq 'pack-manifests' })
+        $roots = @('.claude', 'extensions/drm-harness/resources/claude-customizations/.claude', 'extensions/drm-harness/resources/codex-and-agents-customizations/.claude')
 
         # Act
         $listing = @($manifests | Where-Object { (Get-Content -Raw -LiteralPath $_.FullName).Contains($script:AllowanceFile) })
@@ -151,8 +151,8 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
     It 'states the release-commit allowance in <Path> (AC-27)' -ForEach @(
         @{ Path = '.claude/skills/execution-environment/SKILL.md' }
         @{ Path = '.agents/skills/execution-environment/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
     ) {
         # Arrange
         $text = Get-ReleaseParityText -RelativePath $Path
@@ -171,9 +171,9 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
 
     It 'states the release-commit allowance in <Path> (AC-28)' -ForEach @(
         @{ Path = '.agents/skills/orchestrate/SKILL.md'; Source = '.agents/skills/orchestrate/SKILL.md'; Heading = '## Pre-Implementation Gate'; Token = 'Release-commit allowance (issue #1201)' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md'; Source = '.agents/skills/orchestrate/SKILL.md'; Heading = '## Pre-Implementation Gate'; Token = 'Release-commit allowance (issue #1201)' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md'; Source = '.agents/skills/orchestrate/SKILL.md'; Heading = '## Pre-Implementation Gate'; Token = 'Release-commit allowance (issue #1201)' }
         @{ Path = '.claude/rules/orchestrator-state.md'; Source = '.claude/rules/orchestrator-state.md'; Heading = '## Release-Commit Allowance Scope'; Token = 'destination-owned' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md'; Source = '.claude/rules/orchestrator-state.md'; Heading = '## Release-Commit Allowance Scope'; Token = 'destination-owned' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md'; Source = '.claude/rules/orchestrator-state.md'; Heading = '## Release-Commit Allowance Scope'; Token = 'destination-owned' }
     ) {
         # Arrange
         $text = Get-ReleaseParityText -RelativePath $Path
@@ -187,7 +187,7 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
     }
 
     It 'keeps Python and Poetry out of <Leaf> under <Root> (AC-32)' -ForEach @(
-        foreach ($root in '.claude/hooks', '.codex/hooks', 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks') {
+        foreach ($root in '.claude/hooks', '.codex/hooks', 'extensions/drm-harness/resources/claude-customizations/.claude/hooks', 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks') {
             foreach ($leaf in 'hook-release-allowance-context.ps1', 'enforce-orchestration-preimplementation-gate-release.ps1') { @{ Root = $root; Leaf = $leaf } }
         }
     ) {
@@ -200,7 +200,7 @@ Describe 'release-commit allowance parity and absence contracts (issue #1201)' {
     }
 
     It 'prefixes every script-scope variable of <Leaf> under <Root> with ReleaseAllowance' -ForEach @(
-        foreach ($root in '.claude/hooks', '.codex/hooks', 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks') {
+        foreach ($root in '.claude/hooks', '.codex/hooks', 'extensions/drm-harness/resources/claude-customizations/.claude/hooks', 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks') {
             foreach ($leaf in 'hook-release-allowance-context.ps1', 'enforce-orchestration-preimplementation-gate-release.ps1') { @{ Root = $root; Leaf = $leaf } }
         }
     ) {

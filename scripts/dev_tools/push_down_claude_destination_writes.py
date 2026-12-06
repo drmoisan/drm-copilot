@@ -2,7 +2,7 @@
 
 Purpose:
     Align the Python Claude push-down with the TypeScript write path
-    (``extensions/drm-copilot/src/lib/push-down/claude-customizations.ts``).
+    (``extensions/drm-harness/src/lib/push-down/claude-customizations.ts``).
     Registered destination paths are merged into existing destination text,
     ``config/blast-radius.json`` is derived from the destination layout, and
     the published ``config/`` tree is read from the extension bundle.

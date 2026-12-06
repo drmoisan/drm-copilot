@@ -1,7 +1,7 @@
 """Cross-runtime parity tests for the atomic-plan acceptance gates.
 
 The eight `PARITY_*` fixtures below are duplicated verbatim in
-`extensions/drm-copilot/test/lib/validate/plan-gate-parity.test.ts`, together
+`extensions/drm-harness/test/lib/validate/plan-gate-parity.test.ts`, together
 with the same expected finding strings, so a divergence in either runtime's
 message text fails on both sides (spec AC9).
 
@@ -36,7 +36,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 _TYPESCRIPT_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"
@@ -52,7 +52,7 @@ _PYTHON_GATE_MODULES = (
 _TYPESCRIPT_OBSERVABILITY_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"

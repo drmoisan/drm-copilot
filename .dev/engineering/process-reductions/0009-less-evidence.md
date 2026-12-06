@@ -24,60 +24,60 @@ Installed assets (decision D9): installed MCP keeps serving the old policy-audit
 - `.claude/skills/atomic-plan-contract/SKILL.md`: source
 - `.agents/skills/atomic-plan-contract/SKILL.md`: source
 - `.github/skills/atomic-plan-contract/SKILL.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.claude/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.agents/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.github/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.claude/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.agents/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: byte-identical mirror of `.github/skills/atomic-plan-contract/SKILL.md`
 - `.claude/skills/feature-review-workflow/SKILL.md`: source
 - `.agents/skills/feature-review-workflow/SKILL.md`: source
 - `.github/skills/feature-review-workflow/SKILL.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.claude/skills/feature-review-workflow/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.agents/skills/feature-review-workflow/SKILL.md`
-- `extensions/drm-copilot/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.github/skills/feature-review-workflow/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.claude/skills/feature-review-workflow/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.agents/skills/feature-review-workflow/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`: byte-identical mirror of `.github/skills/feature-review-workflow/SKILL.md`
 - `.claude/skills/orchestrate/SKILL.md`: source
 - `.agents/skills/orchestrate/SKILL.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/orchestrate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`: byte-identical mirror of `.claude/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`: byte-identical mirror of `.agents/skills/orchestrate/SKILL.md`
 - `.claude/agents/atomic-planner.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md`: byte-identical mirror of `.claude/agents/atomic-planner.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md`: byte-identical mirror of `.claude/agents/atomic-planner.md`
 - `.codex/agents/atomic-planner.toml`: source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`: byte-identical mirror of `.codex/agents/atomic-planner.toml`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`: byte-identical mirror of `.codex/agents/atomic-planner.toml`
 - `.claude/agents/atomic-executor.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md`: byte-identical mirror of `.claude/agents/atomic-executor.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md`: byte-identical mirror of `.claude/agents/atomic-executor.md`
 - `.codex/agents/atomic-executor.toml`: source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`: byte-identical mirror of `.codex/agents/atomic-executor.toml`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`: byte-identical mirror of `.codex/agents/atomic-executor.toml`
 - `.claude/agents/feature-review.md`: source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md`: byte-identical mirror of `.claude/agents/feature-review.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md`: byte-identical mirror of `.claude/agents/feature-review.md`
 - `.codex/agents/feature-review.toml`: source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml`: byte-identical mirror of `.codex/agents/feature-review.toml`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml`: byte-identical mirror of `.codex/agents/feature-review.toml`
 - `.codex/agents/atomic-planner-c1.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`: generated Codex variant
 - `.codex/agents/atomic-planner-c2.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`: generated Codex variant
 - `.codex/agents/atomic-planner-c3.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`: generated Codex variant
 - `.codex/agents/atomic-planner-c3-elevated.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`: generated Codex variant
 - `.codex/agents/atomic-planner-c4.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`: generated Codex variant
 - `.codex/agents/atomic-executor-c1.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`: generated Codex variant
 - `.codex/agents/atomic-executor-c2.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`: generated Codex variant
 - `.codex/agents/atomic-executor-c3.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`: generated Codex variant
 - `.codex/agents/atomic-executor-c3-elevated.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`: generated Codex variant
 - `.codex/agents/atomic-executor-c4.toml`: generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`: generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`: generated Codex variant
 - `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: source
-- `extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: byte-identical mirror of `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`
+- `extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: byte-identical mirror of `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`
 - `docs/features/templates/policy_audit/AGENTS.md`: source
-- `extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md`: byte-identical mirror of `docs/features/templates/policy_audit/AGENTS.md`
+- `extensions/drm-harness/resources/templates/policy_audit/AGENTS.md`: byte-identical mirror of `docs/features/templates/policy_audit/AGENTS.md`
 - `tests/scripts/claude-runtime/less-evidence-contract.Tests.ps1`: created contract test
 - `docs/engineering/process-reductions/patches/0009-less-evidence.patch`: stored patch
 - `docs/engineering/process-reductions/0009-less-evidence.md`: this entry
 - `docs/engineering/process-reductions/README.md`: index row
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Stored Patch
 
@@ -88,7 +88,7 @@ The check of README `## Revert Order`: `0009` is the highest number, so it is re
 ## Revert Steps
 
 1. Apply the blocks: run `git apply -R` of `patches/0009-less-evidence.patch`, which restores every changed path and deletes `tests/scripts/claude-runtime/less-evidence-contract.Tests.ps1`; then remove the `0009` row from `README.md` and delete this entry. Revert this entry before `0008`, `0006`, `0005`, `0004`, `0003`, `0002`, and `0001`: their hunks and blocks on the changed files hold context that this entry edits, and reverting `0009` first restores that context byte-for-byte, so they apply again unchanged. The control cases `ci-cross-check-synthetic-after-pass` in `tests/scripts/claude-hooks/EpicMergeGateReview.Cases.Helpers.ps1` and `OCR-CROSS-CHECK-SYNTHETIC-ENTRY-VALID` and `OCR-CROSS-CHECK-SYNTHETIC-ENTRY-BLOCKS-COMPLETION` in `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateConcurrentReview.Tests.ps1` are not in the patch and stay, because they test the merge guard and the checkpoint validators, which this entry does not change.
-2. Re-copy mirrors and bundles: copy the three `atomic-plan-contract` sources, the three `feature-review-workflow` sources, the two `orchestrate` sources, `.claude/agents/atomic-planner.md`, `.claude/agents/atomic-executor.md`, `.claude/agents/feature-review.md`, `.codex/agents/feature-review.toml`, `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`, and `docs/features/templates/policy_audit/AGENTS.md` to their bundle paths under `extensions/drm-copilot/resources/`, as listed in `## Files Changed`.
+2. Re-copy mirrors and bundles: copy the three `atomic-plan-contract` sources, the three `feature-review-workflow` sources, the two `orchestrate` sources, `.claude/agents/atomic-planner.md`, `.claude/agents/atomic-executor.md`, `.claude/agents/feature-review.md`, `.codex/agents/feature-review.toml`, `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`, and `docs/features/templates/policy_audit/AGENTS.md` to their bundle paths under `extensions/drm-harness/resources/`, as listed in `## Files Changed`.
 3. Regenerate Codex variants: run `scripts/dev_tools/generate_codex_agent_variants.py` in module form, which regenerates the five variants of `.codex/agents/atomic-planner.toml` and of `.codex/agents/atomic-executor.toml`, the two base bundles, and the variant bundles; then run it with `--check`.
 4. Restore pinned hashes: not applicable, because no `PINNED_FROZEN_SURFACE_HASHES` entry covers these files.
 5. Restore contract-test literals: the patch deletes `tests/scripts/claude-runtime/less-evidence-contract.Tests.ps1`, the only suite that pins this entry's text; no other contract test changes.

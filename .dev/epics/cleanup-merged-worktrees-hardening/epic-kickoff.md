@@ -177,5 +177,5 @@ the manifest, and neither branch is merged into this integration branch.
   `.claude/hooks/enforce-epic-merge-gate.ps1` at 451. Each child adds behavior in new or
   clearly separated files rather than by growing these.
 - Every edit to a `.claude/**` file must be mirrored byte-identically into
-  `extensions/drm-copilot/resources/claude-customizations/.claude/**` so the skill, scripts,
+  `extensions/drm-harness/resources/claude-customizations/.claude/**` so the skill, scripts,
   and hooks push down together.

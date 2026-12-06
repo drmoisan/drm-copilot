@@ -55,7 +55,7 @@ Epic issue: #852.
 ## Goal
 
 Make the enforcement hooks under `.claude/hooks/`, their Codex copies under `.codex/hooks/`, and
-their bundled mirrors under `extensions/drm-copilot/resources/` decide on precise evidence: the
+their bundled mirrors under `extensions/drm-harness/resources/` decide on precise evidence: the
 invocation the hook governs, the feature folder the delegation targets, the worktree that owns the
 run, and the fully resolved path of each operand. Remove the fail-open paths that let a hook exit
 without a decision.
@@ -131,7 +131,7 @@ Waves are numbered from 1 in this narrative; the manifest computation numbers th
   `GENERATED_AGENT_FAMILIES` parity test (#737 consolidation), and apply the leading-comma fix in
   `Get-CodexPreToolUseRegistration` (#746). **#335 is closed as obsolete and is not in scope.**
 
-Every child also updates the bundled mirrors under `extensions/drm-copilot/resources/` for each
+Every child also updates the bundled mirrors under `extensions/drm-harness/resources/` for each
 file it changes, and keeps the bundle-parity tests green.
 
 ## Non-Goals

@@ -37,9 +37,9 @@ Describe 'HarnessMcpConfig module' {
                 'scripts/harness-generation/sources/mcp-servers.json'                                 = $script:Source
                 'packages/mcp-server/package.json'                                                    = '{"name":"pkg","version":"9.8.7"}'
                 '.mcp.json'                                                                           = "{}`n"
-                'extensions/drm-copilot/resources/claude-dir-customizations/.mcp.json'                = "{}`n"
+                'extensions/drm-harness/resources/claude-dir-customizations/.mcp.json'                = "{}`n"
                 '.codex/config.toml'                                                                  = $script:TomlBefore + "[mcp_servers.srv]`ncommand = `"old`"`n`n" + $script:TomlAfter
-                'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml' = $script:TomlBefore + "[mcp_servers.srv]`ncommand = `"old`"`n`n" + $script:TomlAfter
+                'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml' = $script:TomlBefore + "[mcp_servers.srv]`ncommand = `"old`"`n`n" + $script:TomlAfter
             }
             foreach ($key in $Override.Keys) { if ($null -eq $Override[$key]) { $store.Remove($key) } else { $store[$key] = $Override[$key] } }
             $writes = [System.Collections.Generic.List[string]]::new()
@@ -71,8 +71,8 @@ Describe 'HarnessMcpConfig module' {
 
     It 'writes the bundle copy of every target' {
         $files = (Get-HarnessMcpFileMap -Context (New-McpTree).Context).Files
-        @($files.Keys) | Should -Be @('.mcp.json', 'extensions/drm-copilot/resources/claude-dir-customizations/.mcp.json', '.codex/config.toml', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml')
-        $files['extensions/drm-copilot/resources/claude-dir-customizations/.mcp.json'] | Should -BeExactly $files['.mcp.json']
+        @($files.Keys) | Should -Be @('.mcp.json', 'extensions/drm-harness/resources/claude-dir-customizations/.mcp.json', '.codex/config.toml', 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml')
+        $files['extensions/drm-harness/resources/claude-dir-customizations/.mcp.json'] | Should -BeExactly $files['.mcp.json']
     }
 
     It 'reports a drifted region in check mode and writes nothing' {

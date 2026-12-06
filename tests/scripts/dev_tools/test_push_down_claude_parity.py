@@ -33,16 +33,16 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-TS_CUSTOMIZATIONS = "extensions/drm-copilot/src/lib/push-down/claude-customizations.ts"
+TS_CUSTOMIZATIONS = "extensions/drm-harness/src/lib/push-down/claude-customizations.ts"
 TS_DERIVE_CORE = (
-    "extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive-core.ts"
+    "extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-core.ts"
 )
 PY_CUSTOMIZATIONS = "scripts/dev_tools/push_down_claude_customizations.py"
 PY_DESTINATION_WRITES = "scripts/dev_tools/push_down_claude_destination_writes.py"
 PY_DERIVE_CORE = "scripts/dev_tools/push_down_claude_blast_radius_derive_core.py"
 FIXTURE_PATH = Path("tests/fixtures/push_down/routing-merge-parity.json")
 TS_FILESYSTEM_ADAPTER = (
-    "extensions/drm-copilot/src/lib/push-down/claude-filesystem-adapter.ts"
+    "extensions/drm-harness/src/lib/push-down/claude-filesystem-adapter.ts"
 )
 PY_FILESYSTEM = "scripts/dev_tools/push_down_claude_filesystem.py"
 

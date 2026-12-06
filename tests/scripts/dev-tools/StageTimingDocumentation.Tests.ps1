@@ -24,8 +24,8 @@ Describe 'stage_timing writer documentation' {
     It 'STD-SKILL-DOCUMENTS-STAGE-TIMING-IN-EVERY-COPY' -ForEach @(
         @{ Path = '.claude/skills/orchestrate/SKILL.md' },
         @{ Path = '.agents/skills/orchestrate/SKILL.md' },
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' },
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' },
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
     ) {
         $text = Get-TestNormalizedText -RelativePath $Path
 
@@ -37,7 +37,7 @@ Describe 'stage_timing writer documentation' {
 
     It 'STD-AGENT-DOCUMENTS-STAGE-TIMING-IN-BOTH-COPIES' -ForEach @(
         @{ Path = '.claude/agents/orchestrator.md' },
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/agents/orchestrator.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/agents/orchestrator.md' }
     ) {
         $text = Get-TestNormalizedText -RelativePath $Path
 
@@ -49,7 +49,7 @@ Describe 'stage_timing writer documentation' {
 
     It 'STD-RULE-LISTS-STAGE-TIMING-AS-TOLERATED-IN-BOTH-COPIES' -ForEach @(
         @{ Path = '.claude/rules/orchestrator-state.md' },
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
     ) {
         $text = Get-TestNormalizedText -RelativePath $Path
         $raw = [System.IO.File]::ReadAllText((Join-Path -Path $script:repoRoot -ChildPath $Path))

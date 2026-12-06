@@ -65,7 +65,7 @@ DISCOVERY_RULES = DiscoveryRules(
     excluded_prefixes=(
         "tests/",
         "docs/",
-        "extensions/drm-copilot/resources/",
+        "extensions/drm-harness/resources/",
         "node_modules/",
     ),
     excluded_segment="node_modules",

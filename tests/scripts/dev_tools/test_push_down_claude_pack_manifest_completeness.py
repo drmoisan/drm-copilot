@@ -2,7 +2,7 @@
 
 Purpose:
     Python/Codex-side counterpart to
-    `extensions/drm-copilot/test/lib/push-down/claude-pack-manifest-completeness.test.ts`
+    `extensions/drm-harness/test/lib/push-down/claude-pack-manifest-completeness.test.ts`
     (issue #279). `compute_published_paths()` only publishes files listed in a
     selected pack manifest's `paths` array, so a bundled `.claude` agent,
     skill, or hook that is never added to any manifest is silently dropped
@@ -33,7 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_CLAUDE_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / ".claude"
@@ -41,7 +41,7 @@ BUNDLED_CLAUDE_ROOT = (
 MANIFEST_DIR = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / "pack-manifests"

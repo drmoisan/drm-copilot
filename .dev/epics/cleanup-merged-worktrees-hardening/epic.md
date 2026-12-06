@@ -20,7 +20,7 @@ intent:
     - Line coverage >= 85% for every new or modified bash, PowerShell, and TypeScript module, per `.claude/rules/quality-tiers.md`. Bash and PowerShell are exempt from the branch-coverage threshold only because kcov and Pester do not measure branch coverage.
     - Every new bash library function carries bats coverage per `.claude/rules/shell.md`, driven through the `CLEANUP_WT_GIT_BIN` stub seam against checked-in fixtures under `tests/fixtures/cleanup_worktrees/`, with no temporary files.
     - No production source file exceeds the 500-line cap in `.claude/rules/general-code-change.md`. `scripts/bash/cleanup_worktrees_lib.sh` is at 479 lines and `.claude/hooks/enforce-epic-merge-gate.ps1` at 451; new behavior is added in new or clearly separated files rather than by growing these.
-    - Every edit to a `.claude/**` file is mirrored byte-identically into `extensions/drm-copilot/resources/claude-customizations/.claude/**` so the skill, scripts, and hooks push down together.
+    - Every edit to a `.claude/**` file is mirrored byte-identically into `extensions/drm-harness/resources/claude-customizations/.claude/**` so the skill, scripts, and hooks push down together.
 features:
   - issue_num: 630
     feature_folder: 2026-09-06-cleanup-worktrees-skips-detached-head-worktrees-630
@@ -390,7 +390,7 @@ These apply to every child and are repeated in each child's preparation prompt.
 
 1. **Deliver in `drm-copilot`.** No consumer-repository copy is patched. Every `.claude/**` edit is
    mirrored byte-identically into
-   `extensions/drm-copilot/resources/claude-customizations/.claude/**`.
+   `extensions/drm-harness/resources/claude-customizations/.claude/**`.
 2. **File-size cap.** `scripts/bash/cleanup_worktrees_lib.sh` is at 479 lines,
    `.claude/hooks/enforce-epic-merge-gate.ps1` at 451, and
    `.claude/hooks/enforce-epic-worktree-removal-gate.ps1` at 418, against a 500-line cap. New

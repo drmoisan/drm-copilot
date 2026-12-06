@@ -19,8 +19,8 @@ Describe 'enforce-orchestration-preimplementation-gate-classify.ps1 surface pari
         $script:ClassifySurfaceRoots = @(
             '.claude/hooks'
             '.codex/hooks'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         )
         $script:ClassifyPaths = @(
             foreach ($root in $script:ClassifySurfaceRoots) {
@@ -56,8 +56,8 @@ Describe 'enforce-orchestration-preimplementation-gate-classify.ps1 surface pari
     It 'states the issue #1188 classification supplement in the Hook Execution Context section of <Copy>' -ForEach @(
         @{ Copy = '.claude/skills/execution-environment/SKILL.md' }
         @{ Copy = '.agents/skills/execution-environment/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
     ) {
         # Arrange
         $text = [System.IO.File]::ReadAllText((Join-Path $script:RepoRoot $Copy))

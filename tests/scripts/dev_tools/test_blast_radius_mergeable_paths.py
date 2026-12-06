@@ -41,7 +41,7 @@ CONFIG_PATH = REPO_ROOT / "config" / "blast-radius.json"
 BUNDLED_CONFIG_PATH = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / "config"

@@ -19,13 +19,13 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-RESOURCES = REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+RESOURCES = REPO_ROOT / "extensions" / "drm-harness" / "resources"
 COPILOT_BUNDLE = RESOURCES / "customizations"
 CLAUDE_BUNDLE = RESOURCES / "claude-customizations"
 CODEX_BUNDLE = RESOURCES / "codex-and-agents-customizations"
 CODEX_SHARED_LIB = RESOURCES / "lib" / "discovery-validation"
 TOOL_NAMES_SOURCE = (
-    REPO_ROOT / "extensions" / "drm-copilot" / "src" / "repo-automation-tool-names.ts"
+    REPO_ROOT / "extensions" / "drm-harness" / "src" / "repo-automation-tool-names.ts"
 )
 
 ROLES: tuple[str, ...] = (

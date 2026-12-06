@@ -19,7 +19,7 @@
 .PARAMETER Mode
     Plan, the only mode.
 .NOTES
-    PowerShell 7+. Mirrored byte-identically under extensions/drm-copilot/resources/claude-customizations/.
+    PowerShell 7+. Mirrored byte-identically under extensions/drm-harness/resources/claude-customizations/.
 #>
 [CmdletBinding()]
 param(

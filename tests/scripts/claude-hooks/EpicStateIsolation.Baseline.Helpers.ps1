@@ -20,7 +20,7 @@
     than the resolver uses lets the hostile payload through, and the probe then fails.
 
     No function creates a file, runs a process, or reads gitignored state; every payload is an
-    in-memory string. This file is not mirrored under extensions/drm-copilot/resources/.
+    in-memory string. This file is not mirrored under extensions/drm-harness/resources/.
 #>
 
 $script:EpicStateBaselineRepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path

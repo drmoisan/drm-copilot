@@ -184,7 +184,7 @@ Describe 'Generic contract-token rejection (issue #1006)' {
     Context 'Issue 1006 scenario' {
         It 'reports no hard edge for the issue 1006 scenario under <Label>' -ForEach @(
             @{ Label = 'the self-hosted table'; RelativePath = 'config/blast-radius.json' },
-            @{ Label = 'the bundled table'; RelativePath = 'extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json' }
+            @{ Label = 'the bundled table'; RelativePath = 'extensions/drm-harness/resources/claude-customizations/config/blast-radius.json' }
         ) {
             # Arrange
             $config = Read-CommittedTable -RelativePath $RelativePath
@@ -209,7 +209,7 @@ Describe 'Generic contract-token rejection (issue #1006)' {
 
         It 'keeps every detected conflict as an edge at tolerance zero under <Label>' -ForEach @(
             @{ Label = 'the self-hosted table'; RelativePath = 'config/blast-radius.json' },
-            @{ Label = 'the bundled table'; RelativePath = 'extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json' }
+            @{ Label = 'the bundled table'; RelativePath = 'extensions/drm-harness/resources/claude-customizations/config/blast-radius.json' }
         ) {
             # Arrange: a fresh copy of the committed table with only the
             # tolerance set to zero.

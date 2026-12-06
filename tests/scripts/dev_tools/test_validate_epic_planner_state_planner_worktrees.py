@@ -3,7 +3,7 @@
 Parametrize over every ``tests/fixtures/epic_planner_state_planner_worktrees/*.json``
 file and assert that ``validate_epic_planner_state_text`` returns exactly the
 ordered ``expected_errors`` the file records (issue #1161). The TypeScript suite
-``extensions/drm-copilot/test/lib/validate/epic-planner-state-planner-worktrees.test.ts``
+``extensions/drm-harness/test/lib/validate/epic-planner-state-planner-worktrees.test.ts``
 asserts the same files, so the corpus binds the two runtimes to byte-identical
 error strings. The ``recorded-at-*`` and ``blank-recorded-at-ascii-controls``
 rows pin the shared blank set of ``recorded_at`` (six ASCII characters), so a

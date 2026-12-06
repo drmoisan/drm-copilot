@@ -142,7 +142,7 @@ occurring in the test suite rather than in a hook.
 
 Applies to children 669, 670, 671, 672, and 673.
 
-`extensions/drm-copilot/src/repo-automation-service.ts:355-379` composes the `summary` before the
+`extensions/drm-harness/src/repo-automation-service.ts:355-379` composes the `summary` before the
 child process runs and passes no `stdoutArtifactPattern`, unlike `newPotentialEntry` at lines
 225-236. Child output goes to the VS Code extension output channel.
 

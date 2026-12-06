@@ -143,51 +143,51 @@ The lists are representative; the tool's dry-run report and the committed `renam
 
 Criteria marked "pending integration CI" are verified on the integration PR under `child_ci: integration_only`.
 
-- [ ] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
-- [ ] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
-- [ ] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
-- [ ] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
-- [ ] AC-5: Execution evidence records that the committed `rename-mapping.json` holds the X-1 protected spans and that the dry-run report lists no rewrite of a CC-d (X-1) frozen identifier.
-- [ ] AC-6: `git ls-files extensions/drm-copilot` returns no path, and the branch diff records the extension files as renames to `extensions/drm-harness`.
-- [ ] AC-7: `extensions/drm-harness/package.json` has `name` `drm-harness` and `publisher` `DanMoisan`.
-- [ ] AC-8: Every `contributes.commands` id in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
-- [ ] AC-9: Every `contributes.configuration.properties` key in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
-- [ ] AC-10: `packages/mcp-server/package.json` has `name` `@danmoisan/drm-harness-mcp` and a single bin entry `drm-harness-mcp`.
-- [ ] AC-11: The `serverInfo` name in `src/mcp-server.ts` and the MCP provider id and label in `package.json` and `src/mcp-provider.ts` contain no old-name token.
-- [ ] AC-12: The root `name` field in each regenerated `package-lock.json` for the extension and `packages/mcp-server` equals the new package name.
-- [ ] AC-13: Root `package.json` `name` and `displayName` are `drm-harness`.
-- [ ] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
-- [ ] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
-- [ ] AC-16: `.github/workflows/_drm-copilot-extension-tests.yml` keeps its file name, workflow `name:`, and job ids, and its path lines name `extensions/drm-harness`.
-- [ ] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
-- [ ] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
-- [ ] AC-19: A planner test shows an old value with no new value at `Workspace` produces a `copy` operation for that key and target.
-- [ ] AC-20: A planner test shows a new value with no old value produces no `copy` operation.
-- [ ] AC-21: A planner test shows a target with both values set produces `skip` with reason `new-key-set`.
-- [ ] AC-22: A planner test shows a multi-root `workspaceFolderValue` produces `skip` with reason `folder-window-scope` and a report line, and no write.
-- [ ] AC-23: A planner test shows a scope whose marker is present produces only `skip` with reason `already-migrated`.
-- [ ] AC-24: An adapter test shows no `update` call names an old `drmCopilotExtension.` key.
-- [ ] AC-25: An adapter test shows the Global marker is written to `globalState` and the Workspace marker to `workspaceState` only after every update for that scope succeeds.
-- [ ] AC-26: An adapter test shows an `update` rejection logs the key and target and leaves that scope's marker unset.
-- [ ] AC-27: A contract test asserts that the alias suffix set equals the `contributes.commands` suffix set.
-- [ ] AC-28: A registrar test shows every alias forwards its arguments to the new id and returns the new command's result.
-- [ ] AC-29: A registrar test shows each alias shows a non-modal warning naming the old and new id.
-- [ ] AC-30: A registrar test shows each alias writes an output-channel line.
-- [ ] AC-31: No `drmCopilotExtension.` id appears in `contributes.commands`.
-- [ ] AC-32: A registrar test shows that when `DanMoisan.drm-copilot` is installed, no alias is registered and an output-channel line states the reason.
-- [ ] AC-33: `extension.test.ts` covers activation with the old extension present and absent.
-- [ ] AC-34: `jest.legacy-identity-coverage.json` holds an entry at `lines: 85, branches: 75` for each new production file under `src/legacy-identity/`, and the extension `jest.config.cjs` merges it.
-- [ ] AC-35: The coverage gate run passes every per-file threshold, including `src/extension.ts`.
-- [ ] AC-36: Every test file that calls `activate` passes with in-memory mementos and an `inspect`-capable configuration mock, and no test creates a temporary file.
-- [ ] AC-37: The extension `README.md` contains a deprecation note under the heading `Deprecated command ids` that names the old command prefix on at least one line and contains the tokens `removed in the next release` and `installed after the new extension activates`; every README line that names the old prefix lies in that section and contains the word `deprecated` (X-5(b)), and the README holds no other old-name token.
-- [ ] AC-38: The branch diff adds no `.py` file.
-- [ ] AC-39: `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
+- [x] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
+- [x] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
+- [x] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
+- [x] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
+- [x] AC-5: Execution evidence records that the committed `rename-mapping.json` holds the X-1 protected spans and that the dry-run report lists no rewrite of a CC-d (X-1) frozen identifier.
+- [x] AC-6: `git ls-files extensions/drm-copilot` returns no path, and the branch diff records the extension files as renames to `extensions/drm-harness`.
+- [x] AC-7: `extensions/drm-harness/package.json` has `name` `drm-harness` and `publisher` `DanMoisan`.
+- [x] AC-8: Every `contributes.commands` id in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
+- [x] AC-9: Every `contributes.configuration.properties` key in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
+- [x] AC-10: `packages/mcp-server/package.json` has `name` `@danmoisan/drm-harness-mcp` and a single bin entry `drm-harness-mcp`.
+- [x] AC-11: The `serverInfo` name in `src/mcp-server.ts` and the MCP provider id and label in `package.json` and `src/mcp-provider.ts` contain no old-name token.
+- [x] AC-12: The root `name` field in each regenerated `package-lock.json` for the extension and `packages/mcp-server` equals the new package name.
+- [x] AC-13: Root `package.json` `name` and `displayName` are `drm-harness`.
+- [x] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
+- [x] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
+- [x] AC-16: `.github/workflows/_drm-copilot-extension-tests.yml` keeps its file name, workflow `name:`, and job ids, and its path lines name `extensions/drm-harness`.
+- [x] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
+- [x] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
+- [x] AC-19: A planner test shows an old value with no new value at `Workspace` produces a `copy` operation for that key and target.
+- [x] AC-20: A planner test shows a new value with no old value produces no `copy` operation.
+- [x] AC-21: A planner test shows a target with both values set produces `skip` with reason `new-key-set`.
+- [x] AC-22: A planner test shows a multi-root `workspaceFolderValue` produces `skip` with reason `folder-window-scope` and a report line, and no write.
+- [x] AC-23: A planner test shows a scope whose marker is present produces only `skip` with reason `already-migrated`.
+- [x] AC-24: An adapter test shows no `update` call names an old `drmCopilotExtension.` key.
+- [x] AC-25: An adapter test shows the Global marker is written to `globalState` and the Workspace marker to `workspaceState` only after every update for that scope succeeds.
+- [x] AC-26: An adapter test shows an `update` rejection logs the key and target and leaves that scope's marker unset.
+- [x] AC-27: A contract test asserts that the alias suffix set equals the `contributes.commands` suffix set.
+- [x] AC-28: A registrar test shows every alias forwards its arguments to the new id and returns the new command's result.
+- [x] AC-29: A registrar test shows each alias shows a non-modal warning naming the old and new id.
+- [x] AC-30: A registrar test shows each alias writes an output-channel line.
+- [x] AC-31: No `drmCopilotExtension.` id appears in `contributes.commands`.
+- [x] AC-32: A registrar test shows that when `DanMoisan.drm-copilot` is installed, no alias is registered and an output-channel line states the reason.
+- [x] AC-33: `extension.test.ts` covers activation with the old extension present and absent.
+- [x] AC-34: `jest.legacy-identity-coverage.json` holds an entry at `lines: 85, branches: 75` for each new production file under `src/legacy-identity/`, and the extension `jest.config.cjs` merges it.
+- [x] AC-35: The coverage gate run passes every per-file threshold, including `src/extension.ts`.
+- [x] AC-36: Every test file that calls `activate` passes with in-memory mementos and an `inspect`-capable configuration mock, and no test creates a temporary file.
+- [x] AC-37: The extension `README.md` contains a deprecation note under the heading `Deprecated command ids` that names the old command prefix on at least one line and contains the tokens `removed in the next release` and `installed after the new extension activates`; every README line that names the old prefix lies in that section and contains the word `deprecated` (X-5(b)), and the README holds no other old-name token.
+- [x] AC-38: The branch diff adds no `.py` file.
+- [x] AC-39: `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
 - [ ] AC-40: `vsce package` produces `DanMoisan.drm-harness` from `extensions/drm-harness` (pending integration CI).
 - [ ] AC-41: `npm pack` in `packages/mcp-server` produces `@danmoisan/drm-harness-mcp` (pending integration CI).
 - [ ] AC-42: The extension test job passes on Windows and Ubuntu (pending integration CI).
 - [ ] AC-43: The NPM Audit Gate passes for the moved extension manifest (pending integration CI).
-- [ ] AC-44: Before the dry run, the committed `rename-surfaces.json` and `rename-mapping.json` hold the X-10 to X-13 rows of CC-g, and the #1250 collision and data-validation tests (the rule R1, R3, R7, R8, and R10 cases named in `### Guard marker`) pass on the edited data with no #1250 test edited.
-- [ ] AC-45: Every process-reduction ledger record whose recorded region the apply changes is regenerated in the commit that holds the apply output, with each affected entry's `reduction:` token in the commit subject, and `ProcessReductionChain.Ledger.Tests.ps1` tests `PRC-LEDGER-CHAIN-HOLDS` and `PRC-LEDGER-SUBCHAIN-HOLDS` pass after the apply.
+- [x] AC-44: Before the dry run, the committed `rename-surfaces.json` and `rename-mapping.json` hold the X-10 to X-13 rows of CC-g, and the #1250 collision and data-validation tests (the rule R1, R3, R7, R8, and R10 cases named in `### Guard marker`) pass on the edited data with no #1250 test edited.
+- [x] AC-45: Every process-reduction ledger record whose recorded region the apply changes is regenerated in the commit that holds the apply output, with each affected entry's `reduction:` token in the commit subject, and `ProcessReductionChain.Ledger.Tests.ps1` tests `PRC-LEDGER-CHAIN-HOLDS` and `PRC-LEDGER-SUBCHAIN-HOLDS` pass after the apply.
 
 ## Non-Goals
 

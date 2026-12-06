@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "description": "Shared synthetic vectors for the host-principal completion path. tests/discovery_runtime/test_public_host_workflow.py drives the Python authority over a synthetic protected partition and asserts every transition and refusal listed here; extensions/drm-copilot/test/discovery-host-workflow.test.ts drives prepare, one-use consumption and finalization over memory stores and asserts the host-side transitions and refusals. Neither suite reads a file outside the committed tree, launches a process or uses the network.",
+  "description": "Shared synthetic vectors for the host-principal completion path. tests/discovery_runtime/test_public_host_workflow.py drives the Python authority over a synthetic protected partition and asserts every transition and refusal listed here; extensions/drm-harness/test/discovery-host-workflow.test.ts drives prepare, one-use consumption and finalization over memory stores and asserts the host-side transitions and refusals. Neither suite reads a file outside the committed tree, launches a process or uses the network.",
   "identity": {
     "host": "codex",
     "session_id": "session-alpha",

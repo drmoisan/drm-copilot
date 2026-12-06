@@ -6,7 +6,7 @@ condition, that every project must be classified in ``quality-tiers.yml`` and
 that an unclassified project fails CI, and they set coverage figures with no
 precedence for a consuming repository's own root instructions. These tests pin
 the adoption-gated wording in the repo-local copies and in their bundled
-mirrors under ``extensions/drm-copilot/resources/``.
+mirrors under ``extensions/drm-harness/resources/``.
 
 Every search runs over whitespace-normalized text, so a reflowed sentence is
 still found. The module reads repository files only: it creates no file, starts
@@ -23,8 +23,8 @@ import pytest
 # This file lives at tests/scripts/dev_tools/, three parents below the repo root.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-CLAUDE_BUNDLE = "extensions/drm-copilot/resources/claude-customizations/"
-CODEX_BUNDLE = "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+CLAUDE_BUNDLE = "extensions/drm-harness/resources/claude-customizations/"
+CODEX_BUNDLE = "extensions/drm-harness/resources/codex-and-agents-customizations/"
 
 CLAUDE_QUALITY_TIERS = ".claude/rules/quality-tiers.md"
 CLAUDE_GENERAL_CODE_CHANGE = ".claude/rules/general-code-change.md"

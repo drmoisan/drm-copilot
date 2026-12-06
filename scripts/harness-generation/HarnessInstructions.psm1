@@ -25,7 +25,7 @@ function Get-HarnessInstructionPathSet {
     return [pscustomobject]@{
         Agents       = 'AGENTS.md'
         Claude       = 'CLAUDE.md'
-        BundleAgents = 'extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md'
+        BundleAgents = 'extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md'
         RulesFolder  = '.claude/rules'
     }
 }

@@ -18,7 +18,7 @@ import pytest
 
 # Manifest directory the entry point resolves relative to the source root.
 MANIFEST_DIR_RELATIVE = (
-    "extensions/drm-copilot/resources/claude-customizations/pack-manifests"
+    "extensions/drm-harness/resources/claude-customizations/pack-manifests"
 )
 LEGACY_PREFIX = ".claude-variants/csharp-legacy"
 

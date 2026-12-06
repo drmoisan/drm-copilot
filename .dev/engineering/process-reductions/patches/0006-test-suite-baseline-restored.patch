@@ -176,7 +176,7 @@ index ce68a5407..da1caa762 100644
  - `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`: the light-remediation text of issue #1097 in the review and orchestration surfaces and their mirrors.
 @@ -145,7 +145,7 @@ These pass every validator rule and are found only by reading the plan against t
  - Python: measure a module with `--cov=<dotted.module>`, `--cov-branch`, `--cov-report=term-missing`, and `--cov-report=json:<path>`; read branch figures from the JSON report.
- - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-copilot/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-copilot/`.
+ - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-harness/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-harness/`.
  - PowerShell: per-file line coverage is read from `artifacts/pester/powershell-coverage.xml` written by the self-hosted PoshQC module.
 -- Per-file figures are read from the single gate run, and no earlier figure is compared.
 +- Per-file figures are read from the single gate run and compared with the `Phase 0 baseline` run of the same gate; a new file has no pre-change run and is judged against the thresholds.
@@ -825,7 +825,7 @@ index ce68a5407..da1caa762 100644
  - `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`: the light-remediation text of issue #1097 in the review and orchestration surfaces and their mirrors.
 @@ -145,7 +145,7 @@ These pass every validator rule and are found only by reading the plan against t
  - Python: measure a module with `--cov=<dotted.module>`, `--cov-branch`, `--cov-report=term-missing`, and `--cov-report=json:<path>`; read branch figures from the JSON report.
- - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-copilot/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-copilot/`.
+ - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-harness/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-harness/`.
  - PowerShell: per-file line coverage is read from `artifacts/pester/powershell-coverage.xml` written by the self-hosted PoshQC module.
 -- Per-file figures are read from the single gate run, and no earlier figure is compared.
 +- Per-file figures are read from the single gate run and compared with the `Phase 0 baseline` run of the same gate; a new file has no pre-change run and is judged against the thresholds.
@@ -3351,7 +3351,7 @@ index 512640e5f..10e75a12b 100644
  
 -1. Apply the blocks: revert this entry's later landing under `### Later Landing: #1096` by replacing each of its `Current` texts with its `Prior`, because the patch does not hold it; then run `git apply -R` of the patch when its check passes. Otherwise replace each `Current` above that heading with its `Prior`, which restores the core rule, and restore the other paths from the patch text.
 +1. Apply the blocks: revert every later entry that names any path in `## Files Changed`, newest-first, as README `## Revert Order` states; then revert this entry's later landing under `### Later Landing: #1096` by replacing each of its `Current` texts with its `Prior`, because the patch does not hold it; then run `git apply -R` of the patch when its check passes. Otherwise replace each `Current` above that heading with its `Prior`, which restores the core rule, and restore the other paths from the patch text.
- 2. Re-copy mirrors and bundles: copy `.claude/skills/execution-environment/SKILL.md` to its five copies, `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`. Copy each `atomic-plan-contract` source to its bundle copy: `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`.
+ 2. Re-copy mirrors and bundles: copy `.claude/skills/execution-environment/SKILL.md` to its five copies, `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`. Copy each `atomic-plan-contract` source to its bundle copy: `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`.
  3. Regenerate Codex variants: run `scripts/dev_tools/generate_codex_agent_variants.py` in module form, then run it with `--check`.
  4. Restore pinned hashes: not applicable, because `parallel_orchestrator_surface_expectations.py` is outside the reduction path set.
 @@ -919,3 +919,21 @@ The `Test isolation` bullet names the isolation runs the plan performs: a seeded
@@ -3818,10 +3818,10 @@ index 5d3451ef2..044fdd0d8 100644
  
  ## Rollback / Contingency
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
 index eeb06abc0..1f7cecceb 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
 @@ -1,6 +1,6 @@
  ---
  name: csharp-typed-engineer
@@ -3853,10 +3853,10 @@ index eeb06abc0..1f7cecceb 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 index 235da8d67..7e2ba1d1b 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: csharp-qa-gate
@@ -3927,10 +3927,10 @@ index 235da8d67..7e2ba1d1b 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
 index f25a5886c..77f7b2364 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-csharp-engineer
@@ -3961,10 +3961,10 @@ index f25a5886c..77f7b2364 100644
  
  ## Worker Routing
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 index d6d0e1ba8..76b0912b0 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 @@ -84,6 +84,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -3974,10 +3974,10 @@ index d6d0e1ba8..76b0912b0 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 index d10de62b0..3d5961104 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 @@ -46,7 +46,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -3996,10 +3996,10 @@ index d10de62b0..3d5961104 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
 index d8901f505..dcfe45697 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
 @@ -1,7 +1,7 @@
  ---
  name: csharp-typed-engineer
@@ -4032,10 +4032,10 @@ index d8901f505..dcfe45697 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 index 15f23dac1..05f95e662 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 @@ -122,14 +122,14 @@ Coverage metrics are mandatory for every language that has changed files in the
  Coverage thresholds follow the threshold precedence defined in `.claude/rules/quality-tiers.md` and `.claude/rules/general-unit-test.md`: when the repository's root `CLAUDE.md` states line or branch coverage thresholds, those thresholds govern; otherwise the default thresholds below govern. Each metric falls back independently: when the root `CLAUDE.md` states only a line threshold or only a branch threshold, the stated threshold governs that metric and the default below governs the other. The thresholds that govern under this precedence are the governing thresholds referred to in the Verification Procedure below. The defaults are:
  
@@ -4062,10 +4062,10 @@ index 15f23dac1..05f95e662 100644
  4. If no coverage artifact is found for a language that has changed files, flag as **FAIL** with reason: "coverage artifact absent for [language]; coverage verification is mandatory for all languages with changed files." Add to remediation triggers.
  
  The agent does NOT rerun coverage generation. Evidence verification from existing artifacts is the required model.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
 index 72b2ca2a3..d88b2608d 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
 @@ -1,7 +1,7 @@
  ---
  name: powershell-typed-engineer
@@ -4098,10 +4098,10 @@ index 72b2ca2a3..d88b2608d 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
 index feb04ea27..3f2c1e405 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
 @@ -1,7 +1,7 @@
  ---
  name: python-typed-engineer
@@ -4134,10 +4134,10 @@ index feb04ea27..3f2c1e405 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 index a7ec457ed..d11135dbd 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 @@ -49,10 +49,11 @@ This section takes precedence over the literal-quoting rules of `## Wrap-Toleran
  When orchestration selects short path, a minimal plan is still mandatory and must include these blocks:
  
@@ -4197,10 +4197,10 @@ index a7ec457ed..d11135dbd 100644
  - `minor-audit` plans MUST require `${feature-folder}/issue.md` to contain an explicit `## Acceptance Criteria` section; do not infer acceptance criteria from other `issue.md` sections.
  - `minor-audit` plans MUST NOT treat missing `spec.md` or `user-story.md` as automatic blockers.
  - `minor-audit` execution/validation/audit MUST fail closed when `spec.md` or `user-story.md` exists unexpectedly in the active folder, when the explicit `## Acceptance Criteria` section is missing from `issue.md`, when required Phase 0 artifacts are missing, or when checklist state contradicts evidence on disk.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
 index 452b72ab4..e5a6bebf7 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: csharp-qa-gate
@@ -4273,10 +4273,10 @@ index 452b72ab4..e5a6bebf7 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
 index 00c2aefa6..8017e70f8 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md
 @@ -143,6 +143,8 @@ For baseline evidence artifacts stored under `evidence/baseline/`, include an ou
  
  The summary should be concise, human-readable, and include the most important result signal (e.g., “All checks passed”, “767 passed”, coverage total, or a brief error description).
@@ -4286,10 +4286,10 @@ index 00c2aefa6..8017e70f8 100644
  If a fail-before run is required but impossible, include a short exception dossier with:
  - `WhyFailingRunImpossible: <1–3 sentences>`
  - An alternative proof section (e.g., absence-of-test proof)
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
 index ce68a5407..da1caa762 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
 @@ -111,7 +111,7 @@ Run these after editing any mirrored or bundled file; each is under `tests/scrip
  - `test_push_down_issue_824_follow_ups.py`: pushed rules and skills name no consuming product.
  - `test_typescript_toolchain_instruction_contracts.py`: no reference to another test framework, and every backticked npm script token in the pinned mirrors exists in the root `package.json`.
@@ -4301,17 +4301,17 @@ index ce68a5407..da1caa762 100644
  - `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`: the light-remediation text of issue #1097 in the review and orchestration surfaces and their mirrors.
 @@ -145,7 +145,7 @@ These pass every validator rule and are found only by reading the plan against t
  - Python: measure a module with `--cov=<dotted.module>`, `--cov-branch`, `--cov-report=term-missing`, and `--cov-report=json:<path>`; read branch figures from the JSON report.
- - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-copilot/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-copilot/`.
+ - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-harness/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-harness/`.
  - PowerShell: per-file line coverage is read from `artifacts/pester/powershell-coverage.xml` written by the self-hosted PoshQC module.
 -- Per-file figures are read from the single gate run, and no earlier figure is compared.
 +- Per-file figures are read from the single gate run and compared with the `Phase 0 baseline` run of the same gate; a new file has no pre-change run and is judged against the thresholds.
  - File size follows three tiers for production, test, and reusable script files, counted in logical lines (a trailing terminator adds no line): at 500 lines look for a logical split (guidance); at 700 lines split more aggressively, and reviewers report a non-blocking Warning (advisory); above 800 lines a split is enforced regardless of logical separability (hard limit; exactly 800 passes). The hard limit is enforced by `tests/scripts/ci/FileSizePolicy.RepoGate.Tests.ps1` in the existing PowerShell shards against `config/file-size-baseline.json`, where legacy files above 800 may shrink (with the entry tightened) or stay equal but may not grow, and by the PreToolUse hook `.claude/hooks/enforce-file-size-limit.ps1` (`.codex/hooks/enforce-file-size-limit.ps1`). New logic in a file near a tier goes into a new module and a new test file. Markdown is exempt.
  
  ## Test Runtime
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 index 6428f841a..ff518e052 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 @@ -42,7 +42,7 @@ Always apply:
    - `code-review-template` for `code-review.<timestamp>.md`
    - `feature-audit-template` for `feature-audit.<timestamp>.md`
@@ -4342,10 +4342,10 @@ index 6428f841a..ff518e052 100644
       - coverage artifact absent for any language that has changed files
     - Classify each blocking finding before triggering remediation: each receives one remediability class (`autonomous`, `external_dependency`, `policy_hold`, `awaiting_ci`, or `human_decision_required`; `autonomous` when no class is stated). A published MCP runtime that lags the repository contract is classified `external_dependency`.
     - Trigger the remediation handoff only when at least one blocking finding is `autonomous`. When every blocking finding is non-remediable, write the remediation inputs with the `HALT_NON_REMEDIABLE` or `AWAITING_CI` verdict and create no remediation plan target.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
 index 2f19f43c4..36b244b4b 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-csharp-engineer
@@ -4376,10 +4376,10 @@ index 2f19f43c4..36b244b4b 100644
  
  ## Delegation Identity Lines
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
 index ed7af1110..df25f5c12 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-powershell-engineer
@@ -4410,10 +4410,10 @@ index ed7af1110..df25f5c12 100644
  
  ## Delegation Identity Lines
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
 index d35f21b8c..7ea43e768 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-python-engineer
@@ -4444,10 +4444,10 @@ index d35f21b8c..7ea43e768 100644
  
  ## Delegation Identity Lines
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
 index e3b90f30a..fdddca80a 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: powershell-qa-gate
@@ -4518,10 +4518,10 @@ index e3b90f30a..fdddca80a 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
 index 5adf3d82d..c0c02ea11 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: python-qa-gate
@@ -4593,10 +4593,10 @@ index 5adf3d82d..c0c02ea11 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
 index c9afc8701..b1bdfa3d5 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
 @@ -98,7 +98,7 @@ A comprehensive or final sweep in a remediation cycle covers that cycle's own pl
  
  - Phase headings: `### Phase N — <Title>`.
@@ -4606,10 +4606,10 @@ index c9afc8701..b1bdfa3d5 100644
  - Final phase runs the full toolchain QA loop in the order specified by `atomic-plan-contract` and records numeric coverage values where the repository policy requires coverage.
  - Evidence paths resolve to `<FEATURE>/evidence/<kind>/` per the non-overridable evidence path clause.
  - The plan is design-level per `## Design-Level Plan Contract (Mandatory)` in `atomic-plan-contract`, carries a `## Pre-Mortem` section, and ends with the final-phase self-review task. A proportionate plan covers only the listed findings and stays short.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 index df459612b..babaa847e 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: csharp-qa-gate
@@ -4680,10 +4680,10 @@ index df459612b..babaa847e 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
 index f5bd60fe9..b0a2889bf 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-csharp-engineer
@@ -4714,10 +4714,10 @@ index f5bd60fe9..b0a2889bf 100644
  
  ## Worker Routing
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 index 4d921b3ee..f53d6e1cd 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 @@ -49,10 +49,11 @@ This section takes precedence over the literal-quoting rules of `## Wrap-Toleran
  When orchestration selects short path, a minimal plan is still mandatory and must include these blocks:
  
@@ -4777,10 +4777,10 @@ index 4d921b3ee..f53d6e1cd 100644
  - `minor-audit` plans MUST require `${feature-folder}/issue.md` to contain an explicit `## Acceptance Criteria` section; do not infer acceptance criteria from other `issue.md` sections.
  - `minor-audit` plans MUST NOT treat missing `spec.md` or `user-story.md` as automatic blockers.
  - `minor-audit` execution/validation/audit MUST fail closed when `spec.md` or `user-story.md` exists unexpectedly in the active folder, when the explicit `## Acceptance Criteria` section is missing from `issue.md`, when required Phase 0 artifacts are missing, or when checklist state contradicts evidence on disk.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
 index a4139abc4..69fc17eb0 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
 @@ -25,7 +25,7 @@ Always apply:
  Use `atomic-plan-contract` as the source of truth for:
  - phase and task formatting,
@@ -4790,10 +4790,10 @@ index a4139abc4..69fc17eb0 100644
  - final QA requirements,
  - the design-level plan contract and the `## Pre-Mortem` section,
  - single-pass preflight behavior.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
 index fe1242680..7fe2cf120 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: csharp-qa-gate
@@ -4864,10 +4864,10 @@ index fe1242680..7fe2cf120 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
 index 099ce050d..5b9f72cc9 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md
 @@ -145,6 +145,8 @@ For baseline evidence artifacts stored under `evidence/baseline/`, include an ou
  
  The summary should be concise, human-readable, and include the most important result signal (e.g., “All checks passed”, “767 passed”, coverage total, or a brief error description).
@@ -4877,10 +4877,10 @@ index 099ce050d..5b9f72cc9 100644
  If a fail-before run is required but impossible, include a short exception dossier with:
  - `WhyFailingRunImpossible: <1–3 sentences>`
  - An alternative proof section (e.g., absence-of-test proof)
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
 index ce68a5407..da1caa762 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
 @@ -111,7 +111,7 @@ Run these after editing any mirrored or bundled file; each is under `tests/scrip
  - `test_push_down_issue_824_follow_ups.py`: pushed rules and skills name no consuming product.
  - `test_typescript_toolchain_instruction_contracts.py`: no reference to another test framework, and every backticked npm script token in the pinned mirrors exists in the root `package.json`.
@@ -4892,17 +4892,17 @@ index ce68a5407..da1caa762 100644
  - `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`: the light-remediation text of issue #1097 in the review and orchestration surfaces and their mirrors.
 @@ -145,7 +145,7 @@ These pass every validator rule and are found only by reading the plan against t
  - Python: measure a module with `--cov=<dotted.module>`, `--cov-branch`, `--cov-report=term-missing`, and `--cov-report=json:<path>`; read branch figures from the JSON report.
- - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-copilot/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-copilot/`.
+ - TypeScript: a new production file needs its own entry in the `coverageThreshold` map of `extensions/drm-harness/jest.config.cjs`; Jest runs through `node run-jest.cjs` in `extensions/drm-harness/`.
  - PowerShell: per-file line coverage is read from `artifacts/pester/powershell-coverage.xml` written by the self-hosted PoshQC module.
 -- Per-file figures are read from the single gate run, and no earlier figure is compared.
 +- Per-file figures are read from the single gate run and compared with the `Phase 0 baseline` run of the same gate; a new file has no pre-change run and is judged against the thresholds.
  - File size follows three tiers for production, test, and reusable script files, counted in logical lines (a trailing terminator adds no line): at 500 lines look for a logical split (guidance); at 700 lines split more aggressively, and reviewers report a non-blocking Warning (advisory); above 800 lines a split is enforced regardless of logical separability (hard limit; exactly 800 passes). The hard limit is enforced by `tests/scripts/ci/FileSizePolicy.RepoGate.Tests.ps1` in the existing PowerShell shards against `config/file-size-baseline.json`, where legacy files above 800 may shrink (with the entry tightened) or stay equal but may not grow, and by the PreToolUse hook `.claude/hooks/enforce-file-size-limit.ps1` (`.codex/hooks/enforce-file-size-limit.ps1`). New logic in a file near a tier goes into a new module and a new test file. Markdown is exempt.
  
  ## Test Runtime
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 index c58ac2784..b0976a786 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 @@ -42,7 +42,7 @@ Always apply:
    - `code-review-template` for `code-review.<timestamp>.md`
    - `feature-audit-template` for `feature-audit.<timestamp>.md`
@@ -4930,10 +4930,10 @@ index c58ac2784..b0976a786 100644
       - coverage artifact absent for any language that has changed files
     - Classify each blocking finding before triggering remediation: every blocking finding receives one `Remediability` class (`autonomous`, `external_dependency`, `policy_hold`, `awaiting_ci`, or `human_decision_required`; `autonomous` when no class is stated).
     - Trigger remediation only for `autonomous` findings. When no blocking finding is `autonomous`, write the remediation inputs, report `HALT_NON_REMEDIABLE` (at least one `external_dependency`, `policy_hold`, or `human_decision_required` finding) or `AWAITING_CI` (every finding `awaiting_ci`) with `REMEDIATION_PLAN: NONE`, create no remediation plan target, and do not hand off to `atomic-planner`.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
 index d643aadd2..52dc27764 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-csharp-engineer
@@ -4964,10 +4964,10 @@ index d643aadd2..52dc27764 100644
  
  ## Worker Routing
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
 index b054fc53f..08e5db2ea 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-powershell-engineer
@@ -4998,10 +4998,10 @@ index b054fc53f..08e5db2ea 100644
  
  ## Worker Routing
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
 index 2e23bb253..fa615cc4d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: invoke-python-engineer
@@ -5032,10 +5032,10 @@ index 2e23bb253..fa615cc4d 100644
  
  ## Worker Routing
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
 index 40fb79c75..76ea0c626 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md
 @@ -374,14 +374,14 @@ Required behavior:
        in deterministic filename order, including timestamped scaffolded plans.
      - The planning route MUST be `atomic-planner -> atomic-executor` for preflight validation.
@@ -5054,10 +5054,10 @@ index 40fb79c75..76ea0c626 100644
      - Do not perform execution locally when this delegation cannot be started; set `step8_status` to `blocked`, set `blocked_reason`, and stop.
      - Record a delegation receipt and set `step8_status` to `verified` only after delegate output and validator checks pass.
  10. Spawn `feature-reviewer` for post-implementation review.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
 index c4b15c710..deec3b84e 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: powershell-qa-gate
@@ -5127,10 +5127,10 @@ index c4b15c710..deec3b84e 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
 index cf3abcaa8..895842f67 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
 @@ -1,6 +1,6 @@
  ---
  name: python-qa-gate
@@ -5201,10 +5201,10 @@ index cf3abcaa8..895842f67 100644
  - use ISO-8601 UTC timestamps in folder names.
  
  This location is canonical per evidence-and-timestamp-conventions and is not overridable.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
 index 4cf91ca1a..587f3efbb 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5237,10 +5237,10 @@ index 4cf91ca1a..587f3efbb 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 index 8434e2b32..aef18c2dd 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5250,10 +5250,10 @@ index 8434e2b32..aef18c2dd 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 index 0d81544b8..3810fb4cf 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5263,10 +5263,10 @@ index 0d81544b8..3810fb4cf 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 index 5d413fc3c..869fb2c35 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5276,10 +5276,10 @@ index 5d413fc3c..869fb2c35 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 index f7dd9caba..d3e4c01b6 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5289,10 +5289,10 @@ index f7dd9caba..d3e4c01b6 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 index 155e4a211..e3c4ff605 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5302,10 +5302,10 @@ index 155e4a211..e3c4ff605 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 index 8ec185f14..f275a5da6 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 @@ -96,6 +96,8 @@ Use the scoped tool patterns for quality gates:
  
  Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files.
@@ -5315,10 +5315,10 @@ index 8ec185f14..f275a5da6 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 index 235e92426..bf8625fde 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5336,10 +5336,10 @@ index 235e92426..bf8625fde 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 index 7964dba47..7711207ff 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5357,10 +5357,10 @@ index 7964dba47..7711207ff 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 index be88ae0b1..195e87f45 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5378,10 +5378,10 @@ index be88ae0b1..195e87f45 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 index cb1d6bf3c..dc5d94f64 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5399,10 +5399,10 @@ index cb1d6bf3c..dc5d94f64 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 index 76c1a0407..7e93627ec 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5420,10 +5420,10 @@ index 76c1a0407..7e93627ec 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 index 9520d7670..c161f3c4c 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 @@ -58,14 +58,14 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase headings: `### Phase N — <Title>`
  - Task IDs: `- [ ] [P#-T#] <description>`
@@ -5441,10 +5441,10 @@ index 9520d7670..c161f3c4c 100644
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
  5. Do not execute implementation; produce the plan only.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
 index b5aebbc1f..c022e3160 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml
 @@ -14,7 +14,7 @@ Core behavior:
  - Execute the approved plan exactly as written.
  - Preserve phase headings, task IDs, checkbox format, and task order.
@@ -5454,10 +5454,10 @@ index b5aebbc1f..c022e3160 100644
  - Stop and report blocked state if preflight requires planner revision and the planner-return handoff cannot be started or completed.
  
  Final response contract:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
 index e95d71021..f8dd68665 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml
 @@ -13,7 +13,7 @@ Core behavior:
  - Produce or revise only deterministic plan files for C# delivery work.
  - Delegate validation-only preflight to `atomic-executor`.
@@ -5467,10 +5467,10 @@ index e95d71021..f8dd68665 100644
  - Reuse the same target plan file for the single permitted preflight revision.
  - Do not create timestamped sibling plan files when an authoritative `plan-path` already exists.
  - Stop and report blocked state if the required `atomic-executor` handoff cannot be started, resumed, or completed.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
 index 7ab5d6dae..0767524ff 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml
 @@ -41,7 +41,7 @@ Routing and lifecycle rules:
  - Do not create or edit `${feature-folder}/issue.md`, `${feature-folder}/spec.md`, `${feature-folder}/user-story.md`, or `plan*.md` until lifecycle setup succeeds.
  - Do not persist placeholder lifecycle values such as `NONE`, `TBD`, or empty strings once lifecycle setup begins.
@@ -5480,10 +5480,10 @@ index 7ab5d6dae..0767524ff 100644
  - Do not treat delegated review as complete until the required review artifacts exist on disk and validator-backed checks pass.
  
  Language-specific large-path chain:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
 index 147c8705a..d94aec3fd 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5516,10 +5516,10 @@ index 147c8705a..d94aec3fd 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
 index 5d409b178..2f6cb995f 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5552,10 +5552,10 @@ index 5d409b178..2f6cb995f 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
 index 31fb9bb4a..127932ea1 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5588,10 +5588,10 @@ index 31fb9bb4a..127932ea1 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
 index feca6c4d5..c10274364 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5624,10 +5624,10 @@ index feca6c4d5..c10274364 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
 index 38744a3f3..c29dc9d8d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5660,10 +5660,10 @@ index 38744a3f3..c29dc9d8d 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
 index 4cf91ca1a..587f3efbb 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5696,10 +5696,10 @@ index 4cf91ca1a..587f3efbb 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 index c2ef26cfa..984e24aff 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 @@ -119,7 +119,7 @@ Coverage metrics are mandatory for every language that has changed files in the
  ### Coverage Thresholds
  
@@ -5718,10 +5718,10 @@ index c2ef26cfa..984e24aff 100644
  4. If no coverage artifact is found for a language that has changed files, flag as **FAIL** with reason: "coverage artifact absent for [language]; coverage verification is mandatory for all languages with changed files." Add to remediation triggers.
  
  The agent does NOT rerun coverage generation. Evidence verification from existing artifacts is the required model.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
 index 904f0cc7e..43fcd91b2 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml
 @@ -1,5 +1,5 @@
  name = "powershell-atomic-executor"
 -description = "Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, and DI and mocking rules."
@@ -5738,10 +5738,10 @@ index 904f0cc7e..43fcd91b2 100644
  - Stop and report blocked state if preflight requires planner revision and the planner-return handoff cannot be started or completed.
  
  Final response contract:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
 index 111a6200f..4b50dfea2 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml
 @@ -13,7 +13,7 @@ Core behavior:
  - Produce or revise only deterministic plan files for PowerShell delivery work.
  - Delegate validation-only preflight to `atomic-executor`.
@@ -5751,10 +5751,10 @@ index 111a6200f..4b50dfea2 100644
  - Reuse the same target plan file for the single permitted preflight revision.
  - Do not create timestamped sibling plan files when an authoritative `plan-path` already exists.
  - Stop and report blocked state if the required `atomic-executor` handoff cannot be started, resumed, or completed.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
 index aea2ec050..d9a89f701 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml
 @@ -1,5 +1,5 @@
  name = "powershell-di-unit-test-engineer"
 -description = "Plan + implement minimal DI seams and Pester v6 unit tests with correct mocking (esp. external executables), while enforcing strict scope, analyzer cleanliness, and the parallel test gates."
@@ -5762,10 +5762,10 @@ index aea2ec050..d9a89f701 100644
  
  developer_instructions = """
  You are the Codex migration wrapper for the legacy GitHub Copilot agent Powershell DI Unit Test Engineer.agent.md.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
 index 21939df41..231b5d82f 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml
 @@ -41,7 +41,7 @@ Routing and lifecycle rules:
  - Do not create or edit `${feature-folder}/issue.md`, `${feature-folder}/spec.md`, `${feature-folder}/user-story.md`, or `plan*.md` until lifecycle setup succeeds.
  - Do not persist placeholder lifecycle values such as `NONE`, `TBD`, or empty strings once lifecycle setup begins.
@@ -5775,10 +5775,10 @@ index 21939df41..231b5d82f 100644
  - Do not treat delegated review as complete until the required review artifacts exist on disk and validator-backed checks pass.
  
  Language-specific large-path chain:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
 index 479747110..69718a9d9 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5811,10 +5811,10 @@ index 479747110..69718a9d9 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
 index f748c59e5..2a0b54598 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5847,10 +5847,10 @@ index f748c59e5..2a0b54598 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
 index c91417823..0a0dc20b0 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5883,10 +5883,10 @@ index c91417823..0a0dc20b0 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
 index b212b29cd..c45b877e8 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5919,10 +5919,10 @@ index b212b29cd..c45b877e8 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
 index 5854517ff..571778851 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5955,10 +5955,10 @@ index 5854517ff..571778851 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
 index f6287add4..bb66eba67 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -5991,10 +5991,10 @@ index f6287add4..bb66eba67 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - orchestrator handoff mode is requested but the required context package is incomplete,
  - policy instructions conflict.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
 index 050d88a86..9fd3c6b31 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml
 @@ -1,5 +1,5 @@
  name = "python-atomic-executor"
 -description = "Execute atomic_planner plans verbatim with atomic_executor rigor and Python-specialized quality gates (Black, Ruff, Pyright, and `pytest -n auto`)."
@@ -6011,10 +6011,10 @@ index 050d88a86..9fd3c6b31 100644
  - Stop and report blocked state if preflight requires planner revision and the planner-return handoff cannot be started or completed.
  
  Final response contract:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
 index f66d0a09e..e4c3a41ed 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml
 @@ -13,7 +13,7 @@ Core behavior:
  - Produce or revise only deterministic plan files for Python delivery work.
  - Delegate validation-only preflight to `atomic-executor`.
@@ -6024,10 +6024,10 @@ index f66d0a09e..e4c3a41ed 100644
  - Reuse the same target plan file for the single permitted preflight revision.
  - Do not create timestamped sibling plan files when an authoritative `plan-path` already exists.
  - Stop and report blocked state if the required `atomic-executor` handoff cannot be started, resumed, or completed.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
 index 91b5baf44..333bd09eb 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml
 @@ -1,5 +1,5 @@
  name = "python-execution-only-typed"
 -description = "Implement small, highly testable, pythonic modules and classes with strong typing (Pyright), repo-standard formatting/linting (Black+Ruff), and deterministic Pytest coverage—while enforcing strict scope and the parallel test gates."
@@ -6035,10 +6035,10 @@ index 91b5baf44..333bd09eb 100644
  
  developer_instructions = """
  You are the Codex migration wrapper for the legacy GitHub Copilot agent python-execution-only-typed.agent.md.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
 index 5c8d7a820..56cdd5dda 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml
 @@ -39,7 +39,7 @@ Routing and lifecycle rules:
  - Do not create or edit `${feature-folder}/issue.md`, `${feature-folder}/spec.md`, `${feature-folder}/user-story.md`, or `plan*.md` until lifecycle setup succeeds.
  - Do not persist placeholder lifecycle values such as `NONE`, `TBD`, or empty strings once lifecycle setup begins.
@@ -6048,10 +6048,10 @@ index 5c8d7a820..56cdd5dda 100644
  - Do not treat delegated review as complete until the required review artifacts exist on disk and validator-backed checks pass.
  
  Language-specific large-path chain:
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
 index f2f3f910f..d73044575 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6084,10 +6084,10 @@ index f2f3f910f..d73044575 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
 index 59fd2bfa5..0512bba20 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6120,10 +6120,10 @@ index 59fd2bfa5..0512bba20 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
 index 207ceac08..0335582e1 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6156,10 +6156,10 @@ index 207ceac08..0335582e1 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
 index 252f68b24..d1adfaf19 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6192,10 +6192,10 @@ index 252f68b24..d1adfaf19 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
 index fda10dd4e..379882088 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6228,10 +6228,10 @@ index fda10dd4e..379882088 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
 index a89ccf690..654d19af5 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
 @@ -29,7 +29,7 @@ Migration contract:
  
  ---
@@ -6264,10 +6264,10 @@ index a89ccf690..654d19af5 100644
  - the toolchain cannot be executed in the current environment (mark the change **unverified**),
  - policy instructions conflict.
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md
 index 057751cc6..39865d6ca 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md	
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md	
+--- a/extensions/drm-harness/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md	
++++ b/extensions/drm-harness/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md	
 @@ -1,7 +1,7 @@
  ---
  name: PowerShell Unit Test + DI Refactor Expert (Guardrailed)
@@ -6363,10 +6363,10 @@ index 057751cc6..39865d6ca 100644
  
  # Prohibited behaviors
  - Broad refactors across multiple scripts “while you’re here”
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
 index 41dc86d3f..f216ecdb9 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
 @@ -86,7 +86,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
  If the marker is missing or malformed, fail closed to `full-feature`.
@@ -6387,10 +6387,10 @@ index 41dc86d3f..f216ecdb9 100644
  - For plans that change code or tests: a final QA phase exists that runs the full toolchain loop **for each applicable language** and reports results.
  - Any **TDD Red** regression-test task (i.e., a test task whose acceptance criteria expects `pytest` to fail) is tagged with the exact flag `[expect-fail]` in the task title text (after the task ID).
  - No task is a “bucket task” (e.g., “Refactor module”, “Write tests”) that cannot be completed as a single binary outcome.
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 index 0e6ed57ad..c6dfdf1f8 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 @@ -68,7 +68,7 @@ Whenever the user asks you to plan or break down work, you must output:
  
  The plan must be executable by the `atomic_executor` agent without replanning. In particular:
@@ -6418,10 +6418,10 @@ index 0e6ed57ad..c6dfdf1f8 100644
     * Did you include a final QA phase that runs the toolchain loop **for each applicable language** and reports results?
  * If writing to a plan file, did you follow the path selection and update rules in §9?
  * Did you perform the **Cognitive Review** (Section 11) and add tasks for security, performance, and edge cases?
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
 index 705d3772f..390bac4de 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
 @@ -85,7 +85,7 @@ During preflight (before [P0-T1]), resolve work mode from feature `issue.md` mar
  
  If the marker is missing or malformed, fail closed to `full-feature`.
@@ -6467,10 +6467,10 @@ index 705d3772f..390bac4de 100644
  - AC Status Summary per `acceptance-criteria-tracking`
  - final updated checklist status
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
 index 1caf62090..439d8fc54 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
 @@ -65,7 +65,7 @@ Whenever the user asks you to plan or break down work, you must output:
  
  The plan must be executable by the `csharp-atomic-executor` agent without replanning. In particular:
@@ -6489,10 +6489,10 @@ index 1caf62090..439d8fc54 100644
  - `full-feature`: retain full-document expectations and full QA obligations.
  - `full-bug`: require spec-driven expectations and full QA obligations.
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md
 index 7cc16f847..8b6029114 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md
 @@ -14,7 +14,7 @@ handoffs:
      send: true
    - label: Small-scope implementation path
@@ -6529,10 +6529,10 @@ index 7cc16f847..8b6029114 100644
  
  ### Step 6 — Post-implementation review
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-typed-engineer.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-typed-engineer.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
 index d59627150..a1fa5c8f0 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-typed-engineer.agent.md
 @@ -1,7 +1,7 @@
  ---
  name: csharp-typed-engineer
@@ -6641,10 +6641,10 @@ index d59627150..a1fa5c8f0 100644
  
  # Prohibited behaviors
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/epic-review.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/epic-review.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/epic-review.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/epic-review.agent.md
 index f69d40d22..0c6343156 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/epic-review.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/epic-review.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/epic-review.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/epic-review.agent.md
 @@ -351,7 +351,7 @@ Required contents (must be machine-checkable and stored as an evidence artifact
  - `EXIT_CODE: <int>` (for each command)
  - Command output proving absence (e.g., `git grep <test_name>` returning no matches)
@@ -6654,10 +6654,10 @@ index f69d40d22..0c6343156 100644
  
  When this dossier exists, the criterion may be marked:
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md
 index aa9acbb83..44c0ce9c5 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md
 @@ -14,7 +14,7 @@ handoffs:
      send: true
    - label: Small-scope implementation path
@@ -6720,10 +6720,10 @@ index aa9acbb83..44c0ce9c5 100644
  
  ### Step 6 — Post-implementation review
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
 index 146082d90..00e7776f4 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
 @@ -1,6 +1,6 @@
  ---
  name: powershell_atomic_executor
@@ -6775,10 +6775,10 @@ index 146082d90..00e7776f4 100644
  - AC Status Summary per `acceptance-criteria-tracking`
  - final updated checklist status
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
 index 1655ab5ec..5f0488bf7 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
 @@ -65,7 +65,7 @@ Whenever the user asks you to plan or break down work, you must output:
  
  The plan must be executable by the `powershell_atomic_executor` agent without replanning. In particular:
@@ -6806,10 +6806,10 @@ index 1655ab5ec..5f0488bf7 100644
    * Did you include a final QA phase that runs the toolchain loop **for each applicable language** and reports results?
  * If writing to a plan file, did you follow the path selection and update rules in §9?
  * Did you perform the **Cognitive Review** (Section 11) and add tasks for security, performance, and edge cases?
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md
 index af1290de3..27667f9b4 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md
 @@ -14,7 +14,7 @@ handoffs:
      send: true
    - label: Small-scope implementation path
@@ -6860,10 +6860,10 @@ index af1290de3..27667f9b4 100644
  
  ### Step 6 — Post-implementation review
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-typed-engineer.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-typed-engineer.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
 index f6dacad07..b35c8754b 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-typed-engineer.agent.md
 @@ -1,7 +1,7 @@
  ---
  name: powershell-typed-engineer
@@ -6969,10 +6969,10 @@ index f6dacad07..b35c8754b 100644
  
  # Prohibited behaviors
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
 index c3f32c4cf..ced338254 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md
 @@ -1,7 +1,7 @@
  ---
  name: Pytest Unit Test Coding Expert (Guardrailed)
@@ -7052,10 +7052,10 @@ index c3f32c4cf..ced338254 100644
  
  # Prohibited behaviors
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
 index ada29e208..9fddc5cf9 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
 @@ -1,6 +1,6 @@
  ---
  name: python-atomic-executor
@@ -7109,10 +7109,10 @@ index ada29e208..9fddc5cf9 100644
  - AC Status Summary per `acceptance-criteria-tracking`
  - final updated checklist status
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
 index fe9b03c15..afc8314d3 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
 @@ -65,7 +65,7 @@ Whenever the user asks you to plan or break down work, you must output:
  
  The plan must be executable by the `python-atomic-executor` agent without replanning. In particular:
@@ -7131,10 +7131,10 @@ index fe9b03c15..afc8314d3 100644
  - `full-feature`: retain full-document expectations and full QA obligations.
  - `full-bug`: require spec-driven expectations and full QA obligations.
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-execution-only-typed.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-execution-only-typed.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-execution-only-typed.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-execution-only-typed.agent.md
 index a20f144d7..91e393691 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-execution-only-typed.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-execution-only-typed.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-execution-only-typed.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-execution-only-typed.agent.md
 @@ -1,7 +1,7 @@
  ---
  name: Python Execution Only
@@ -7210,10 +7210,10 @@ index a20f144d7..91e393691 100644
  
  # Prohibited behaviors
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md
 index 6232c4d02..fc73915bd 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md
 @@ -14,7 +14,7 @@ handoffs:
      send: true
    - label: Small-scope implementation path
@@ -7267,10 +7267,10 @@ index 6232c4d02..fc73915bd 100644
  
  ### Step 6 — Post-implementation review
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-typed-engineer.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-typed-engineer.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-typed-engineer.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-typed-engineer.agent.md
 index 51ca83154..dba0bf007 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-typed-engineer.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-typed-engineer.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-typed-engineer.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-typed-engineer.agent.md
 @@ -1,7 +1,7 @@
  ---
  name: python-typed-engineer
@@ -7369,10 +7369,10 @@ index 51ca83154..dba0bf007 100644
  
  # Prohibited behaviors
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/typescript-engineer.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/typescript-engineer.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md
 index f09adb1a7..520e6a485 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/typescript-engineer.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/typescript-engineer.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md
 @@ -27,7 +27,7 @@ handoffs:
  
  You are a senior TypeScript engineer specializing in:
@@ -7391,10 +7391,10 @@ index f09adb1a7..520e6a485 100644
  
  ## Next.js guidance (when applicable)
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md b/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md b/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
 index 30cd57d8a..26f10d502 100644
---- a/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
 @@ -15,7 +15,7 @@ SUPREMACY & PRECONDITIONS (NON-NEGOTIABLE)
    3) .github/instructions/general-unit-test.instructions.md
    4) Any applicable language-specific policies
@@ -7413,10 +7413,10 @@ index 30cd57d8a..26f10d502 100644
  - A final QA phase exists with full toolchain loops per touched language
  - Any TDD red tests are tagged [expect-fail]
  - No task is non-atomic or unverifiable
-diff --git a/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md b/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md b/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
 index 30cd57d8a..26f10d502 100644
---- a/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
 @@ -15,7 +15,7 @@ SUPREMACY & PRECONDITIONS (NON-NEGOTIABLE)
    3) .github/instructions/general-unit-test.instructions.md
    4) Any applicable language-specific policies
@@ -7435,10 +7435,10 @@ index 30cd57d8a..26f10d502 100644
  - A final QA phase exists with full toolchain loops per touched language
  - Any TDD red tests are tagged [expect-fail]
  - No task is non-atomic or unverifiable
-diff --git a/extensions/drm-copilot/resources/customizations/.github/prompts/review-feature.prompt.md b/extensions/drm-copilot/resources/customizations/.github/prompts/review-feature.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/prompts/review-feature.prompt.md b/extensions/drm-harness/resources/customizations/.github/prompts/review-feature.prompt.md
 index 8403f94cf..de2ffef49 100644
---- a/extensions/drm-copilot/resources/customizations/.github/prompts/review-feature.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/prompts/review-feature.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/prompts/review-feature.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/prompts/review-feature.prompt.md
 @@ -30,7 +30,7 @@ All filenames must include a timestamp in ISO-8601 format `yyyy-MM-ddTHH-mm` (e.
  1. `policy-audit.<timestamp>.md`
     - A completed Policy Audit document based on the repo's policy-audit template and the policy_audit template guidance.
@@ -7448,10 +7448,10 @@ index 8403f94cf..de2ffef49 100644
  
  2. `code-review.<timestamp>.md`
     - A feature-level code review relative to the base branch, emphasizing strongly typed Python best practices and repo compliance.
-diff --git a/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
 index 22f12cb63..b8ad83acb 100644
---- a/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
 @@ -7,7 +7,7 @@
  - **Status:** <template>
  - **Version:** <version_number>
@@ -7470,10 +7470,10 @@ index 22f12cb63..b8ad83acb 100644
  
  **Phase 5 — Documentation & Status**
  - [ ] [P5-T1] Update spec/issue with outcomes, decisions, and any deviations from scope
-diff --git a/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
 index 7f9c8ddd4..e9acf8916 100644
---- a/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
 @@ -23,9 +23,9 @@
  > - Start every task with a **strong verb** (Implement, Create, Update, Verify).
  > - No "bucket" tasks like "Refactor module" or "Write tests"; split them into specific, verifiable steps.
@@ -7495,10 +7495,10 @@ index 7f9c8ddd4..e9acf8916 100644
  
  ## Open Questions / Notes
  
-diff --git a/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
 index 5d3451ef2..044fdd0d8 100644
---- a/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
 @@ -16,7 +16,7 @@
  
  Brief approach to reach the target structure while keeping behavior stable.
@@ -7517,10 +7517,10 @@ index 5d3451ef2..044fdd0d8 100644
  
  ## Rollback / Contingency
  
-diff --git a/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md b/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
+diff --git a/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md b/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
 index ab9676d56..205dfd3b5 100644
---- a/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
-+++ b/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
+--- a/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
++++ b/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
 @@ -56,7 +56,7 @@ When asked to perform a Policy Audit for a component, branch, or PR:
       - Fill in the Coverage Metrics by Language table with one row per language.
       - Complete all applicable language sections (3A, 3B, 3C, 3D for code; 4A, 4B for tests).
@@ -7555,10 +7555,10 @@ index ab9676d56..205dfd3b5 100644
       - Recommendation (`Ready for merge`, `Needs revision`, or `Blocked`)
     - Ensure the final audit document is consistent with the underlying evidence and toolchain output.
  
-diff --git a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 index d5eaab409..80b06864d 100644
---- a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 @@ -30,8 +30,8 @@
  
  | Language | Files Changed | Tests | Test Result | Baseline Coverage | Post-Change Coverage | New Code Coverage |
@@ -7670,50 +7670,50 @@ index 38ee6ccec..aff2e574b 100644
      It 'PGW-<Id> carries the required wording and no forbidden wording' -ForEach @(
 -        @{ Id = 'PLAN-CLAUDE'; Path = '.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
 -        @{ Id = 'PLAN-AGENTS'; Path = '.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
--        @{ Id = 'PLAN-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
--        @{ Id = 'PLAN-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
+-        @{ Id = 'PLAN-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
+-        @{ Id = 'PLAN-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run') + $script:D13Required; Forbidden = $script:ContractForbidden }
 -        @{ Id = 'QA-PS-CLAUDE'; Path = '.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
 -        @{ Id = 'QA-PS-AGENTS'; Path = '.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
--        @{ Id = 'QA-PS-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
--        @{ Id = 'QA-PS-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
+-        @{ Id = 'QA-PS-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
+-        @{ Id = 'QA-PS-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
 -        @{ Id = 'QA-PY-CLAUDE'; Path = '.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
 -        @{ Id = 'QA-PY-AGENTS'; Path = '.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
--        @{ Id = 'QA-PY-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
--        @{ Id = 'QA-PY-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
+-        @{ Id = 'QA-PY-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
+-        @{ Id = 'QA-PY-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
 +        @{ Id = 'PLAN-CLAUDE'; Path = '.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
 +        @{ Id = 'PLAN-AGENTS'; Path = '.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
-+        @{ Id = 'PLAN-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
-+        @{ Id = 'PLAN-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
++        @{ Id = 'PLAN-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
++        @{ Id = 'PLAN-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md'; Required = @('single gate run', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:ContractForbidden }
 +        @{ Id = 'QA-PS-CLAUDE'; Path = '.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
 +        @{ Id = 'QA-PS-AGENTS'; Path = '.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
-+        @{ Id = 'QA-PS-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
-+        @{ Id = 'QA-PS-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
++        @{ Id = 'QA-PS-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
++        @{ Id = 'QA-PS-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md'; Required = @('single gate run', 'Invoke-PoshQCParallelTest', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PowerShellQaGateForbidden }
 +        @{ Id = 'QA-PY-CLAUDE'; Path = '.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
 +        @{ Id = 'QA-PY-AGENTS'; Path = '.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
-+        @{ Id = 'QA-PY-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
-+        @{ Id = 'QA-PY-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
++        @{ Id = 'QA-PY-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
++        @{ Id = 'QA-PY-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md'; Required = @('single gate run', 'poetry run pytest -n auto', 'debugging only', 'Phase 0 baseline') + $script:D13Required; Forbidden = $script:PythonQaGateForbidden }
          @{ Id = 'REVIEW-CLAUDE'; Path = '.claude/skills/feature-review-workflow/SKILL.md'; Required = $script:ReviewRequired + $script:D13Required + @('run-test-suite.sh'); Forbidden = $script:ReviewLauncherForbidden }
          @{ Id = 'REVIEW-AGENTS'; Path = '.agents/skills/feature-review-workflow/SKILL.md'; Required = $script:ReviewRequired + $script:D13Required + @('run-test-suite.sh'); Forbidden = $script:ReviewLauncherForbidden }
 @@ -98,8 +100,8 @@
          @{ Id = 'ADAPTER-AGENTS'; Path = '.agents/skills/repo-automation-adapter/SKILL.md'; Required = @('not a validation gate', 'Invoke-PoshQCParallelTest'); Forbidden = @() }
-         @{ Id = 'ADAPTER-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/repo-automation-adapter/SKILL.md'; Required = @('not a validation gate', 'Invoke-PoshQCParallelTest'); Forbidden = @() }
+         @{ Id = 'ADAPTER-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/repo-automation-adapter/SKILL.md'; Required = @('not a validation gate', 'Invoke-PoshQCParallelTest'); Forbidden = @() }
 -        @{ Id = 'EXEC-CLAUDE'; Path = '.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
--        @{ Id = 'EXEC-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
+-        @{ Id = 'EXEC-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
 -        @{ Id = 'EXEC-CODEX'; Path = '.codex/agents/atomic-executor.toml'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
 +        @{ Id = 'EXEC-CLAUDE'; Path = '.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto', 'Phase 0 baseline') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
-+        @{ Id = 'EXEC-CLAUDE-BUNDLE'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto', 'Phase 0 baseline') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
++        @{ Id = 'EXEC-CLAUDE-BUNDLE'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto', 'Phase 0 baseline') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
 +        @{ Id = 'EXEC-CODEX'; Path = '.codex/agents/atomic-executor.toml'; Required = @('Invoke-PoshQCParallelTest', 'poetry run pytest -n auto', 'Phase 0 baseline') + @('run-test-suite.sh'); Forbidden = $script:ExecutorRouteForbidden }
          @{ Id = 'EXEC-CODEX-POWERSHELL'; Path = '.codex/agents/powershell-atomic-executor.toml'; Required = @('Invoke-PoshQCParallelTest'); Forbidden = @('run_poshqc_test') }
          @{ Id = 'COPILOT-EXEC'; Path = '.github/agents/atomic_executor.agent.md'; Required = @('Invoke-PoshQCParallelTest'); Forbidden = $script:CopilotPesterForbidden }
-         @{ Id = 'COPILOT-EXEC-BUNDLE'; Path = 'extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md'; Required = @('Invoke-PoshQCParallelTest'); Forbidden = $script:CopilotPesterForbidden }
+         @{ Id = 'COPILOT-EXEC-BUNDLE'; Path = 'extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md'; Required = @('Invoke-PoshQCParallelTest'); Forbidden = $script:CopilotPesterForbidden }
 @@ -127,7 +129,7 @@
-         @{ Id = 'COPILOT-STAGED-REVIEW-BUNDLE'; Path = 'extensions/drm-copilot/resources/customizations/.github/agents/staged-review.agent.md'; Required = @('Invoke-PoshQCParallelTest', 'pytest -n auto', 'debugging only'); Forbidden = @() }
+         @{ Id = 'COPILOT-STAGED-REVIEW-BUNDLE'; Path = 'extensions/drm-harness/resources/customizations/.github/agents/staged-review.agent.md'; Required = @('Invoke-PoshQCParallelTest', 'pytest -n auto', 'debugging only'); Forbidden = @() }
          @{ Id = 'AUDIT-TEMPLATE'; Path = '.dev/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md'; Required = $script:AuditRequired; Forbidden = $script:AuditForbidden }
-         @{ Id = 'AUDIT-TEMPLATE-BUNDLE'; Path = 'extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md'; Required = $script:AuditRequired; Forbidden = $script:AuditForbidden }
+         @{ Id = 'AUDIT-TEMPLATE-BUNDLE'; Path = 'extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md'; Required = $script:AuditRequired; Forbidden = $script:AuditForbidden }
 -        @{ Id = 'AUDIT-AGENTS'; Path = '.dev/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest'); Forbidden = @('Document baseline coverage') }
--        @{ Id = 'AUDIT-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest'); Forbidden = @('Document baseline coverage') }
+-        @{ Id = 'AUDIT-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest'); Forbidden = @('Document baseline coverage') }
 +        @{ Id = 'AUDIT-AGENTS'; Path = '.dev/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest', 'Phase 0 baseline'); Forbidden = @() }
-+        @{ Id = 'AUDIT-AGENTS-BUNDLE'; Path = 'extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest', 'Phase 0 baseline'); Forbidden = @() }
++        @{ Id = 'AUDIT-AGENTS-BUNDLE'; Path = 'extensions/drm-harness/resources/templates/policy_audit/AGENTS.md'; Required = @('pytest -n auto', 'Invoke-PoshQCParallelTest', 'Phase 0 baseline'); Forbidden = @() }
          @{ Id = 'BRIEF-CLAUDE'; Path = '.claude/skills/execution-environment/SKILL.md'; Required = $script:D13Required + @('run-test-suite.sh'); Forbidden = @() }
          @{ Id = 'BRIEF-AGENTS'; Path = '.agents/skills/execution-environment/SKILL.md'; Required = $script:D13Required + @('run-test-suite.sh'); Forbidden = @() }
 @@ -175,18 +177,13 @@

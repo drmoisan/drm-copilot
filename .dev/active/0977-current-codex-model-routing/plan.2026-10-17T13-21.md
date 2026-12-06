@@ -34,20 +34,20 @@ Change current model identities and corresponding role prose, plus the explicitl
 
 Brace notation denotes only listed alternatives. Tasks may write only their named set and evidence. Report necessary repairs outside these sets to the parent instead of extending scope silently.
 
-**POLICY:** config/orchestration-routing.json; extensions/drm-copilot/resources/config/orchestration-routing.json; extensions/drm-copilot/resources/claude-customizations/config/orchestration-routing.json. No Codex-bundle policy copy.
+**POLICY:** config/orchestration-routing.json; extensions/drm-harness/resources/config/orchestration-routing.json; extensions/drm-harness/resources/claude-customizations/config/orchestration-routing.json. No Codex-bundle policy copy.
 
 **PY-SOURCE:** scripts/dev_tools/resolve_codex_deployment.py and scripts/dev_tools/generate_codex_agent_variants.py.
-**TS-SOURCE:** extensions/drm-copilot/src/lib/validate/orchestrator-state-codex-model-routing.ts.
-**PS-SOURCE:** .claude/lib/codex-routing/CodexDeployment.psm1; mirrors extensions/drm-copilot/resources/lib/codex-routing/CodexDeployment.psm1 and extensions/drm-copilot/resources/claude-customizations/.claude/lib/codex-routing/CodexDeployment.psm1. CodexRouting.Manifest.Tests.ps1 and test_push_down_claude_resource_contracts.py assert the third copy.
-**HOOK:** .codex/hooks/record-subagent-routing-attestation.ps1 and its same-relative-path copy under extensions/drm-copilot/resources/codex-and-agents-customizations/.
+**TS-SOURCE:** extensions/drm-harness/src/lib/validate/orchestrator-state-codex-model-routing.ts.
+**PS-SOURCE:** .claude/lib/codex-routing/CodexDeployment.psm1; mirrors extensions/drm-harness/resources/lib/codex-routing/CodexDeployment.psm1 and extensions/drm-harness/resources/claude-customizations/.claude/lib/codex-routing/CodexDeployment.psm1. CodexRouting.Manifest.Tests.ps1 and test_push_down_claude_resource_contracts.py assert the third copy.
+**HOOK:** .codex/hooks/record-subagent-routing-attestation.ps1 and its same-relative-path copy under extensions/drm-harness/resources/codex-and-agents-customizations/.
 **ATTESTATION AUXILIARY:** FEATURE/attestation-coverage-addendum.md authorizes tests/scripts/codex-hooks/{subagent-attestation-persistence,subagent-attestation-command}.Tests.ps1 and minimal behavior-preserving seams in HOOK. Only if the 500-line cap requires it, additionally authorize .codex/hooks/codex-subagent-attestation-command.ps1, its same-relative-path Codex bundle mirror, and the Codex bundle pack-manifests/core.json registration. These exact auxiliary files join the closed source/test/mirror sets; the addendum supplies their implementation and coverage obligations.
 **EPICS:** .codex/agents/{epic-planner,epic-orchestrator}.toml and same-relative-path copies under that Codex bundle.
 **SKILLS:** .agents/skills/{codex-model-routing,epic-plan,epic-orchestrate,orchestrate,orchestrator-workflow}/SKILL.md and same-relative-path copies under that Codex bundle. These current Codex routing policy/prose edits are expressly authorized.
 
 **BASE-PROSE:** .codex/agents/orchestrator.toml developer_instructions; update its current C3 role prose before generation, which preserves instruction bodies.
 
-**GENERATED:** twelve families orchestrator, atomic-planner, atomic-executor, feature-reviewer, task-researcher, prd-feature, pr-author, commit-steward, python-typed-engineer, powershell-typed-engineer, typescript-engineer, csharp-typed-engineer; for each, .codex/agents/<family>.toml and <family>-{c1,c2,c3,c3-elevated,c4}.toml, plus identical paths under extensions/drm-copilot/resources/codex-and-agents-customizations/; six generator-owned pack-manifests/{core,python,powershell,typescript,csharp-modern,csharp-legacy}.json under that bundle. One generator task owns these outputs.
-**OVERRIDE:** extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml. This active bundle-only legacy C# default is not generator-owned and has no source mirror; replace only its model with gpt-6.1-sol, preserving reasoning effort, instruction body, and other settings.
+**GENERATED:** twelve families orchestrator, atomic-planner, atomic-executor, feature-reviewer, task-researcher, prd-feature, pr-author, commit-steward, python-typed-engineer, powershell-typed-engineer, typescript-engineer, csharp-typed-engineer; for each, .codex/agents/<family>.toml and <family>-{c1,c2,c3,c3-elevated,c4}.toml, plus identical paths under extensions/drm-harness/resources/codex-and-agents-customizations/; six generator-owned pack-manifests/{core,python,powershell,typescript,csharp-modern,csharp-legacy}.json under that bundle. One generator task owns these outputs.
+**OVERRIDE:** extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml. This active bundle-only legacy C# default is not generator-owned and has no source mirror; replace only its model with gpt-6.1-sol, preserving reasoning effort, instruction body, and other settings.
 
 **PY-UPDATE:** these exact files under tests/scripts/dev_tools/:
 
@@ -63,7 +63,7 @@ Brace notation denotes only listed alternatives. Tasks may write only their name
 Also tests/fixtures/codex_routing/deployment.json, the current shared resolver corpus.
 Update all current model/profile expectations in this set, preserving other assertions. Specifically update test_resolves_standalone_base_profiles, test_elevates_c3_for_epic_children, test_resolves_task_researcher_c3_selection_by_context_and_ceiling, test_resolves_commit_steward_standalone_c3_without_overlay, test_cli_emits_stable_deployment_receipt, test_render_variant_replaces_only_top_level_profile_fields, test_render_base_alias_pins_default_c3_profile_without_renaming, and test_codex_agent_contracts_follow_expected_wrapper_or_native_patterns. Rename test_forces_epic_personas_to_sol_ultra to describe Astra/ultra. Wrong-model/overlay test inputs must remain wrong; retain an explicit stale former-model rejection assertion in the existing receipt test module.
 
-**TS-UPDATE:** these exact files under extensions/drm-copilot/test/lib/validate/:
+**TS-UPDATE:** these exact files under extensions/drm-harness/test/lib/validate/:
 
 - codex-deployment.test.ts
 - orchestrator-state-codex-model-routing.test.ts
@@ -75,7 +75,7 @@ Update all current model/profile expectations in this set, preserving other asse
 - epic-planner-launch-evidence.test.ts
 - epic-planner-launch-evidence-test-support.ts
 
-Also extensions/drm-copilot/test/lib/push-down/codex-bundle-publish.integration.test.ts.
+Also extensions/drm-harness/test/lib/push-down/codex-bundle-publish.integration.test.ts.
 Its existing test `publishes the corrected csharp-legacy role file` asserts the OVERRIDE publishes gpt-6.1-sol; update the current-model expectation while preserving its publishing/role assertions. The failed targeted proof identifies the stale override and must pass after the exact model correction.
 Update all current receipt/model/profile expectations and shared support data in this set. Preserve wrong-model, missing-receipt, ceiling, topology, readiness, launch-binding, and mismatch assertions. Keep a stale former-model receipt explicitly invalid under current resolution.
 
@@ -113,7 +113,7 @@ Configured PoshQC coverage does not instrument bundled resources. Keep its compl
 - [x] [P0-T3] Capture repository Python lint baseline over the configured Python population. Write FEATURE/evidence/baseline/python-lint.<timestamp>.md. Acceptance: actual Ruff results are recorded after formatting.
 - [x] [P0-T4] Capture repository Python type-check baseline over the configured Pyright population. Write FEATURE/evidence/baseline/python-typecheck.<timestamp>.md. Acceptance: actual diagnostics are recorded after linting.
 - [x] [P0-T5] Capture complete Python tests/coverage baseline, explicitly measuring both PY-SOURCE dotted modules plus repository coverage; include PY-UPDATE, current corpus, generator freshness, and UNCHANGED CONTRACTS. Write FEATURE/evidence/baseline/python-test.<timestamp>.md. Acceptance: numeric total/changed-module line and branch coverage, counts, and existing failures are recorded.
-- [x] [P0-T6] Capture extension TypeScript formatting baseline over the configured Prettier population in extensions/drm-copilot/. Write FEATURE/evidence/baseline/typescript-format.<timestamp>.md. Acceptance: actual results are recorded.
+- [x] [P0-T6] Capture extension TypeScript formatting baseline over the configured Prettier population in extensions/drm-harness/. Write FEATURE/evidence/baseline/typescript-format.<timestamp>.md. Acceptance: actual results are recorded.
 - [x] [P0-T7] Capture extension TypeScript lint baseline over configured src/test populations. Write FEATURE/evidence/baseline/typescript-lint.<timestamp>.md. Acceptance: actual ESLint findings are recorded after formatting.
 - [x] [P0-T8] Capture extension TypeScript production/test type-check baseline. Write FEATURE/evidence/baseline/typescript-typecheck.<timestamp>.md. Acceptance: both configured compiler populations have actual results after linting.
 - [x] [P0-T9] Capture complete extension Jest coverage baseline, including TS-UPDATE and routing consumers. Write FEATURE/evidence/baseline/typescript-test.<timestamp>.md. Acceptance: numeric total/TS-SOURCE file line and branch coverage, counts, and existing failures are recorded.

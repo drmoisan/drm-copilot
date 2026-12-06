@@ -7,7 +7,7 @@
 
 .DESCRIPTION
     Enumerates every file, dot-entries included, under the five push-down payload roots below
-    extensions/drm-copilot/resources/, applies the PD1 to PD4 patterns of
+    extensions/drm-harness/resources/, applies the PD1 to PD4 patterns of
     config/push-down-privacy-patterns.json with no git user name (PD5 is a publisher-only rule, so the
     gate reads no machine configuration), and expects zero findings. A failure names the relative
     path and the pattern id only. The suite also asserts that neither copy of .claude/settings.json
@@ -23,11 +23,11 @@ BeforeAll {
     $patternText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'config/push-down-privacy-patterns.json') -Raw
     $script:Pattern = ConvertFrom-PushDownPrivacyPatternText -Text $patternText
     $script:PayloadRoot = @(
-        'extensions/drm-copilot/resources/claude-customizations',
-        'extensions/drm-copilot/resources/codex-and-agents-customizations',
-        'extensions/drm-copilot/resources/customizations',
-        'extensions/drm-copilot/resources/ci-workflows',
-        'extensions/drm-copilot/resources/claude-dir-customizations'
+        'extensions/drm-harness/resources/claude-customizations',
+        'extensions/drm-harness/resources/codex-and-agents-customizations',
+        'extensions/drm-harness/resources/customizations',
+        'extensions/drm-harness/resources/ci-workflows',
+        'extensions/drm-harness/resources/claude-dir-customizations'
     )
     $script:PayloadFile = Get-PushDownPrivacyFileList -Root $script:RepoRoot -RelativeRoot $script:PayloadRoot
 }
@@ -45,7 +45,7 @@ Describe 'Push-down payload privacy gate' {
     }
 
     It 'includes dot-entries such as claude-customizations/.claude/settings.json' {
-        $script:PayloadFile | Should -Contain 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json'
+        $script:PayloadFile | Should -Contain 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json'
     }
 
     It 'reports zero PD1 to PD4 findings across the five payload roots' {
@@ -66,7 +66,7 @@ Describe 'Push-down payload privacy gate' {
 Describe '.claude/settings.json permissions' {
     It 'carries no permissions.additionalDirectories in <_>' -ForEach @(
         '.claude/settings.json',
-        'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json'
+        'extensions/drm-harness/resources/claude-customizations/.claude/settings.json'
     ) {
         # Arrange
         $settings = Get-Content -LiteralPath (Join-Path $script:RepoRoot $_) -Raw | ConvertFrom-Json -AsHashtable

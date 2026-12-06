@@ -16,19 +16,19 @@
   - Current implementation is a bidirectional sync engine only: it compares files that exist in both repos, short-circuits on equivalent mtimes/content, syncs both sides to the selected source, and writes a JSON artifact. It does not enumerate one-way missing files, does not rewrite file content, and does not model extension-command mappings.
 - `tests/scripts/dev_tools/test_agentic_sync.py`
   - Provides a strong reusable testing seam: `SyncFileSystem` is exercised with an in-memory implementation, proving the repo already prefers pure copy/sync orchestration with fake filesystem tests instead of temp files.
-- `extensions/drm-copilot/src/extension.ts`
+- `extensions/drm-harness/src/extension.ts`
   - Current extension pattern already registers user-facing commands, resolves bundled resources via `context.extensionUri`, probes Python/PowerShell runtimes, runs bundled scripts with explicit argv arrays and `shell: false`, and binds subprocess `cwd` to the destination workspace.
-- `extensions/drm-copilot/test/extension.test.ts`
+- `extensions/drm-harness/test/extension.test.ts`
   - Existing unit tests verify command registration, runtime detection, bundled-path execution, explicit output args, workspace `cwd`, and deterministic non-zero-exit logging for command execution.
-- `extensions/drm-copilot/test/extension.integration.test.ts`
+- `extensions/drm-harness/test/extension.integration.test.ts`
   - Existing integration-style tests verify the no-copy invariant (bundled scripts execute from the extension install path, not the workspace) and artifact-path contracts for commit/pr-context commands.
-- `extensions/drm-copilot/test/extension.collect-pr-context.test.ts`
+- `extensions/drm-harness/test/extension.collect-pr-context.test.ts`
   - Confirms the repo already splits more specialized command behavior into a focused extension-side test file when a command needs dedicated branch/argument/error-path coverage.
-- `extensions/drm-copilot/package.json`
+- `extensions/drm-harness/package.json`
   - Command contributions exist only for `scaffoldExtension.helloPython`, `scaffoldExtension.helloPowerShell`, `scaffoldExtension.collectCommitContext`, and `scaffoldExtension.collectPrContext`; there is no current command surface for the feature-promotion/orchestration scripts referenced in `.github` content.
-- `extensions/drm-copilot/resources/templates/collect_commit_context.py`
+- `extensions/drm-harness/resources/templates/collect_commit_context.py`
   - Confirms the extension can bundle standalone Python entrypoints under `resources/templates/`.
-- `extensions/drm-copilot/resources/templates/collect_pr_context.py`
+- `extensions/drm-harness/resources/templates/collect_pr_context.py`
   - Confirms the extension can also bundle thin wrapper scripts that import a packaged Python module tree from `resources/scripts/`, proving packaged Python logic can live beyond single-file templates.
 - `artifacts/research/20260301-scaffold-extension-extension-side-execution-research.md`
   - Prior repository research established the accepted extension boundary pattern: bundled resource execution, destination-workspace `cwd`, and no script materialization into the workspace root.
@@ -47,7 +47,7 @@
   - Verified that `.github` content currently mentions the PR-context collector plus four feature-promotion/orchestration scripts, but only PR-context has a real extension command today.
 - `scaffoldExtension\.|drm-copilot:|collectCommitContext|collectPrContext` inside `.github/**`
   - Found no existing extension-command references in copied `.github` content, so the push-down tool must introduce a new canonical textual reference format rather than preserving an existing one.
-- `extensions/drm-copilot/resources/**`
+- `extensions/drm-harness/resources/**`
   - Found both bundled template entrypoints (`collect_commit_context.py`, `collect_pr_context.py`) and a packaged Python subtree under `resources/scripts/dev_tools/pr_context/*`, proving the extension already supports packaged resource layouts for Python logic.
 
 ### External Research
@@ -77,7 +77,7 @@ The existing Python and extension layers already provide most of the building bl
   - It never creates a missing destination file.
   - It never rewrites file content.
   - It writes an artifact summary using a small, testable dataclass model.
-- `extensions/drm-copilot/src/extension.ts` is already a **bundled command adapter** layer.
+- `extensions/drm-harness/src/extension.ts` is already a **bundled command adapter** layer.
   - It resolves scripts from extension resources.
   - It executes with explicit argv arrays and `shell: false`.
   - It runs in the destination workspace `cwd`.
@@ -118,7 +118,7 @@ That means the first release cannot rely on “implemented command only” rewri
 ### Complete Examples
 
 ```typescript
-// Source: extensions/drm-copilot/src/extension.ts
+// Source: extensions/drm-harness/src/extension.ts
 // Existing canonical extension-side command adapter pattern.
 const scriptPath = vscode.Uri.joinPath(
   context.extensionUri,
@@ -282,19 +282,19 @@ Specific implementation hooks likely to change:
   - `tests/scripts/dev_tools/test_push_down_copilot_customizations.py` (new)
     - overwrite/copy/rewrite/no-rewrite/unmatched-reference coverage using in-memory filesystem doubles.
 - Extension layer
-  - `extensions/drm-copilot/src/extension.ts`
+  - `extensions/drm-harness/src/extension.ts`
     - extract inline command registrations into a catalog-driven registration flow
     - add placeholder registration helper
     - keep `executeBundledScript(...)` for implemented commands
-  - `extensions/drm-copilot/package.json`
+  - `extensions/drm-harness/package.json`
     - add command contributions for placeholder commands that the rewritten docs will reference.
-  - `extensions/drm-copilot/test/extension.test.ts`
+  - `extensions/drm-harness/test/extension.test.ts`
     - assert placeholder registration and deterministic not-implemented errors.
-  - `extensions/drm-copilot/test/extension.integration.test.ts`
+  - `extensions/drm-harness/test/extension.integration.test.ts`
     - assert rewritten references point to extension commands, not workspace-local script paths.
-  - `extensions/drm-copilot/test/extension.collect-pr-context.test.ts`
+  - `extensions/drm-harness/test/extension.collect-pr-context.test.ts`
     - likely unchanged except for any shared command-catalog expectations if the real-command registry is centralized.
-  - `extensions/drm-copilot/resources/templates/` and/or `resources/scripts/`
+  - `extensions/drm-harness/resources/templates/` and/or `resources/scripts/`
     - only change when a currently-placeholder script graduates to a real bundled command.
 
 Why this is the best fit for repo policies and current architecture:

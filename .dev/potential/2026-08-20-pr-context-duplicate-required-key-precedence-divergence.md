@@ -21,7 +21,7 @@ The Python and TypeScript PR-context verification-evidence parsers disagree on w
 
 1. Author (or locate) a canonical evidence artifact that carries a required key twice — for example two `Command:` lines, or two `Timestamp:` lines.
 2. Parse it with `scripts/dev_tools/pr_context/verification_evidence.py` (`parse_verification_evidence_markdown`).
-3. Parse the same text with `extensions/drm-copilot/src/lib/pr-context/verification-evidence.ts` (`parseVerificationEvidenceMarkdown`).
+3. Parse the same text with `extensions/drm-harness/src/lib/pr-context/verification-evidence.ts` (`parseVerificationEvidenceMarkdown`).
 4. Compare the two parsed records, and compare the rendered Verification rows produced by each runtime's collector.
 
 ## Expected Behavior
@@ -51,7 +51,7 @@ if key in REQUIRED_FIELDS:
     parsed[key] = value.strip()
 ```
 
-TypeScript (`extensions/drm-copilot/src/lib/pr-context/verification-evidence.ts`) — guarded, first wins:
+TypeScript (`extensions/drm-harness/src/lib/pr-context/verification-evidence.ts`) — guarded, first wins:
 
 ```typescript
 if (
@@ -84,7 +84,7 @@ The new `ExpectedExitCode` key is **not** affected: both runtimes take the first
 Files to inspect:
 
 - `scripts/dev_tools/pr_context/verification_evidence.py`
-- `extensions/drm-copilot/src/lib/pr-context/verification-evidence.ts` (comment at lines 125-126)
+- `extensions/drm-harness/src/lib/pr-context/verification-evidence.ts` (comment at lines 125-126)
 
 ## Proposed Fix / Validation Ideas
 

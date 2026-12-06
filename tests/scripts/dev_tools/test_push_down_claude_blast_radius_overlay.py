@@ -1,7 +1,7 @@
 """Destination blast-radius overlay through the Python Claude push-down (issue #508).
 
 Mirrors ``claude-blast-radius-overlay.test.ts`` and the #508 carriage case in
-``claude-config-carriage.test.ts`` (``extensions/drm-copilot/test/lib/push-down/``): the
+``claude-config-carriage.test.ts`` (``extensions/drm-harness/test/lib/push-down/``): the
 destination-owned ``config/blast-radius.local.json`` is composed onto the
 regenerated ``config/blast-radius.json`` on every push, is never published
 from the source, and is never written by a push. Every filesystem is in
@@ -47,7 +47,7 @@ JsonObject = dict[str, object]
 SOURCE = Path("/repo")
 DEST = Path("/dest")
 # CONFIG_PUBLISH_ROOT recorded by P0-T9: the bundle root inside the source.
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 TARGET = DEST / "config" / "blast-radius.json"
 OVERLAY = DEST / "config" / "blast-radius.local.json"
 OVERLAY_REL = BLAST_RADIUS_OVERLAY_RELATIVE_PATH

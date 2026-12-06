@@ -179,7 +179,7 @@ exclude = [
   ".idea",
   ".ruff_cache",
   ".venv",
-    "drm-copilot",
+    "drm-harness",
   "build",
     "dist",
     "node_modules"

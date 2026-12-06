@@ -219,7 +219,7 @@ Describe 'File-shaped token classification (issue #797)' {
         # file a plan writes, so the classifier must record it as a path.
         It 'classifies the file-shaped token <_> as concrete' -ForEach @(
             'tests/shell/foo.bats',
-            'extensions/drm-copilot/jest.config.cjs',
+            'extensions/drm-harness/jest.config.cjs',
             'tests/out/run.out',
             '.agents/skills/x/refs/foo.bats',
             '.claude/lib/x/.shellcheckrc',
@@ -242,10 +242,10 @@ Describe 'File-shaped token classification (issue #797)' {
         # drive-qualified tokens, and separator-free tokens are not file
         # citations; the file-shape rule must not re-admit them (issue #489).
         It 'still rejects the non-file token <_>' -ForEach @(
-            'extensions/drm-copilot',
+            'extensions/drm-harness',
             'scripts/dev_tools',
             '.claude/rules/',
-            'extensions/drm-copilot/resources/claude-customizations/.claude',
+            'extensions/drm-harness/resources/claude-customizations/.claude',
             'good_wt/.git',
             'release/v1.2.0',
             'actions/setup-node@v4.0.2',

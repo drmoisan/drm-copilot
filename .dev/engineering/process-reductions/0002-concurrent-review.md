@@ -28,26 +28,26 @@ The reduction removes the wait of CI behind review, as research section 6 of `do
 - `.claude/lib/orchestrator-state/OrchestratorState.psm1`
 - `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`
 - `.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts`
-- `extensions/drm-copilot/jest.config.cjs`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/parallel-orchestrate/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/orchestrator.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorState.psm1`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts`
+- `extensions/drm-harness/jest.config.cjs`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/parallel-orchestrate/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/orchestrator.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorState.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`, a byte-identical bundle copy
 - `scripts/dev_tools/_orchestrator_state_concurrent_review.py`, new
 - `tests/scripts/dev_tools/test_orchestrator_state_concurrent_review.py`, new
 - `tests/fixtures/orchestrator_state_concurrent_review/` (twelve corpus files), new
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-concurrent-review.ts`, new
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-concurrent-review.test.ts`, new
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-concurrent-review.ts`, new
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-concurrent-review.test.ts`, new
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateConcurrentReview.Tests.ps1`, new
 - `tests/scripts/claude-runtime/concurrent-review-skill-contract.Tests.ps1`, new
 - `.claude/skills/execution-environment/SKILL.md`, the deferred brief wording (K3): the merge guard, the merge-text rule, the join, the checkpoint route, and the contract suite
-- `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`, byte-identical copies of the brief
+- `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`, byte-identical copies of the brief
 - `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`, the `PCW-BRIEF-` rows of the deferred brief wording
 - `docs/engineering/process-reductions/README.md`, the index row of this entry
 
@@ -128,7 +128,7 @@ These rules apply only when a checkpoint contains the top-level key `review_mode
 - **`head_sha`.** Each `remediation_loop.review_outcomes[]` entry of a concurrent run carries `head_sha`: the head the review ran against, a full lowercase object id of 40 or 64 characters. Plain validation does not read it.
 - **Last-entry semantics.** Only the final `review_outcomes[]` element counts, so an earlier `PASS` never satisfies a rule.
 - **Readiness.** Under the key, PR-creation readiness stops rejecting `step7_status` for the value `pending` only. `blocked`, and every other step, keep today's result. TypeScript has no readiness port.
-- **Completion.** Under the key, `require_complete` appends exactly one of these strings after the existing completion checks, byte-identical in `scripts/dev_tools/_orchestrator_state_concurrent_review.py`, `extensions/drm-copilot/src/lib/validate/orchestrator-state-concurrent-review.ts`, and `Get-OrchestratorStateCompletionConcurrentReviewError` in `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, and pinned by the corpus `tests/fixtures/orchestrator_state_concurrent_review/`. The second is reported only when the first does not apply. Validators do no git work.
+- **Completion.** Under the key, `require_complete` appends exactly one of these strings after the existing completion checks, byte-identical in `scripts/dev_tools/_orchestrator_state_concurrent_review.py`, `extensions/drm-harness/src/lib/validate/orchestrator-state-concurrent-review.ts`, and `Get-OrchestratorStateCompletionConcurrentReviewError` in `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, and pinned by the corpus `tests/fixtures/orchestrator_state_concurrent_review/`. The second is reported only when the first does not apply. Validators do no git work.
   - `Checkpoint completion validation failed: review_mode concurrent requires a last review_outcomes entry with verdict PASS.`
   - `Checkpoint completion validation failed: review_mode concurrent requires head_sha on the last review_outcomes entry.`
 - **Merge guard.** `.claude/hooks/enforce-epic-merge-gate-review.ps1`, byte-identical at `.codex/hooks/`, runs before every allow branch of both merge gates. It denies with `REVIEW_GATE_NOT_PASSED`, `REVIEW_GATE_HEAD_STALE`, or `REVIEW_GATE_HEAD_UNRESOLVED`, each after the token `EPIC_MERGE_GATE_BLOCKED`. A later head is current only when the reviewed head is its ancestor and every path changed since then lies inside `feature-folder`, so a code change after the review, including a merge of `origin/main`, is stale. A merge must be one plain `gh pr merge` of one number as its own Bash call: under the key, text that could be a merge and cannot be bound to one pull request is denied with `REVIEW_GATE_HEAD_UNRESOLVED`, before any process and before the out-of-scope allow of both gates.
@@ -378,7 +378,7 @@ function Get-OrchestratorStateCompletionConcurrentReviewError {
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
 import { validateConcurrentReviewCompletion } from "./orchestrator-state-concurrent-review";
@@ -388,7 +388,7 @@ import { validateConcurrentReviewCompletion } from "./orchestrator-state-concurr
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
  *       contract, the routing contract, and the concurrent review record.
@@ -400,7 +400,7 @@ import { validateConcurrentReviewCompletion } from "./orchestrator-state-concurr
 
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
     errors.push(...validateConcurrentReviewCompletion(stateMap));
@@ -410,7 +410,7 @@ import { validateConcurrentReviewCompletion } from "./orchestrator-state-concurr
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/jest.config.cjs
+### Revert Block: extensions/drm-harness/jest.config.cjs
 
 ````Current
     // Issue #1097: the completion rule under review_mode concurrent.
@@ -489,8 +489,8 @@ The top-level checkpoint key `review_mode` selects the concurrent run sequence. 
 
 ## Revert Steps
 
-1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, in the order of this entry. Then delete `scripts/dev_tools/_orchestrator_state_concurrent_review.py`, `tests/scripts/dev_tools/test_orchestrator_state_concurrent_review.py`, `extensions/drm-copilot/src/lib/validate/orchestrator-state-concurrent-review.ts`, `extensions/drm-copilot/test/lib/validate/orchestrator-state-concurrent-review.test.ts`, the folder `tests/fixtures/orchestrator_state_concurrent_review/`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateConcurrentReview.Tests.ps1`, and `tests/scripts/claude-runtime/concurrent-review-skill-contract.Tests.ps1`. Leave the merge guard in place, because it is inert without the key.
-2. Re-copy mirrors and bundles: copy each of these to its bundle path under `extensions/drm-copilot/resources/`: `.claude/skills/orchestrate/SKILL.md`, `.claude/skills/parallel-orchestrate/SKILL.md`, `.claude/rules/orchestrator-state.md`, `.claude/agents/orchestrator.md`, and the three modules `OrchestratorState.psm1`, `OrchestratorStateCompletionChecks.psm1`, and `OrchestratorStateCompletion.psm1` under `claude-customizations/`, and `.agents/skills/orchestrate/SKILL.md` and `.agents/skills/orchestrator-state/SKILL.md` under `codex-and-agents-customizations/`. Then copy `.claude/skills/execution-environment/SKILL.md` to its five byte-identical copies: `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, and the three bundle copies under `claude-customizations/`, `codex-and-agents-customizations/`, and `customizations/`.
+1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, in the order of this entry. Then delete `scripts/dev_tools/_orchestrator_state_concurrent_review.py`, `tests/scripts/dev_tools/test_orchestrator_state_concurrent_review.py`, `extensions/drm-harness/src/lib/validate/orchestrator-state-concurrent-review.ts`, `extensions/drm-harness/test/lib/validate/orchestrator-state-concurrent-review.test.ts`, the folder `tests/fixtures/orchestrator_state_concurrent_review/`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateConcurrentReview.Tests.ps1`, and `tests/scripts/claude-runtime/concurrent-review-skill-contract.Tests.ps1`. Leave the merge guard in place, because it is inert without the key.
+2. Re-copy mirrors and bundles: copy each of these to its bundle path under `extensions/drm-harness/resources/`: `.claude/skills/orchestrate/SKILL.md`, `.claude/skills/parallel-orchestrate/SKILL.md`, `.claude/rules/orchestrator-state.md`, `.claude/agents/orchestrator.md`, and the three modules `OrchestratorState.psm1`, `OrchestratorStateCompletionChecks.psm1`, and `OrchestratorStateCompletion.psm1` under `claude-customizations/`, and `.agents/skills/orchestrate/SKILL.md` and `.agents/skills/orchestrator-state/SKILL.md` under `codex-and-agents-customizations/`. Then copy `.claude/skills/execution-environment/SKILL.md` to its five byte-identical copies: `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, and the three bundle copies under `claude-customizations/`, `codex-and-agents-customizations/`, and `customizations/`.
 3. Regenerate Codex variants: not applicable, because no base agent variant changed; still run the generator `--check`.
 4. Restore pinned hashes: not applicable, because no pinned surface moved.
 5. Restore contract-test literals: remove the five `PCW-BRIEF-` row groups of the deferred brief wording (`MERGE-GUARD`, `MERGE-TEXT`, `JOIN`, `CHECKPOINT-ROUTE`, and `CONCURRENT-CONTRACT-TEST`) from `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`.

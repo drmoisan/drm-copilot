@@ -5,7 +5,7 @@
       "frontmatter": [
         {
           "key": "paths",
-          "value": "\n  - \"scripts/dev_tools/plan_gate_*\"\n  - \"scripts/dev_tools/validate_orchestration_artifacts.py\"\n  - \"extensions/drm-copilot/src/lib/validate/plan-gate-*\"\n  - \"extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts\"\n  - \"docs/features/**/plan.*.md\"\n  - \"docs/features/**/remediation-plan.*.md\"\n  - \".claude/skills/atomic-plan-contract/SKILL.md\""
+          "value": "\n  - \"scripts/dev_tools/plan_gate_*\"\n  - \"scripts/dev_tools/validate_orchestration_artifacts.py\"\n  - \"extensions/drm-harness/src/lib/validate/plan-gate-*\"\n  - \"extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts\"\n  - \"docs/features/**/plan.*.md\"\n  - \"docs/features/**/remediation-plan.*.md\"\n  - \".claude/skills/atomic-plan-contract/SKILL.md\""
         },
         {
           "key": "description",

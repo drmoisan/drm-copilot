@@ -4,7 +4,7 @@ projects:
   - path: "."
     tier: T4
     rationale: "Root TypeScript scaffold and tool configuration only"
-  - path: "extensions/drm-copilot"
+  - path: "extensions/drm-harness"
     tier: T3
     rationale: "VS Code extension and MCP server; glue over the VS Code API, MCP SDK, and subprocesses"
   - path: "packages/mcp-server"

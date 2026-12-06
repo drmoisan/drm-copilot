@@ -14,7 +14,7 @@
   },
   "suites": {
     "jest-extension": {
-      "workingDirectory": "extensions/drm-copilot",
+      "workingDirectory": "extensions/drm-harness",
       "command": ["node", "run-jest.cjs"],
       "runner": "jest"
     },

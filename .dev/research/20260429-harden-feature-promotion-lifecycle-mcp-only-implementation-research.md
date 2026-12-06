@@ -46,7 +46,7 @@
 - `CLAUDE_TOOL_INPUT|ConvertFrom-Json|Write-Error|exit 1`
   - Found that most repo hook scripts parse `CLAUDE_TOOL_INPUT` and return structured JSON decisions, while `validate-bash.ps1` remains a simpler exit-code-only validator.
 - `feature-promotion-lifecycle`
-  - Found the Claude skill, multiple Claude agents/routers that preload or reference it, and bundled mirror copies under `extensions/drm-copilot/resources/claude-customizations/.claude/`, confirming this skill is a shared lifecycle contract rather than an isolated file.
+  - Found the Claude skill, multiple Claude agents/routers that preload or reference it, and bundled mirror copies under `extensions/drm-harness/resources/claude-customizations/.claude/`, confirming this skill is a shared lifecycle contract rather than an isolated file.
 - `Fallback|fallback|dev_tools|dev-tools|poetry run python -m scripts`
   - Found those fallback/script strings in `.claude/skills/feature-promotion-lifecycle/SKILL.md`, matching the issue’s explicit grep-based acceptance criteria.
 - `blocked_reason|issue-num|new_active_feature_folder`

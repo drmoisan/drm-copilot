@@ -6,7 +6,7 @@ sorts before the `PLAN_GUIDELINE_CUTOFF` entry of its stamp zone, which keeps
 names one instant in both zones, and reads no clock and no committed cutoff
 value. The boundary, shape, zone, and message rows are duplicated as
 double-quoted literals in
-`extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts`,
+`extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts`,
 and `test_typescript_suite_carries_identical_rows` fails when they diverge.
 """
 
@@ -37,7 +37,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 _TS_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"
@@ -46,7 +46,7 @@ _TS_MODULE = (
 _TS_SUITE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "test"
     / "lib"
     / "validate"

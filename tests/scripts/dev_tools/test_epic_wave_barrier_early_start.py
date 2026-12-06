@@ -9,7 +9,7 @@ that begin with ``EPIC_WAVE_BARRIER_VIOLATION: `` are compared, in order, with
 the case's ``expected_barrier_errors``.
 
 The TypeScript lane
-``extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-early-start.test.ts``
+``extensions/drm-harness/test/lib/validate/epic-orchestrator-state-early-start.test.ts``
 and the PowerShell lane
 ``tests/scripts/claude-lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.Parity.Tests.ps1``
 run the same corpus, so the three runtimes are pinned to one set of strings.

@@ -53,7 +53,7 @@ BeforeAll {
     Import-Module (Join-Path $libRoot 'BlastRadiusConfig.psm1') -Force
 
     $selfHostedPath = Join-Path $script:RepoRoot 'config/blast-radius.json'
-    $bundledPath = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json'
+    $bundledPath = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations/config/blast-radius.json'
     $script:SelfHostedConfig = Get-Content -LiteralPath $selfHostedPath -Raw | ConvertFrom-Json -AsHashtable
     $script:BundledConfig = Get-Content -LiteralPath $bundledPath -Raw | ConvertFrom-Json -AsHashtable
 

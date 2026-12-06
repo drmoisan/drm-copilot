@@ -19,8 +19,8 @@ BeforeDiscovery {
     $script:OrchestrateCopy = @(
         @{ Copy = '.claude/skills/orchestrate/SKILL.md' }
         @{ Copy = '.agents/skills/orchestrate/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
     )
 }
 

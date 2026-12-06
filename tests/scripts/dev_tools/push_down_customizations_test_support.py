@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROUTING_CONFIG_RESOURCE = Path(
-    "extensions/drm-copilot/resources/config/orchestration-routing.json"
+    "extensions/drm-harness/resources/config/orchestration-routing.json"
 )
-CODEX_BUNDLE_ROOT = "extensions/drm-copilot/resources/codex-and-agents-customizations"
+CODEX_BUNDLE_ROOT = "extensions/drm-harness/resources/codex-and-agents-customizations"
 AGENTS_VARIANT_RELATIVE = f"{CODEX_BUNDLE_ROOT}/.agents-variants/csharp-legacy"
 CODEX_VARIANT_RELATIVE = f"{CODEX_BUNDLE_ROOT}/.codex-variants/csharp-legacy"
 CSHARP_CANONICAL_PATHS = [
@@ -96,7 +96,7 @@ def write_manifest(
     fs.write_text(
         repo_root
         / "extensions"
-        / "drm-copilot"
+        / "drm-harness"
         / "resources"
         / "codex-and-agents-customizations"
         / "pack-manifests"

@@ -17,7 +17,7 @@
 #>
 
 BeforeDiscovery {
-    $resources = 'extensions/drm-copilot/resources'
+    $resources = 'extensions/drm-harness/resources'
     $script:ReviewCopy = @(
         @{ Copy = '.claude/skills/feature-review-workflow/SKILL.md' }
         @{ Copy = '.agents/skills/feature-review-workflow/SKILL.md' }

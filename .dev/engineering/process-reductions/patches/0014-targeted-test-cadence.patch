@@ -2281,10 +2281,10 @@ index d88d3d3a4..c524eb0ca 100644
  
  ## File Size Limit
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
 index 184433c63..0dafcfd6c 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md
 @@ -35,7 +35,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -2294,10 +2294,10 @@ index 184433c63..0dafcfd6c 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
 index 36b6b63ee..b7bfab4b1 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
 @@ -16,7 +16,7 @@ This rule file summarizes the C#-specific policies for this repository.
  3. **Type Checking — Nullable Analysis**: Compiler and nullable-flow diagnostics must pass with warnings as errors. Command: `msbuild <solution>.sln /t:Rebuild /m /p:Configuration=Debug "/p:Platform=Any CPU" /p:TreatWarningsAsErrors=true`. `/t:Rebuild` is required locally so compiler and nullable-flow diagnostics actually run. Projects opt into nullable per file with `#nullable enable`; do not pass `/p:Nullable=enable`, which opts every unannotated file in at once.
  4. **Testing — MSTest + Moq + FluentAssertions**: Run tests with: `vstest.console.exe <test-assembly-paths> /EnableCodeCoverage`
@@ -2307,10 +2307,10 @@ index 36b6b63ee..b7bfab4b1 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 index d952ab8e2..61edfa0b4 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every C# change must
  Use this skill when:
  
@@ -2351,10 +2351,10 @@ index d952ab8e2..61edfa0b4 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 index fc8833627..7ee4aa793 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 @@ -69,7 +69,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -2373,10 +2373,10 @@ index fc8833627..7ee4aa793 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 index 6b42b794c..ccfff9499 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 @@ -50,7 +50,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -2386,10 +2386,10 @@ index 6b42b794c..ccfff9499 100644
  - Final phase: full QA loop for each applicable language, with one final-QC static artifact per language for the format, lint, and type-check steps, ending with the self-review task that writes `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`
  
  Every plan is design-level per `## Design-Level Plan Contract (Mandatory)` in the `atomic-plan-contract` skill: tasks name files, symbols, behavior, tests, and acceptance; anchors are symbols, headings, or test names, never line numbers or commit SHAs; literals appear only where they are the asserted value; tool routes and launchers are not restated because the `execution-environment` skill owns them; and a plan above the G13 guideline of 20 tasks and 250 lines (40 and 400 for a plan file stamped before `PLAN_GUIDELINE_CUTOFF`) carries a `## Size Justification` section. Every plan carries a `## Pre-Mortem` section with one bullet for each of `Review checklists`, `Coverage`, `Mirror parity`, `File size`, `Test isolation`, `CI-only behavior`, and `Evidence`; the planner SubagentStop hook blocks a plan without it.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
 index b4ce65933..15b3d02c9 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md
 @@ -36,7 +36,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and NSubstitute mock strategy.
@@ -2399,10 +2399,10 @@ index b4ce65933..15b3d02c9 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 index 4d048fca5..a0c8bf94c 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 @@ -108,7 +108,7 @@ Coverage verdicts for every language with changed files in the branch diff must
  
  ## Coverage Verification
@@ -2431,10 +2431,10 @@ index 4d048fca5..a0c8bf94c 100644
  
  ## File Size Advisory
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
 index 9fe890116..84e04784d 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md
 @@ -40,7 +40,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-3 production files) vs large-path escalation through `/orchestrate`. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -2444,10 +2444,10 @@ index 9fe890116..84e04784d 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
 index e2bbe16e0..9a71e09c9 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md
 @@ -41,7 +41,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `/orchestrate`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -2457,10 +2457,10 @@ index e2bbe16e0..9a71e09c9 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1 b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1 b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
 index 77b401585..e35a532d2 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-freshness.ps1
 @@ -1,6 +1,7 @@
  <#
  .SYNOPSIS
@@ -2567,10 +2567,10 @@ index 77b401585..e35a532d2 100644
 +    if ($writeTime -ge $window[0] -and $writeTime -le $window[1]) { return 'selection' }
 +    return 'full'
 +}
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1 b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1 b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
 index 30c6ba9b8..5be4fc358 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1
 @@ -39,6 +39,13 @@
        - When repo-wide line coverage for an available artifact is below the governing
          line threshold, the policy audit must carry a FAIL verdict for that language;
@@ -2612,10 +2612,10 @@ index 30c6ba9b8..5be4fc358 100644
                  $result = Test-LanguageCoverageRow -AuditText $policyAuditText -Language $lang -RepoWidePct $repoPct -BranchPct $branchPct -LineFloor $thresholds.Line -BranchFloor $thresholds.Branch -LineSource $thresholds.LineSource -BranchSource $thresholds.BranchSource
                  if (-not $result.Ok) {
                      $coverageFailures.Add($result)
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/csharp.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/csharp.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/csharp.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/csharp.md
 index 9a54face9..36dca5c8a 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/csharp.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/csharp.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/csharp.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/csharp.md
 @@ -16,7 +16,7 @@ This rule file summarizes the C#-specific policies for this repository. It targe
  3. **Type Checking — Nullable Analysis**: Nullable reference types are enabled solution-wide via `Directory.Build.props` (`Nullable=enable`, `TreatWarningsAsErrors=true`). Command: `dotnet build` enforces nullable warnings as errors.
  4. **Testing — MSTest + NSubstitute + FluentAssertions**: Run tests with: `dotnet test --collect:"XPlat Code Coverage"`.
@@ -2625,10 +2625,10 @@ index 9a54face9..36dca5c8a 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md
 index 2b1cdb6af..9aebb9fd2 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md
 @@ -42,7 +42,7 @@ Run the full seven-stage toolchain in this exact order and repeat until all stag
  
  **Restart from step 1** if any stage fails or auto-fixes any files. Do not stop the loop until every stage it runs completes without errors in a single pass; at phase gates and in the final QA loop, stage 7 runs in CI.
@@ -2638,10 +2638,10 @@ index 2b1cdb6af..9aebb9fd2 100644
  
  Mutation testing and golden tests run in pre-merge or nightly pipelines, not the per-commit loop.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/powershell.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/powershell.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md
 index e41a38af0..ae74c6923 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/powershell.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/powershell.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md
 @@ -17,7 +17,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
  4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
@@ -2651,10 +2651,10 @@ index e41a38af0..ae74c6923 100644
  
  ## Compatibility
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md
 index 98fde3ad4..fd7166588 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md
 @@ -15,7 +15,7 @@ This rule file summarizes the Python-specific policies for this repository.
  3. **Type Checking — Pyright**: All Python code must be fully type-annotated and pass Pyright. Avoid `Any` unless unavoidable and commented. Command: `poetry run pyright`
  4. **Testing — Pytest**: All tests use Pytest. Coverage thresholds are uniform across tiers per `.claude/rules/quality-tiers.md` (>= 85% line, >= 75% branch). Command: `poetry run pytest --cov --cov-branch --cov-report=term-missing`
@@ -2664,10 +2664,10 @@ index 98fde3ad4..fd7166588 100644
  
  If the environment prevents running tools, stop implementation and provide a plan and proposed diffs only, clearly marked **unverified**.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/shell.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/shell.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/shell.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/shell.md
 index adc54f106..ce1de388a 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/shell.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/shell.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/shell.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/shell.md
 @@ -31,7 +31,7 @@ Run the toolchain in this order and restart from step 1 if any step fails or rew
  Do not stop the loop until formatting, linting, and testing complete without errors in a
  single pass. Do not substitute the VS Code task wrappers for the native command in automation.
@@ -2677,10 +2677,10 @@ index adc54f106..ce1de388a 100644
  
  ## Native Invocation and Environment
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/typescript.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/typescript.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/typescript.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/typescript.md
 index b4796ebfb..9b95d4e4f 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/typescript.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/typescript.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/typescript.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/typescript.md
 @@ -15,7 +15,7 @@ This rule file summarizes the TypeScript-specific policies for this repository.
  3. **Type Checking — TSC**: TypeScript must pass the compiler type-check. Avoid `any`; prefer `unknown` plus narrowing. Command: `npm run typecheck`
  4. **Testing — Jest**: All TypeScript unit tests must use Jest. Command: `npm run test:unit`
@@ -2690,10 +2690,10 @@ index b4796ebfb..9b95d4e4f 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 index 687fef952..3cb05f721 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 @@ -71,7 +71,7 @@ When orchestration selects short path, a minimal plan is still mandatory and mus
  - explicit post-implementation small-audit handoff,
  - reduced artifact checks required by short-path policy.
@@ -2728,10 +2728,10 @@ index 687fef952..3cb05f721 100644
  
  ## No-SKIPPED Rule for Planned Command Tasks
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
 index 64783879f..61e1f02d3 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every C# change must
  Use this skill when:
  
@@ -2781,10 +2781,10 @@ index 64783879f..61e1f02d3 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
 index 582d49c30..4b06ca9dd 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md
 @@ -78,9 +78,9 @@ Two separate mechanisms restrict Bash command text. They are kept apart here bec
  - Hooks for an isolated subagent run inside the subagent's worktree with that worktree's hook scripts, which are `main`'s copies. A hook change on a branch is not exercised by isolated subagents until it merges.
  - Hook behavior on a branch is therefore proven by Pester suites, not by a live subagent run. A live check of a branch hook needs a non-isolated delegation from the item worktree.
@@ -2820,10 +2820,10 @@ index 582d49c30..4b06ca9dd 100644
  - Exit 2 with a first line starting `TEST_EXECUTION_POLICY_BLOCKED:`: the launcher refused the command (invalid configuration, unknown suite, lane selection, or worker-reduction token).
 +- Run-scope record (#1228): after each suite run the launcher writes `artifacts/test-execution/run-scope.<suite>.json` with scope `selection` or `full` and the run's start and end instants; a write failure prints a line starting `TEST_EXECUTION_RUN_SCOPE_UNWRITTEN:` and leaves the exit code unchanged.
  - `config/test-execution-policy.json` holds the repository's settings; `requireLauncher`, `localLanes.exclude`, and `machineLock.enabled` switch the three behaviors off.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 index 24991336a..a825d9aae 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 @@ -121,10 +121,10 @@ If the branch diff modifies any path matching `.github/workflows/**`, `scripts/b
          - Coverage thresholds (threshold precedence per `.claude/rules/quality-tiers.md` and `.claude/rules/general-unit-test.md`: when the repository's root `CLAUDE.md` states line or branch coverage thresholds, those thresholds govern; otherwise the default thresholds below govern; each metric falls back independently, so a root `CLAUDE.md` that states only one of the two thresholds governs only that metric). The branch threshold applies only to branch-capable languages — TypeScript, Python, and C#. PowerShell is a coverage language and is fully subject to the line threshold and the no-regression requirement, but Pester measures command (instruction) coverage and line coverage only, so no branch percentage exists to evaluate and no branch threshold applies to it (see `.claude/rules/powershell.md`). Do not flag a missing PowerShell branch figure as FAIL:
            - New code files (added in this feature): line coverage >= 85%, and branch coverage >= 75% for branch-capable languages. Flag as FAIL otherwise.
@@ -2839,10 +2839,10 @@ index 24991336a..a825d9aae 100644
          - Tier classification findings: report a missing or incomplete `quality-tiers.yml` only when the repository has adopted tiers, that is, when `quality-tiers.yml` exists at the repository root on the resolved base branch or the repository's CI runs a tier-classification check. Otherwise record tier classification as not applicable; it is not a finding.
     - A focused run of one test file to debug a specific failure is debugging only; a review check does not rest on it.
     - If a tool cannot run in the environment, mark the affected section unverified or partial with a concrete reason.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
 index 94eed906f..4da45c05a 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
 @@ -138,7 +138,7 @@ The mandate is enforced mechanically, so DONE cannot be written while a human-in
  After reading `artifacts/orchestration/orchestrator-state.json`, the main session delegates work exclusively through configured workers:
  
@@ -2873,10 +2873,10 @@ index 94eed906f..4da45c05a 100644
     It writes a new evidence file at evidence/qa-gates/regeneration-delta.<timestamp>.md under the feature folder, the path returned by `Get-RegenerationEvidencePath -FeatureFolder <feature folder> -Timestamp <stamp>`, and it never edits an existing evidence file.
     The evidence file keeps evidence_text unchanged, including unit_gate=not_run.
     It commits with `git commit -F <message file>`, pushes the merge commit, appends the event to regeneration_events[] and the review outcome, whose review_kind is `regeneration_delta`, to remediation_loop.review_outcomes[], each with head_sha equal to the pushed head, and re-runs S9 on the new head.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
 index 91da1c0d0..c33ff7d65 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every PowerShell cha
  Use this skill when:
  
@@ -2917,10 +2917,10 @@ index 91da1c0d0..c33ff7d65 100644
  - Do not mock `git`, `gh`, `actionlint`, or other executables directly; mock the wrapper function (for example `Invoke-GitExe`) per `.claude/rules/powershell.md`.
  
  ## Test-Execution Launcher
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
 index 283acf4c8..a2afc248d 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every Python change
  Use this skill when:
  
@@ -2961,10 +2961,10 @@ index 283acf4c8..a2afc248d 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
 index 9cb38e053..57de16b6c 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md
 @@ -98,8 +98,8 @@ A comprehensive or final sweep in a remediation cycle covers that cycle's own pl
  
  - Phase headings: `### Phase N — <Title>`.
@@ -2976,10 +2976,10 @@ index 9cb38e053..57de16b6c 100644
  - Evidence paths resolve to `<FEATURE>/evidence/<kind>/` per the non-overridable evidence path clause.
  - The plan is design-level per `## Design-Level Plan Contract (Mandatory)` in `atomic-plan-contract`, carries a `## Pre-Mortem` section, and ends with the final-phase self-review task. A proportionate plan covers only the listed findings and stays short.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
 index f5f082a39..21a4c9469 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md
 @@ -35,7 +35,18 @@ The `pester` suite runs `pwsh -NoProfile -NonInteractive -File` with the launche
  
  ### Scoped Pester runs
@@ -3000,10 +3000,10 @@ index f5f082a39..21a4c9469 100644
  
  ## Exit Codes and Messages
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1 b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1 b/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
 index a424f75da..762437c23 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
 @@ -13,6 +13,15 @@
      or unknown suite, a lane selection, or a worker-reduction token; 75 with TEST_EXECUTION_QUEUE_TIMEOUT:
      when the lock stays busy; a suite's own 75 is reported as 1 with a TEST_EXECUTION_SUITE_EXIT: line.
@@ -3171,10 +3171,10 @@ index a424f75da..762437c23 100644
      if ($exitCode -eq 75) {
          & $WriteStandardError "TEST_EXECUTION_SUITE_EXIT: suite '$suiteName' exited with code 75, reported as 1 because 75 is reserved for the queue timeout (test-execution policy)."
          return 1
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 index ab73ab8a3..91174bd2d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 @@ -14,7 +14,7 @@ Canonical procedure for the Phase D final quality gate that every C# change must
  Use this skill when:
  
@@ -3215,10 +3215,10 @@ index ab73ab8a3..91174bd2d 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
 index d7fe59010..eaddaa720 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
 @@ -19,7 +19,7 @@ This rule file summarizes the C#-specific policies for this repository.
  3. **Type Checking — Nullable Analysis**: Compiler and nullable-flow diagnostics must pass with warnings as errors. Command: `msbuild <solution>.sln /t:Rebuild /m /p:Configuration=Debug "/p:Platform=Any CPU" /p:TreatWarningsAsErrors=true`. `/t:Rebuild` is required locally so compiler and nullable-flow diagnostics actually run. Projects opt into nullable per file with `#nullable enable`; do not pass `/p:Nullable=enable`, which opts every unannotated file in at once.
  4. **Testing — MSTest + Moq + FluentAssertions**: Run tests with: `vstest.console.exe <test-assembly-paths> /EnableCodeCoverage`
@@ -3228,10 +3228,10 @@ index d7fe59010..eaddaa720 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
 index 522cb9f7c..4c9612582 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md
 @@ -52,7 +52,7 @@ For each task:
  
  1. Announce the exact task ID being executed.
@@ -3241,10 +3241,10 @@ index 522cb9f7c..4c9612582 100644
  4. Check off the plan file on disk immediately after verification passes.
  5. Check off satisfied acceptance criteria in the authoritative requirement source file per `acceptance-criteria-tracking`.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 index eff960b43..454b4285c 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 @@ -71,7 +71,7 @@ When orchestration selects short path, a minimal plan is still mandatory and mus
  - explicit post-implementation small-audit handoff,
  - reduced artifact checks required by short-path policy.
@@ -3279,10 +3279,10 @@ index eff960b43..454b4285c 100644
  
  ## No-SKIPPED Rule for Planned Command Tasks
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
 index 0063bcc07..3ba887923 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md
 @@ -36,7 +36,7 @@ Each task must be:
  - independently verifiable,
  - free of placeholder text.
@@ -3292,10 +3292,10 @@ index 0063bcc07..3ba887923 100644
  
  In a workspace with an active discovery activation, the planner launch itself is admitted
  only after the native planning gate verifies the receipt named by the profile's
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
 index 54fda084f..cf4a58abc 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every C# change must
  Use this skill when:
  
@@ -3336,10 +3336,10 @@ index 54fda084f..cf4a58abc 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
 index e41eb1108..9f9914cf2 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the C#-specific policies for this repository.
  3. **Type Checking — Nullable Analysis**: Enable nullable reference types and fail on warnings. Command: `msbuild <solution>.sln /t:Build /p:Configuration=Debug /p:Platform="Any CPU" /p:Nullable=enable /p:TreatWarningsAsErrors=true`
  4. **Testing — MSTest + Moq + FluentAssertions**: Run tests with: `vstest.console.exe <test-assembly-paths> /EnableCodeCoverage`
@@ -3349,10 +3349,10 @@ index e41eb1108..9f9914cf2 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
 index 582d49c30..4b06ca9dd 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md
 @@ -78,9 +78,9 @@ Two separate mechanisms restrict Bash command text. They are kept apart here bec
  - Hooks for an isolated subagent run inside the subagent's worktree with that worktree's hook scripts, which are `main`'s copies. A hook change on a branch is not exercised by isolated subagents until it merges.
  - Hook behavior on a branch is therefore proven by Pester suites, not by a live subagent run. A live check of a branch hook needs a non-isolated delegation from the item worktree.
@@ -3388,10 +3388,10 @@ index 582d49c30..4b06ca9dd 100644
  - Exit 2 with a first line starting `TEST_EXECUTION_POLICY_BLOCKED:`: the launcher refused the command (invalid configuration, unknown suite, lane selection, or worker-reduction token).
 +- Run-scope record (#1228): after each suite run the launcher writes `artifacts/test-execution/run-scope.<suite>.json` with scope `selection` or `full` and the run's start and end instants; a write failure prints a line starting `TEST_EXECUTION_RUN_SCOPE_UNWRITTEN:` and leaves the exit code unchanged.
  - `config/test-execution-policy.json` holds the repository's settings; `requireLauncher`, `localLanes.exclude`, and `machineLock.enabled` switch the three behaviors off.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 index e6f11faf6..60dc64a45 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 @@ -118,10 +118,10 @@ If the branch diff modifies any path matching `.github/workflows/**`, `scripts/b
          - Python: `env -u VIRTUAL_ENV sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov-report=term-missing --cov` (the launcher runs `poetry run pytest -n auto`) → artifact: `artifacts/python/lcov.info`
          - PowerShell: one `Invoke-PoshQCParallelTest` run through the launcher `pester` suite (`sh .agents/skills/test-execution-policy/scripts/run-test-suite.sh pester`) → artifact: `artifacts/pester/powershell-coverage.xml`
@@ -3407,10 +3407,10 @@ index e6f11faf6..60dc64a45 100644
     - A focused run of one test file to debug a specific failure is debugging only; a review check does not rest on it.
     - If a tool cannot run in the environment, mark the affected section unverified or partial with a concrete reason.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
 index a9a3a5234..12d7077b0 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md
 @@ -45,7 +45,7 @@ Run the full seven-stage toolchain in this exact order and repeat until all stag
  
  **Restart from step 1** if any stage fails or auto-fixes any files. Do not stop the loop until every stage it runs completes without errors in a single pass; at phase gates and in the final QA loop, stage 7 runs in CI.
@@ -3420,10 +3420,10 @@ index a9a3a5234..12d7077b0 100644
  
  Mutation testing and golden tests run in pre-merge or nightly pipelines, not the per-commit loop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
 index f28f80d9b..07161d826 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
 @@ -373,7 +373,7 @@ existing runbook path blocks completion.
  After reading `artifacts/orchestration/orchestrator-state.json`, the main session delegates work exclusively through configured workers:
  
@@ -3443,10 +3443,10 @@ index f28f80d9b..07161d826 100644
  - **Pre-R4 commit:** Stage all changes (`git add -A`), run MCP tool `collect_commit_context`, delegate to `commit_steward` using the resulting artifact, and commit with the generated message. Advance to R4 only after a successful commit.
  - **R4 — Re-audit:** Refresh PR context via MCP tool `collect_pr_context`, then delegate to `feature-reviewer` with the same inputs as the original review (resolved base branch, feature folder, refreshed PR context artifacts, acceptance-criteria source). No scope narrowing. The canonical issue number line must be included.
  - **R5 — Loop-exit decision:** Evaluate the re-audit per Post-Review Outcome Evaluation. If it returns `REVIEW_STATUS: PASS`, exit the loop and advance to the PR creation gate. If it returns `REVIEW_STATUS: HALT_NON_REMEDIABLE` or `REVIEW_STATUS: AWAITING_CI`, follow the halt or wait branch instead of opening the next cycle. Otherwise, record the cycle's `candidate_applied` value and the resulting `completed_attempts` in the checkpoint and return to R1.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
 index d764f7bb1..478a01b19 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every PowerShell cha
  Use this skill when:
  
@@ -3487,10 +3487,10 @@ index d764f7bb1..478a01b19 100644
  - Do not mock `git`, `gh`, `actionlint`, or other executables directly; mock the wrapper function (for example `Invoke-GitExe`) per `.agents/skills/powershell/SKILL.md`.
  
  ## Test-Execution Launcher
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
 index 244063ac7..bd1727d69 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
  4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
@@ -3500,10 +3500,10 @@ index 244063ac7..bd1727d69 100644
  
  ## Compatibility
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
 index 373b4a270..a5a6926b9 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md
 @@ -12,7 +12,7 @@ Canonical procedure for the Phase D final quality gate that every Python change
  Use this skill when:
  
@@ -3544,10 +3544,10 @@ index 373b4a270..a5a6926b9 100644
  
  ## Test-Execution Launcher
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
 index 843fc5b45..b9b77447d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the Python-specific policies for this repository.
  3. **Type Checking — Pyright**: All Python code must be fully type-annotated and pass Pyright. Avoid `Any` unless unavoidable and commented. Command: `poetry run pyright`
  4. **Testing — Pytest**: All tests use Pytest. New logic must have test coverage >= 90%. Command: `poetry run pytest --cov --cov-report=term-missing`
@@ -3557,10 +3557,10 @@ index 843fc5b45..b9b77447d 100644
  
  If the environment prevents running tools, stop implementation and provide a plan and proposed diffs only, clearly marked **unverified**.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
 index a3851716a..84738b051 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md
 @@ -88,8 +88,8 @@ A comprehensive or final sweep in a remediation cycle covers that cycle's own pl
  
  - Phase headings: `### Phase N — <Title>`.
@@ -3572,10 +3572,10 @@ index a3851716a..84738b051 100644
  - Evidence paths resolve to `<FEATURE>/evidence/<kind>/` per the non-overridable evidence path clause.
  - The plan is design-level per `## Design-Level Plan Contract (Mandatory)` in `atomic-plan-contract`, carries a `## Pre-Mortem` section, and ends with the final-phase self-review task. A proportionate plan covers only the listed findings and stays short.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
 index f5f082a39..21a4c9469 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md
 @@ -35,7 +35,18 @@ The `pester` suite runs `pwsh -NoProfile -NonInteractive -File` with the launche
  
  ### Scoped Pester runs
@@ -3596,10 +3596,10 @@ index f5f082a39..21a4c9469 100644
  
  ## Exit Codes and Messages
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1 b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1 b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
 index a424f75da..762437c23 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestSuite.ps1
 @@ -13,6 +13,15 @@
      or unknown suite, a lane selection, or a worker-reduction token; 75 with TEST_EXECUTION_QUEUE_TIMEOUT:
      when the lock stays busy; a suite's own 75 is reported as 1 with a TEST_EXECUTION_SUITE_EXIT: line.
@@ -3767,10 +3767,10 @@ index a424f75da..762437c23 100644
      if ($exitCode -eq 75) {
          & $WriteStandardError "TEST_EXECUTION_SUITE_EXIT: suite '$suiteName' exited with code 75, reported as 1 because 75 is reserved for the queue timeout (test-execution policy)."
          return 1
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
 index 402a7db19..9a5960018 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the TypeScript-specific policies for this repository.
  3. **Type Checking — TSC**: TypeScript must pass the compiler type-check. Avoid `any`; prefer `unknown` plus narrowing. Command: `npm run typecheck`
  4. **Testing — Jest**: All TypeScript unit tests must use Jest. Command: `npm run test:unit`
@@ -3780,10 +3780,10 @@ index 402a7db19..9a5960018 100644
  
  ## Coding Standards
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
 index b9bd60d8a..c9049eb69 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -3793,10 +3793,10 @@ index b9bd60d8a..c9049eb69 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 index 894d544b7..a193ab2c6 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3815,10 +3815,10 @@ index 894d544b7..a193ab2c6 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 index c5cf51d24..4fbde9a08 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3837,10 +3837,10 @@ index c5cf51d24..4fbde9a08 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 index aad2f16af..470b5a4fc 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3859,10 +3859,10 @@ index aad2f16af..470b5a4fc 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 index 3c01a287d..42f396538 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3881,10 +3881,10 @@ index 3c01a287d..42f396538 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 index 2f2275efc..4ff1e53a9 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3903,10 +3903,10 @@ index 2f2275efc..4ff1e53a9 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 index 37b6974c0..548dd61b1 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 @@ -80,7 +80,7 @@ For each task:
  1. **Announce**: State the task ID and what you will do.
  2. **Preconditions**: Verify stated preconditions exist.
@@ -3925,10 +3925,10 @@ index 37b6974c0..548dd61b1 100644
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 index 10dda7b9e..9a64c1675 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -3938,10 +3938,10 @@ index 10dda7b9e..9a64c1675 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 index 99f3f4e85..dada6978b 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -3951,10 +3951,10 @@ index 99f3f4e85..dada6978b 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 index 40e3f33a4..6a1bb464c 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -3964,10 +3964,10 @@ index 40e3f33a4..6a1bb464c 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 index 082bfaf5f..33bdba813 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -3977,10 +3977,10 @@ index 082bfaf5f..33bdba813 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 index 654e2cece..04f73263b 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -3990,10 +3990,10 @@ index 654e2cece..04f73263b 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 index 5b654043d..6d1babbae 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 @@ -70,7 +70,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  3. Include explicit coverage-bearing baseline and final-QA testing tasks for each language where policy requires coverage: static baseline tasks, one `Phase 0 baseline` run of each test gate, and final-QA coverage tasks with per-file coverage read from the single gate run and compared with the `Phase 0 baseline`.
  4. Do not add bucket tasks (e.g., "Refactor module" or "Write tests") that cannot be completed as a single binary outcome.
@@ -4003,10 +4003,10 @@ index 5b654043d..6d1babbae 100644
  
  ## Scratch Location
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
 index a8f4a4e0d..00e0dc218 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4016,10 +4016,10 @@ index a8f4a4e0d..00e0dc218 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
 index 1a3c5168c..1e4844f1b 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4029,10 +4029,10 @@ index 1a3c5168c..1e4844f1b 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
 index 7cca52c28..6403a8c79 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4042,10 +4042,10 @@ index 7cca52c28..6403a8c79 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
 index 27c71047d..43c93bfc2 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4055,10 +4055,10 @@ index 27c71047d..43c93bfc2 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
 index 9d7e2d3d8..b05d0fe55 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4068,10 +4068,10 @@ index 9d7e2d3d8..b05d0fe55 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
 index b9bd60d8a..c9049eb69 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml
 @@ -64,7 +64,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `csharp-change-budget-router` to estimate scope, select direct vs orchestrator handoff mode, and enforce the 3 production + 3 test per-batch cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed class and module structure, minimal DI seams, MSTest scenario-level test strategy, and Moq mock strategy.
@@ -4081,10 +4081,10 @@ index b9bd60d8a..c9049eb69 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 index dc0a74ba3..113551739 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 @@ -106,7 +106,7 @@ Coverage verdicts for every language with changed files in the branch diff must
  
  ## Coverage Verification
@@ -4113,10 +4113,10 @@ index dc0a74ba3..113551739 100644
  
  ## File Size Advisory
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
 index a565c99b1..3daa0b637 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4126,10 +4126,10 @@ index a565c99b1..3daa0b637 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
 index 3006a6bca..844d61e59 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4139,10 +4139,10 @@ index 3006a6bca..844d61e59 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
 index 4feedc638..828ea23ba 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4152,10 +4152,10 @@ index 4feedc638..828ea23ba 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
 index 6f533637d..dce10abe9 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4165,10 +4165,10 @@ index 6f533637d..dce10abe9 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
 index 8ad08ef48..f6d9c8325 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4178,10 +4178,10 @@ index 8ad08ef48..f6d9c8325 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
 index 2a027e65a..75138254b 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml
 @@ -67,7 +67,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `powershell-change-budget-router` to estimate scope and select direct mode (1-2 production files) vs `powershell-orchestrator` escalation. The large path has no production-file cap.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied. Plans must include the proposed script or module structure, minimal DI seams (wrapper > delegate > adapter), Pester scenario-level test strategy, and the external executable wrapper mock strategy.
@@ -4191,10 +4191,10 @@ index 2a027e65a..75138254b 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  For long-running orchestrated runs, apply `powershell-orchestration-state-machine` checkpoint and resume protocol.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
 index d54f32b95..ade18d37d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4204,10 +4204,10 @@ index d54f32b95..ade18d37d 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
 index 089da4a74..44343c657 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4217,10 +4217,10 @@ index 089da4a74..44343c657 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
 index 0ae096ba8..e6c3c7a89 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4230,10 +4230,10 @@ index 0ae096ba8..e6c3c7a89 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
 index 41b51afee..759ff4139 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4243,10 +4243,10 @@ index 41b51afee..759ff4139 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
 index dd0ffbb0e..0edbc0185 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4256,10 +4256,10 @@ index dd0ffbb0e..0edbc0185 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
 index fb419d5cb..6bc48c665 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml
 @@ -68,7 +68,7 @@ Follow the phased workflow defined by the preloaded skills:
  2. **Routing and scope** — apply `python-change-budget-router` to estimate scope and select direct mode (1-3 production files) or, for more than 3 production files, large-path escalation through `.codex/prompts/orchestrate-work.md`. The large path has no production-file cap, and test files are not counted toward the routing threshold.
  3. **Plan and baseline** — apply `atomic-plan-contract` for Phase 0 baseline capture (static baselines and the `Phase 0 baseline` test-suite run) and atomic plan structure. Delegate plan authoring to `atomic_planner` when no plan is supplied.
@@ -4269,10 +4269,10 @@ index fb419d5cb..6bc48c665 100644
  6. **Evidence and handoff** — store baseline and post-change evidence per `evidence-and-timestamp-conventions`. Trigger remediation via `remediation-handoff-atomic-planner` when deltas fail.
  
  ## Mode Marker Resolution
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1 b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1 b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
 index 09342ef0a..45577e004 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage-freshness.ps1
 @@ -1,10 +1,10 @@
  <#
  .SYNOPSIS
@@ -4371,10 +4371,10 @@ index 09342ef0a..45577e004 100644
 +    if ($writeTime -ge $window[0] -and $writeTime -le $window[1]) { return 'selection' }
 +    return 'full'
 +}
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1 b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1 b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
 index db20187ff..d8ed0c7b1 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1
 @@ -50,6 +50,12 @@
          is below the governing line floor and the audit does not carry a FAIL verdict on
          a coverage row for that language, validation fails. The Codex hook enforces the
@@ -4406,10 +4406,10 @@ index db20187ff..d8ed0c7b1 100644
          $result = Test-LanguageCoverageRow -AuditText $auditText -Language $lang -RepoWidePct $repoPct -LineFloor $thresholds.Line
          if (-not $result.Ok) {
              $failures.Add($result.Reason)
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md b/extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md
 index d88d3d3a4..c524eb0ca 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md
 @@ -29,7 +29,7 @@ Run the toolchain of each language in scope in a fixed order: formatting, lintin
  
  **Restart from step 1** whenever a step fails or rewrites a file, and finish only after one clean pass of every step.
@@ -4419,10 +4419,10 @@ index d88d3d3a4..c524eb0ca 100644
  
  ## File Size Limit
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
 index 941f33491..20a93f32c 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md
 @@ -36,7 +36,7 @@ Before executing any implementation tasks, you must ensure you have read and are
  
  Enforce implications (non-exhaustive):
@@ -4441,10 +4441,10 @@ index 941f33491..20a93f32c 100644
  - If the task changes code/tests and the plan does not explicitly specify verification commands, prefer repo-defined tasks/commands and ensure the final QA phase executes the full toolchain loop for each language touched by the plan (per the table in Section 0).
  - For tasks tagged with `[expect-fail]`:
    - Treat a **failing** test run (as specified in the task acceptance criteria) as the expected outcome for that task.
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 index b8ddee127..76e7d4d02 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 @@ -70,7 +70,7 @@ The plan must be executable by the `atomic_executor` agent without replanning. I
  
  - If the plan changes code or tests, it MUST include baseline tool results capture tasks in **Phase 0**: static baselines and one `Phase 0 baseline` run of each test gate.
@@ -4454,10 +4454,10 @@ index b8ddee127..76e7d4d02 100644
  
  ### 2.1 Phase structure
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
 index 684cce0ab..16aefea61 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md
 @@ -35,7 +35,7 @@ Before executing any implementation tasks, you must ensure you have read and are
  
  Enforce implications (non-exhaustive):
@@ -4485,10 +4485,10 @@ index 684cce0ab..16aefea61 100644
  1) Format (`csharpier .` or repo task equivalent)
  2) Analyze/lint (`msbuild <solution>.sln /t:Build /p:Configuration=Debug /p:Platform="Any CPU" /p:EnableNETAnalyzers=true /p:EnforceCodeStyleInBuild=true` or repo task equivalent)
  3) Type-check (`msbuild <solution>.sln /t:Build /p:Configuration=Debug /p:Platform="Any CPU" /p:Nullable=enable /p:TreatWarningsAsErrors=true` or repo task equivalent)
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
 index 52020ac49..ad9eb0c8a 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md
 @@ -67,7 +67,7 @@ The plan must be executable by the `csharp-atomic-executor` agent without replan
  
  - If the plan changes code or tests, it MUST include baseline tool results capture tasks in **Phase 0**: static baselines and one `Phase 0 baseline` run of each test gate.
@@ -4498,10 +4498,10 @@ index 52020ac49..ad9eb0c8a 100644
  
  ### 2.1 Phase structure
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
 index ba8a20bc4..ddf82f1d6 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md
 @@ -35,7 +35,7 @@ Before executing any implementation tasks, you must ensure you have read and are
  
  Enforce implications (non-exhaustive):
@@ -4529,10 +4529,10 @@ index ba8a20bc4..ddf82f1d6 100644
  1) Format (`mcp__drm-copilot__run_poshqc_format`)
  2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
  3) Test (one `Invoke-PoshQCParallelTest` run)
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
 index 6df535c56..69a63c87d 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
 @@ -67,7 +67,7 @@ The plan must be executable by the `powershell_atomic_executor` agent without re
  
  - If the plan changes code or tests, it MUST include baseline tool results capture tasks in **Phase 0**: static baselines and one `Phase 0 baseline` run of each test gate.
@@ -4542,10 +4542,10 @@ index 6df535c56..69a63c87d 100644
  
  ### 2.1 Phase structure
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
 index 24c0cee2c..f200a5cfa 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md
 @@ -35,7 +35,7 @@ Before executing any implementation tasks, you must ensure you have read and are
  
  Enforce implications (non-exhaustive):
@@ -4573,10 +4573,10 @@ index 24c0cee2c..f200a5cfa 100644
  1) Format (`poetry run black .` or repo task equivalent)
  2) Lint (`poetry run ruff check` or repo task equivalent)
  3) Type-check (`poetry run pyright` or repo task equivalent)
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
 index ac3012413..c712e8655 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md
 @@ -67,7 +67,7 @@ The plan must be executable by the `python-atomic-executor` agent without replan
  
  - If the plan changes code or tests, it MUST include baseline tool results capture tasks in **Phase 0**: static baselines and one `Phase 0 baseline` run of each test gate.
@@ -4586,10 +4586,10 @@ index ac3012413..c712e8655 100644
  
  ### 2.1 Phase structure
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md b/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md b/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
 index 132fa5901..50c3672a5 100644
---- a/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md
 @@ -56,7 +56,7 @@ For EACH task:
  2) Verify stated preconditions
  3) Perform ONLY work required by the task (bounded micro-actions allowed)
@@ -4599,10 +4599,10 @@ index 132fa5901..50c3672a5 100644
  6) Check off the task ONLY when verification passes
  
  [expect-fail] tasks:
-diff --git a/extensions/drm-copilot/resources/customizations/.github/codex/resume-hard-lock.prompt.md b/extensions/drm-copilot/resources/customizations/.github/codex/resume-hard-lock.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/codex/resume-hard-lock.prompt.md b/extensions/drm-harness/resources/customizations/.github/codex/resume-hard-lock.prompt.md
 index d774d0120..09bc6702c 100644
---- a/extensions/drm-copilot/resources/customizations/.github/codex/resume-hard-lock.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/codex/resume-hard-lock.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/codex/resume-hard-lock.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/codex/resume-hard-lock.prompt.md
 @@ -70,7 +70,7 @@ For each task:
  1) Announce execution of the current task only.
  2) Perform only work required by the task.
@@ -4612,10 +4612,10 @@ index d774d0120..09bc6702c 100644
  5) Check off the task ONLY when verification passes.
  
  BLOCKING RULE
-diff --git a/extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md b/extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md b/extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md
 index 88015b87a..44fe6fbc4 100644
---- a/extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md
+--- a/extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md
++++ b/extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md
 @@ -38,7 +38,7 @@ rather than this bugfix sequence.
  
  3. **Verify locally before review**
@@ -4634,10 +4634,10 @@ index 88015b87a..44fe6fbc4 100644
  
  1. Run the formatter on the relevant files (e.g. Black).
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md b/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md b/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
 index 132fa5901..50c3672a5 100644
---- a/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
+--- a/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
++++ b/extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md
 @@ -56,7 +56,7 @@ For EACH task:
  2) Verify stated preconditions
  3) Perform ONLY work required by the task (bounded micro-actions allowed)
@@ -4647,10 +4647,10 @@ index 132fa5901..50c3672a5 100644
  6) Check off the task ONLY when verification passes
  
  [expect-fail] tasks:
-diff --git a/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
 index b88dde6da..5124bf18f 100644
---- a/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md
 @@ -33,11 +33,11 @@
  
  **Phase 2 — Regression Test (must fail first)**
@@ -4665,10 +4665,10 @@ index b88dde6da..5124bf18f 100644
  
  **Phase 4 — Verification Loop**
  - [ ] [P4-T1] Re-run the repro to confirm expected behavior
-diff --git a/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
 index efa5673e4..078c14003 100644
---- a/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md
 @@ -35,7 +35,7 @@
  - [ ] [P1-T2] <Atomic task>
    - Preconditions: <optional>
@@ -4678,10 +4678,10 @@ index efa5673e4..078c14003 100644
  
  ### Phase 2: <Phase Name>
  - [ ] [P2-T1] <Atomic task>
-diff --git a/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
 index 276301618..a006d9109 100644
---- a/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md
 @@ -30,7 +30,7 @@ Evidence accounting rule: record the expected artifact path or location in each
  - [ ] Apply moves/renames to reach the target layout
  - [ ] Update imports/tooling/entry points
@@ -4691,10 +4691,10 @@ index 276301618..a006d9109 100644
  
  ### Phase 3: Verification & Cleanup [0%]
  - [ ] Run tests/type checks; fix fallout
-diff --git a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 index 446759f46..f3667246e 100644
---- a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 @@ -326,7 +326,7 @@ Repeat one bullet per in-scope language that has coverage requirements. Keep the
  | Requirement | Status | Evidence |
  |------------|--------|----------|
@@ -5855,7 +5855,7 @@ index 000000000..c489ccc5b
 +            return ($body -join "`n")
 +        }
 +
-+        $resources = 'extensions/drm-copilot/resources'
++        $resources = 'extensions/drm-harness/resources'
 +        $script:BriefCopy = @('.claude/skills', '.agents/skills', "$resources/claude-customizations/.claude/skills", "$resources/codex-and-agents-customizations/.agents/skills") | ForEach-Object { "$_/execution-environment/SKILL.md" }
 +        $script:PolicyCopy = @('.claude/skills', '.agents/skills', "$resources/claude-customizations/.claude/skills", "$resources/codex-and-agents-customizations/.agents/skills") | ForEach-Object { "$_/test-execution-policy/SKILL.md" }
 +    }
@@ -5863,8 +5863,8 @@ index 000000000..c489ccc5b
 +    It 'RSCOPE-DOC-BRIEF: <_> names the run-scope record in its hook and test-execution sections' -ForEach @(
 +        '.claude/skills/execution-environment/SKILL.md'
 +        '.agents/skills/execution-environment/SKILL.md'
-+        'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
-+        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
++        'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
++        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
 +    ) {
 +        # Arrange
 +        $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot $_) -Raw
@@ -5882,8 +5882,8 @@ index 000000000..c489ccc5b
 +    It 'RSCOPE-DOC-POLICY: <_> names the run-scope record in its run-scope subsection' -ForEach @(
 +        '.claude/skills/test-execution-policy/SKILL.md'
 +        '.agents/skills/test-execution-policy/SKILL.md'
-+        'extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md'
-+        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md'
++        'extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md'
++        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md'
 +    ) {
 +        # Arrange
 +        $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot $_) -Raw

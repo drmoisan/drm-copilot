@@ -307,7 +307,7 @@ Describe 'Codex epic-child launcher hardening' {
         $launcher = Get-Content -Raw (Join-Path $script:RepoRoot '.codex/scripts/launch-epic-child-wave.ps1')
         $persistence = Get-Content -Raw (Join-Path $script:RepoRoot '.codex/scripts/epic-child-persistence-runtime.ps1')
         $manifest = Get-Content -Raw (Join-Path $script:RepoRoot `
-                'extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json')
+                'extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json')
 
         $persistence | Should -Match 'FileMode\]::CreateNew'
         $persistence | Should -Match 'FileShare\]::None'

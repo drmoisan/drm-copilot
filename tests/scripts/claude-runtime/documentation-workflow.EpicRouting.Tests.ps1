@@ -18,18 +18,18 @@ BeforeDiscovery {
     $script:SkillCopyRows = @(
         @{ Path = '.claude/skills/documentation-workflow/SKILL.md' }
         @{ Path = '.agents/skills/documentation-workflow/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/documentation-workflow/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/documentation-workflow/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/documentation-workflow/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/documentation-workflow/SKILL.md' }
     )
     $script:StandardCopyRows = @(
         @{ Path = '.agents/skills/documentation-workflow/references/standard.md' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/documentation-workflow/references/standard.md' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/documentation-workflow/references/standard.md' }
     )
     $script:BriefCopyRows = @(
         @{ Path = '.claude/skills/execution-environment/SKILL.md' }
         @{ Path = '.agents/skills/execution-environment/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
     )
 }
 

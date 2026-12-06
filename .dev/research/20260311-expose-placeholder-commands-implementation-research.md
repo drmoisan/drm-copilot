@@ -6,51 +6,51 @@
 
 ### File Analysis
 
-- `extensions/drm-copilot/src/extension.ts`
+- `extensions/drm-harness/src/extension.ts`
   - Contains `PLACEHOLDER_COMMAND_SPECS` array (4 entries) and `registerPlaceholderCommands()` helper
   - Existing real commands: `helloPython`, `helloPowerShell`, `collectCommitContext`, `collectPrContext`, `pushDownCopilotCustomizations`
   - All real commands delegate to `executeBundledScript(context, output, spec)` with a `CommandSpec`
   - Some commands (collectPrContext) gather user input via VS Code UI before calling executeBundledScript
 
-- `extensions/drm-copilot/src/command-runtime.ts`
+- `extensions/drm-harness/src/command-runtime.ts`
   - `CommandSpec`: `{ runtimeKind, bundledRelativePath, commandId, args? }`
   - `executeBundledScript()`: resolves script relative to `context.extensionUri`, detects runtime, spawns process
   - `detectRuntime()`: probes PATH for python/pwsh/powershell
   - `runCommandWithOutput()`: spawns subprocess with argv arrays (shell=false), streams stdout/stderr to output channel
   - `getWorkspaceRoot()`: returns first workspace folder fsPath
 
-- `extensions/drm-copilot/resources/templates/collect_pr_context.py`
+- `extensions/drm-harness/resources/templates/collect_pr_context.py`
   - Thin wrapper: `_ensure_bundled_scripts_import_path()` prepends `resources/scripts/` to `sys.path`
   - Imports `dev_tools.pr_context.collector.main` and calls it
   - CLI args forwarded unchanged via `sys.argv`
 
-- `extensions/drm-copilot/resources/templates/push_down_copilot_customizations.py`
+- `extensions/drm-harness/resources/templates/push_down_copilot_customizations.py`
   - Thin wrapper: same `_ensure_bundled_scripts_import_path()` pattern
   - Uses `argparse` to parse `--destination`, then `importlib.import_module("dev_tools.push_down_copilot_customizations")`
   - Resolves `source_root` to `resources/customizations` payload directory
   - Calls publisher function with typed Protocol interfaces
 
-- `extensions/drm-copilot/resources/templates/collect_commit_context.py`
+- `extensions/drm-harness/resources/templates/collect_commit_context.py`
   - Self-contained script (no bundled package imports needed)
   - Directly implements git context collection
 
-- `extensions/drm-copilot/resources/scripts/dev_tools/`
+- `extensions/drm-harness/resources/scripts/dev_tools/`
   - Contains `__init__.py` (empty), `agentic_sync.py`, `push_down_copilot_customizations*.py`, `pr_context/` subpackage
   - Bundled copies use `from dev_tools.x` imports (NOT `scripts.dev_tools.x`)
   - The `_ensure_bundled_scripts_import_path()` function makes this work by prepending `resources/scripts/` to sys.path
 
-- `extensions/drm-copilot/test/extension.placeholder-commands.test.ts`
+- `extensions/drm-harness/test/extension.placeholder-commands.test.ts`
   - Tests registration of all 4 placeholder commands
   - Tests that placeholder handler throws deterministic "Not implemented" error
   - Uses same mock pattern as other test files
 
-- `extensions/drm-copilot/test/extension.test.ts`
+- `extensions/drm-harness/test/extension.test.ts`
   - Comprehensive test suite for existing real commands
   - Tests: registration, script path resolution, argv arrays, cwd, exit codes, output channel logging
   - Uses `setExecutablePresence()` helper, `createMockProcess()`, `activateAndGetHandler()` pattern
   - Mocks: `vscode`, `node:fs`, `node:child_process`
 
-- `extensions/drm-copilot/package.json`
+- `extensions/drm-harness/package.json`
   - 9 command contributions currently registered
   - Placeholder commands use "Placeholder" suffix in IDs and titles
 
@@ -408,17 +408,17 @@ Shared (1 file):
 
 #### Modified files:
 
-- `extensions/drm-copilot/src/extension.ts` — remove placeholder infrastructure, add 4 real handlers
-- `extensions/drm-copilot/package.json` — update command contributions
+- `extensions/drm-harness/src/extension.ts` — remove placeholder infrastructure, add 4 real handlers
+- `extensions/drm-harness/package.json` — update command contributions
 
 #### Deleted files:
 
-- `extensions/drm-copilot/test/extension.placeholder-commands.test.ts`
+- `extensions/drm-harness/test/extension.placeholder-commands.test.ts`
 
 #### New test files:
 
-- `extensions/drm-copilot/test/extension.new-active-feature-folder.test.ts`
-- `extensions/drm-copilot/test/extension.potential-to-issue.test.ts`
+- `extensions/drm-harness/test/extension.new-active-feature-folder.test.ts`
+- `extensions/drm-harness/test/extension.potential-to-issue.test.ts`
 - Simpler tests for newPotentialBugEntry and newPotentialEntry in `extension.test.ts`
 
 ## Implementation Guidance

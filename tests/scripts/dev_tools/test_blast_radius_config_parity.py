@@ -2,7 +2,7 @@
 
 The blast-radius truth table is committed twice: ``config/blast-radius.json``
 governs this repository, and
-``extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json``
+``extensions/drm-harness/resources/claude-customizations/config/blast-radius.json``
 is published into a destination workspace by the Claude push-down. The two
 copies are not interchangeable, and neither plain byte-equality nor unconstrained
 independence is the right relation between them. This module pins the

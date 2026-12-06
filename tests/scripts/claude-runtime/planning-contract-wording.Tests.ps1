@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 # suite writes nothing.
 
 BeforeDiscovery {
-    $resources = 'extensions/drm-copilot/resources'
+    $resources = 'extensions/drm-harness/resources'
     $script:ContractCopy = @(
         @{ Copy = 'CLAUDE'; Path = '.claude/skills/atomic-plan-contract/SKILL.md' }
         @{ Copy = 'AGENTS'; Path = '.agents/skills/atomic-plan-contract/SKILL.md' }

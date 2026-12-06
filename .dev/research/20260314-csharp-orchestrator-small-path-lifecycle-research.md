@@ -40,17 +40,17 @@
   - PowerShell state-machine skill is the current reference for the short-path checkpoint schema, including `work-mode`, `${plan-path}`, bootstrap mode, Phase 0 execution summary, and reduced-audit artifact persistence.
 - `.github/skills/powershell-change-budget-router/SKILL.md`
   - PowerShell budget router is the current reference for language-specific small-path wording that still preserves `minor-audit` promotion/folder creation, minimal-audit planning, and Phase 0 only execution before development.
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md`
   - Bundled mirror is older than the root copy: it lacks the root agent’s newer acceptance-criteria-tracking language and still uses the obsolete small-path planning/execution shortcut.
-- `extensions/drm-copilot/resources/customizations/.github/prompts/orchestrate-csharp-work.prompt.md`
+- `extensions/drm-harness/resources/customizations/.github/prompts/orchestrate-csharp-work.prompt.md`
   - Bundled mirror matches the outdated root prompt and still instructs direct small-path delegation to `csharp-typed-engineer`.
-- `extensions/drm-copilot/resources/customizations/.github/skills/csharp-orchestration-state-machine/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/csharp-orchestration-state-machine/SKILL.md`
   - Bundled mirror matches the stale root C# state-machine skill and therefore also lacks `${plan-path}` / `work-mode` / Phase 0 resume metadata.
-- `extensions/drm-copilot/resources/customizations/.github/skills/feature-promotion-lifecycle/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/feature-promotion-lifecycle/SKILL.md`
   - Bundled mirror is older than the root skill: it lacks the root copy’s explicit `${plan-path}` variable, short-path folder-integrity checks, and stricter mode-aware expectations.
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`
   - Bundled mirror is older than the root skill: it lacks the root copy’s stricter unconditional final-QC text, checklist/evidence coupling, fail-closed `minor-audit` gates, and full plan-path continuity language.
-- `extensions/drm-copilot/resources/customizations/.github/skills`
+- `extensions/drm-harness/resources/customizations/.github/skills`
   - Directory listing confirms the bundled mirror does **not** contain `acceptance-criteria-tracking/`, so any mirrored C# orchestrator update that references that shared skill requires adding the missing bundled copy.
 - `tests/scripts/dev_tools/test_push_down_copilot_customizations.py`
   - Existing deterministic tests cover the one-way publisher that copies root `.github` trees into the bundled extension mirror and verify rewrite behavior, overwrite semantics, and per-root coverage for agents/instructions/prompts/skills.
@@ -132,7 +132,7 @@ The cleanest path is therefore not inventing a new C#-specific workflow; it is a
   - `csharp-typed-engineer.agent.md` already has a strict direct-mode size guard and an orchestrator handoff mode, making it a suitable Step S6 implementation delegate once the orchestration lifecycle is established.
 
 - **Mirror drift is a known repo risk with an existing test seam**
-  - The push-down customization publisher and its tests were created specifically to publish `.github` customizations into `extensions/drm-copilot/resources/customizations/.github/`.
+  - The push-down customization publisher and its tests were created specifically to publish `.github` customizations into `extensions/drm-harness/resources/customizations/.github/`.
   - Existing tests validate copy/rewrite behavior for agents/prompts/skills but do not yet pin specific orchestrator-file parity or lifecycle strings.
   - Therefore the minimal deterministic regression seam is content-based tests over root and mirrored markdown files, not runtime orchestration execution.
 
@@ -285,7 +285,7 @@ Rejected alternatives (brief, non-exhaustive):
   - Update `.github/prompts/orchestrate-csharp-work.prompt.md` to describe the enforced small path.
   - Update `.github/skills/csharp-orchestration-state-machine/SKILL.md` for `${plan-path}`, `work-mode`, Phase 0 summary, and bootstrap resume fields.
   - Update `.github/skills/csharp-change-budget-router/SKILL.md` to restate the lifecycle-preserving small path.
-  - Mirror those changes into `extensions/drm-copilot/resources/customizations/.github/...`.
+  - Mirror those changes into `extensions/drm-harness/resources/customizations/.github/...`.
   - Refresh stale bundled shared-skill copies and add bundled `acceptance-criteria-tracking` if referenced.
   - Add deterministic content-contract tests under `tests/scripts/dev_tools/` to assert required strings/sections and root↔mirror parity.
 - **Dependencies**:

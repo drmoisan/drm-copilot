@@ -2,7 +2,7 @@
 
 This module enforces that the canonical routing configuration at
 ``config/orchestration-routing.json`` and its bundled extension mirror at
-``extensions/drm-copilot/resources/config/orchestration-routing.json`` remain
+``extensions/drm-harness/resources/config/orchestration-routing.json`` remain
 byte-for-byte identical. The bundled mirror is shipped inside the extension
 resources, so any divergence between the two copies would let the runtime read
 a different routing matrix than the repository's canonical source. The test is
@@ -23,7 +23,7 @@ _CANONICAL_CONFIG = _REPO_ROOT / "config" / "orchestration-routing.json"
 _BUNDLED_CONFIG = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "config"
     / "orchestration-routing.json"

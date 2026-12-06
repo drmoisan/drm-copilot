@@ -34,7 +34,7 @@ const config = require("../../jest.config.cjs") as JestConfigUnderTest;
 /** Index of the `tests/unit` pattern in the root config's `testMatch`. */
 const UNIT_PATTERN_INDEX = 0;
 
-/** Index of the `extensions/drm-copilot/test` pattern in `testMatch`. */
+/** Index of the `extensions/drm-harness/test` pattern in `testMatch`. */
 const EXTENSION_PATTERN_INDEX = 1;
 
 /**
@@ -65,23 +65,23 @@ function patternAt(index: number): string {
 
 /** Dot-prefixed Windows worktree path for the `tests/unit` pattern. */
 const WINDOWS_UNIT_PATH =
-  "C:\\Users\\x\\repos\\drm-copilot\\.claude\\worktrees\\wt-1\\tests\\unit\\sample.test.ts";
+  "C:\\Users\\x\\repos\\drm-harness\\.claude\\worktrees\\wt-1\\tests\\unit\\sample.test.ts";
 
 /** Dot-prefixed Windows worktree path for the extension pattern. */
 const WINDOWS_EXTENSION_PATH =
-  "C:\\Users\\x\\repos\\drm-copilot\\.claude\\worktrees\\wt-1\\extensions\\drm-copilot\\test\\lib\\sample.test.ts";
+  "C:\\Users\\x\\repos\\drm-harness\\.claude\\worktrees\\wt-1\\extensions\\drm-harness\\test\\lib\\sample.test.ts";
 
 /** POSIX CI-runner path for the `tests/unit` pattern. */
 const POSIX_UNIT_PATH =
-  "/home/runner/work/drm-copilot/drm-copilot/tests/unit/sample.test.ts";
+  "/home/runner/work/drm-harness/drm-harness/tests/unit/sample.test.ts";
 
 /** POSIX CI-runner path for the extension pattern. */
 const POSIX_EXTENSION_PATH =
-  "/home/runner/work/drm-copilot/drm-copilot/extensions/drm-copilot/test/lib/sample.test.ts";
+  "/home/runner/work/drm-harness/drm-harness/extensions/drm-harness/test/lib/sample.test.ts";
 
 /** Production source file that must never be treated as a test. */
 const WINDOWS_PRODUCTION_PATH =
-  "C:\\Users\\x\\repos\\drm-copilot\\.claude\\worktrees\\wt-1\\src\\extension.ts";
+  "C:\\Users\\x\\repos\\drm-harness\\.claude\\worktrees\\wt-1\\src\\extension.ts";
 
 /**
  * The exact normalized pattern the pre-fix `<rootDir>` config produced, with
@@ -92,14 +92,14 @@ const WINDOWS_PRODUCTION_PATH =
  * the fix.
  */
 const DEFECTIVE_PATTERN =
-  "C:/Users/x/repos/drm-copilot\\.claude/worktrees/wt-1/tests/unit/**/*.test.ts";
+  "C:/Users/x/repos/drm-harness\\.claude/worktrees/wt-1/tests/unit/**/*.test.ts";
 
 describe("root jest.config.cjs testMatch resolution (issue #423)", () => {
   describe("group 1: testMatch shape guard", () => {
     it("declares exactly the two expected relative patterns", () => {
       expect(config.testMatch).toEqual([
         "**/tests/unit/**/*.test.ts",
-        "**/extensions/drm-copilot/test/**/*.test.ts",
+        "**/extensions/drm-harness/test/**/*.test.ts",
       ]);
     });
 

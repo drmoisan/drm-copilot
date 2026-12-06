@@ -35,7 +35,7 @@
 - Pester5 range
   - `PoshQC.RunSettings.Tests.ps1` RS03 and RS05–RS09 assert the old installer/import restriction and require updated expectations.
 - Environment mirrors
-  - PoshQC runtime/settings have bundled counterparts under `extensions/drm-copilot/resources/powershell/PoshQC/`.
+  - PoshQC runtime/settings have bundled counterparts under `extensions/drm-harness/resources/powershell/PoshQC/`.
   - `execution-environment/SKILL.md` has six synchronized source/bundle copies.
   - Root README and active `.devcontainer` guides describe the older baseline.
 

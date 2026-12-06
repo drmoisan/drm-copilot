@@ -221,12 +221,12 @@ function ConvertFrom-PushDownPrivacyLowercaseData {
 # The pinned lowercase data of the PD5 normalization (issue #1272), read once at import. The file
 # lives in the extension source tree beside the TypeScript guard that imports it.
 $script:PrivacyLowercaseMap = ConvertFrom-PushDownPrivacyLowercaseData -Text (Get-Content -Raw -LiteralPath (
-        Join-Path $PSScriptRoot '../../extensions/drm-copilot/src/lib/push-down/push-down-privacy-lowercase.json'))
+        Join-Path $PSScriptRoot '../../extensions/drm-harness/src/lib/push-down/push-down-privacy-lowercase.json'))
 
 # The pinned NFC skip set of the PD5 normalization (issue #1272), read once at import from the same
 # folder. Test-PushDownPrivacyNfcSkipped searches these ranges.
 $script:PrivacyNfcSkipRange = ConvertFrom-PushDownPrivacyNfcSkipData -Text (Get-Content -Raw -LiteralPath (
-        Join-Path $PSScriptRoot '../../extensions/drm-copilot/src/lib/push-down/push-down-privacy-nfc-skip.json'))
+        Join-Path $PSScriptRoot '../../extensions/drm-harness/src/lib/push-down/push-down-privacy-nfc-skip.json'))
 
 function ConvertTo-PushDownPrivacyComparableText {
     <#

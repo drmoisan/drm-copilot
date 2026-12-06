@@ -80,7 +80,7 @@ function Resolve-ExtensionProjectRoot {
 
         [Parameter()]
         [ValidateNotNullOrEmpty()]
-        [string]$RelativeExtensionPath = 'extensions\drm-copilot'
+        [string]$RelativeExtensionPath = 'extensions\drm-harness'
     )
 
     $joinProjectPath = {

@@ -5,7 +5,7 @@
 .DESCRIPTION
     Asserts that every .claude/lib/blast-radius/*.psm1 module is listed in the
     paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json),
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json),
     so push-down delivers the whole library under --packs core. A partially
     listed library would ship a facade whose sibling imports cannot resolve.
 
@@ -18,7 +18,7 @@ BeforeAll {
     # Resolve the repo root four levels up: blast-radius -> claude-lib -> scripts
     # -> tests -> repo root.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -Path $manifestPath -Raw | ConvertFrom-Json).paths)
 
     # Discover the library modules from disk rather than restating them, so a
@@ -62,7 +62,7 @@ Describe 'Blast-radius core.json manifest membership' {
     Context 'Bundled payload parity' {
         It 'ships a bundled counterpart for every library module' {
             # Arrange: the bundled customization payload root.
-            $bundleRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations'
+            $bundleRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations'
 
             # Act: look for a bundled file for each discovered module.
             $missing = @($script:ModulePath | Where-Object {

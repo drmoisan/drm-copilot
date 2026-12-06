@@ -7,7 +7,7 @@ integration-test runner) and ``npm run test:coverage`` (no such script). These
 tests lock the corrected state.
 
 Only the six repo-root mirrors are asserted. Their bundled copies under
-``extensions/drm-copilot/resources/`` are covered transitively by the two
+``extensions/drm-harness/resources/`` are covered transitively by the two
 push-down parity tests, which require the bundled payload to be
 content-identical to the repo-root originals.
 """

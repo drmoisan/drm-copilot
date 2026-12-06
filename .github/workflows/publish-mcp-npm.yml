@@ -31,10 +31,10 @@ jobs:
           node-version: "20"
 
       - name: Install extension dependencies
-        run: npm --prefix extensions/drm-copilot ci
+        run: npm --prefix extensions/drm-harness ci
 
       - name: Run extension tests
-        run: npm --prefix extensions/drm-copilot run test
+        run: npm --prefix extensions/drm-harness run test
 
   publish:
     name: Publish to npm
