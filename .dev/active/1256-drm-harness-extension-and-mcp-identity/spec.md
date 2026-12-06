@@ -154,7 +154,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [x] AC-9: Every `contributes.configuration.properties` key in `extensions/drm-harness/package.json` has the prefix `drmHarnessExtension.`.
 - [x] AC-10: `packages/mcp-server/package.json` has `name` `@danmoisan/drm-harness-mcp` and a single bin entry `drm-harness-mcp`.
 - [x] AC-11: The `serverInfo` name in `src/mcp-server.ts` and the MCP provider id and label in `package.json` and `src/mcp-provider.ts` contain no old-name token.
-- [ ] AC-12: The root `name` field in each regenerated `package-lock.json` for the extension and `packages/mcp-server` equals the new package name.
+- [x] AC-12: The root `name` field in each regenerated `package-lock.json` for the extension and `packages/mcp-server` equals the new package name.
 - [x] AC-13: Root `package.json` `name` and `displayName` are `drm-harness`.
 - [ ] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
 - [ ] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
