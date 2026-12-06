@@ -74,7 +74,7 @@ Phase 1 changes no tracked file (evidence only), so it carries no `[phase-gate]`
   - Acceptance: one clean pass; a language with an empty union records "no selected tests".
 
 ### Phase 4 — Final QA
-- [ ] [P4-T1] Run the final static loop (format, lint, type check) for each language and write `<FEATURE>/evidence/qa-gates/final-static-powershell.<timestamp>.md`, `final-static-python.<timestamp>.md`, and `final-static-typescript.<timestamp>.md`.
+- [x] [P4-T1] Run the final static loop (format, lint, type check) for each language and write `<FEATURE>/evidence/qa-gates/final-static-powershell.<timestamp>.md`, `final-static-python.<timestamp>.md`, and `final-static-typescript.<timestamp>.md`.
   - Acceptance: each artifact records every step's command, exit code, and finding count, with no more findings than the matching P0-T2 artifact; a step that changes a file restarts the loop.
 - [ ] [P4-T2] Run the final Pester gate (one `Invoke-PoshQCParallelTest` run through the launcher) and write `<FEATURE>/evidence/qa-gates/final-gate-pester.<timestamp>.md`.
   - Acceptance: zero failures, no new failing test against `gate-pester.*.md`, no repo-wide or per-file coverage drop (renamed files compare by mapped name), line coverage thresholds met.
