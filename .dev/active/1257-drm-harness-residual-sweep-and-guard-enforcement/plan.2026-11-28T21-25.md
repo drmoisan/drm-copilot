@@ -64,7 +64,7 @@ Phase 1 changes no tracked file (evidence only), so it carries no `[phase-gate]`
   - Acceptance: one clean pass, no new failure against the `Phase 0 baseline` artifacts, and the key-consistency suites pass for renamed test files (`config/file-size-baseline.json`, `config/poshqc-shard-weights.json`, `config/poshqc-leak-allowlist.json`). The leak scan exits 0 with no stale allowlist entry.
 
 ### Phase 3 — Enforcement
-- [ ] [P3-T1] Run the whole-tree dry run (`Invoke-ProductRename.ps1 -DryRun -ReportPath`, no `-Surface`) and record `<FEATURE>/evidence/regression-testing/zero-change-run.<timestamp>.md`; commit the evidence written so far.
+- [x] [P3-T1] Run the whole-tree dry run (`Invoke-ProductRename.ps1 -DryRun -ReportPath`, no `-Surface`) and record `<FEATURE>/evidence/regression-testing/zero-change-run.<timestamp>.md`; commit the evidence written so far.
   - Acceptance: the report `## Summary` rows `Files changed`, `Occurrences`, and `Path renames` are all 0, and `git status --porcelain` is empty after the evidence commit.
 - [ ] [P3-T2] Add `scripts/product-rename/enforced/residual.json` with the content `{ "schema_version": 1, "surface": "residual" }` in one commit, then `scripts/product-rename/enforced/full.json` with `{ "schema_version": 1, "surface": "full" }` (no `exclude`) in a second commit; record both commit identifiers in `<FEATURE>/evidence/other/marker-commit.<timestamp>.md`.
   - Acceptance: each commit adds only its marker, `git diff --name-status` of each commit lists no workflow or shared guard file, `git status --porcelain` is empty, and P3-T1 precedes this task.
