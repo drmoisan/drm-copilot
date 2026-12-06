@@ -27,7 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_TABLE = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / "config"

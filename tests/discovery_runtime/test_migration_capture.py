@@ -7,15 +7,15 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import mutation_plan
-from drm_copilot_discovery.init_io import InitializationIO
-from drm_copilot_discovery.init_projection import InitializationCapture
-from drm_copilot_discovery.migration_capture import bind_migration_inputs
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.mutation_plan import CapturedWorkspace, project_snapshot
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.report_models import ReportLimitError
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery import mutation_plan
+from drm_harness_discovery.init_io import InitializationIO
+from drm_harness_discovery.init_projection import InitializationCapture
+from drm_harness_discovery.migration_capture import bind_migration_inputs
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.mutation_plan import CapturedWorkspace, project_snapshot
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.report_models import ReportLimitError
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.mutation_test_support import constant
 from tests.discovery_runtime.test_service import MemoryService
@@ -31,9 +31,9 @@ from tests.discovery_runtime.test_service_migration import configured_capture
 if TYPE_CHECKING:
     from types import FrameType
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_flow import InitializationPlan
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot, InputManifest
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_flow import InitializationPlan
+    from drm_harness_discovery.snapshot import DiscoverySnapshot, InputManifest
 
 
 def migration_capture_case(

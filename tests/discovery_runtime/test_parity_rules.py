@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.repository_reader import RepositoryIdentity
 
 from tests.discovery_runtime.parity_test_support import (
     codes,
@@ -29,8 +29,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 def test_full_parity_uses_target_proof_and_preserves_snapshot(

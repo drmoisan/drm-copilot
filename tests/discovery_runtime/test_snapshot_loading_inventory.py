@@ -7,12 +7,12 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.mutation_plan import project_snapshot
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.revision_rules import validate_revisions
-from drm_copilot_discovery.snapshot_inventory_inputs import local_inventory_requests
-from drm_copilot_discovery.snapshot_loading import load_snapshot
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.mutation_plan import project_snapshot
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.revision_rules import validate_revisions
+from drm_harness_discovery.snapshot_inventory_inputs import local_inventory_requests
+from drm_harness_discovery.snapshot_loading import load_snapshot
 
 from tests.discovery_runtime.test_snapshot_io import PROFILE_PATH, memory_workspace
 from tests.discovery_runtime.test_snapshot_io import (
@@ -22,8 +22,8 @@ from tests.discovery_runtime.test_snapshot_loading import MemoryRepository, put_
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.repository_reader import RepositoryFile
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.repository_reader import RepositoryFile
 
 PIN = "a" * 40
 PATH = "docs/selected.md"

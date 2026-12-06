@@ -7,22 +7,22 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import __version__
-from drm_copilot_discovery.analyzer import (
+from drm_harness_discovery import __version__
+from drm_harness_discovery.analyzer import (
     Analyzer,
     builtin_analyzer_identities,
     select_analyzers,
 )
-from drm_copilot_discovery.analyzer import registry as implementation
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-from drm_copilot_discovery.analyzer.pipeline import Analyzer as LegacyAnalyzer
-from drm_copilot_discovery.analyzer.pipeline import run_inventory
-from drm_copilot_discovery.analyzer.registry import InventoryAdapter
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.profile_v2 import ProfileError
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.analyzer import registry as implementation
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+from drm_harness_discovery.analyzer.pipeline import Analyzer as LegacyAnalyzer
+from drm_harness_discovery.analyzer.pipeline import run_inventory
+from drm_harness_discovery.analyzer.registry import InventoryAdapter
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -32,7 +32,7 @@ from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 if TYPE_CHECKING:
     from types import ModuleType
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 IMPLEMENTATIONS = {
     "repository": ("inventory", "RepositoryAnalyzer"),
@@ -203,7 +203,7 @@ def test_each_fixed_selector_resolves_its_public_class(
     module, name = IMPLEMENTATIONS[identifier]
     # A selector never falls back to a different available implementation.
     assert len(selected) == 1 and selected[0].identifier == identifier
-    assert type(selected[0]).__module__ == "drm_copilot_discovery.analyzer." + module
+    assert type(selected[0]).__module__ == "drm_harness_discovery.analyzer." + module
     assert type(selected[0]).__name__ == name
 
 

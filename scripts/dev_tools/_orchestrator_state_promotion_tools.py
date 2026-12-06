@@ -4,7 +4,7 @@ Purpose:
     Hold the feature-type and bug-type promotion-entry tool constants and the
     helper that resolves a route's required promotion-entry tool from the
     checkpoint's ``promotion-type``. This module mirrors the TypeScript module
-    ``extensions/drm-copilot/src/lib/validate/orchestrator-state-promotion-tools.ts``.
+    ``extensions/drm-harness/src/lib/validate/orchestrator-state-promotion-tools.ts``.
 
 Usage:
     Import the names listed in ``__all__`` from this module. The

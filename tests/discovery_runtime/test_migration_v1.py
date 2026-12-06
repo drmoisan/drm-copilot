@@ -9,24 +9,24 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import migration_v1
-from drm_copilot_discovery.catalog import V1_KINDS, schema_path
-from drm_copilot_discovery.draft_contracts import draft_object
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.init_io import BootstrapResult
-from drm_copilot_discovery.migration_models import (
+from drm_harness_discovery import migration_v1
+from drm_harness_discovery.catalog import V1_KINDS, schema_path
+from drm_harness_discovery.draft_contracts import draft_object
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.init_io import BootstrapResult
+from drm_harness_discovery.migration_models import (
     MIGRATION_EXTENSION,
     MigrationBinding,
     MigrationPlan,
     MigrationRequest,
     MigrationSource,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.mutation_io import MutationArtifact, MutationResult
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.parsing import parse_document
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.mutation_io import MutationArtifact, MutationResult
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.parsing import parse_document
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.initialization_test_support import (
     InitializationCase,
@@ -43,10 +43,10 @@ from tests.discovery_runtime.test_references import immutable
 
 if TYPE_CHECKING:
     from _pytest.monkeypatch import MonkeyPatch
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_projection import InitializationTemplates
-    from drm_copilot_discovery.mutation_io import MutationWriter
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace, MutationPlan
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.mutation_io import MutationWriter
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace, MutationPlan
 
 ROOT = Path(__file__).resolve().parents[2]
 ENVIRONMENT = draft_object(

@@ -305,7 +305,7 @@ def control_fixture(kind: str) -> dict[str, object]:
             agent_id="agent-sentinel",
             agent_type="discovery-capability-sentinel",
             parent_agent_id="root",
-            tool_name="mcp__drm-copilot__discovery_capability_sentinel",
+            tool_name="mcp__drm-harness__discovery_capability_sentinel",
             tool_use_id_present=True,
             decision="allow",
             code="SENTINEL",

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.models import JsonObject, JsonValue, canonical_json
+from drm_harness_discovery.models import JsonObject, JsonValue, canonical_json
 
 from tests.schemas.discovery.v2_schema_test_support import load_schema, schema_errors
 

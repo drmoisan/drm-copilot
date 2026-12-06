@@ -7,12 +7,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway_local
-from drm_copilot_discovery.agent_output import InvocationContext
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.service_contracts import ServiceRuntimeError
+from drm_harness_discovery import gateway_local
+from drm_harness_discovery.agent_output import InvocationContext
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.service_contracts import ServiceRuntimeError
 
 from tests.discovery_runtime.gateway_test_support import MemoryProcess, memory_io
 from tests.discovery_runtime.gateway_test_support import (
@@ -26,12 +26,12 @@ from tests.discovery_runtime.test_doctor import IDENTITY, doctor_request
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.activation_filesystem import RegistryLocation
-    from drm_copilot_discovery.activation_store import ActivationStore
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.repository_reader import RepositoryReader
-    from drm_copilot_discovery.service_contracts import RuntimeIdentity
+    from drm_harness_discovery.activation_filesystem import RegistryLocation
+    from drm_harness_discovery.activation_store import ActivationStore
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.repository_reader import RepositoryReader
+    from drm_harness_discovery.service_contracts import RuntimeIdentity
 
 
 def test_local_ports_share_exact_readers_and_guard(
@@ -260,7 +260,7 @@ def test_inventory_writer_preserves_exact_pinned_selection(
 
     monkeypatch.setattr(gateway_local, "capture_workspace", recapture)
     monkeypatch.setattr(
-        "drm_copilot_discovery.analyzer.input_capture.pin_inventory_sources", augment
+        "drm_harness_discovery.analyzer.input_capture.pin_inventory_sources", augment
     )
     writer = local.writer(
         pinned, authority=local.authorize(doctor_request(case), baseline=pinned)
@@ -327,7 +327,7 @@ def test_fixed_git_runner_bounds_output_and_cleans_process(
     recorded: list[dict[str, object]] = []
     monkeypatch.setenv("GIT_DIR", "untrusted-location")
     monkeypatch.setattr(
-        "drm_copilot_discovery.gateway_local.subprocess.TimeoutExpired", TimeoutError
+        "drm_harness_discovery.gateway_local.subprocess.TimeoutExpired", TimeoutError
     )
 
     def which(name: str) -> str:
@@ -338,7 +338,7 @@ def test_fixed_git_runner_bounds_output_and_cleans_process(
         assert name == "git"
         return "/trusted/git"
 
-    monkeypatch.setattr("drm_copilot_discovery.gateway_local.shutil.which", which)
+    monkeypatch.setattr("drm_harness_discovery.gateway_local.shutil.which", which)
 
     def start(argv: tuple[str, ...], **options: object) -> MemoryProcess:
         """Record arguments without starting a process. argv (tuple[str,
@@ -349,7 +349,7 @@ def test_fixed_git_runner_bounds_output_and_cleans_process(
         recorded.append(options)
         return process
 
-    monkeypatch.setattr("drm_copilot_discovery.gateway_local.subprocess.Popen", start)
+    monkeypatch.setattr("drm_harness_discovery.gateway_local.subprocess.Popen", start)
     # Only bounded successful output survives; every failure must still clean up.
     if valid:
         assert (
@@ -398,7 +398,7 @@ def test_git_runner_rejects_unavailable_or_unbounded_selection(
         assert name == "git"
         return executable
 
-    monkeypatch.setattr("drm_copilot_discovery.gateway_local.shutil.which", which)
+    monkeypatch.setattr("drm_harness_discovery.gateway_local.shutil.which", which)
 
     with pytest.raises(OSError, match="unavailable"):
         gateway_local.run_local_git(argv, output_limit=limit)
@@ -452,7 +452,7 @@ def test_installed_factory_wires_only_trusted_outer_host_values(
         return case.service
 
     monkeypatch.setattr(
-        "drm_copilot_discovery.gateway_local.ActivationStore.local", activate
+        "drm_harness_discovery.gateway_local.ActivationStore.local", activate
     )
     monkeypatch.setenv("LOCALAPPDATA", "C:/state")
 

@@ -8,14 +8,14 @@ from dataclasses import FrozenInstanceError
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import report_models, report_rendering
-from drm_copilot_discovery.models import (
+from drm_harness_discovery import report_models, report_rendering
+from drm_harness_discovery.models import (
     JsonObject,
     JsonValue,
     ParseLimits,
     canonical_json,
 )
-from drm_copilot_discovery.report_models import (
+from drm_harness_discovery.report_models import (
     DiscoveryReport,
     ReportBudget,
     ReportLimitError,

@@ -8,10 +8,10 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import build_identity as identity
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.resources import render_resource_manifest
-from drm_copilot_discovery.service_contracts import ServiceRuntimeError
+from drm_harness_discovery import build_identity as identity
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.resources import render_resource_manifest
+from drm_harness_discovery.service_contracts import ServiceRuntimeError
 
 from tests.scripts.dev_tools.test_discovery_build_identity import (
     memory_build_metadata as memory_build_metadata,
@@ -25,7 +25,7 @@ def package() -> JsonObject:
     """Return fixed inert package metadata; no arguments, I/O or exceptions."""
     return JsonObject(
         (
-            ("name", "drm-copilot-discovery"),
+            ("name", "drm-harness-discovery"),
             ("version", "2.0.0"),
             ("python", ">=3.11,<4.0"),
             (
@@ -429,7 +429,7 @@ def test_fixed_installed_adapter_uses_memory_files(
 
     def package_files(anchor: str) -> Path:
         """Return memory root for anchor (str); reject other packages, no disk I/O."""
-        assert anchor == "drm_copilot_discovery"
+        assert anchor == "drm_harness_discovery"
         return mem_fs_path
 
     monkeypatch.setattr(identity, "files", package_files)

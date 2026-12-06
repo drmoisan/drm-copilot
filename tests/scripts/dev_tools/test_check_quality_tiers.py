@@ -46,7 +46,7 @@ projects:
   - path: "."
     tier: "T4"
     rationale: "Root TypeScript scaffold and tool configuration only"
-  - path: "extensions/drm-copilot"
+  - path: "extensions/drm-harness"
     tier: "T3"
     rationale: "VS Code extension and MCP server"
   - path: "scripts/dev_tools"
@@ -56,7 +56,7 @@ projects:
 
 COMMITTED_STYLE_TRACKED_FILES = [
     "package.json",
-    "extensions/drm-copilot/package.json",
+    "extensions/drm-harness/package.json",
     "scripts/dev_tools/check_quality_tiers.py",
     "scripts/bash/run-coverage.sh",
 ]

@@ -7,16 +7,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.findings import diagnostic, row, source_reference
-from drm_copilot_discovery.analyzer.models import (
+from drm_harness_discovery.analyzer.findings import diagnostic, row, source_reference
+from drm_harness_discovery.analyzer.models import (
     Analysis,
     InventoryCapture,
     InventoryInput,
 )
-from drm_copilot_discovery.analyzer.registry import select_analyzers
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileError, ProfileV2
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.analyzer.registry import select_analyzers
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileError, ProfileV2
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -30,8 +30,8 @@ if TYPE_CHECKING:
     from types import ModuleType
     from typing import Literal
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
 
 
 def test_registry_loads_only_explicit_core_adapters(
@@ -77,7 +77,7 @@ def test_registry_loads_only_explicit_core_adapters(
         selected = select_analyzers(profile)
     # Core selection must retain exactly its original adapter identity.
     assert [adapter.identifier for adapter in selected] == ["repository"]
-    assert seen and set(seen) == {"drm_copilot_discovery.profile_v2"}
+    assert seen and set(seen) == {"drm_harness_discovery.profile_v2"}
 
 
 @pytest.mark.parametrize(
@@ -159,7 +159,7 @@ def test_registry_selects_only_consented_fixed_optional_adapter(
     assert optional.identifier == "office-vsto"
     assert (
         type(optional).__module__
-        == "drm_copilot_discovery.analyzer.optional.vsto_office"
+        == "drm_harness_discovery.analyzer.optional.vsto_office"
     )
 
 

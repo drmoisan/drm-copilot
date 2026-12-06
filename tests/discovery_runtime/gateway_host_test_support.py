@@ -9,9 +9,9 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.agent_output import required_output_digest
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.gateway_host import (
+from drm_harness_discovery.agent_output import required_output_digest
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.gateway_host import (
     CONSUMED_LATCH_SUFFIX,
     USED_LATCH_SUFFIX,
     HostPrincipal,
@@ -19,10 +19,10 @@ from drm_copilot_discovery.gateway_host import (
     invocation_directory,
     session_directory,
 )
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service_contracts import ServiceRequest
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service_contracts import ServiceRequest
 
 from tests.discovery_runtime.test_service import MemoryService, invoke
 from tests.discovery_runtime.test_service import (
@@ -40,8 +40,8 @@ from tests.schemas.discovery.v2_control_test_support import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.service_contracts import Mode, Operation
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.service_contracts import Mode, Operation
 
 HOST, SESSION, AGENT = "codex", "session-alpha", "agent-alpha"
 ROLE, INVOCATION = "legacy-parity-analyst", "invocation-alpha"

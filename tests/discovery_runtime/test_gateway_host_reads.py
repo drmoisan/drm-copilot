@@ -5,18 +5,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.gateway_host_reads import (
+from drm_harness_discovery.gateway_host_reads import (
     select_reads,
     within_selection,
     workspace_relative,
 )
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.path_models import PathPolicyError, PathStamp, ResolvedPath
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.path_models import PathPolicyError, PathStamp, ResolvedPath
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.path_models import PathKind
+    from drm_harness_discovery.path_models import PathKind
 
 WORKSPACE = "C:/workspace"
 SELECTED = ("application", "docs/readme.md")

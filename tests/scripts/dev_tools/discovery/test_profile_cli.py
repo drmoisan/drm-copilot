@@ -8,8 +8,8 @@ import sys
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import cli as runtime_cli
-from drm_copilot_discovery.domain_profile import (
+from drm_harness_discovery import cli as runtime_cli
+from drm_harness_discovery.domain_profile import (
     DEFAULT_PROFILE_FILENAME,
     DomainProfileError,
     parse_domain_profile_text,

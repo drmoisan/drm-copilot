@@ -6,11 +6,11 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery import migration_v1
-from drm_copilot_discovery.catalog import V1_KINDS, schema_aliases
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery import migration_v1
+from drm_harness_discovery.catalog import V1_KINDS, schema_aliases
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.profile_v2 import ProfileV2
 
 from tests.discovery_runtime.test_migration_v1 import source_for
 from tests.discovery_runtime.test_service import MemoryService, invoke
@@ -19,12 +19,12 @@ from tests.discovery_runtime.test_service import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_io import InitializationIO
-    from drm_copilot_discovery.migration_models import MigrationRequest, MigrationSource
-    from drm_copilot_discovery.models import JsonValue
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.profile_models import ProfileLimits
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_io import InitializationIO
+    from drm_harness_discovery.migration_models import MigrationRequest, MigrationSource
+    from drm_harness_discovery.models import JsonValue
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.profile_models import ProfileLimits
 
 
 def migration_inputs(source: MigrationSource) -> dict[str, object]:

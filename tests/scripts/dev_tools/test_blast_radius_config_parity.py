@@ -2,7 +2,7 @@
 
 The blast-radius truth table is committed twice: ``config/blast-radius.json``
 governs this repository, and
-``extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json``
+``extensions/drm-harness/resources/claude-customizations/config/blast-radius.json``
 is published into a destination workspace by the Claude push-down. The two
 copies are not interchangeable, and neither plain byte-equality nor unconstrained
 independence is the right relation between them. This module pins the
@@ -259,7 +259,7 @@ def test_class_two_bundled_shared_surfaces_are_the_portable_set() -> None:
     bundled sets were authored narrow when the copy was created and were never a
     copy of the self-hosted set that fell behind. Equality against a declared
     constant fails on drift in either direction: a silently dropped entry and a
-    silently added drm-copilot-specific entry both break it.
+    silently added drm-harness-specific entry both break it.
     """
     assert "shared_surfaces" in CLASS_TWO_KEYS
 

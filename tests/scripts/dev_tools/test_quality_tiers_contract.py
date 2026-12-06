@@ -24,7 +24,7 @@ _VALID_ENTRY_TEXT = """\
 """
 
 VALID_MANIFEST_TEXT = (
-    'version: 1\nprojects:\n  - path: "extensions/drm-copilot"\n    tier: "T3"\n'
+    'version: 1\nprojects:\n  - path: "extensions/drm-harness"\n    tier: "T3"\n'
     '    rationale: "VS Code extension."\n' + _VALID_ENTRY_TEXT
 )
 
@@ -43,7 +43,7 @@ def test_parse_quality_tiers_accepts_valid_manifest() -> None:
     assert manifest.version == 1
     assert manifest.entries == (
         QualityTierEntry(
-            path="extensions/drm-copilot", tier="T3", rationale="VS Code extension."
+            path="extensions/drm-harness", tier="T3", rationale="VS Code extension."
         ),
         QualityTierEntry(path="scripts/bash", tier="T4", rationale="Shell QC scripts."),
     )
@@ -272,11 +272,11 @@ def test_discover_projects_ignores_settings_psd1_without_sibling_psm1() -> None:
 @pytest.mark.parametrize(
     "tracked_path",
     [
-        "extensions/drm-copilot/resources/claude-customizations/package.json",
+        "extensions/drm-harness/resources/claude-customizations/package.json",
         "tests/fixtures/sample/Sample.csproj",
         "docs/examples/package.json",
         "node_modules/left-pad/package.json",
-        "extensions/drm-copilot/resources/sample/pyproject.toml",
+        "extensions/drm-harness/resources/sample/pyproject.toml",
         "tests/fixtures/sample/pyproject.toml",
         "docs/examples/pyproject.toml",
         "node_modules/sample/pyproject.toml",
@@ -342,7 +342,7 @@ def test_discover_projects_discovers_hook_roots_only_with_tracked_file(
         [".github/workflows/ci.yml", ".github/agents/a.md"]
     )
     excluded_copy = discover_projects(
-        ["extensions/drm-copilot/resources/customizations/.github/hooks/x.ps1"]
+        ["extensions/drm-harness/resources/customizations/.github/hooks/x.ps1"]
     )
 
     # Assert

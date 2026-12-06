@@ -36,7 +36,7 @@ def assert_installed_consumer_authority(
     handler_path = (
         repo_root
         / "extensions"
-        / "drm-copilot"
+        / "drm-harness"
         / "src"
         / "mcp-handlers"
         / "orchestration-handoff-handlers.ts"

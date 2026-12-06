@@ -6,10 +6,10 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import report_rendering
-from drm_copilot_discovery.models import JsonObject, ParseLimits, canonical_json
-from drm_copilot_discovery.rendering import render_pretty_json
-from drm_copilot_discovery.report_models import DiscoveryReport, ReportLimitError
+from drm_harness_discovery import report_rendering
+from drm_harness_discovery.models import JsonObject, ParseLimits, canonical_json
+from drm_harness_discovery.rendering import render_pretty_json
+from drm_harness_discovery.report_models import DiscoveryReport, ReportLimitError
 
 if TYPE_CHECKING:
     from pytest import MonkeyPatch

@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )
@@ -20,7 +20,7 @@ CANONICAL_ROUTING_CONFIG = REPO_ROOT / "config" / "orchestration-routing.json"
 SHARED_ROUTING_CONFIG = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "config"
     / "orchestration-routing.json"
@@ -63,7 +63,7 @@ REQUIRED_BUNDLED_FILES = (
 )
 CODEX_CONFIG_PATH = Path(".codex/config.toml")
 ORCHESTRATOR_ROLE_PATH = Path(".codex/agents/orchestrator.toml")
-EXPECTED_DRM_COPILOT_TOOLS = (
+EXPECTED_DRM_HARNESS_TOOLS = (
     "collect_commit_context",
     "collect_pr_context",
     "run_codex_native_converter",
@@ -88,9 +88,9 @@ EXPECTED_DRM_COPILOT_TOOLS = (
     "validate_push_down_integration",
     "resolve_additive_index_conflicts",
 )
-APPROVED_DRM_COPILOT_TOOLS = tuple(
+APPROVED_DRM_HARNESS_TOOLS = tuple(
     tool
-    for tool in EXPECTED_DRM_COPILOT_TOOLS
+    for tool in EXPECTED_DRM_HARNESS_TOOLS
     if tool
     not in {
         "run_codex_native_converter",
@@ -148,17 +148,17 @@ def read_toml(root: Path, relative_path: Path) -> dict[str, object]:
     return tomllib.loads(read_text(root, relative_path))
 
 
-def assert_full_drm_copilot_transport(config: dict[str, object]) -> None:
-    """Require the complete drm-copilot MCP transport configuration."""
+def assert_full_drm_harness_transport(config: dict[str, object]) -> None:
+    """Require the complete drm-harness MCP transport configuration."""
 
     mcp_version = json.loads(MCP_SERVER_MANIFEST.read_text(encoding="utf-8"))["version"]
-    expected_package_spec = f"@danmoisan/drm-copilot-mcp@{mcp_version}"
+    expected_package_spec = f"@danmoisan/drm-harness-mcp@{mcp_version}"
     mcp_servers = config.get("mcp_servers")
     assert isinstance(mcp_servers, dict)
     mcp_servers_by_name = cast("dict[str, object]", mcp_servers)
-    drm_copilot = mcp_servers_by_name.get("drm-copilot")
-    assert isinstance(drm_copilot, dict)
-    transport = cast("dict[str, object]", drm_copilot)
+    drm_harness = mcp_servers_by_name.get("drm-harness")
+    assert isinstance(drm_harness, dict)
+    transport = cast("dict[str, object]", drm_harness)
     assert transport["command"] == "npx"
     assert transport["args"] == ["-y", expected_package_spec]
     assert transport["required"] is True
@@ -167,19 +167,19 @@ def assert_full_drm_copilot_transport(config: dict[str, object]) -> None:
     enabled_tool_values = cast("list[object]", enabled_tools)
     assert all(isinstance(tool, str) for tool in enabled_tool_values)
     enabled_tool_names = [tool for tool in enabled_tool_values if isinstance(tool, str)]
-    assert tuple(enabled_tool_names) == EXPECTED_DRM_COPILOT_TOOLS
+    assert tuple(enabled_tool_names) == EXPECTED_DRM_HARNESS_TOOLS
     tools = transport.get("tools")
     assert isinstance(tools, dict)
     tools_by_name = cast("dict[str, object]", tools)
-    assert tuple(sorted(tools_by_name)) == tuple(sorted(APPROVED_DRM_COPILOT_TOOLS))
-    for tool_name in APPROVED_DRM_COPILOT_TOOLS:
+    assert tuple(sorted(tools_by_name)) == tuple(sorted(APPROVED_DRM_HARNESS_TOOLS))
+    for tool_name in APPROVED_DRM_HARNESS_TOOLS:
         tool_settings = tools_by_name.get(tool_name)
         assert isinstance(tool_settings, dict)
         typed_settings = cast("dict[str, object]", tool_settings)
         assert typed_settings["approval_mode"] == "approve"
 
 
-def assert_no_role_local_drm_copilot_transport(role: dict[str, object]) -> None:
+def assert_no_role_local_drm_harness_transport(role: dict[str, object]) -> None:
     """Require role TOML files to omit MCP transport configuration."""
 
     assert "mcp_servers" not in role
@@ -256,20 +256,20 @@ def test_root_and_bundle_payload_contract_excludes_ephemeral_codex_state() -> No
     assert state_path not in bundle_files
 
 
-def test_codex_config_files_retain_full_drm_copilot_transport() -> None:
+def test_codex_config_files_retain_full_drm_harness_transport() -> None:
     """Require root and bundled Codex configs to retain the MCP transport."""
 
-    assert_full_drm_copilot_transport(read_toml(REPO_ROOT, CODEX_CONFIG_PATH))
-    assert_full_drm_copilot_transport(read_toml(BUNDLED_ROOT, CODEX_CONFIG_PATH))
+    assert_full_drm_harness_transport(read_toml(REPO_ROOT, CODEX_CONFIG_PATH))
+    assert_full_drm_harness_transport(read_toml(BUNDLED_ROOT, CODEX_CONFIG_PATH))
 
 
-def test_codex_role_files_do_not_retain_drm_copilot_transport() -> None:
+def test_codex_role_files_do_not_retain_drm_harness_transport() -> None:
     """Require root and bundled Codex roles to omit MCP transport."""
 
-    assert_no_role_local_drm_copilot_transport(
+    assert_no_role_local_drm_harness_transport(
         read_toml(REPO_ROOT, ORCHESTRATOR_ROLE_PATH),
     )
-    assert_no_role_local_drm_copilot_transport(
+    assert_no_role_local_drm_harness_transport(
         read_toml(BUNDLED_ROOT, ORCHESTRATOR_ROLE_PATH),
     )
 

@@ -91,10 +91,10 @@ UMBRELLA_MODULE_NAMES = (
 
 # Module names the push-down itself creates in a destination. The authoritative
 # source is PAYLOAD_MODULES in
-# extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive-core.ts,
+# extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-core.ts,
 # pinned on the TypeScript side by the case
 # "pins the depth bound and the payload module set" in
-# extensions/drm-copilot/test/lib/push-down/blast-radius-derive-core.test.ts.
+# extensions/drm-harness/test/lib/push-down/blast-radius-derive-core.test.ts.
 PAYLOAD_MODULE_NAMES = frozenset({"config"})
 
 # Keys that describe the runtime rather than a repository layout, so both

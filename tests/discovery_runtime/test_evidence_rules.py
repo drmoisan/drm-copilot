@@ -8,13 +8,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.evidence_rules import assess_evidence, validate_evidence
-from drm_copilot_discovery.models import canonical_json, to_plain_value
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.revision_rules import RevisionInputs, validate_revisions
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.evidence_rules import assess_evidence, validate_evidence
+from drm_harness_discovery.models import canonical_json, to_plain_value
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.revision_rules import RevisionInputs, validate_revisions
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_references import artifact, graph
 from tests.discovery_runtime.test_snapshot import snapshot_profile as snapshot_profile
@@ -24,8 +24,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
 
 PIN = "a" * 40
 CONTENT = b"first\r\nsecond\nlast"

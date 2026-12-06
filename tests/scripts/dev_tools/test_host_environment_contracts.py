@@ -129,17 +129,17 @@ def test_local_workspace_uses_live_source_and_isolated_linux_dependencies() -> N
     config = cast(
         "dict[str, object]", json.loads(_text(".devcontainer/local/devcontainer.json"))
     )
-    assert config["workspaceFolder"] == "/workspaces/drm-copilot"
+    assert config["workspaceFolder"] == "/workspaces/drm-harness"
     assert config["workspaceMount"] == (
         "source=${localWorkspaceFolder},"
-        "target=/workspaces/drm-copilot,type=bind,consistency=cached"
+        "target=/workspaces/drm-harness,type=bind,consistency=cached"
     )
     assert config["mounts"] == [
-        "source=${localWorkspaceFolderBasename}-local-venv,target=/workspaces/drm-copilot/.venv,type=volume,volume-nocopy",
-        "source=${localWorkspaceFolderBasename}-local-node-modules,target=/workspaces/drm-copilot/node_modules,type=volume,volume-nocopy",
-        "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-copilot/extensions/drm-copilot/node_modules,type=volume,volume-nocopy",
-        "source=${localWorkspaceFolderBasename}-local-mcp-node-modules,target=/workspaces/drm-copilot/packages/mcp-server/node_modules,type=volume,volume-nocopy",
-        "source=${localWorkspaceFolderBasename}-workspace-bg,target=/workspaces/drm-copilot-bg,type=volume",
+        "source=${localWorkspaceFolderBasename}-local-venv,target=/workspaces/drm-harness/.venv,type=volume,volume-nocopy",
+        "source=${localWorkspaceFolderBasename}-local-node-modules,target=/workspaces/drm-harness/node_modules,type=volume,volume-nocopy",
+        "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-harness/extensions/drm-harness/node_modules,type=volume,volume-nocopy",
+        "source=${localWorkspaceFolderBasename}-local-mcp-node-modules,target=/workspaces/drm-harness/packages/mcp-server/node_modules,type=volume,volume-nocopy",
+        "source=${localWorkspaceFolderBasename}-workspace-bg,target=/workspaces/drm-harness-bg,type=volume",
     ]
     features = cast("dict[str, object]", config["features"])
     assert features == {
@@ -185,7 +185,7 @@ def test_codespaces_resources_and_image_managed_clis_are_preserved() -> None:
 
 @pytest.mark.parametrize(
     ("path", "engine"),
-    [("package.json", "^1.118.0"), ("extensions/drm-copilot/package.json", "^1.138.0")],
+    [("package.json", "^1.118.0"), ("extensions/drm-harness/package.json", "^1.138.0")],
 )
 def test_consumer_engines_remain_independent_of_development_runtime(
     path: str, engine: str
@@ -208,7 +208,7 @@ def test_python_compatibility_matrix_is_preserved() -> None:
     "workflow",
     [
         "_root-typescript-tests.yml",
-        "_drm-copilot-extension-tests.yml",
+        "_drm-harness-extension-tests.yml",
         "_npm-audit-gate.yml",
     ],
 )

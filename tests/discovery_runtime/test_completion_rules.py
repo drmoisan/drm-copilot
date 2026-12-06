@@ -6,14 +6,14 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.claim_rules import validate_claims
-from drm_copilot_discovery.completion_rules import validate_completion
-from drm_copilot_discovery.decision_rules import validate_decisions
-from drm_copilot_discovery.dimension_rules import validate_dimensions
-from drm_copilot_discovery.evidence_rules import validate_evidence
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.claim_rules import validate_claims
+from drm_harness_discovery.completion_rules import validate_completion
+from drm_harness_discovery.decision_rules import validate_decisions
+from drm_harness_discovery.dimension_rules import validate_dimensions
+from drm_harness_discovery.evidence_rules import validate_evidence
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryIdentity
 
 from tests.discovery_runtime.test_coverage_scope import profile_with
 from tests.discovery_runtime.test_decision_rules import decision, resolved_question
@@ -37,9 +37,9 @@ from tests.discovery_runtime.validation_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
 
 def policy_profile(catalog: SchemaCatalog, **enabled: bool) -> ProfileV2:

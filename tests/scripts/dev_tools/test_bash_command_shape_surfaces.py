@@ -22,7 +22,7 @@ import pytest
 import yaml
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_RESOURCES = "extensions/drm-copilot/resources"
+_RESOURCES = "extensions/drm-harness/resources"
 _CLAUDE_RULE = ".claude/rules/bash-command-shape.md"
 _CODEX_SKILL = ".agents/skills/bash-command-shape/SKILL.md"
 _COPILOT_INSTRUCTION = ".github/instructions/bash-command-shape.instructions.md"

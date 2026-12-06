@@ -10,7 +10,7 @@ import argparse
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery import cli as runtime_cli
+from drm_harness_discovery import cli as runtime_cli
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

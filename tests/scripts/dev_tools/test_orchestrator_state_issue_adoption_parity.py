@@ -4,7 +4,7 @@ Parametrize over every ``tests/fixtures/orchestrator_state_issue_adoption/*.json
 file and assert that the Python routing contract emits exactly the errors the
 fixture records in ``expected_errors``, in that order. The same corpus files are
 asserted by the TypeScript suite
-``extensions/drm-copilot/test/lib/validate/orchestrator-state-issue-adoption-parity.test.ts``
+``extensions/drm-harness/test/lib/validate/orchestrator-state-issue-adoption-parity.test.ts``
 and the Pester suite
 ``tests/scripts/claude-lib/orchestrator-state/OrchestratorStateIssueAdoption.Parity.Tests.ps1``,
 so the corpus is the single artifact that binds the three runtimes together.

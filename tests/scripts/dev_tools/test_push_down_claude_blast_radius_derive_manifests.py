@@ -1,7 +1,7 @@
 """Tests for the manifest vocabulary and classification port (issue #507).
 
 Mirrors
-``extensions/drm-copilot/test/lib/push-down/blast-radius-derive-manifests.test.ts``.
+``extensions/drm-harness/test/lib/push-down/blast-radius-derive-manifests.test.ts``.
 Every observation is constructed in memory; no filesystem access occurs.
 """
 

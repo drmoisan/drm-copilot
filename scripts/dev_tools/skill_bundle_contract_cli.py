@@ -39,7 +39,7 @@ if TYPE_CHECKING:
 
     from scripts.dev_tools.skill_bundle_contract import KnownUnbundledReference
 
-BUNDLE_ROOT = Path("extensions/drm-copilot/resources/claude-customizations")
+BUNDLE_ROOT = Path("extensions/drm-harness/resources/claude-customizations")
 _SKILLS_ROOT = Path(".claude/skills")
 _MANIFEST_FOLDER = "pack-manifests"
 

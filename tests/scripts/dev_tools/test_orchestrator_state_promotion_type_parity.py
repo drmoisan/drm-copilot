@@ -4,7 +4,7 @@ Parametrize over every ``tests/fixtures/orchestrator_state_promotion_type/*.json
 file and assert that the Python routing-contract validator emits exactly the
 errors the fixture records in ``expected_errors``, in that order. The same corpus
 files are asserted by
-``extensions/drm-copilot/test/lib/validate/orchestrator-state-promotion-type-parity.test.ts``
+``extensions/drm-harness/test/lib/validate/orchestrator-state-promotion-type-parity.test.ts``
 and by
 ``tests/scripts/claude-lib/orchestrator-state/OrchestratorStatePromotionType.Parity.Tests.ps1``,
 so the corpus is the single artifact that pins the three runtimes together.

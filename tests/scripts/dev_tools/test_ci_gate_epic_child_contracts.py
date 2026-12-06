@@ -23,8 +23,8 @@ import pytest
 # This file lives at tests/scripts/dev_tools/, three parents below the repo root.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-CLAUDE_BUNDLE = "extensions/drm-copilot/resources/claude-customizations/"
-CODEX_BUNDLE = "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+CLAUDE_BUNDLE = "extensions/drm-harness/resources/claude-customizations/"
+CODEX_BUNDLE = "extensions/drm-harness/resources/codex-and-agents-customizations/"
 
 CLAUDE_ORCHESTRATE = ".claude/skills/orchestrate/SKILL.md"
 CLAUDE_REVIEW = ".claude/skills/feature-review-workflow/SKILL.md"

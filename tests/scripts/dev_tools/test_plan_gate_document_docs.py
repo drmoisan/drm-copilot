@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from scripts.dev_tools.plan_gate_document import PLAN_GUIDELINE_CUTOFF
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_RESOURCES = _REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+_RESOURCES = _REPO_ROOT / "extensions" / "drm-harness" / "resources"
 _RULE_FILE = _REPO_ROOT / ".claude" / "rules" / "plan-acceptance-gates.md"
 _BUNDLED_RULE_FILE = (
     _RESOURCES
@@ -71,7 +71,7 @@ _STAMP_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}")
 _TS_DOCUMENT_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"

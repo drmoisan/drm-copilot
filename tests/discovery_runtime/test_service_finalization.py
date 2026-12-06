@@ -5,10 +5,10 @@ from __future__ import annotations
 from hashlib import sha256
 from typing import TYPE_CHECKING, Literal
 
-from drm_copilot_discovery.models import JsonObject, ParseLimits, canonical_json
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.validation import report_projection
+from drm_harness_discovery.models import JsonObject, ParseLimits, canonical_json
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.validation import report_projection
 
 from tests.discovery_runtime.host_test_support import (
     INVOCATION_ID,
@@ -27,7 +27,7 @@ from tests.discovery_runtime.test_service_publication import seed_contract
 
 if TYPE_CHECKING:
     import pytest
-    from drm_copilot_discovery.service_contracts import (
+    from drm_harness_discovery.service_contracts import (
         DiscoveryResult,
         ServiceAuthority,
     )

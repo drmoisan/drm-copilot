@@ -85,14 +85,14 @@ CHECKPOINT_WRITER_SURFACES = (
 # to either can alter gate behavior, so the rule must load for both.
 PLAN_GATE_DISPATCHERS = (
     "scripts/dev_tools/validate_orchestration_artifacts.py",
-    "extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts",
+    "extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts",
 )
 
 # Both committed copies of the blast-radius truth table. The parallel rule
 # carries the contention doctrine that governs their content.
 BLAST_RADIUS_CONFIG_SURFACES = (
     "config/blast-radius.json",
-    "extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json",
+    "extensions/drm-harness/resources/claude-customizations/config/blast-radius.json",
 )
 
 # A `spec.md` section citation carrying no feature-folder qualification names a

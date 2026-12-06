@@ -109,7 +109,7 @@ except ModuleNotFoundError as error:  # pragma: no cover - bundled import fallba
 # template overrides ``bundle_root`` because its source root already is the
 # bundle's ``claude-customizations`` directory.
 BUNDLE_ROOT_RELATIVE_DIR = Path(
-    "extensions/drm-copilot/resources/claude-customizations"
+    "extensions/drm-harness/resources/claude-customizations"
 )
 # Subdirectory under the bundle root that contains the pack-manifest JSON files.
 PACK_MANIFEST_SUBDIR = "pack-manifests"

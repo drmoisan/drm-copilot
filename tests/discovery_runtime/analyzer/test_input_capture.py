@@ -6,17 +6,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.analyzer import input_capture
-from drm_copilot_discovery.analyzer.input_capture import (
+from drm_harness_discovery.analyzer import input_capture
+from drm_harness_discovery.analyzer.input_capture import (
     capture_inputs,
     capture_snapshot,
     pin_inventory_sources,
 )
-from drm_copilot_discovery.analyzer.models import InventoryInput
-from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.analyzer.models import InventoryInput
+from drm_harness_discovery.mutation_plan import CapturedWorkspace
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -26,10 +26,10 @@ from tests.discovery_runtime.test_snapshot_io import MemoryStore
 from tests.discovery_runtime.validation_test_support import captured
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import InventoryCapture
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.path_models import PathMetadata
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.analyzer.models import InventoryCapture
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.path_models import PathMetadata
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 def read_capture(profile: ProfileV2, store: MemoryStore) -> InventoryCapture:

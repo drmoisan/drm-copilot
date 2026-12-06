@@ -17,12 +17,12 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.service import execute
+from drm_harness_discovery import gateway
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.service import execute
 
 from tests.discovery_runtime.initialization_test_support import (
     initialization_catalog as initialization_catalog,
@@ -46,8 +46,8 @@ from tests.discovery_runtime.validation_test_support import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_projection import InitializationTemplates
 
 
 @pytest.fixture

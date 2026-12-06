@@ -7,17 +7,17 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.gateway_host import (
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.gateway_host import (
     HostServiceIO,
     invocation_directory,
     partition_name,
     session_directory,
 )
-from drm_copilot_discovery.mutation_io import GuardedMutationWriter
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.service_contracts import ServiceAuthority
-from drm_copilot_discovery.service_request_rules import CONTROLLED_OPERATIONS
+from drm_harness_discovery.mutation_io import GuardedMutationWriter
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.service_contracts import ServiceAuthority
+from drm_harness_discovery.service_request_rules import CONTROLLED_OPERATIONS
 
 from tests.discovery_runtime.gateway_host_test_support import (
     AGENT,

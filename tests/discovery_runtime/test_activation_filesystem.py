@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal, cast
 
 import pytest
-from drm_copilot_discovery import activation_store
-from drm_copilot_discovery.activation_filesystem import NativeRegistry, RegistryLocation
+from drm_harness_discovery import activation_store
+from drm_harness_discovery.activation_filesystem import NativeRegistry, RegistryLocation
 
 from tests.discovery_runtime.mutation_test_support import MemoryDirectory, MemoryDisk
 from tests.discovery_runtime.test_configuration import config_catalog as config_catalog
@@ -20,8 +20,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Generator
     from contextlib import AbstractContextManager
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_filesystem import Directory
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_filesystem import Directory
 
 
 @pytest.mark.parametrize(

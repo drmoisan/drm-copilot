@@ -7,7 +7,7 @@ Covers `sort_rows` (id-field sort and case-insensitive fallback sort) and
 
 from __future__ import annotations
 
-from drm_copilot_discovery.rendering import render_pretty_json, sort_rows
+from drm_harness_discovery.rendering import render_pretty_json, sort_rows
 
 from scripts.dev_tools.discovery.coverage_report import render_coverage_report
 

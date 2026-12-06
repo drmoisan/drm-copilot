@@ -24,7 +24,7 @@ Responsibilities:
 
 Invariants / Constraints:
     - Error strings are identical to the TypeScript port in
-      ``extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-wave-barrier.ts``
+      ``extensions/drm-harness/src/lib/validate/epic-orchestrator-state-wave-barrier.ts``
       and the PowerShell port ``OrchestratorStateEpicWaveBarrier.psm1``.
     - A feature without a valid ``early_start`` record takes exactly the
       pre-#1097 path, so older checkpoints validate byte-identically.

@@ -30,7 +30,7 @@ import re
 
 _UNRESOLVED_RUNTIME_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (
-        re.compile(r"\bdrmCopilotExtension\.[A-Za-z0-9_]+\b"),
+        re.compile(r"\bdrmHarnessExtension\.[A-Za-z0-9_]+\b"),
         "raw VS Code command identifier",
     ),
     (

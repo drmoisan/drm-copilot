@@ -8,10 +8,10 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, cast, overload
 
 import pytest
-from drm_copilot_discovery import cli as installed
-from drm_copilot_discovery.analyzer import pipeline
-from drm_copilot_discovery.cli_arguments import CliError, CliHelp, CliInvocation
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery import cli as installed
+from drm_harness_discovery.analyzer import pipeline
+from drm_harness_discovery.cli_arguments import CliError, CliHelp, CliInvocation
+from drm_harness_discovery.models import ParseLimits
 
 from scripts.dev_tools.discovery import analyzer
 from scripts.dev_tools.discovery.analyzer import cli
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from pathlib import Path
     from typing import NoReturn
 
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
 
 
 @pytest.mark.parametrize("code", [0, 1, 2, 3])

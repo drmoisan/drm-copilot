@@ -6,10 +6,10 @@ import json
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.gateway_host_baseline import reconstruct_baseline
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.report_models import bounded_object
+from drm_harness_discovery.gateway_host_baseline import reconstruct_baseline
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.report_models import bounded_object
 
 from tests.discovery_runtime.gateway_host_test_support import (
     EXISTING_BYTES,

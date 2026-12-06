@@ -5,16 +5,16 @@ from __future__ import annotations
 from itertools import product
 
 import pytest
-from drm_copilot_discovery.analyzer.com_interop import (
+from drm_harness_discovery.analyzer.com_interop import (
     com_project_candidates,
     com_source_candidates,
 )
-from drm_copilot_discovery.analyzer.com_syntax import (
+from drm_harness_discovery.analyzer.com_syntax import (
     com_source_candidates as source_candidates,
 )
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.source_text import Detection
-from drm_copilot_discovery.analyzer.xml_input import XmlInputError
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.source_text import Detection
+from drm_harness_discovery.analyzer.xml_input import XmlInputError
 
 
 @pytest.mark.parametrize(

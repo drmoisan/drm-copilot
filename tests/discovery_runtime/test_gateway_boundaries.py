@@ -7,17 +7,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway_local
-from drm_copilot_discovery.activation_store import ActivationStore
-from drm_copilot_discovery.configuration import LOCATOR_PATH
-from drm_copilot_discovery.doctor import inspect_doctor
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.mutation_io import GuardedMutationWriter
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.path_policy import workspace_identity
-from drm_copilot_discovery.report_models import ReportBudget
-from drm_copilot_discovery.service_contracts import DiscoveryResult
+from drm_harness_discovery import gateway_local
+from drm_harness_discovery.activation_store import ActivationStore
+from drm_harness_discovery.configuration import LOCATOR_PATH
+from drm_harness_discovery.doctor import inspect_doctor
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.mutation_io import GuardedMutationWriter
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.path_policy import workspace_identity
+from drm_harness_discovery.report_models import ReportBudget
+from drm_harness_discovery.service_contracts import DiscoveryResult
 
 from tests.discovery_runtime.gateway_test_support import (
     MemoryDeadline,
@@ -36,8 +36,8 @@ from tests.discovery_runtime.test_configuration import config_catalog as config_
 from tests.discovery_runtime.test_doctor import IDENTITY, doctor_request
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.configuration import ConfigurationSelection
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.configuration import ConfigurationSelection
 
 
 def test_unexpected_serializer_failure_refuses_replacement(
@@ -180,9 +180,9 @@ def test_git_deadline_cancels_a_pending_bounded_read(
         assert argv == ("/trusted/git", "--version") and options["shell"] is False
         return process
 
-    monkeypatch.setattr("drm_copilot_discovery.gateway_local.shutil.which", which)
+    monkeypatch.setattr("drm_harness_discovery.gateway_local.shutil.which", which)
     monkeypatch.setattr(
-        "drm_copilot_discovery.gateway_local.subprocess.Popen",
+        "drm_harness_discovery.gateway_local.subprocess.Popen",
         start,
     )
 
@@ -231,7 +231,7 @@ def test_doctor_reserves_path_text_before_measurement_or_observation(
 
     monkeypatch.setattr(ReportBudget, "text", measured)
     monkeypatch.setattr(
-        "drm_copilot_discovery.doctor.ParseLimits",
+        "drm_harness_discovery.doctor.ParseLimits",
         lambda: ParseLimits(
             document_bytes=8192, artifact_records=10000 if ample else 32
         ),
@@ -291,7 +291,7 @@ def test_locator_selected_path_is_charged_before_reading(
 
     monkeypatch.setattr(ActivationStore, "select", selected)
     monkeypatch.setattr(
-        "drm_copilot_discovery.doctor.ParseLimits",
+        "drm_harness_discovery.doctor.ParseLimits",
         lambda: ParseLimits(document_bytes=8192, artifact_records=32),
     )
     ports = LocalServiceIO(

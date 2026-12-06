@@ -5,22 +5,22 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import test_reference_syntax
-from drm_copilot_discovery.analyzer import test_references as implementation
-from drm_copilot_discovery.analyzer.csharp_tokens import (
+from drm_harness_discovery.analyzer import test_reference_syntax
+from drm_harness_discovery.analyzer import test_references as implementation
+from drm_harness_discovery.analyzer.csharp_tokens import (
     SourceScanError,
     Token,
     tokenize_csharp,
 )
-from drm_copilot_discovery.analyzer.source_text import strip_comments_and_strings
-from drm_copilot_discovery.analyzer.test_reference_syntax import (
+from drm_harness_discovery.analyzer.source_text import strip_comments_and_strings
+from drm_harness_discovery.analyzer.test_reference_syntax import (
     project_reference_sites,
     type_mentions,
 )
-from drm_copilot_discovery.analyzer.test_references import (
+from drm_harness_discovery.analyzer.test_references import (
     TestReferenceAnalyzer as ReferenceAnalyzer,
 )
-from drm_copilot_discovery.snapshot_io import within_roots
+from drm_harness_discovery.snapshot_io import within_roots
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 from tests.discovery_runtime.analyzer.test_test_references import inputs, serialized
@@ -28,7 +28,7 @@ from tests.discovery_runtime.analyzer.test_test_references import inputs, serial
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.mark.parametrize(

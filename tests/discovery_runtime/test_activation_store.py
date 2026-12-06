@@ -8,16 +8,16 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.activation_filesystem import RegistryLocation
-from drm_copilot_discovery.activation_store import ActivationStore
-from drm_copilot_discovery.configuration import (
+from drm_harness_discovery.activation_filesystem import RegistryLocation
+from drm_harness_discovery.activation_store import ActivationStore
+from drm_harness_discovery.configuration import (
     DEFAULT_PROFILE,
     LOCATOR_PATH,
     ActivationRecord,
     ConfigurationError,
     ConfigurationRequest,
 )
-from drm_copilot_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.profile_v2 import ProfileError
 
 from tests.discovery_runtime.mutation_test_support import MemoryDisk
 from tests.discovery_runtime.test_configuration import active_record, profile_bytes
@@ -26,8 +26,8 @@ from tests.discovery_runtime.test_configuration import config_catalog as config_
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.path_models import ResolvedPath
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.path_models import ResolvedPath
 
 
 class MemoryRegistry:

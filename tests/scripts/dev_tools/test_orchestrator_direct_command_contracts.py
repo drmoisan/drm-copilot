@@ -12,10 +12,10 @@ ROOT_ORCHESTRATOR_AGENT_PATHS = (
     ".github/agents/csharp-orchestrator.agent.md",
 )
 MIRRORED_ORCHESTRATOR_AGENT_PATHS = (
-    "extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md",
 )
 
 
@@ -32,8 +32,8 @@ def test_root_orchestrators_use_direct_potential_entry_commands() -> None:
     for relative_path in ROOT_ORCHESTRATOR_AGENT_PATHS:
         agent_text = read_repo_text(relative_path)
 
-        assert "drmCopilotExtension.newPotentialEntry" in agent_text
-        assert "drmCopilotExtension.newPotentialBugEntry" in agent_text
+        assert "drmHarnessExtension.newPotentialEntry" in agent_text
+        assert "drmHarnessExtension.newPotentialBugEntry" in agent_text
         assert raw_feature_command not in agent_text
         assert raw_bug_command not in agent_text
 
@@ -48,7 +48,7 @@ def test_root_orchestrators_use_direct_potential_to_issue_commands() -> None:
     for relative_path in ROOT_ORCHESTRATOR_AGENT_PATHS:
         agent_text = read_repo_text(relative_path)
 
-        assert "drmCopilotExtension.potentialToIssue" in agent_text
+        assert "drmHarnessExtension.potentialToIssue" in agent_text
         assert "minor-audit" in agent_text
         assert "full-feature" in agent_text
         assert "full-bug" in agent_text
@@ -62,7 +62,7 @@ def test_root_orchestrators_use_direct_new_active_feature_folder_commands() -> N
     for relative_path in ROOT_ORCHESTRATOR_AGENT_PATHS:
         agent_text = read_repo_text(relative_path)
 
-        assert "drmCopilotExtension.newActiveFeatureFolder" in agent_text
+        assert "drmHarnessExtension.newActiveFeatureFolder" in agent_text
         assert "--issue-number" in agent_text
         assert "full-feature" in agent_text
         assert "full-bug" in agent_text
@@ -79,7 +79,7 @@ def test_mirrored_orchestrator_agents_match_root_direct_command_contracts() -> N
         root_text = read_repo_text(root_relative_path)
         mirror_text = read_repo_text(mirror_relative_path)
 
-        assert "drmCopilotExtension.newPotentialEntry" in root_text
-        assert "drmCopilotExtension.potentialToIssue" in root_text
-        assert "drmCopilotExtension.newActiveFeatureFolder" in root_text
+        assert "drmHarnessExtension.newPotentialEntry" in root_text
+        assert "drmHarnessExtension.potentialToIssue" in root_text
+        assert "drmHarnessExtension.newActiveFeatureFolder" in root_text
         assert mirror_text == root_text

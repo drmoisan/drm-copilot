@@ -2,7 +2,7 @@
 
 Purpose:
     Python port of ``composeBlastRadiusOverlay`` in
-    ``extensions/drm-copilot/src/lib/push-down/claude-blast-radius-overlay.ts``.
+    ``extensions/drm-harness/src/lib/push-down/claude-blast-radius-overlay.ts``.
     Every push regenerates ``config/blast-radius.json``, so a destination
     records its own entries in the destination-owned overlay
     ``config/blast-radius.local.json``; this module composes that overlay onto

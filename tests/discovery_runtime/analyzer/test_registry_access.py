@@ -7,23 +7,23 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast, overload
 
 import pytest
-from drm_copilot_discovery.analyzer import api_access, api_syntax
-from drm_copilot_discovery.analyzer.api_syntax import (
+from drm_harness_discovery.analyzer import api_access, api_syntax
+from drm_harness_discovery.analyzer.api_syntax import (
     AccessSite,
     ApiSurface,
     access_sites,
 )
-from drm_copilot_discovery.analyzer.csharp_tokens import (
+from drm_harness_discovery.analyzer.csharp_tokens import (
     SourceScanError,
     Token,
     tokenize_csharp,
 )
-from drm_copilot_discovery.analyzer.filesystem_access import (
+from drm_harness_discovery.analyzer.filesystem_access import (
     FILESYSTEM_SURFACE,
     FilesystemAccessAnalyzer,
 )
-from drm_copilot_discovery.analyzer.models import Analysis, InventoryInput
-from drm_copilot_discovery.analyzer.registry_access import (
+from drm_harness_discovery.analyzer.models import Analysis, InventoryInput
+from drm_harness_discovery.analyzer.registry_access import (
     REGISTRY_SURFACE,
     RegistryAccessAnalyzer,
 )
@@ -36,8 +36,8 @@ from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
 
-    from drm_copilot_discovery.analyzer.models import InventoryCapture
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.analyzer.models import InventoryCapture
+    from drm_harness_discovery.catalog import SchemaCatalog
 
     Projector = Callable[
         [InventoryCapture, InventoryInput, ApiSurface, tuple[AccessSite, ...], bool],

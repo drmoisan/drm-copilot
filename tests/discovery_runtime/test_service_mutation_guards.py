@@ -8,23 +8,23 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import service_mutations
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import diagnostic, row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.analyzer.models import Analysis
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.extension_inputs import (
+from drm_harness_discovery import service_mutations
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import diagnostic, row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.analyzer.models import Analysis
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.extension_inputs import (
     extension_input_digest,
     extension_manifest_digest,
 )
-from drm_copilot_discovery.extension_results import merge_extension_inventory
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.operations import OperationContext, OperationFailure
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.source_snapshots import (
+from drm_harness_discovery.extension_results import merge_extension_inventory
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.operations import OperationContext, OperationFailure
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.source_snapshots import (
     SnapshotExport,
     prepare_snapshot_export,
 )
@@ -44,8 +44,8 @@ from tests.discovery_runtime.test_service_publication import seed_contract
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace, MutationChange
-    from drm_copilot_discovery.service_contracts import DiscoveryResult, Operation
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace, MutationChange
+    from drm_harness_discovery.service_contracts import DiscoveryResult, Operation
 
     from tests.discovery_runtime.test_service import MemoryService
 

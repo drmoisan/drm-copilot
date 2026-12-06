@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.models import ParseLimits, canonical_json
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.models import ParseLimits, canonical_json
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.test_snapshot_io import (
     snapshot_catalog as snapshot_catalog,
@@ -16,7 +16,7 @@ from tests.schemas.discovery.v2_control_test_support import control_fixture, fin
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def failure_document() -> dict[str, object]:

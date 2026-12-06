@@ -4,7 +4,7 @@ Parametrize over every ``tests/fixtures/orchestrator_state_remediation_loop/*.js
 file and assert that the Python reference validator emits exactly the
 remediation-family messages the case records in ``expected_errors``, in that
 order. The same corpus files are asserted by the Jest suite
-``extensions/drm-copilot/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts``
+``extensions/drm-harness/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts``
 and the Pester suite
 ``tests/scripts/claude-lib/orchestrator-state/OrchestratorStateRemediationLoop.Parity.Tests.ps1``
 so the corpus is the single artifact that pins the three runtimes together.

@@ -63,7 +63,7 @@ def read_bundle_text(relative_path: str) -> str:
 
     bundled_relative_path = relative_path.replace(
         "scripts/powershell/PoshQC/",
-        "extensions/drm-copilot/resources/powershell/PoshQC/",
+        "extensions/drm-harness/resources/powershell/PoshQC/",
     )
     return (REPO_ROOT / bundled_relative_path).read_text(encoding="utf-8")
 

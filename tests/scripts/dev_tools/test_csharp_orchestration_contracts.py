@@ -92,23 +92,23 @@ def _assert_bundle_mirror_contract() -> None:
     """Require bundled C# customizations to mirror root contracts and shared skills."""
     root_agent = read_repo_text(".github/agents/csharp-orchestrator.agent.md")
     mirror_agent_path = REPO_ROOT / (
-        "extensions/drm-copilot/resources/customizations/.github/agents/"
+        "extensions/drm-harness/resources/customizations/.github/agents/"
         "csharp-orchestrator.agent.md"
     )
     mirror_prompt_path = REPO_ROOT / (
-        "extensions/drm-copilot/resources/customizations/.github/prompts/"
+        "extensions/drm-harness/resources/customizations/.github/prompts/"
         "orchestrate-csharp-work.prompt.md"
     )
     mirror_state_machine_path = REPO_ROOT / (
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/csharp-orchestration-state-machine/SKILL.md"
     )
     mirror_router_path = REPO_ROOT / (
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/csharp-change-budget-router/SKILL.md"
     )
     mirror_acceptance_skill_path = REPO_ROOT / (
-        "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/"
+        "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/"
         "skills/acceptance-criteria-tracking/SKILL.md"
     )
 

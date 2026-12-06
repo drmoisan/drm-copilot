@@ -7,12 +7,12 @@ from dataclasses import asdict, replace
 from typing import Literal
 
 import pytest
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyInputError,
     DependencyLimits,
     DependencyResult,
 )
-from drm_copilot_discovery.analyzer.dependency_node import parse_node_dependencies
+from drm_harness_discovery.analyzer.dependency_node import parse_node_dependencies
 
 FORMATS = Literal["package-json", "package-lock"]
 

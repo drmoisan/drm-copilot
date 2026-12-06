@@ -9,12 +9,12 @@ from dataclasses import FrozenInstanceError, replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import (
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import (
     ArtifactSnapshot,
     DiscoverySnapshot,
     InputManifest,
@@ -27,8 +27,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import InputCategory
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import InputCategory
 
 
 @pytest.fixture(scope="module")

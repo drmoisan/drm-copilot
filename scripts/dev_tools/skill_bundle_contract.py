@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
 
 # Top-level folders the push-down publishes. Mirrors the ``ROOT_FOLDERS``
-# constant of extensions/drm-copilot/src/lib/push-down/claude-customizations.ts;
+# constant of extensions/drm-harness/src/lib/push-down/claude-customizations.ts;
 # a repository test pins the two equal.
 PUBLISHED_ROOT_FOLDERS: tuple[str, ...] = (".claude", "config")
 

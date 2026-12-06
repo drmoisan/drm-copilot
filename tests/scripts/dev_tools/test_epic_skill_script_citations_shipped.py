@@ -27,10 +27,10 @@ if TYPE_CHECKING:
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 CLAUDE_MANIFEST = (
-    "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json"
+    "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json"
 )
 CODEX_MANIFEST = (
-    "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+    "extensions/drm-harness/resources/codex-and-agents-customizations/"
     "pack-manifests/core.json"
 )
 

@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError, replace
 from typing import Protocol, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyAnchor,
     DependencyBudget,
     DependencyCandidate,
@@ -362,7 +362,7 @@ def test_value_split_preserves_public_import_identity_and_signatures() -> None:
     """
     from inspect import signature
 
-    from drm_copilot_discovery.analyzer import dependency_values
+    from drm_harness_discovery.analyzer import dependency_values
 
     assert DependencyValue is dependency_values.DependencyValue
     assert Ecosystem is dependency_values.Ecosystem

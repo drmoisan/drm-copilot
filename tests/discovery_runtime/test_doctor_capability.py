@@ -5,23 +5,23 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.doctor import (
+from drm_harness_discovery.doctor import (
     CapabilityObservation,
     CapabilityObserving,
     capability_findings,
     inspect_doctor,
 )
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.service_contracts import validate_service_result
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.service_contracts import validate_service_result
 
 from tests.discovery_runtime.test_activation_store import ConfigurationCase
 from tests.discovery_runtime.test_configuration import config_catalog as config_catalog
 from tests.discovery_runtime.test_doctor import IDENTITY, doctor_request
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.doctor import CapabilityStatus
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.doctor import CapabilityStatus
 
 
 @pytest.mark.parametrize(

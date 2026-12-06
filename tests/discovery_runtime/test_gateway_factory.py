@@ -7,16 +7,16 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery import activation_store, gateway_local, mutation_filesystem
-from drm_copilot_discovery.activation_filesystem import NativeRegistry, RegistryLocation
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.service_contracts import ServiceRequest
+from drm_harness_discovery import activation_store, gateway_local, mutation_filesystem
+from drm_harness_discovery.activation_filesystem import NativeRegistry, RegistryLocation
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.service_contracts import ServiceRequest
 
 from tests.discovery_runtime.test_configuration import config_catalog as config_catalog
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.gateway_local import LocalServiceIO
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.gateway_local import LocalServiceIO
 
 
 class FactoryCase:

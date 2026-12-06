@@ -9,8 +9,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import catalog as catalog_module
-from drm_copilot_discovery.catalog import (
+from drm_harness_discovery import catalog as catalog_module
+from drm_harness_discovery.catalog import (
     DIALECT,
     V1_KINDS,
     V2_KINDS,
@@ -22,9 +22,9 @@ from drm_copilot_discovery.catalog import (
     schema_aliases,
     schema_path,
 )
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.parsing import parse_document
-from drm_copilot_discovery.resources import read_resource, render_resource_manifest
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.parsing import parse_document
+from drm_harness_discovery.resources import read_resource, render_resource_manifest
 from referencing.exceptions import Unresolvable
 
 if TYPE_CHECKING:
@@ -313,7 +313,7 @@ def _count_registry_builds(
         calls[0] += 1
         return original(documents, extensions)
 
-    monkeypatch.setattr(f"drm_copilot_discovery.catalog.{name}", counting)
+    monkeypatch.setattr(f"drm_harness_discovery.catalog.{name}", counting)
     return calls
 
 

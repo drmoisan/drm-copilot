@@ -1,6 +1,6 @@
 """Prove the public legacy-source workflow in memory through the installed service.
 
-Every step runs ``drm_copilot_discovery.service.execute`` over the ``MemoryService``
+Every step runs ``drm_harness_discovery.service.execute`` over the ``MemoryService``
 ports with the real planners, validators and reports: initialization (dry run, write,
 repeat), inventory, contract and question drafts, scenario plans, evidence links,
 honest completion failure, evidence-backed completion of a confirmed scope, planning
@@ -14,10 +14,10 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.repository_reader import RepositoryIdentity
 
 from tests.discovery_runtime.evidence_test_support import request_for
 from tests.discovery_runtime.initialization_test_support import (
@@ -40,9 +40,9 @@ from tests.discovery_runtime.test_service import MemoryService, invoke
 from tests.discovery_runtime.validation_test_support import no_scope_snapshot
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_projection import InitializationTemplates
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
 
 INIT_INPUTS: dict[str, object] = {
     "system_id": "source-system",

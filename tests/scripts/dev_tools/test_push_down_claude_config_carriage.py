@@ -1,7 +1,7 @@
 """End-to-end config carriage through the Python Claude push-down (issue #507).
 
 Mirrors the TypeScript carriage cases in
-``extensions/drm-copilot/test/lib/push-down/claude-config-carriage.test.ts``:
+``extensions/drm-harness/test/lib/push-down/claude-config-carriage.test.ts``:
 the published ``config/`` population is the bundle population, the routing
 document is merged, and the blast-radius document is derived for the injected
 destination layout. Every filesystem is in memory; the destination layout is
@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SOURCE = Path("/repo")
 DEST = Path("/dest")
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 REPO_ONLY_NAMES = (
     "orchestration-handoff-registry.json",
     "orchestration-handoff.schema.json",

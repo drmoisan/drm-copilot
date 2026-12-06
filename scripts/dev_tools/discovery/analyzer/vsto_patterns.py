@@ -9,7 +9,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.optional.vsto_patterns import (
+    from drm_harness_discovery.analyzer.optional.vsto_patterns import (
         COM_ATTRIBUTE_RES,
         COMREFERENCE_RE,
         CUSTOMUI_ELEMENT_RE,
@@ -53,6 +53,6 @@ def __getattr__(name: str) -> object:
     """
     if name not in __all__:
         raise AttributeError("Unknown legacy optional pattern export")
-    from drm_copilot_discovery.analyzer.optional import vsto_patterns
+    from drm_harness_discovery.analyzer.optional import vsto_patterns
 
     return getattr(vsto_patterns, name)

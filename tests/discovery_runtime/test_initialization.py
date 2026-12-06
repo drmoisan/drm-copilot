@@ -6,22 +6,22 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.init_flow import (
+from drm_harness_discovery.init_flow import (
     commit_initialization,
     initialize_workspace,
     plan_initialization,
 )
-from drm_copilot_discovery.init_io import BootstrapResult, InitializationIO
-from drm_copilot_discovery.init_projection import (
+from drm_harness_discovery.init_io import BootstrapResult, InitializationIO
+from drm_harness_discovery.init_projection import (
     InitializationRequest,
     InitializationTemplates,
     profile_proposal,
     require_compatible,
 )
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.snapshot import repository_pins
-from drm_copilot_discovery.validation import validate_snapshot
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.snapshot import repository_pins
+from drm_harness_discovery.validation import validate_snapshot
 
 from tests.discovery_runtime.initialization_test_support import (
     InitializationCase,
@@ -43,12 +43,12 @@ if TYPE_CHECKING:
     from contextlib import AbstractContextManager
     from pathlib import Path
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_flow import InitializationPlan
-    from drm_copilot_discovery.mutation_filesystem import Directory
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.profile_models import ArtifactKey, SystemRole
-    from drm_copilot_discovery.snapshot_io import WorkspaceBytes
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_flow import InitializationPlan
+    from drm_harness_discovery.mutation_filesystem import Directory
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.profile_models import ArtifactKey, SystemRole
+    from drm_harness_discovery.snapshot_io import WorkspaceBytes
 
 
 @pytest.mark.parametrize("role", ["legacy-source", "modernization-target", "combined"])
@@ -322,7 +322,7 @@ def test_local_adapter_wires_only_injected_native_boundaries(
     case = InitializationCase(initialization_catalog)
     provider = case.disk.provider()
     monkeypatch.setattr(
-        "drm_copilot_discovery.init_io.LocalMutationPrimitives", constant(provider)
+        "drm_harness_discovery.init_io.LocalMutationPrimitives", constant(provider)
     )
 
     def open_directory(path: Path) -> AbstractContextManager[Directory]:
@@ -331,7 +331,7 @@ def test_local_adapter_wires_only_injected_native_boundaries(
         return case.disk.open()
 
     monkeypatch.setattr(
-        "drm_copilot_discovery.init_io.open_local_directory", open_directory
+        "drm_harness_discovery.init_io.open_local_directory", open_directory
     )
     io = InitializationIO.local(
         workspace_root=case.disk.root,
@@ -358,7 +358,7 @@ def test_commit_failure_dispositions_preserve_guarded_boundary(
     case, plan = InitializationCase(initialization_catalog), initialization_plan
     accepted = plan.capture.proposal_base
     monkeypatch.setattr(
-        "drm_copilot_discovery.init_flow.plan_initialization", constant(plan)
+        "drm_harness_discovery.init_flow.plan_initialization", constant(plan)
     )
     bootstrap = BootstrapResult(
         ok=failure != "bootstrap",
@@ -371,7 +371,7 @@ def test_commit_failure_dispositions_preserve_guarded_boundary(
     monkeypatch.setattr(case.io, "bootstrap", constant(bootstrap))
     monkeypatch.setattr(case.io, "physical_capture", constant(accepted))
     monkeypatch.setattr(
-        "drm_copilot_discovery.init_flow.plan_mutation",
+        "drm_harness_discovery.init_flow.plan_mutation",
         constant(replace(plan.mutation, prospective=accepted.snapshot)),
     )
     # Each case fails at its named stage before ordinary artifact publication.
@@ -416,7 +416,7 @@ def test_capture_rechecks_physical_bytes_after_virtual_loader_returns(
         case.disk.store.files[path] = b"modified"
         return plan.capture.proposal_base
 
-    monkeypatch.setattr("drm_copilot_discovery.init_io.capture_workspace", loaded)
+    monkeypatch.setattr("drm_harness_discovery.init_io.capture_workspace", loaded)
     with pytest.raises(OSError, match="Initialization bytes changed after capture"):
         case.io.capture(
             profile_path=plan.capture.proposal_base.snapshot.profile.artifacts[

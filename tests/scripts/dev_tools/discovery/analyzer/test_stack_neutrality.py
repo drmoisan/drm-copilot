@@ -30,7 +30,7 @@ _FIXTURE_DIR = (
 )
 _RUNTIME_ANALYZER_DIR = (
     Path(__file__).resolve().parents[5]
-    / "packages/discovery-runtime/src/drm_copilot_discovery/analyzer"
+    / "packages/discovery-runtime/src/drm_harness_discovery/analyzer"
 )
 
 # Stack-specific production modules delivered by #369 (contingent pattern modules

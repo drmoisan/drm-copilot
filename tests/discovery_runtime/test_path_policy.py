@@ -7,7 +7,7 @@ from itertools import permutations
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.path_models import (
+from drm_harness_discovery.path_models import (
     PathKind,
     PathMetadata,
     PathPolicyError,
@@ -19,14 +19,14 @@ from drm_copilot_discovery.path_models import (
     path_contains,
     relative_path,
 )
-from drm_copilot_discovery.path_policy import PathPolicy
+from drm_harness_discovery.path_policy import PathPolicy
 
 from tests.discovery_runtime.test_path_resolution import MemoryPaths, configured_policy
 from tests.discovery_runtime.test_path_resolution import path_catalog as path_catalog
 from tests.discovery_runtime.test_path_resolution import path_profile as path_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize(

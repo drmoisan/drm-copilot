@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.decision_rules import validate_decisions
+from drm_harness_discovery.decision_rules import validate_decisions
 
 from tests.discovery_runtime.test_decision_rules import (
     decision,
@@ -29,8 +29,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize("axis", ["client_ids", "platforms", "modes", "dimensions"])

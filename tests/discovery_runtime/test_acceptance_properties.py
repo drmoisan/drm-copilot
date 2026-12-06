@@ -9,16 +9,16 @@ from itertools import permutations
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.acceptance_models import (
+from drm_harness_discovery.acceptance_models import (
     AcceptanceGeneration,
     AcceptanceIdentity,
     AcceptanceSpecification,
     acceptance_tags,
 )
-from drm_copilot_discovery.findings import Finding, Severity
-from drm_copilot_discovery.models import JsonObject, ParseLimits, canonical_json
-from drm_copilot_discovery.report_models import ReportLimitError, bounded_object
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.findings import Finding, Severity
+from drm_harness_discovery.models import JsonObject, ParseLimits, canonical_json
+from drm_harness_discovery.report_models import ReportLimitError, bounded_object
+from drm_harness_discovery.repository_reader import RepositoryIdentity
 
 
 def identity(**changes: object) -> AcceptanceIdentity:

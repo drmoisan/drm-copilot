@@ -18,10 +18,10 @@ from dataclasses import dataclass
 from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.coverage_scope_rules import inventory_configuration_digest
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import (
+from drm_harness_discovery.coverage_scope_rules import inventory_configuration_digest
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import (
     ArtifactSnapshot,
     DiscoverySnapshot,
     InputManifest,
@@ -32,8 +32,8 @@ from tests.discovery_runtime.test_references import immutable
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 PAYLOAD = b"observed bytes\r\nsecond line\n"
 CLIENT = "browser"

@@ -8,8 +8,8 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.profile_v2 import parse_profile_v2
-from drm_copilot_discovery.source_read_models import (
+from drm_harness_discovery.profile_v2 import parse_profile_v2
+from drm_harness_discovery.source_read_models import (
     ReadGrant,
     ReadSelection,
     SelectedManifest,
@@ -29,9 +29,9 @@ from tests.discovery_runtime.test_source_reads import read_profile as read_profi
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.transport_manifest import TransportRoute
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.transport_manifest import TransportRoute
 
 
 def install_transport(store: MemoryStore, route: TransportRoute) -> ReadSelection:

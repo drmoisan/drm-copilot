@@ -8,18 +8,18 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery.analyzer import pipeline, registry
-from drm_copilot_discovery.analyzer.input_capture import pin_inventory_sources
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.operations import OperationContext, OperationFailure
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.profile_v2 import ProfileError, ProfileV2
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service_inspection import inspect_request
-from drm_copilot_discovery.source_read_models import (
+from drm_harness_discovery.analyzer import pipeline, registry
+from drm_harness_discovery.analyzer.input_capture import pin_inventory_sources
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.operations import OperationContext, OperationFailure
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.profile_v2 import ProfileError, ProfileV2
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service_inspection import inspect_request
+from drm_harness_discovery.source_read_models import (
     ReadGrant,
     ReadSelection,
     SourceReadLimits,
@@ -37,9 +37,9 @@ from tests.discovery_runtime.test_service import service_plan as service_plan
 from tests.discovery_runtime.test_service_boundaries import context as context
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryResult
-    from drm_copilot_discovery.analyzer.registry import InventoryRegistry
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryResult
+    from drm_harness_discovery.analyzer.registry import InventoryRegistry
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def captured_source(context: OperationContext, io: MemoryService) -> OperationContext:
@@ -285,7 +285,7 @@ def test_ig7_captured_source_bound_refuses_before_physical_read(
     (pytest.MonkeyPatch) tighten public limits in memory. Require OSError before
     any physical-reader call or write, without weakening capture validation.
     """
-    from drm_copilot_discovery import source_read_models
+    from drm_harness_discovery import source_read_models
 
     selected = captured_source(context, service_io)
     reads: list[str] = []
@@ -344,7 +344,7 @@ def test_ig9_other_operation_family_refuses_before_assessment(
     (pytest.MonkeyPatch) supply isolated memory fixtures and an assessment trap.
     Require SERVICE_OPERATION and no graph or writer calls.
     """
-    from drm_copilot_discovery import validation
+    from drm_harness_discovery import validation
 
     context.request = replace(context.request, operation="coverage-report")
     calls: list[str] = []

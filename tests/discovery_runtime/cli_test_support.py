@@ -5,16 +5,16 @@ from __future__ import annotations
 import io
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.cli import CliPorts, run_cli
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.cli import CliPorts, run_cli
+from drm_harness_discovery.models import ParseLimits
 
 from tests.discovery_runtime.gateway_test_support import NOW
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from drm_copilot_discovery.gateway import ServiceExecutor
+    from drm_harness_discovery.gateway import ServiceExecutor
 
     from tests.discovery_runtime.test_service import MemoryService
 

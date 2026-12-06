@@ -59,7 +59,7 @@ except ModuleNotFoundError as error:  # pragma: no cover - bundled import fallba
 
 ARTIFACT_DIRECTORY = "artifacts/codex-and-agents-customizations"
 BUNDLE_ROOT_RELATIVE_DIR = Path(
-    "extensions/drm-copilot/resources/codex-and-agents-customizations"
+    "extensions/drm-harness/resources/codex-and-agents-customizations"
 )
 PACK_MANIFEST_SUBDIR = "pack-manifests"
 MODULE_ENTRY_POINT = "scripts.dev_tools.push_down_codex_and_agents_customizations"

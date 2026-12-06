@@ -6,18 +6,18 @@ from dataclasses import replace
 from hashlib import sha256
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.parity_rules import validate_parity
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.parity_rules import validate_parity
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_evidence_rules import CONTENT, PIN, evidence
 from tests.discovery_runtime.test_references import artifact, graph, reference
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
 
 
 def pinned(record: ArtifactSnapshot) -> dict[str, object]:

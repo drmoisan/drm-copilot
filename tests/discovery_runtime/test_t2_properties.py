@@ -15,10 +15,10 @@ import string
 from hashlib import sha256
 
 import pytest
-from drm_copilot_discovery.reference_links import string_value
-from drm_copilot_discovery.runtime_claim_rules import environment_identity, has_text
-from drm_copilot_discovery.service_request_rules import check_combinations
-from drm_copilot_discovery.validation_inputs import input_problem
+from drm_harness_discovery.reference_links import string_value
+from drm_harness_discovery.runtime_claim_rules import environment_identity, has_text
+from drm_harness_discovery.service_request_rules import check_combinations
+from drm_harness_discovery.validation_inputs import input_problem
 
 from tests.discovery_runtime.test_references import immutable
 

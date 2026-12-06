@@ -2,7 +2,7 @@
 
 The file pins FU-823-2, FU-823-3, FU-823-5, and review note A over the
 repo-local copies and their bundled mirrors under
-``extensions/drm-copilot/resources/``: the pushed architecture and quota copies
+``extensions/drm-harness/resources/``: the pushed architecture and quota copies
 name no consuming product, no pushed surface hard-codes a solution file, the
 feature-review workflow's step 8 defers to the governing thresholds, and every
 threshold-precedence copy states the per-metric fallback. A scan of every pushed
@@ -24,9 +24,9 @@ import pytest
 # This file lives at tests/scripts/dev_tools/, three parents below the repo root.
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
-CLAUDE_BUNDLE = "extensions/drm-copilot/resources/claude-customizations/"
-CODEX_BUNDLE = "extensions/drm-copilot/resources/codex-and-agents-customizations/"
-GITHUB_BUNDLE = "extensions/drm-copilot/resources/customizations/"
+CLAUDE_BUNDLE = "extensions/drm-harness/resources/claude-customizations/"
+CODEX_BUNDLE = "extensions/drm-harness/resources/codex-and-agents-customizations/"
+GITHUB_BUNDLE = "extensions/drm-harness/resources/customizations/"
 
 CONSUMING_NAMES = ("TaskMaster", "No-COM")
 PRODUCT_NAME_COPIES = (
@@ -64,7 +64,7 @@ SOLUTION_SCAN_ROOTS = (
     ".claude/agents",
     ".claude/hooks",
     ".claude/lib",
-    "extensions/drm-copilot/resources",
+    "extensions/drm-harness/resources",
 )
 
 STEP_EIGHT_COPIES = (

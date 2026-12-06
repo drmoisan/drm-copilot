@@ -5,15 +5,15 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.cli_arguments import parse_cli_arguments
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery.cli_arguments import parse_cli_arguments
+from drm_harness_discovery.models import ParseLimits
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
     from pathlib import Path
 
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
-    from drm_copilot_discovery.cli_arguments import CliError, CliHelp, CliInvocation
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.cli_arguments import CliError, CliHelp, CliInvocation
 
 
 def parse_args(argv: Sequence[str] | None = None) -> CliInvocation | CliHelp | CliError:
@@ -62,7 +62,7 @@ def forward_analyzer(
         )
         return 2
     # Installed composition retains selection/consent and all publication authority.
-    from drm_copilot_discovery.cli import run_installed_cli
+    from drm_harness_discovery.cli import run_installed_cli
 
     return run_installed_cli(command, argv)
 

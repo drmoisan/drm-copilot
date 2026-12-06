@@ -7,28 +7,28 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery import operations, service
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.catalog import CatalogError
-from drm_copilot_discovery.configuration import ConfigurationError
-from drm_copilot_discovery.extension_validation import ExtensionResultError
-from drm_copilot_discovery.findings import Finding, ordered_findings
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.mutation_plan import MutationChange, MutationError
-from drm_copilot_discovery.operations import OperationContext, OperationFailure
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileError
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
-from drm_copilot_discovery.resources import ResourceError
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery import operations, service
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.catalog import CatalogError
+from drm_harness_discovery.configuration import ConfigurationError
+from drm_harness_discovery.extension_validation import ExtensionResultError
+from drm_harness_discovery.findings import Finding, ordered_findings
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.mutation_plan import MutationChange, MutationError
+from drm_harness_discovery.operations import OperationContext, OperationFailure
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.resources import ResourceError
+from drm_harness_discovery.service_contracts import (
     DiscoveryResult,
     ServiceAuthority,
     ServiceRequest,
     ServiceRequestError,
 )
-from drm_copilot_discovery.snapshot_io import SnapshotIO
-from drm_copilot_discovery.source_read_models import ReadGrant, ReadSelection
-from drm_copilot_discovery.source_reads import SourceReader
+from drm_harness_discovery.snapshot_io import SnapshotIO
+from drm_harness_discovery.source_read_models import ReadGrant, ReadSelection
+from drm_harness_discovery.source_reads import SourceReader
 
 from tests.discovery_runtime.test_service import MemoryService, invoke
 from tests.discovery_runtime.test_service import (
@@ -41,8 +41,8 @@ from tests.discovery_runtime.test_service import service_io as service_io
 from tests.discovery_runtime.test_service import service_plan as service_plan
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.source_read_models import SourceReadRequest
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.source_read_models import SourceReadRequest
 
 
 @pytest.fixture

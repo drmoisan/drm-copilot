@@ -6,11 +6,11 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import validation, validation_operation
-from drm_copilot_discovery.completion_report import build_completion_report
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.report_models import ReportLimitError
-from drm_copilot_discovery.validation import (
+from drm_harness_discovery import validation, validation_operation
+from drm_harness_discovery.completion_report import build_completion_report
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.report_models import ReportLimitError
+from drm_harness_discovery.validation import (
     report_input_digest,
     report_projection,
     validate_snapshot,
@@ -32,9 +32,9 @@ from tests.discovery_runtime.validation_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
-    from drm_copilot_discovery.validation import ValidationMode
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.validation import ValidationMode
     from pytest import MonkeyPatch
 
 

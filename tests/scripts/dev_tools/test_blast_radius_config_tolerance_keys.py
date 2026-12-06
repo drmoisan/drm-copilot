@@ -53,7 +53,7 @@ COPY_IDS = [label for label, _ in COPIES]
 # The pack-manifest registry is an append-only file that items extend with one
 # entry each, so the committed tolerance scores it as append-only.
 PACK_MANIFEST_REGISTRY = (
-    "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json"
+    "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json"
 )
 
 # The Copilot instructions file under .github, added to mandate_reads by Part B.
@@ -70,7 +70,7 @@ PINNED_SELF_HOSTED_PATH_ROOTS: tuple[str, ...] = tuple(
 
 # The bundled resource tree, regenerated from the sources, is append-only since
 # issue #1164.
-BUNDLED_RESOURCES = "extensions/drm-copilot/resources/**"
+BUNDLED_RESOURCES = "extensions/drm-harness/resources/**"
 
 # The committed conflict_tolerance value in integer minutes (issue #1164, spec
 # section B3).

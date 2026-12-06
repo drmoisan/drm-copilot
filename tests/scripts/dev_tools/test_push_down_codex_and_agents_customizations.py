@@ -26,11 +26,11 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 CODEX_BUNDLE_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )
-SHARED_CONFIG_ROOT = REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+SHARED_CONFIG_ROOT = REPO_ROOT / "extensions" / "drm-harness" / "resources"
 HANDOFF_RUNTIME_PATHS = (
     Path(".agents/skills/orchestrate/SKILL.md"),
     Path(".agents/skills/orchestrator-state/SKILL.md"),
@@ -39,10 +39,10 @@ HANDOFF_RUNTIME_PATHS = (
     Path("config/orchestration-handoff.schema.json"),
 )
 HANDOFF_SEMANTIC_TOOLS = {
-    "drm-copilot.validate_orchestration_artifacts",
-    "drm-copilot.resolve_orchestration_topology",
-    "drm-copilot.resolve_provider_routing",
-    "drm-copilot.transition_prepared_orchestration",
+    "drm-harness.validate_orchestration_artifacts",
+    "drm-harness.resolve_orchestration_topology",
+    "drm-harness.resolve_provider_routing",
+    "drm-harness.transition_prepared_orchestration",
 }
 
 
@@ -322,7 +322,7 @@ def test_every_selected_pack_generates_identical_handoff_runtime_files() -> None
         if relative_path.parts[0] == "config":
             content = (SHARED_CONFIG_ROOT / relative_path).read_text(encoding="utf-8")
             source_path = (
-                repo_root / "extensions" / "drm-copilot" / "resources" / relative_path
+                repo_root / "extensions" / "drm-harness" / "resources" / relative_path
             )
         expected[relative_path] = content
         fs.write_text(source_path, content)
@@ -377,7 +377,7 @@ def test_consumer_authority_is_typescript_only_and_scope_owners_are_unchanged() 
         "lib/validate/orchestration-handoff-provider-adapters.ts",
         "lib/validate/orchestration-handoff-materializer.ts",
     )
-    source_root = REPO_ROOT / "extensions" / "drm-copilot" / "src"
+    source_root = REPO_ROOT / "extensions" / "drm-harness" / "src"
     authority = "\n".join(
         (source_root / relative_path).read_text(encoding="utf-8")
         for relative_path in authority_paths

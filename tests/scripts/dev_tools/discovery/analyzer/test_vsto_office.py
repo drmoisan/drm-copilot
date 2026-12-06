@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.analyzer.xml_input import XmlInputError
+from drm_harness_discovery.analyzer.xml_input import XmlInputError
 
 from scripts.dev_tools.discovery.analyzer.vsto_office import (
     classify_csharp,
@@ -26,7 +26,7 @@ from tests.scripts.dev_tools.discovery.analyzer.test_vsto_compatibility import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
     from scripts.dev_tools.discovery.analyzer.source_text import Detection
 

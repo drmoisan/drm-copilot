@@ -12,14 +12,14 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.cli import run_installed_cli
-from drm_copilot_discovery.parity_report import (
+from drm_harness_discovery.cli import run_installed_cli
+from drm_harness_discovery.parity_report import (
     build_parity_rows as build_parity_rows,
 )
-from drm_copilot_discovery.parity_report import (
+from drm_harness_discovery.parity_report import (
     parse_parity_matrix as parse_parity_matrix,
 )
-from drm_copilot_discovery.parity_report import (
+from drm_harness_discovery.parity_report import (
     render_parity_report as render_parity_report,
 )
 

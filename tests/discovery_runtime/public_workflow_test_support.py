@@ -1,6 +1,6 @@
 """Shared in-memory harness for the public source, target and combined workflows.
 
-The public path is ``drm_copilot_discovery.service.execute`` driven through the
+The public path is ``drm_harness_discovery.service.execute`` driven through the
 ``MemoryService`` ports: real planners, validators, reports and transport run over an
 isolated memory workspace with an injected clock, repository and activation store.
 This module adds the workspace builders the three workflow suites share (an initialized
@@ -15,19 +15,19 @@ from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.init_flow import plan_initialization
-from drm_copilot_discovery.init_projection import InitializationRequest
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.init_flow import plan_initialization
+from drm_harness_discovery.init_projection import InitializationRequest
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.repository_reader import RepositoryIdentity
 
 from tests.discovery_runtime.test_service import MemoryService, invoke
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_projection import InitializationTemplates
-    from drm_copilot_discovery.service_contracts import DiscoveryResult
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.service_contracts import DiscoveryResult
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "discovery_workflow"
 PRODUCTION_ROOT = "application"

@@ -6,10 +6,10 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.acceptance_models import acceptance_tags
-from drm_copilot_discovery.gherkin import render_acceptance
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.acceptance_models import acceptance_tags
+from drm_harness_discovery.gherkin import render_acceptance
+from drm_harness_discovery.models import ParseLimits
 
 from tests.discovery_runtime.test_acceptance_decisions import policy_snapshot
 from tests.discovery_runtime.test_acceptance_generation import (
@@ -27,7 +27,7 @@ from tests.discovery_runtime.test_gherkin import blocks, changed, file_text
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.mark.parametrize(

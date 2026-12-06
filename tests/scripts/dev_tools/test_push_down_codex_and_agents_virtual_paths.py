@@ -1,6 +1,6 @@
 """Virtual resource-pair tests for the `.codex` / `.agents` publisher (issue #697).
 
-The publisher exposes resources stored once under `extensions/drm-copilot/
+The publisher exposes resources stored once under `extensions/drm-harness/
 resources` at destination-relative paths. The codex-routing modules are stored
 under `resources/lib/codex-routing` and published under
 `.codex/lib/codex-routing`, so these tests prove rename support, the pair-map
@@ -19,7 +19,7 @@ from tests.scripts.dev_tools.push_down_customizations_test_support import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-RESOURCES_RELATIVE = Path("extensions/drm-copilot/resources")
+RESOURCES_RELATIVE = Path("extensions/drm-harness/resources")
 CODEX_BUNDLE_RELATIVE = RESOURCES_RELATIVE / "codex-and-agents-customizations"
 MODULE_NAMES: tuple[str, ...] = (
     "CodexTopology.psm1",

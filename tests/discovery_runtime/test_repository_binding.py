@@ -8,15 +8,15 @@ from pathlib import Path
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery import repository_binding
-from drm_copilot_discovery.repository_binding import (
+from drm_harness_discovery import repository_binding
+from drm_harness_discovery.repository_binding import (
     LOCATOR_LIMIT,
     PROFILE_LIMIT,
     configured_repository_id,
     installed_repository,
     read_workspace_bytes,
 )
-from drm_copilot_discovery.repository_reader import LocalGitReader
+from drm_harness_discovery.repository_reader import LocalGitReader
 
 if TYPE_CHECKING:
     from collections.abc import Callable

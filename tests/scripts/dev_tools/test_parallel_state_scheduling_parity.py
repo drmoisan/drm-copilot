@@ -4,7 +4,7 @@ Each file of ``tests/fixtures/parallel_state_scheduling/`` holds an artifact
 type, a complete planner or orchestrator checkpoint, and its ordered expected
 errors. This suite runs every file through the Python validators; the
 TypeScript port reads the same files through ``validateArtifact`` in
-``extensions/drm-copilot/test/lib/validate/parallel-state-scheduling-parity.test.ts``,
+``extensions/drm-harness/test/lib/validate/parallel-state-scheduling-parity.test.ts``,
 so the two runtimes must produce byte-identical error strings. Fixtures are
 read in place; no file is created.
 """

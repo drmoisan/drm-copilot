@@ -6,17 +6,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import service_serialization, snapshot
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.report_models import ReportLimitError, bounded_object
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery import service_serialization, snapshot
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.report_models import ReportLimitError, bounded_object
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.service_contracts import (
     ServiceArtifact,
     ServiceAuthority,
     ServiceRequestError,
     ServiceRuntimeError,
 )
-from drm_copilot_discovery.snapshot import InputManifest, SnapshotFile
+from drm_harness_discovery.snapshot import InputManifest, SnapshotFile
 
 from tests.discovery_runtime.test_service_failures import result
 

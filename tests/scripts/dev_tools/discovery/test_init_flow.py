@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from drm_copilot_discovery import init_flow as runtime
+from drm_harness_discovery import init_flow as runtime
 
 from scripts.dev_tools.discovery import init_flow as mod
 from scripts.dev_tools.discovery.init_models import EXPECTED_TEMPLATE_RELATIVE_PATHS

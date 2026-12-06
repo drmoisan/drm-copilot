@@ -28,7 +28,7 @@ CONTRACT_SPEC_TEMPLATE = "## Interface\n\nThe surface exposes `{identifier}` her
 @pytest.mark.parametrize(
     "token",
     [
-        "extensions/drm-copilot",
+        "extensions/drm-harness",
         "scripts/dev_tools",
         "docs/features",
         ".claude/rules/",
@@ -230,7 +230,7 @@ def test_real_path_on_same_task_line_survives_placeholder_rejection() -> None:
 # known extensionless file name, and a line-suffixed citation.
 FILE_SHAPED_TOKENS_797 = [
     pytest.param("tests/shell/foo.bats", id="bats"),
-    pytest.param("extensions/drm-copilot/jest.config.cjs", id="cjs"),
+    pytest.param("extensions/drm-harness/jest.config.cjs", id="cjs"),
     pytest.param("tests/out/run.out", id="out"),
     pytest.param(".agents/skills/x/refs/foo.bats", id="agents-bats"),
     pytest.param(".claude/lib/x/.shellcheckrc", id="shellcheckrc"),
@@ -260,11 +260,11 @@ def test_classify_path_token_admits_a_file_shaped_token_797(token: str) -> None:
 # Tokens that name no file and must stay rejected after the file-shape rule
 # replaces the extension allowlist (issue #797 false-positive guards).
 NON_FILE_TOKENS_797 = [
-    pytest.param("extensions/drm-copilot", id="directory-extension"),
+    pytest.param("extensions/drm-harness", id="directory-extension"),
     pytest.param("scripts/dev_tools", id="directory-scripts"),
     pytest.param(".claude/rules/", id="directory-trailing-slash"),
     pytest.param(
-        "extensions/drm-copilot/resources/claude-customizations/.claude",
+        "extensions/drm-harness/resources/claude-customizations/.claude",
         id="dot-directory-bundle",
     ),
     pytest.param("good_wt/.git", id="dot-git"),

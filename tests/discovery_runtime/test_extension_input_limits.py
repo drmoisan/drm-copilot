@@ -7,16 +7,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import extension_inputs as subject
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-from drm_copilot_discovery.models import (
+from drm_harness_discovery import extension_inputs as subject
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+from drm_harness_discovery.models import (
     JsonObject,
     JsonValue,
     ParseLimits,
     canonical_json,
 )
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -25,7 +25,7 @@ from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 from tests.discovery_runtime.test_extension_inputs import capture_case
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.mark.parametrize(
@@ -229,7 +229,7 @@ def test_pin_budget_is_checked_before_any_content_hash(
     analyzer_catalog (SchemaCatalog), monkeypatch (MonkeyPatch) supply isolated
     capture and property seam. Returns None; assertions enforce prospective work.
     """
-    from drm_copilot_discovery.repository_reader import RepositoryFile
+    from drm_harness_discovery.repository_reader import RepositoryFile
 
     capture = capture_case(analyzer_catalog, limits={"document_bytes": 16384})
     capture = replace(

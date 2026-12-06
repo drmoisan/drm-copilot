@@ -54,7 +54,7 @@ DEST = Path("/dest")
 ROUTING = DEST / "config" / "orchestration-routing.json"
 BLAST = DEST / "config" / "blast-radius.json"
 SOURCE_ROOT = Path("/repo")
-BUNDLE_ROOT = SOURCE_ROOT / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE_ROOT = SOURCE_ROOT / "extensions/drm-harness/resources/claude-customizations"
 BLAST_SOURCE = json.dumps({"version": 1, "modules": {}}, indent=2) + "\n"
 DESTINATION_ROUTING = '{"local": true, "routes": {"mine": {"agent": "m"}}}\n'
 SOURCE_ROUTING = '{"routes": {"parallel": {"agent": "p"}}}\n'

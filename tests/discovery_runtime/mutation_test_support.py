@@ -9,17 +9,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, TypeVar, cast
 
 import pytest
-from drm_copilot_discovery.agent_output import required_output_digest
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.mutation_filesystem import LocalMutationPrimitives
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.mutation_plan import (
+from drm_harness_discovery.agent_output import required_output_digest
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.mutation_filesystem import LocalMutationPrimitives
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.mutation_plan import (
     CapturedWorkspace,
     MutationChange,
     project_snapshot,
 )
-from drm_copilot_discovery.path_models import PathStamp, ResolvedPath, WriteGrant
+from drm_harness_discovery.path_models import PathStamp, ResolvedPath, WriteGrant
 
 from tests.discovery_runtime.test_references import immutable
 from tests.discovery_runtime.test_snapshot_io import (
@@ -33,9 +33,9 @@ from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixtu
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
 
-    from drm_copilot_discovery.agent_output import InvocationContext
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_filesystem import Directory
+    from drm_harness_discovery.agent_output import InvocationContext
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_filesystem import Directory
 
 
 Value = TypeVar("Value")

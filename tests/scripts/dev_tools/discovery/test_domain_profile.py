@@ -11,15 +11,15 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from drm_copilot_discovery import domain_profile as dp_module
-from drm_copilot_discovery import domain_profile_models as models_module
-from drm_copilot_discovery.domain_profile import (
+from drm_harness_discovery import domain_profile as dp_module
+from drm_harness_discovery import domain_profile_models as models_module
+from drm_harness_discovery.domain_profile import (
     DEFAULT_PROFILE_FILENAME,
     DomainProfileError,
     load_domain_profile,
     parse_domain_profile_text,
 )
-from drm_copilot_discovery.domain_profile_models import (
+from drm_harness_discovery.domain_profile_models import (
     ArtifactsConfig,
     DomainProfile,
     LegacySourceConfig,

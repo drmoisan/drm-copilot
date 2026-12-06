@@ -7,18 +7,18 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import evidence_linking
-from drm_copilot_discovery.evidence_linking import (
+from drm_harness_discovery import evidence_linking
+from drm_harness_discovery.evidence_linking import (
     EvidencePayload,
     evidence_changes,
     plan_evidence_link,
 )
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.evidence_test_support import CONTENT, request_for
 from tests.discovery_runtime.evidence_test_support import link_baseline as link_baseline
@@ -31,13 +31,13 @@ from tests.discovery_runtime.test_references import immutable
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.agent_output import InvocationContext
-    from drm_copilot_discovery.mutation_plan import (
+    from drm_harness_discovery.agent_output import InvocationContext
+    from drm_harness_discovery.mutation_plan import (
         CapturedWorkspace,
         MutationChange,
         MutationPlan,
     )
-    from drm_copilot_discovery.path_models import WriteGrant
+    from drm_harness_discovery.path_models import WriteGrant
 
 
 @pytest.mark.parametrize(

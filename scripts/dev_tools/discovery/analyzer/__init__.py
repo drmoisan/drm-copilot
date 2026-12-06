@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.pipeline import Analyzer, run_analyzer
+    from drm_harness_discovery.analyzer.pipeline import Analyzer, run_analyzer
 
     from scripts.dev_tools.discovery.analyzer.cli import main
 
@@ -25,7 +25,7 @@ def __getattr__(name: str) -> object:
 
         return main
     if name in ("Analyzer", "run_analyzer"):
-        from drm_copilot_discovery.analyzer import pipeline
+        from drm_harness_discovery.analyzer import pipeline
 
         return getattr(pipeline, name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

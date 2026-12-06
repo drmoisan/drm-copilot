@@ -8,14 +8,14 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.acceptance_rules import acceptance_source_digest
-from drm_copilot_discovery.models import canonical_json, to_plain_value
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.snapshot import (
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.acceptance_rules import acceptance_source_digest
+from drm_harness_discovery.models import canonical_json, to_plain_value
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.snapshot import (
     ArtifactSnapshot,
     DiscoverySnapshot,
     InputManifest,
@@ -31,8 +31,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.acceptance_models import AcceptanceKind
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.acceptance_models import AcceptanceKind
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 PAYLOAD = b"Observed activation.\r\n"
 

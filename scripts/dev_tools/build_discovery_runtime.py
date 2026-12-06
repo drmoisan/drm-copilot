@@ -18,15 +18,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Protocol, cast
 
-from drm_copilot_discovery import __version__
-from drm_copilot_discovery.resources import (
+from drm_harness_discovery import __version__
+from drm_harness_discovery.resources import (
     MANIFEST_FILENAME,
     RESOURCE_DIRECTORY,
     ResourceError,
     render_resource_manifest,
     validate_resource_path,
 )
-from drm_copilot_discovery.service_contracts import ServiceRuntimeError
+from drm_harness_discovery.service_contracts import ServiceRuntimeError
 from referencing import Registry, Resource
 from referencing.exceptions import Unresolvable
 from referencing.jsonschema import DRAFT202012, Schema
@@ -40,10 +40,10 @@ from scripts.dev_tools.discovery_build_identity import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping, Sequence
 
-    from drm_copilot_discovery.models import ParseLimits
+    from drm_harness_discovery.models import ParseLimits
 
 PACKAGE_ROOT = "packages/discovery-runtime"
-SOURCE_ROOT = f"{PACKAGE_ROOT}/src/drm_copilot_discovery"
+SOURCE_ROOT = f"{PACKAGE_ROOT}/src/drm_harness_discovery"
 STAGE_ROOT = f"{SOURCE_ROOT}/{RESOURCE_DIRECTORY}"
 ALLOWLIST_PATH = f"{PACKAGE_ROOT}/resource-manifest.json"
 RESOURCE_ROOTS = ("schemas/discovery", "docs/discovery/templates")
@@ -355,7 +355,7 @@ def verify_import_closure(modules: Mapping[str, str]) -> tuple[str, ...]:
                 targets = (node.module,) if node.module else ()
             for target in targets:
                 root = target.split(".", 1)[0]
-                if root == "drm_copilot_discovery":
+                if root == "drm_harness_discovery":
                     if target not in modules:
                         raise ResourceError(
                             f"Missing runtime import {target} in {module_name}"
@@ -381,13 +381,13 @@ def stage_resources(
     for path in filesystem.list_files(SOURCE_ROOT):
         if path.endswith(".py"):
             suffix = path.removeprefix(SOURCE_ROOT + "/")[:-3].replace("/", ".")
-            module = "drm_copilot_discovery" + (
+            module = "drm_harness_discovery" + (
                 "." + suffix if suffix != "__init__" else ""
             )
             modules[module.removesuffix(".__init__")] = filesystem.read_bytes(
                 path
             ).decode("utf-8")
-    if "drm_copilot_discovery" not in modules:
+    if "drm_harness_discovery" not in modules:
         raise ResourceError("Canonical runtime package __init__.py is missing")
     imported_dependencies = verify_import_closure(modules)
     expected = {f"{STAGE_ROOT}/{name}": content for name, content in stage.items()}
@@ -453,7 +453,7 @@ def build_wheel(repository: Path, output: Path) -> Path:
             "Wheel build failed; install the approved poetry-core build backend: "
             f"{result.stderr.strip() or result.stdout.strip()}"
         )
-    wheel = output / f"drm_copilot_discovery-{__version__}-py3-none-any.whl"
+    wheel = output / f"drm_harness_discovery-{__version__}-py3-none-any.whl"
     if not wheel.is_file():
         raise ResourceError(f"Build did not produce the expected wheel: {wheel.name}")
     return wheel

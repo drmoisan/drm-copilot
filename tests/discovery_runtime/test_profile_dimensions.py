@@ -7,23 +7,23 @@ from dataclasses import FrozenInstanceError
 from typing import TYPE_CHECKING, Literal, cast
 
 import pytest
-from drm_copilot_discovery.activation_models import ActivationLocator
-from drm_copilot_discovery.domain_profile import (
+from drm_harness_discovery.activation_models import ActivationLocator
+from drm_harness_discovery.domain_profile import (
     load_domain_profile,
     parse_domain_profile_text,
 )
-from drm_copilot_discovery.domain_profile_models import (
+from drm_harness_discovery.domain_profile_models import (
     DomainProfile,
     DomainProfileError,
 )
-from drm_copilot_discovery.profile_models import (
+from drm_harness_discovery.profile_models import (
     CORE_CLAIM_RULES,
     FEATURE_DIMENSIONS,
     CompletionGate,
     ProfileLimits,
     ProfileRequirements,
 )
-from drm_copilot_discovery.profile_v2 import ProfileError, ProfileV2, parse_profile_v2
+from drm_harness_discovery.profile_v2 import ProfileError, ProfileV2, parse_profile_v2
 
 from tests.discovery_runtime.test_profile_v2 import profile_document, profile_text
 from tests.schemas.discovery.v2_schema_test_support import as_object

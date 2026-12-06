@@ -53,7 +53,7 @@ COMMITTED_COPIES: tuple[Path, ...] = (
     REPO_ROOT / "config" / "blast-radius.json",
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / "config"

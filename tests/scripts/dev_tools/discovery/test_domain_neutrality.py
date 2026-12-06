@@ -6,13 +6,13 @@ import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.init_projection import (
+from drm_harness_discovery.init_projection import (
     ARTIFACT_TEMPLATES,
     TEMPLATE_NAMES,
     artifact_values,
     profile_proposal,
 )
-from drm_copilot_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.profile_v2 import ProfileV2
 
 from scripts.dev_tools.discovery.init_models import EXPECTED_TEMPLATE_RELATIVE_PATHS
 from tests.discovery_runtime.initialization_test_support import (
@@ -24,8 +24,8 @@ from tests.discovery_runtime.initialization_test_support import (
 from tests.discovery_runtime.initialization_test_support import request_for
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_projection import InitializationTemplates
 
 DISALLOWED_TOKEN_PATTERN = re.compile(r"TaskMaster|TMW|Outlook|VSTO", re.IGNORECASE)
 _TEMPLATE_ROOT = (

@@ -8,8 +8,8 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.configuration import (
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.configuration import (
     DEFAULT_PROFILE,
     ActivationRecord,
     ConfigurationError,
@@ -17,14 +17,14 @@ from drm_copilot_discovery.configuration import (
     locator_bytes,
     select_configuration,
 )
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileError
 
 from tests.discovery_runtime.test_profile_v2 import profile_document
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.fixture(scope="module")

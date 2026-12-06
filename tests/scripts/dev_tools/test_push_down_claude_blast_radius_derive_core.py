@@ -1,7 +1,7 @@
 """Tests for the blast-radius derivation core port (issue #507).
 
 Mirrors the classification, pruning, floor, ordering, and determinism cases of
-``extensions/drm-copilot/test/lib/push-down/blast-radius-derive-core.test.ts``.
+``extensions/drm-harness/test/lib/push-down/blast-radius-derive-core.test.ts``.
 Every observation is constructed in memory; no filesystem access occurs.
 """
 

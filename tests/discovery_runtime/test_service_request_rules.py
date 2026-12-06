@@ -6,9 +6,9 @@ from dataclasses import FrozenInstanceError
 from typing import TYPE_CHECKING, cast, get_args
 
 import pytest
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service_contracts import (
     Operation,
     ServiceRequestError,
     parse_service_request,
@@ -20,8 +20,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 from tests.schemas.discovery.v2_control_test_support import control_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.service_contracts import ServiceRequest
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.service_contracts import ServiceRequest
 
 
 _REQUIRED: dict[str, dict[str, object]] = {
