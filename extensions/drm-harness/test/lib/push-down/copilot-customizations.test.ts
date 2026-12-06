@@ -198,7 +198,7 @@ describe("pushDownCustomizations (public wrapper)", () => {
     // Assert
     expect(summary.rewrittenReferenceCount).toBe(1);
     expect(fs.readTextFile("/dest/.github/prompts/p.prompt.md")).toContain(
-      "command ID: `drmCopilotExtension.potentialToIssue`",
+      "command ID: `drmHarnessExtension.potentialToIssue`",
     );
     expect(ARTIFACT_DIRECTORY).toBe("artifacts/copilot-customizations");
   });

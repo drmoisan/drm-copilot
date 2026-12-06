@@ -18,8 +18,8 @@ import {
   seedHarnessWorkflows,
 } from "./integration-test-helpers";
 
-const DATA = ".github/drm-copilot/ci-required-checks.json";
-const CALLER = ".github/workflows/drm-copilot-ci.yml";
+const DATA = ".github/drm-harness/ci-required-checks.json";
+const CALLER = ".github/workflows/drm-harness-ci.yml";
 
 /** Detect over a destination. */
 function detect(fs: RecordingIntegrationFileSystem) {
@@ -172,7 +172,7 @@ describe("detectPushDownIntegration", () => {
   it("S26 negative: no existing-ci-workflow without the data file or when ci.yml is the workflow_file", () => {
     const without = destination({ ".github/workflows/ci.yml": "name: CI\n" });
     const managed = destination({
-      [DATA]: DATA_FILE_TEXT.replace("drm-copilot-ci.yml", "ci.yml"),
+      [DATA]: DATA_FILE_TEXT.replace("drm-harness-ci.yml", "ci.yml"),
       ".github/workflows/ci.yml": CALLER_TEXT,
     });
 
@@ -232,7 +232,7 @@ describe("detectPushDownIntegration", () => {
       [CALLER]: CALLER_TEXT,
       ".github/workflows/other.yml":
         "name: Other\non: push\njobs:\n  lint:\n    name: Lint\n",
-      ".github/workflows/drm-copilot-python.yml":
+      ".github/workflows/drm-harness-python.yml":
         "name: Copy\non: push\njobs:\n  python:\n    name: Python QC\n",
     });
     const noData = destination({
@@ -256,7 +256,7 @@ describe("detectPushDownIntegration", () => {
     });
 
     expect(conflictIds(fs)).toEqual([
-      "missing-required-check:.github/workflows/drm-copilot-ci.yml#Extra",
+      "missing-required-check:.github/workflows/drm-harness-ci.yml#Extra",
     ]);
   });
 
@@ -279,7 +279,7 @@ describe("detectPushDownIntegration", () => {
     });
     const absolute = destination({
       [DATA]: DATA_FILE_TEXT.replace(
-        ".github/workflows/drm-copilot-ci.yml",
+        ".github/workflows/drm-harness-ci.yml",
         "/abs/ci.yml",
       ),
     });
@@ -342,7 +342,7 @@ describe("detectPushDownIntegration", () => {
     ["the caller", CALLER, "node-version", "20", ["core", "typescript"]],
     [
       "a pushed copy",
-      ".github/workflows/drm-copilot-typescript.yml",
+      ".github/workflows/drm-harness-typescript.yml",
       "node-version",
       "20",
       ["core", "typescript"],

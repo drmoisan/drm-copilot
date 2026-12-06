@@ -38,7 +38,7 @@ import {
  *     `config/blast-radius.json`. These suites assert that both files are
  *     published on a plain publish and under a pack-scoped publish, that the
  *     routing write merges rather than overwrites, that the published
- *     blast-radius document is the generic default with no drm-copilot-only
+ *     blast-radius document is the generic default with no drm-harness-only
  *     entries, and that the Copilot and Codex published sets are unchanged by
  *     the `ROOT_FOLDERS` extension.
  *
@@ -315,7 +315,7 @@ describe("issue #462 AC8: the published blast-radius default is generic", () => 
     //
     // The retained criterion is what must never reach a destination: an entry
     // naming THIS repository's directory layout. `scripts/dev_tools` and
-    // `packages/mcp-server` are directories only drm-copilot has, so a
+    // `packages/mcp-server` are directories only drm-harness has, so a
     // destination that received one would carry a module or surface pointing at
     // nothing.
     //

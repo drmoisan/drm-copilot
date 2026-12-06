@@ -3,7 +3,7 @@
  *
  * Purpose:
  *     Compute the text a destination workspace's `.gitignore` should carry once
- *     the drm-copilot managed ignore entries are delivered into it. Issue #596:
+ *     the drm-harness managed ignore entries are delivered into it. Issue #596:
  *     the batch-budget and session-identity runtime state the pushed-down hooks
  *     write lives under `.claude/state/` and `.codex/state/`, and a destination
  *     workspace that does not ignore those paths reports them as untracked
@@ -38,13 +38,13 @@
 /** Destination-relative path of the file this module merges. */
 export const CLAUDE_GITIGNORE_RELATIVE_PATH = ".gitignore";
 
-/** Line that opens the drm-copilot managed ignore block. */
+/** Line that opens the drm-harness managed ignore block. */
 export const CLAUDE_GITIGNORE_BEGIN_SENTINEL =
-  "# BEGIN drm-copilot managed ignores";
+  "# BEGIN drm-harness managed ignores";
 
-/** Line that closes the drm-copilot managed ignore block. */
+/** Line that closes the drm-harness managed ignore block. */
 export const CLAUDE_GITIGNORE_END_SENTINEL =
-  "# END drm-copilot managed ignores";
+  "# END drm-harness managed ignores";
 
 /**
  * Ignore entries the push-down manages, in the order they are emitted.
@@ -102,7 +102,7 @@ function renderManagedBlock(): string[] {
 }
 
 /**
- * Merges the drm-copilot managed ignore block into a destination `.gitignore`.
+ * Merges the drm-harness managed ignore block into a destination `.gitignore`.
  *
  * @param currentText - The destination file's current text. The empty string
  *     represents an absent destination file and is a valid input.

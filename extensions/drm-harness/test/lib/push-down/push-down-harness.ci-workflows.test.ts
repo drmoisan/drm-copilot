@@ -25,7 +25,7 @@ import {
 } from "./push-down-pipeline.test-helpers";
 
 const CI_BUNDLE_FILES = [
-  "ci-workflows/caller/drm-copilot-ci.template.yml",
+  "ci-workflows/caller/drm-harness-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
   "ci-workflows/caller/jobs/powershell.yml",
   "ci-workflows/caller/jobs/typescript.yml",
@@ -41,16 +41,16 @@ const CI_BUNDLE_TEXT: ReadonlyMap<string, string> = new Map(
   CI_BUNDLE_FILES.map((path) => [path, readCiBundleResource(path)]),
 );
 
-const CALLER = ".github/workflows/drm-copilot-ci.yml";
-const DATA = ".github/drm-copilot/ci-required-checks.json";
-const COMMAND = ".github/drm-copilot/Set-CiRequiredChecks.ps1";
+const CALLER = ".github/workflows/drm-harness-ci.yml";
+const DATA = ".github/drm-harness/ci-required-checks.json";
+const COMMAND = ".github/drm-harness/Set-CiRequiredChecks.ps1";
 const DATA_TEXT =
   JSON.stringify(
     {
       required_contexts: ["CI Required Gate"],
       schema_version: "1.0.0",
       workflow: "CI",
-      workflow_file: ".github/workflows/drm-copilot-ci.yml",
+      workflow_file: ".github/workflows/drm-harness-ci.yml",
     },
     null,
     2,
@@ -110,8 +110,8 @@ function ciPaths(result: ReturnType<typeof run>): string[] {
     .map((file) => file.path)
     .filter(
       (path) =>
-        path.startsWith(".github/drm-copilot/") ||
-        path.startsWith(".github/workflows/drm-copilot-"),
+        path.startsWith(".github/drm-harness/") ||
+        path.startsWith(".github/workflows/drm-harness-"),
     );
 }
 
@@ -152,11 +152,11 @@ describe("pushDownHarness ci_workflows", () => {
 
     const second = run(fs, PYTHON);
 
-    expect(action(second, ".github/workflows/drm-copilot-python.yml")).toBe(
+    expect(action(second, ".github/workflows/drm-harness-python.yml")).toBe(
       "unchanged",
     );
     expect(fs.readTextFile(`/dest/${CALLER}`)).toContain(
-      "uses: ./.github/workflows/drm-copilot-python.yml",
+      "uses: ./.github/workflows/drm-harness-python.yml",
     );
   });
 
@@ -167,7 +167,7 @@ describe("pushDownHarness ci_workflows", () => {
       CALLER,
       DATA,
       COMMAND,
-      ".github/workflows/drm-copilot-python.yml",
+      ".github/workflows/drm-harness-python.yml",
     ];
 
     const second = run(fs, PYTHON, { ciWorkflows: "off" });
@@ -199,7 +199,7 @@ describe("pushDownHarness ci_workflows", () => {
     expect(fs.writtenPaths).toEqual([]);
   });
 
-  it("reference mode plans no drm-copilot copy", () => {
+  it("reference mode plans no drm-harness copy", () => {
     const fs = seed();
 
     const result = run(fs, { claude: {} }, { ciWorkflows: "reference" });
@@ -222,7 +222,7 @@ describe("pushDownHarness ci_workflows", () => {
     const expected: Array<readonly [string, string]> = [
       [CALLER, "core"],
       [DATA, "core"],
-      [".github/workflows/drm-copilot-python.yml", "python"],
+      [".github/workflows/drm-harness-python.yml", "python"],
     ];
     for (const [path, pack] of expected) {
       expect(recorded.files[path]).toEqual({
@@ -232,10 +232,10 @@ describe("pushDownHarness ci_workflows", () => {
       });
     }
     expect(
-      fs.readTextFile("/dest/.github/workflows/drm-copilot-python.yml"),
+      fs.readTextFile("/dest/.github/workflows/drm-harness-python.yml"),
     ).toBe(CI_BUNDLE_TEXT.get("ci-workflows/workflows/harness-python.yml"));
     expect(
-      fs.isFile("/dest/.github/workflows/drm-copilot-powershell.yml"),
+      fs.isFile("/dest/.github/workflows/drm-harness-powershell.yml"),
     ).toBe(false);
   });
 
@@ -352,7 +352,7 @@ describe("pushDownHarness ci_workflows", () => {
     );
     expect([...new Set(written)].sort()).toEqual([
       `/dest/${CALLER}`,
-      "/dest/.github/workflows/drm-copilot-python.yml",
+      "/dest/.github/workflows/drm-harness-python.yml",
     ]);
     expect(fs.readTextFile("/dest/.github/workflows/other.yml")).toBe(
       "name: Other\n",
@@ -388,7 +388,7 @@ describe("pushDownHarness ci_workflows", () => {
     expect(fs.isFile(`/dest/${INTEGRATION_FILE}`)).toBe(true);
     expect(fs.isFile(`/dest/${CALLER}`)).toBe(false);
     expect(fs.readTextFile(`/dest/${DATA}`)).toBe(DATA_TEXT);
-    expect(fs.isFile("/dest/.github/workflows/drm-copilot-python.yml")).toBe(
+    expect(fs.isFile("/dest/.github/workflows/drm-harness-python.yml")).toBe(
       true,
     );
   });

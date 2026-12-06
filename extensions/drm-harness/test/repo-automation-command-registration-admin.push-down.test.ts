@@ -88,7 +88,7 @@ describe("push-down command additions (issue #1029)", () => {
       jest.fn<(input: unknown) => ReturnType<typeof resultWith>>();
     pushDown.mockImplementation(() => resultWith());
     const handler = handlerFor(
-      "drmCopilotExtension.pushDownCopilotCustomizations",
+      "drmHarnessExtension.pushDownCopilotCustomizations",
       { pushDownCopilotCustomizations: pushDown },
     );
     showQuickPickMock.mockResolvedValueOnce([
@@ -100,7 +100,7 @@ describe("push-down command additions (issue #1029)", () => {
 
     expect(pushDown).toHaveBeenCalledWith({
       workspaceRoot: "/fake/workspace",
-      invocationId: "drmCopilotExtension.pushDownCopilotCustomizations",
+      invocationId: "drmHarnessExtension.pushDownCopilotCustomizations",
       packs: ["python", "csharp"],
     });
     const [items] = showQuickPickMock.mock.calls[0] as [
@@ -115,7 +115,7 @@ describe("push-down command additions (issue #1029)", () => {
       jest.fn<(input: unknown) => ReturnType<typeof resultWith>>();
     pushDown.mockImplementation(() => resultWith());
     const handler = handlerFor(
-      "drmCopilotExtension.pushDownCopilotCustomizations",
+      "drmHarnessExtension.pushDownCopilotCustomizations",
       { pushDownCopilotCustomizations: pushDown },
     );
     showQuickPickMock.mockResolvedValueOnce(undefined);
@@ -127,7 +127,7 @@ describe("push-down command additions (issue #1029)", () => {
 
   it("shows the push-down conflict warning for the Copilot command", async () => {
     const handler = handlerFor(
-      "drmCopilotExtension.pushDownCopilotCustomizations",
+      "drmHarnessExtension.pushDownCopilotCustomizations",
       {
         pushDownCopilotCustomizations: () =>
           resultWith([CONFLICT_LINE, CONFLICT_LINE]),
@@ -138,13 +138,13 @@ describe("push-down command additions (issue #1029)", () => {
     await handler();
 
     expect(showWarningMessageMock).toHaveBeenCalledWith(
-      "Push-down conflicts: 2. See the drm-copilot output channel for the affected paths.",
+      "Push-down conflicts: 2. See the drm-harness output channel for the affected paths.",
     );
   });
 
   it("shows the push-down conflict warning for the Codex command", async () => {
     const handler = handlerFor(
-      "drmCopilotExtension.pushDownCodexAndAgentsCustomizations",
+      "drmHarnessExtension.pushDownCodexAndAgentsCustomizations",
       {
         pushDownCodexAndAgentsCustomizations: () => resultWith([CONFLICT_LINE]),
       },
@@ -157,13 +157,13 @@ describe("push-down command additions (issue #1029)", () => {
 
     expect(showWarningMessageMock).toHaveBeenCalledTimes(1);
     expect(showWarningMessageMock).toHaveBeenCalledWith(
-      "Push-down conflicts: 1. See the drm-copilot output channel for the affected paths.",
+      "Push-down conflicts: 1. See the drm-harness output channel for the affected paths.",
     );
   });
 
   it("shows the push-down conflict warning for the Claude command beside the exclusion warning", async () => {
     const handler = handlerFor(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
       {
         pushDownClaudeCustomizations: () =>
           resultWith([EXCLUSION_CONFLICT_LINE, CONFLICT_LINE]),
@@ -180,8 +180,8 @@ describe("push-down command additions (issue #1029)", () => {
     expect(
       showWarningMessageMock.mock.calls.map(([message]) => message),
     ).toEqual([
-      "Push-down exclusion conflicts: 1. See the drm-copilot output channel for the affected paths.",
-      "Push-down conflicts: 1. See the drm-copilot output channel for the affected paths.",
+      "Push-down exclusion conflicts: 1. See the drm-harness output channel for the affected paths.",
+      "Push-down conflicts: 1. See the drm-harness output channel for the affected paths.",
     ]);
   });
 });

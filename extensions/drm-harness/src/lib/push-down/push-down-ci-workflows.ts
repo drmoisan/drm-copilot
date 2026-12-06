@@ -5,7 +5,7 @@
  *     Pure logic for the optional `ci_workflows` delivery: parse and infer the
  *     mode (`off`, `reference`, `copy`), map the recorded pack selections to
  *     the CI jobs the caller runs, and render the caller workflow
- *     `.github/workflows/drm-copilot-ci.yml` from the bundled template and job
+ *     `.github/workflows/drm-harness-ci.yml` from the bundled template and job
  *     fragments.
  *
  * Invariants / Constraints:
@@ -27,21 +27,21 @@ export const CI_WORKFLOWS_MODES = ["off", "reference", "copy"] as const;
 export type CiWorkflowsMode = (typeof CI_WORKFLOWS_MODES)[number];
 
 /** Destination path of the rendered caller. */
-export const CI_CALLER_RELATIVE_PATH = ".github/workflows/drm-copilot-ci.yml";
+export const CI_CALLER_RELATIVE_PATH = ".github/workflows/drm-harness-ci.yml";
 
 /** Destination path of the CI data file. */
 export const CI_DATA_FILE_RELATIVE_PATH =
-  ".github/drm-copilot/ci-required-checks.json";
+  ".github/drm-harness/ci-required-checks.json";
 
 /** Destination path of the opt-in branch-protection command. */
 export const CI_COMMAND_RELATIVE_PATH =
-  ".github/drm-copilot/Set-CiRequiredChecks.ps1";
+  ".github/drm-harness/Set-CiRequiredChecks.ps1";
 
 /** Bundle directory under the extension `resources` root. */
 export const CI_BUNDLE_DIRECTORY = "ci-workflows";
 
 /** Resources-relative source of the caller template. */
-export const CI_CALLER_TEMPLATE_SOURCE = `${CI_BUNDLE_DIRECTORY}/caller/drm-copilot-ci.template.yml`;
+export const CI_CALLER_TEMPLATE_SOURCE = `${CI_BUNDLE_DIRECTORY}/caller/drm-harness-ci.template.yml`;
 
 /** Resources-relative source of the data file. */
 export const CI_DATA_FILE_SOURCE = `${CI_BUNDLE_DIRECTORY}/ci-required-checks.json`;
@@ -64,16 +64,16 @@ export type CiStem = (typeof CI_STEMS)[number];
 export const CI_HARNESS_REPOSITORY = "drmoisan/drm-copilot";
 
 /** Template line replaced by the rendered pack jobs. */
-export const CI_JOBS_MARKER = "__DRM_COPILOT_CI_JOBS__";
+export const CI_JOBS_MARKER = "__DRM_HARNESS_CI_JOBS__";
 
 /** Template line replaced by the gate job's `needs` list. */
-export const CI_GATE_NEEDS_MARKER = "__DRM_COPILOT_CI_GATE_NEEDS__";
+export const CI_GATE_NEEDS_MARKER = "__DRM_HARNESS_CI_GATE_NEEDS__";
 
 /** Fragment token replaced by the job's `uses` reference. */
-export const CI_USES_MARKER = "__DRM_COPILOT_CI_USES__";
+export const CI_USES_MARKER = "__DRM_HARNESS_CI_USES__";
 
 /** Fragment line replaced by the job's `with` block. */
-export const CI_WITH_MARKER = "__DRM_COPILOT_CI_WITH__";
+export const CI_WITH_MARKER = "__DRM_HARNESS_CI_WITH__";
 
 /** One job of the rendered caller. */
 export interface CiPackJob {
@@ -103,10 +103,10 @@ export interface CiCallerRenderInput {
  * Return the destination path of a copy-mode workflow copy.
  *
  * @param stem Workflow stem.
- * @returns `.github/workflows/drm-copilot-<stem>.yml`.
+ * @returns `.github/workflows/drm-harness-<stem>.yml`.
  */
 export function ciCopyRelativePath(stem: CiStem): string {
-  return `.github/workflows/drm-copilot-${stem}.yml`;
+  return `.github/workflows/drm-harness-${stem}.yml`;
 }
 
 /**
@@ -180,7 +180,7 @@ export function parseCiWorkflowsMode(value: unknown): CiWorkflowsMode {
  *
  * @param manifest Destination manifest, when present.
  * @returns `off` without a data-file entry; `copy` with the data-file entry
- *   and at least one `drm-copilot-<stem>.yml` entry; otherwise `reference`.
+ *   and at least one `drm-harness-<stem>.yml` entry; otherwise `reference`.
  */
 export function inferCiWorkflowsMode(
   manifest: DestinationManifest | undefined,

@@ -19,7 +19,7 @@ import {
 } from "../push-down/push-down-pipeline.test-helpers";
 
 const CI_FILES = [
-  "ci-workflows/caller/drm-copilot-ci.template.yml",
+  "ci-workflows/caller/drm-harness-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
   "ci-workflows/ci-required-checks.json",
   "ci-workflows/Set-CiRequiredChecks.ps1",
@@ -84,7 +84,7 @@ describe("integration loop end to end", () => {
 
     expect(first).toEqual([
       "existing-ci-workflow:.github/workflows/ci.yml",
-      "missing-required-check:.github/workflows/drm-copilot-ci.yml#CI Required Gate",
+      "missing-required-check:.github/workflows/drm-harness-ci.yml#CI Required Gate",
       "workflow-name-collision:.github/workflows/ci.yml",
     ]);
     expect(detected.conflicts.map((item) => item.id)).toEqual(first);
@@ -105,7 +105,7 @@ describe("integration loop end to end", () => {
       destinationRoot: "/dest",
     });
 
-    expect(fs.isFile("/dest/.github/workflows/drm-copilot-ci.yml")).toBe(true);
+    expect(fs.isFile("/dest/.github/workflows/drm-harness-ci.yml")).toBe(true);
     expect(passing.verdict).toBe("pass");
     expect(fileIds(fs)).toEqual([
       "existing-ci-workflow:.github/workflows/ci.yml",

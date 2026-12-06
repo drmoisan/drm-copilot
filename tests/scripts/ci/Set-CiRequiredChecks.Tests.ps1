@@ -15,7 +15,7 @@ BeforeAll {
     }
     . $script:ScriptPath
 
-    $script:ValidData = '{"required_contexts":["CI Required Gate"],"schema_version":"1.0.0","workflow":"CI","workflow_file":".github/workflows/drm-copilot-ci.yml"}'
+    $script:ValidData = '{"required_contexts":["CI Required Gate"],"schema_version":"1.0.0","workflow":"CI","workflow_file":".github/workflows/drm-harness-ci.yml"}'
 }
 
 Describe 'Set-CiRequiredChecks.ps1 script shape' {
@@ -194,7 +194,7 @@ Describe 'Invoke-SetCiRequiredChecks' {
     }
 
     It 'reports an existing ruleset of the same name and issues no write' {
-        $script:ExistingRulesets = '[[{"id":7,"name":"drm-copilot CI Required Gate"}]]'
+        $script:ExistingRulesets = '[[{"id":7,"name":"drm-harness CI Required Gate"}]]'
 
         $output = @(Invoke-SetCiRequiredChecks -Apply -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo')
 
@@ -206,7 +206,7 @@ Describe 'Invoke-SetCiRequiredChecks' {
         $null = Invoke-SetCiRequiredChecks -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo'
         $null = Invoke-SetCiRequiredChecks -Apply -WhatIf -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo'
         $null = Invoke-SetCiRequiredChecks -Apply -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo'
-        $script:ExistingRulesets = '[[{"id":7,"name":"drm-copilot CI Required Gate"}]]'
+        $script:ExistingRulesets = '[[{"id":7,"name":"drm-harness CI Required Gate"}]]'
         $null = Invoke-SetCiRequiredChecks -Apply -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo'
 
         Should -Invoke Invoke-GhExe -Times 0 -Exactly -ParameterFilter { @($GhArgs | Where-Object { $_ -in @('PUT', 'PATCH', 'DELETE') }).Count -gt 0 }
@@ -225,7 +225,7 @@ Describe 'Invoke-SetCiRequiredChecks' {
             $null = $InputText
             if ($GhArgs -contains 'POST') { return [pscustomobject]@{ ExitCode = 0; Output = '{"id":42}'; ErrorOutput = '' } }
             if ($GhArgs -contains '--paginate' -and $GhArgs -contains '--slurp') {
-                return [pscustomobject]@{ ExitCode = 0; Output = '[[{"id":1,"name":"other"}],[{"id":9,"name":"drm-copilot CI Required Gate"}]]'; ErrorOutput = '' }
+                return [pscustomobject]@{ ExitCode = 0; Output = '[[{"id":1,"name":"other"}],[{"id":9,"name":"drm-harness CI Required Gate"}]]'; ErrorOutput = '' }
             }
             return [pscustomobject]@{ ExitCode = 0; Output = '[{"id":1,"name":"other"}]'; ErrorOutput = '' }
         }

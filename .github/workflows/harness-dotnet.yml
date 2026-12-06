@@ -1,4 +1,4 @@
-# Destination-generic .NET quality workflow delivered by the drm-copilot
+# Destination-generic .NET quality workflow delivered by the drm-harness
 # push-down (issue #1050). The modern variant builds with the .NET SDK on
 # ubuntu-latest; the legacy variant builds with msbuild and tests with vstest
 # on windows-latest. Both write JaCoCo totals to artifacts/csharp/coverage.xml.

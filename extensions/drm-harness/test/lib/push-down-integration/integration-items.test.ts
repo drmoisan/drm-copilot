@@ -40,11 +40,11 @@ function itemOfEveryKind(): IntegrationItem[] {
     ),
     createIntegrationItem(
       "missing-required-check",
-      ".github/workflows/drm-copilot-ci.yml",
+      ".github/workflows/drm-harness-ci.yml",
       "push-down",
       {
         context: "CI Required Gate",
-        workflow_file: ".github/workflows/drm-copilot-ci.yml",
+        workflow_file: ".github/workflows/drm-harness-ci.yml",
       },
     ),
     createIntegrationItem(
@@ -177,7 +177,7 @@ describe("integration-needed item model", () => {
       "workflow-name-collision:.github/workflows/ci.yml",
       "existing-ci-workflow:.github/workflows/ci.yml",
       "job-name-overlap:.github/workflows/b.yml#python",
-      "missing-required-check:.github/workflows/drm-copilot-ci.yml#CI Required Gate",
+      "missing-required-check:.github/workflows/drm-harness-ci.yml#CI Required Gate",
       "version-matrix-difference:.github/workflows/b.yml#build.node-version",
       "destination-edited-file:.claude/hooks/a.ps1",
       "unmanaged-conflict:AGENTS.md",

@@ -31,8 +31,8 @@ EXPECTED_CASE_NAMES = [
     "end-before-begin",
     "multiple-trailing-blank-lines",
 ]
-_BEGIN_SENTINEL = "# BEGIN drm-copilot managed ignores"
-_END_SENTINEL = "# END drm-copilot managed ignores"
+_BEGIN_SENTINEL = "# BEGIN drm-harness managed ignores"
+_END_SENTINEL = "# END drm-harness managed ignores"
 
 
 def _block_entries(text: str) -> list[str]:

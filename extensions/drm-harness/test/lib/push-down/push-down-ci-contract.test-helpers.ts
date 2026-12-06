@@ -175,7 +175,7 @@ export function findHarnessWorkflowViolations(
       violations.push(`${stem}: contains ${forbidden}`);
     }
   }
-  if (/(?<!\.drm-copilot-harness\/)scripts\//.test(body)) {
+  if (/(?<!\.drm-harness-harness\/)scripts\//.test(body)) {
     violations.push(`${stem}: names a scripts/ path outside the side folder`);
   }
   for (const match of body.matchAll(/node-version:\s*"?([^"\s]+)"?/g)) {
@@ -236,7 +236,7 @@ function findPowerShellHarnessViolations(body: string): string[] {
   }
   const steps = workflowSteps(body);
   const checkout = steps.find((step) =>
-    step.includes("path: .drm-copilot-harness"),
+    step.includes("path: .drm-harness-harness"),
   );
   if (
     checkout === undefined ||
@@ -259,7 +259,7 @@ function findPowerShellHarnessViolations(body: string): string[] {
     violations.push("powershell: no step fails on an empty harness input");
   }
   const importIndex = steps.findIndex((step) =>
-    step.includes(".drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1"),
+    step.includes(".drm-harness-harness/scripts/powershell/PoshQC/PoshQC.psd1"),
   );
   const checkoutIndex = checkout === undefined ? -1 : steps.indexOf(checkout);
   if (importIndex < 0 || checkoutIndex < 0 || importIndex < checkoutIndex) {
@@ -272,7 +272,7 @@ function findPowerShellHarnessViolations(body: string): string[] {
       step.includes("if: ${{ !inputs.poshqc }}") &&
       step.includes("Invoke-Pester"),
   );
-  if (pester === undefined || pester.includes(".drm-copilot-harness")) {
+  if (pester === undefined || pester.includes(".drm-harness-harness")) {
     violations.push(
       "powershell: no direct Pester step guarded by !inputs.poshqc without the side folder",
     );
@@ -414,7 +414,7 @@ export function findPowerShellInputDivergences(
   // The side checkout must read both inputs through its own keys; another
   // step that merely references an input (the empty-input guard) does not count.
   const checkout = workflowSteps(harnessText).find((step) =>
-    step.includes("path: .drm-copilot-harness"),
+    step.includes("path: .drm-harness-harness"),
   );
   for (const [key, name] of [
     ["repository", "harness_repository"],
@@ -472,7 +472,7 @@ export function findCiContractDivergences(inputs: CiContractInputs): string[] {
       `gate job name ${String(gateName)} differs from required_contexts`,
     );
   }
-  if (data["workflow_file"] !== ".github/workflows/drm-copilot-ci.yml") {
+  if (data["workflow_file"] !== ".github/workflows/drm-harness-ci.yml") {
     divergences.push("data file workflow_file is not the caller path");
   }
   for (const [label, pattern] of [

@@ -22,8 +22,8 @@ import {
   manifestText,
 } from "./integration-test-helpers";
 
-const DATA = ".github/drm-copilot/ci-required-checks.json";
-const CALLER = ".github/workflows/drm-copilot-ci.yml";
+const DATA = ".github/drm-harness/ci-required-checks.json";
+const CALLER = ".github/workflows/drm-harness-ci.yml";
 const REPOSITORY_ROOT = join(__dirname, "..", "..", "..", "..", "..");
 
 /** Files with the given caller and selected packs, manifest hashes current. */
@@ -77,7 +77,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
   it("S39 positive: passes for a copy-mode workflow job", () => {
     const caller = CALLER_TEXT.replace(
       "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
-      "./.github/workflows/drm-copilot-python.yml",
+      "./.github/workflows/drm-harness-python.yml",
     );
 
     expect(rule(files(caller, ["python"]), V4).status).toBe("pass");
@@ -135,8 +135,8 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
     expect(entry.status).toBe("fail");
     expect(entry.failures.map((failure) => failure.message)).toEqual([
-      "pack python: no job uses harness-python.yml or drm-copilot-python.yml and no reached workflow names artifacts/python/lcov.info",
-      "pack typescript: no job uses harness-typescript.yml or drm-copilot-typescript.yml and no reached workflow names coverage/lcov.info",
+      "pack python: no job uses harness-python.yml or drm-harness-python.yml and no reached workflow names artifacts/python/lcov.info",
+      "pack typescript: no job uses harness-typescript.yml or drm-harness-typescript.yml and no reached workflow names coverage/lcov.info",
     ]);
   });
 
@@ -178,7 +178,7 @@ describe("validate rule V5 (manifest hash)", () => {
 
   it("S40 positive: lists modified and missing paths named in .push-down-exclusions as destination-owned", () => {
     const fileSet = files(CALLER_TEXT, ["python"], {
-      ".push-down-exclusions": `# owned\n${CALLER}\n.github/drm-copilot/\n`,
+      ".push-down-exclusions": `# owned\n${CALLER}\n.github/drm-harness/\n`,
     });
     fileSet[CALLER] = `${CALLER_TEXT}# edited\n`;
     delete fileSet[DATA];

@@ -4,7 +4,7 @@ Purpose:
     Port ``mergeClaudeGitignore`` from
     ``extensions/drm-harness/src/lib/push-down/claude-gitignore-merge.ts`` and
     ``deliverDestinationGitignore`` from ``claude-customizations.ts`` so a
-    Python push-down leaves the same drm-copilot managed ignore block in the
+    Python push-down leaves the same drm-harness managed ignore block in the
     destination ``.gitignore`` as the TypeScript push-down (issue #790).
 
 Placement (decision D3):
@@ -59,9 +59,9 @@ __all__ = [
 
 # Destination-relative path of the file this module merges.
 GITIGNORE_RELATIVE_PATH = ".gitignore"
-# Lines that open and close the drm-copilot managed ignore block.
-GITIGNORE_BEGIN_SENTINEL = "# BEGIN drm-copilot managed ignores"
-GITIGNORE_END_SENTINEL = "# END drm-copilot managed ignores"
+# Lines that open and close the drm-harness managed ignore block.
+GITIGNORE_BEGIN_SENTINEL = "# BEGIN drm-harness managed ignores"
+GITIGNORE_END_SENTINEL = "# END drm-harness managed ignores"
 # Runtime-state directories the push-down manages, in emission order.
 MANAGED_IGNORE_ENTRIES: tuple[str, ...] = (".claude/state/", ".codex/state/")
 

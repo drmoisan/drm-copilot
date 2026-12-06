@@ -92,10 +92,10 @@ describe("rewriteTextReferences", () => {
     expect(placeholderCount).toBe(0);
     expect(unmatched).toEqual([]);
     expect(rewritten).toContain(
-      "VS Code command: `drm-copilot: Collect PR Context`",
+      "VS Code command: `drm-harness: Collect PR Context`",
     );
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.collectPrContext`",
+      "command ID: `drmHarnessExtension.collectPrContext`",
     );
     expect(rewritten).not.toContain("scripts.dev_tools.pr_context.collector");
   });
@@ -111,7 +111,7 @@ describe("rewriteTextReferences", () => {
     // Assert
     expect(rewrittenCount).toBe(1);
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.newActiveFeatureFolder`",
+      "command ID: `drmHarnessExtension.newActiveFeatureFolder`",
     );
   });
 
@@ -125,7 +125,7 @@ describe("rewriteTextReferences", () => {
     // Assert
     expect(rewrittenCount).toBe(1);
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.potentialToIssue`",
+      "command ID: `drmHarnessExtension.potentialToIssue`",
     );
   });
 
@@ -143,10 +143,10 @@ describe("rewriteTextReferences", () => {
     expect(rewrittenCount).toBe(2);
     expect(placeholderCount).toBe(0);
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.newPotentialBugEntry`",
+      "command ID: `drmHarnessExtension.newPotentialBugEntry`",
     );
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.newPotentialEntry`",
+      "command ID: `drmHarnessExtension.newPotentialEntry`",
     );
     expect(rewritten).not.toContain(
       "scripts/dev_tools/new_potential_bug_entry.py",
@@ -167,7 +167,7 @@ describe("rewriteTextReferences", () => {
     // Assert
     expect(rewrittenCount).toBeGreaterThanOrEqual(1);
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.pushDownCopilotCustomizations`",
+      "command ID: `drmHarnessExtension.pushDownCopilotCustomizations`",
     );
   });
 
@@ -181,7 +181,7 @@ describe("rewriteTextReferences", () => {
     // Assert: the trailing period is preserved immediately after the rendered
     // command reference, and the reference text itself is gone.
     expect(rewritten).toContain(
-      "command ID: `drmCopilotExtension.potentialToIssue`).",
+      "command ID: `drmHarnessExtension.potentialToIssue`).",
     );
     expect(rewritten).not.toContain("scripts.dev_tools.potential_to_issue");
   });

@@ -62,7 +62,7 @@ const HARNESS = Object.fromEntries(
 ) as Record<(typeof CI_STEMS)[number], string>;
 
 const CONTRACT_INPUTS = {
-  callerTemplate: readBundle("caller/drm-copilot-ci.template.yml"),
+  callerTemplate: readBundle("caller/drm-harness-ci.template.yml"),
   dataText: readBundle("ci-required-checks.json"),
   mergeGateHookText: readFileSync(
     join(CLAUDE_HOOKS, "enforce-epic-merge-gate-child-ci.ps1"),
@@ -209,7 +209,7 @@ describe("destination CI contract", () => {
       required_contexts: ["CI Required Gate"],
       schema_version: "1.0.0",
       workflow: "CI",
-      workflow_file: ".github/workflows/drm-copilot-ci.yml",
+      workflow_file: ".github/workflows/drm-harness-ci.yml",
     });
   });
 
@@ -263,7 +263,7 @@ describe("destination CI contract", () => {
     // its byte identity is checked in push-down-ci-bundle-sync.test.ts.
     const declared = [
       "Set-CiRequiredChecks.ps1",
-      "caller/drm-copilot-ci.template.yml",
+      "caller/drm-harness-ci.template.yml",
       ...CI_STEMS.map((stem) => `caller/jobs/${stem}.yml`),
       "ci-required-checks.json",
     ].sort();
@@ -283,7 +283,7 @@ describe("destination CI contract", () => {
       ".agents/skills/execution-environment/SKILL.md",
       "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
     ];
-    const token = ".github/drm-copilot/ci-required-checks.json";
+    const token = ".github/drm-harness/ci-required-checks.json";
 
     for (const copy of copies) {
       const text = readRepo(copy).replace(/\r\n?/g, "\n");

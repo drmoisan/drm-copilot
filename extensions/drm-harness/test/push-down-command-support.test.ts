@@ -48,7 +48,7 @@ describe("push-down command support", () => {
 
   it("formats the push-down conflict notification", () => {
     expect(formatPushDownConflictMessage(3)).toBe(
-      "Push-down conflicts: 3. See the drm-copilot output channel for the affected paths.",
+      "Push-down conflicts: 3. See the drm-harness output channel for the affected paths.",
     );
   });
 });

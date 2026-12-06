@@ -162,13 +162,13 @@ export function evaluateCoverageArtifactRule(
     const viaJob = uses.some(
       (value) =>
         reference.test(value) ||
-        value === `./.github/workflows/drm-copilot-${stem}.yml`,
+        value === `./.github/workflows/drm-harness-${stem}.yml`,
     );
     const viaText = texts.some((text) => text.includes(artifact));
     if (!viaJob && !viaText) {
       failures.push({
         path: ciWorkflow.path,
-        message: `pack ${pack}: no job uses harness-${stem}.yml or drm-copilot-${stem}.yml and no reached workflow names ${artifact}`,
+        message: `pack ${pack}: no job uses harness-${stem}.yml or drm-harness-${stem}.yml and no reached workflow names ${artifact}`,
       });
     }
   }

@@ -17,9 +17,9 @@ import { makeTestLayer } from "./push-down-pipeline.test-helpers";
 /** Minimal CI bundle under `/res/ci-workflows`, built in code. */
 function bundle(): Record<string, string> {
   const fragment = (stem: string): string =>
-    `  ${stem}:\n    uses: __DRM_COPILOT_CI_USES__\n    __DRM_COPILOT_CI_WITH__\n`;
+    `  ${stem}:\n    uses: __DRM_HARNESS_CI_USES__\n    __DRM_HARNESS_CI_WITH__\n`;
   return {
-    "/res/ci-workflows/caller/drm-copilot-ci.template.yml": `name: CI\njobs:\n  ${CI_JOBS_MARKER}\n  ci-required-gate:\n    __DRM_COPILOT_CI_GATE_NEEDS__\n`,
+    "/res/ci-workflows/caller/drm-harness-ci.template.yml": `name: CI\njobs:\n  ${CI_JOBS_MARKER}\n  ci-required-gate:\n    __DRM_HARNESS_CI_GATE_NEEDS__\n`,
     "/res/ci-workflows/caller/jobs/python.yml": fragment("python"),
     "/res/ci-workflows/caller/jobs/dotnet.yml": fragment("dotnet"),
   };
@@ -50,7 +50,7 @@ describe("findCiWorkflowNameCollisions", () => {
 
   it("ignores the caller file and a non-top-level name", () => {
     const fs = buildInMemoryFileSystem({
-      "/dest/.github/workflows/drm-copilot-ci.yml": "name: CI\n",
+      "/dest/.github/workflows/drm-harness-ci.yml": "name: CI\n",
       "/dest/.github/workflows/e.yml": "jobs:\n  x:\n    name: CI\n",
       "/dest/.github/workflows/nested/f.yml": "name: CI\n",
       "/dest/.github/workflows/g.txt": "name: CI\n",
@@ -77,14 +77,14 @@ describe("buildCiWorkflowsContribution", () => {
     });
 
     expect(contribution.rootFiles.map(([path]) => path)).toEqual([
-      ".github/workflows/drm-copilot-ci.yml",
-      ".github/drm-copilot/ci-required-checks.json",
-      ".github/drm-copilot/Set-CiRequiredChecks.ps1",
-      ".github/workflows/drm-copilot-python.yml",
-      ".github/workflows/drm-copilot-dotnet.yml",
+      ".github/workflows/drm-harness-ci.yml",
+      ".github/drm-harness/ci-required-checks.json",
+      ".github/drm-harness/Set-CiRequiredChecks.ps1",
+      ".github/workflows/drm-harness-python.yml",
+      ".github/workflows/drm-harness-dotnet.yml",
     ]);
     expect(
-      contribution.packByPath[".github/workflows/drm-copilot-dotnet.yml"],
+      contribution.packByPath[".github/workflows/drm-harness-dotnet.yml"],
     ).toBe("csharp-legacy");
     expect(contribution.protectedPaths).toHaveLength(7);
     expect(contribution.callerText).toContain("variant: legacy");
@@ -107,8 +107,8 @@ describe("buildCiWorkflowsContribution", () => {
     });
 
     expect(contribution.rootFiles.map(([path]) => path)).toEqual([
-      ".github/drm-copilot/ci-required-checks.json",
-      ".github/drm-copilot/Set-CiRequiredChecks.ps1",
+      ".github/drm-harness/ci-required-checks.json",
+      ".github/drm-harness/Set-CiRequiredChecks.ps1",
     ]);
     expect(contribution.warnings).toHaveLength(1);
   });
@@ -123,26 +123,26 @@ describe("withCiWorkflows", () => {
     });
 
     const layer = withCiWorkflows(shared, {
-      rootFiles: [[".github/drm-copilot/ci-required-checks.json", "ci.json"]],
-      packByPath: { ".github/workflows/drm-copilot-python.yml": "python" },
-      protectedPaths: [".github/drm-copilot/ci-required-checks.json"],
+      rootFiles: [[".github/drm-harness/ci-required-checks.json", "ci.json"]],
+      packByPath: { ".github/workflows/drm-harness-python.yml": "python" },
+      protectedPaths: [".github/drm-harness/ci-required-checks.json"],
       callerText: "rendered\n",
       warnings: [],
     });
 
     expect(layer.rootFiles.map(([path]) => path)).toEqual([
       "AGENTS.md",
-      ".github/drm-copilot/ci-required-checks.json",
+      ".github/drm-harness/ci-required-checks.json",
     ]);
     expect(layer.rewrite(`a\n${CI_JOBS_MARKER}\n`)[0]).toBe("rendered\n");
     expect(layer.rewrite("plain\n")[0]).toBe("plain\n");
-    expect(layer.ownerPack(".github/workflows/drm-copilot-python.yml")).toBe(
+    expect(layer.ownerPack(".github/workflows/drm-harness-python.yml")).toBe(
       "python",
     );
     expect(layer.ownerPack("AGENTS.md")).toBe("core");
     expect(layer.unmanagedProtectedPaths).toEqual([
       "kept.txt",
-      ".github/drm-copilot/ci-required-checks.json",
+      ".github/drm-harness/ci-required-checks.json",
     ]);
   });
 

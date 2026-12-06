@@ -49,12 +49,12 @@ function seedWithCiBundle() {
   const fs = seedThreeBundles();
   const ci = `${SEED_EXTENSION_ROOT}/resources/ci-workflows`;
   fs.seedFile(
-    `${ci}/caller/drm-copilot-ci.template.yml`,
-    "name: CI\njobs:\n  __DRM_COPILOT_CI_JOBS__\n  ci-required-gate:\n    __DRM_COPILOT_CI_GATE_NEEDS__\n",
+    `${ci}/caller/drm-harness-ci.template.yml`,
+    "name: CI\njobs:\n  __DRM_HARNESS_CI_JOBS__\n  ci-required-gate:\n    __DRM_HARNESS_CI_GATE_NEEDS__\n",
   );
   fs.seedFile(
     `${ci}/caller/jobs/python.yml`,
-    "  python:\n    uses: __DRM_COPILOT_CI_USES__\n    __DRM_COPILOT_CI_WITH__\n",
+    "  python:\n    uses: __DRM_HARNESS_CI_USES__\n    __DRM_HARNESS_CI_WITH__\n",
   );
   fs.seedFile(`${ci}/ci-required-checks.json`, '{"workflow":"CI"}\n');
   fs.seedFile(`${ci}/Set-CiRequiredChecks.ps1`, "Write-Output 'x'\n");
@@ -149,9 +149,9 @@ describe("push-down ci_workflows input", () => {
 
     const paths = (r: typeof result) =>
       (r.pushDownReport?.files ?? []).map((file) => file.path);
-    expect(paths(result)).toContain(".github/workflows/drm-copilot-ci.yml");
+    expect(paths(result)).toContain(".github/workflows/drm-harness-ci.yml");
     expect(paths(omitted)).not.toContain(
-      ".github/workflows/drm-copilot-ci.yml",
+      ".github/workflows/drm-harness-ci.yml",
     );
   });
 });
