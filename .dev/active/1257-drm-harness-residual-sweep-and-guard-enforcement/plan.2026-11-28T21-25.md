@@ -70,7 +70,7 @@ Phase 1 changes no tracked file (evidence only), so it carries no `[phase-gate]`
   - Acceptance: each commit adds only its marker, `git diff --name-status` of each commit lists no workflow or shared guard file, `git status --porcelain` is empty, and P3-T1 precedes this task.
 - [x] [P3-T3] Run `scripts/product-rename/Invoke-ProductRenameGuard.ps1` and record `<FEATURE>/evidence/regression-testing/guard-full-enforcement.<timestamp>.md`.
   - Acceptance: the guard exits 0 and its last output line starts with `PRODUCT_RENAME_GUARD_PASS` and contains `full=true`. The guard CI job result is pending integration CI.
-- [ ] [P3-T4] [phase-gate] Run the Phase 3 gate: stages 1 to 6, with the unit stage over the guard and marker suites recorded in P0-T1; record `<FEATURE>/evidence/qa-gates/phase-gate.P3.<timestamp>.md`.
+- [x] [P3-T4] [phase-gate] Run the Phase 3 gate: stages 1 to 6, with the unit stage over the guard and marker suites recorded in P0-T1; record `<FEATURE>/evidence/qa-gates/phase-gate.P3.<timestamp>.md`.
   - Acceptance: one clean pass; a language with an empty union records "no selected tests".
 
 ### Phase 4 — Final QA
