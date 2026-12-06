@@ -99,7 +99,7 @@
   - Acceptance: all rows PASS.
 - [x] [P3-T5] Write the local final-QC evidence `<FEATURE>/evidence/qa-gates/local-qc.<timestamp>.md` per the child-CI opt-out rule in `.claude/rules/orchestrator-state.md`, and commit it. The outstanding Phase 2 and Phase 3 changes (the new test file, the marker, and their evidence) are committed first, and that commit is the `Head:` the file records.
   - Acceptance: the file carries `Timestamp:`, `Command:`, `EXIT_CODE: 0`, `Output Summary:` citing P3-T1 to P3-T4, and the line `Head: <sha>` of the reviewed head; it records `poshqc / PowerShell hook suites (Linux)` and the full CI run as pending integration CI under `child_ci: integration_only`.
-- [ ] [P3-T6] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the diff from the merge base of `origin/epic/drm-harness-rename-integration` and `HEAD` (this child's pull-request base) and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
+- [x] [P3-T6] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the diff from the merge base of `origin/epic/drm-harness-rename-integration` and `HEAD` (this child's pull-request base) and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
   - Acceptance: no FAIL row; a FAIL is fixed, the QA loop re-runs from P3-T1, and a new self-review file is written.
 
 ## Pre-Mortem
