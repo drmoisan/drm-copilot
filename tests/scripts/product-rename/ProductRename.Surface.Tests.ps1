@@ -154,6 +154,8 @@ Describe 'Claim, collision, and exclusion (fixture)' {
         @{ Path = 'extensions/drm-copilot/src/a.ts'; Surface = 'extension' }
         @{ Path = 'extensions/drm-harness/src/a.ts'; Surface = 'extension' }
         @{ Path = 'extensions/drm-copilot/src/lib/push-down/a.ts'; Surface = 'push-down' }
+        @{ Path = 'extensions/drm-copilot/src/push-down-command-support.ts'; Surface = 'push-down' }
+        @{ Path = 'extensions/drm-harness/test/push-down-wrapper-compatibility.test.ts'; Surface = 'push-down' }
         @{ Path = 'docs/unclaimed.md'; Surface = 'residual' }
     ) {
         Get-ProductRenamePathSurface -Config $script:Spec.Config -Path $Path | Should -BeExactly $Surface
