@@ -116,7 +116,7 @@
   - Acceptance: zero failures and no test failing that passed in [P0-T2]; pass and fail counts and repo-wide line coverage recorded.
 - [x] [P4-T3] Run the final pytest gate: one `pytest -n auto` run with coverage through the launcher `pytest` suite, recorded in `<FEATURE>/evidence/qa-gates/pytest-final.<timestamp>.md`.
   - Acceptance: zero failures; repo-wide line and branch coverage not below [P0-T3].
-- [ ] [P4-T4] Verify coverage in `<FEATURE>/evidence/qa-gates/coverage-comparison.<timestamp>.md` from `artifacts/pester/powershell-coverage.xml` of the [P4-T2] run.
+- [x] [P4-T4] Verify coverage in `<FEATURE>/evidence/qa-gates/coverage-comparison.<timestamp>.md` from `artifacts/pester/powershell-coverage.xml` of the [P4-T2] run.
   - Acceptance: line coverage >= 85% for each of the five new production files (`ProductRename.Mapping.psm1`, `ProductRename.Surface.psm1`, `ProductRename.Report.psm1`, `Invoke-ProductRename.ps1`, `Invoke-ProductRenameGuard.ps1`), each judged against the threshold (no pre-change run); repo-wide Pester and pytest coverage not below the `Phase 0 baseline`; any shortfall is remediation-required, never PASS.
 - [ ] [P4-T5] Verify scope (AC-15) and check off acceptance criteria, recorded in `<FEATURE>/evidence/qa-gates/scope-and-ac.<timestamp>.md`.
   - Derive B as `git merge-base origin/epic/drm-harness-rename-integration HEAD`; read `git diff --name-status B HEAD` and `git status --porcelain`.
