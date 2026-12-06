@@ -27,16 +27,16 @@
 
 ### Phase 0 — Baseline and Interface Capture
 
-- [ ] [P0-T1] Record the merged tool interface in `<FEATURE>/evidence/other/tool-interface.<timestamp>.md`: surface selector and its release value, dry-run and apply spellings, guard invocation, release marker path, exclusion mechanism, and whether `extensions/drm-harness` exists.
+- [x] [P0-T1] Record the merged tool interface in `<FEATURE>/evidence/other/tool-interface.<timestamp>.md`: surface selector and its release value, dry-run and apply spellings, guard invocation, release marker path, exclusion mechanism, and whether `extensions/drm-harness` exists.
   - Acceptance: the artifact answers each item from the merged tool child spec; any missing item ends the run with a stop-and-report.
-- [ ] [P0-T2] Capture static baselines in `<FEATURE>/evidence/baseline/static-powershell.<timestamp>.md`: PowerShell format and analyzer findings for `scripts/dev-tools/Invoke-ReleaseReconciliation.ps1`, plus `scripts/dev-tools/run-actionlint.ps1` over the three release workflows.
+- [x] [P0-T2] Capture static baselines in `<FEATURE>/evidence/baseline/static-powershell.<timestamp>.md`: PowerShell format and analyzer findings for `scripts/dev-tools/Invoke-ReleaseReconciliation.ps1`, plus `scripts/dev-tools/run-actionlint.ps1` over the three release workflows.
   - Acceptance: artifact carries `Timestamp:`, `Command:`, `EXIT_CODE:`, `Output Summary:` with finding counts; analyzer counts come from a direct `Invoke-ScriptAnalyzer` run with the repository settings file, because PoshQC MCP results carry no output.
-- [ ] [P0-T3] Run the `Phase 0 baseline` Pester gate (one `Invoke-PoshQCParallelTest` through the launcher `pester` suite, coverage on) and record `<FEATURE>/evidence/baseline/pester.<timestamp>.md`.
+- [x] [P0-T3] Run the `Phase 0 baseline` Pester gate (one `Invoke-PoshQCParallelTest` through the launcher `pester` suite, coverage on) and record `<FEATURE>/evidence/baseline/pester.<timestamp>.md`.
   - Acceptance: `Output Summary:` holds pass and fail counts, repo-wide line coverage, and the line coverage of `scripts/dev-tools/Invoke-ReleaseReconciliation.ps1` read from the coverage output.
 
 ### Phase 1 — Mechanical Sweep Through the Rename Tool
 
-- [ ] [P1-T1] Run the rename tool for the release surface in dry-run mode and record `<FEATURE>/evidence/other/rename-dryrun.<timestamp>.md`; compare the report with the release inventory (three workflows `publish-extension.yml`, `publish-mcp-npm.yml`, `verify-published-releases.yml`, the extension `PUBLISHING.md` and `CHANGELOG.md`, the `scripts/dev-tools` release scripts, and the packaging script).
+- [x] [P1-T1] Run the rename tool for the release surface in dry-run mode and record `<FEATURE>/evidence/other/rename-dryrun.<timestamp>.md`; compare the report with the release inventory (three workflows `publish-extension.yml`, `publish-mcp-npm.yml`, `verify-published-releases.yml`, the extension `PUBLISHING.md` and `CHANGELOG.md`, the `scripts/dev-tools` release scripts, and the packaging script).
   - Acceptance: the artifact lists every inventory path as claimed or `residual`; each `residual` release script is recorded as a gap for the residual child.
 - [ ] [P1-T2] Run the rename tool for the release surface in apply mode and record `<FEATURE>/evidence/other/rename-apply.<timestamp>.md`.
   - Acceptance: `git status --porcelain` shows only paths named in the dry-run report, and the artifact records that no file was hand-edited; the released `[0.0.1]` section of `extensions/drm-harness/CHANGELOG.md` is byte-identical to its pre-sweep text via the tool's exclusion mechanism; the sweep leaves no `Publish-DrmCopilotExtension` path.
