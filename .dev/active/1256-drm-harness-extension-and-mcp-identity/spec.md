@@ -144,7 +144,7 @@ The lists are representative; the tool's dry-run report and the committed `renam
 Criteria marked "pending integration CI" are verified on the integration PR under `child_ci: integration_only`.
 
 - [x] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
-- [ ] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
+- [x] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
 - [x] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
 - [x] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
 - [x] AC-5: Execution evidence records that the committed `rename-mapping.json` holds the X-1 protected spans and that the dry-run report lists no rewrite of a CC-d (X-1) frozen identifier.
@@ -156,8 +156,8 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [x] AC-11: The `serverInfo` name in `src/mcp-server.ts` and the MCP provider id and label in `package.json` and `src/mcp-provider.ts` contain no old-name token.
 - [x] AC-12: The root `name` field in each regenerated `package-lock.json` for the extension and `packages/mcp-server` equals the new package name.
 - [x] AC-13: Root `package.json` `name` and `displayName` are `drm-harness`.
-- [ ] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
-- [ ] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
+- [x] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
+- [x] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
 - [x] AC-16: `.github/workflows/_drm-copilot-extension-tests.yml` keeps its file name, workflow `name:`, and job ids, and its path lines name `extensions/drm-harness`.
 - [x] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
 - [x] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
