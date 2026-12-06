@@ -101,7 +101,7 @@
 - [x] [P3-T4] Create `<ext>/test/lib/push-down/push-down-legacy-conversion.test.ts`: an old destination built by applying `toLegacyName` to the paths and text of a first push-down's in-memory output, with manifest hashes recomputed by `hashPayloadText`, converted through `pushDownHarness` plus a simulated `push-down-integration` resolution.
   - Tests: manifest-owned unchanged files take the `update` action and carry no old token afterwards; a destination-modified `.mcp.json` keeps `destination-edited-file` and gains `legacy-name` items; a destination-owned `.claude/settings.local.json` is reported and not written; the CI mode is inferred from legacy entries and the new caller is written; legacy caller and copies raise `legacy-path`; the legacy `.gitignore` block is replaced; after the simulated removal and conversion the next run drops the legacy manifest entries and V5 passes; an already-converted destination yields no legacy item, no file change, and no `.push-down-integration-needed.json`; a dry run and an apply run return equal item lists; `detectPushDownIntegration` returns the same ids with `source: detect`.
   - Acceptance: the task-check selection passes.
-- [ ] [P3-T5] [phase-gate] Run the P3 phase gate (stages 1 to 6; unit stage over the union of the P3-T1 to P3-T4 selections) and write `<FEATURE>/evidence/qa-gates/phase-gate.P3.<timestamp>.md`.
+- [x] [P3-T5] [phase-gate] Run the P3 phase gate (stages 1 to 6; unit stage over the union of the P3-T1 to P3-T4 selections) and write `<FEATURE>/evidence/qa-gates/phase-gate.P3.<timestamp>.md`.
   - Acceptance: one clean pass with zero failures; the union and its derivation are recorded.
 
 ### Phase 4 — Guard, Final QA, and Self-Review
