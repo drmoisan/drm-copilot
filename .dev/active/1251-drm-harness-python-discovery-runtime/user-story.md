@@ -50,7 +50,7 @@ Owner decision D1 renames the Python distribution `drm-copilot-discovery` and th
 - [x] The persisted identifiers `urn:drm-copilot:discovery:`, `drm-copilot/discovery`, `drm-copilot.generation`, and `drm-copilot.migration-v1` are unchanged, so existing destination artifacts and activation records remain valid.
 - [x] The intra-surface test selection passes in one parallel `pytest -n auto` run with no per-file coverage drop against the Phase 0 baseline.
 - [x] The Python surface marker file exists at the location defined by #1250, and the guard passes for the Python surface.
-- [ ] Callers in other surfaces are listed in the spec with their owning child and expected transient effect, and this child changes none of them.
+- [x] Callers in other surfaces are listed in the spec with their owning child and expected transient effect, and this child changes none of them.
 - [ ] The full Python suite, including cross-surface tests, passes on the integration PR (pending integration CI).
 
 ## Non-Goals
