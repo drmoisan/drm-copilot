@@ -1,0 +1,17 @@
+# Final QC Summary (#1256)
+
+Timestamp: 2026-12-06T13-06
+Command: sh SCRATCH/exec/issue-1256-final.sh <worktree> SCRATCH/exec fq4, which runs, in order: (1) static stages for TypeScript (Prettier check, ESLint, tsc for extension and root), PowerShell (Invoke-PoshQCFormat with a recording writer, Invoke-PoshQCAnalyze), and Python (Black check, Ruff, Pyright); (2) sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester (full suite), with shard outputs merged by Merge-PoshQCJunitReport and Merge-PoshQCCoverageReport; (3) env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest --cov --cov-branch --cov-report=json:artifacts/python/coverage-final.json --cov-report=term --deselect tests/scripts/dev_tools/test_discovery_documentation_contracts.py::test_gateway_operations_and_modes_match_the_service_contract; (4) sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest-extension --coverage --coverageReporters=json-summary --coverageReporters=text-summary --cacheDirectory=<SCRATCH cache> --testPathIgnorePatterns node_modules drm-harness/out/ extension.push-down-claude-customizations.test.ts repo-automation-command-registration-admin.push-down.test.ts; (5) the same for the root jest suite. Recorded pending-integration handling (pending-integration.2026-12-06T10-33.md, 31 nodes; ED-15): pytest deselects node 31 by node id; Jest excludes the two push-down files whose every test is a pending node (nodes 5 to 16) and matches every remaining failure to nodes 17 to 30; Pester matches every failure to nodes 1 to 4.
+EXIT_CODE: 0
+Output Summary:
+- EXIT_CODE 0: every gate passed apart from the listed pending-integration nodes. Raw launcher exits: pester 1 (nodes 1 to 4 only), pytest 0, jest-extension 1 (nodes 17 to 30 only), root jest 1 (nodes 17 to 30 only); every static step 0.
+- Static: TypeScript format, lint, type check 0 findings (final-qc-typescript-static.2026-12-06T13-04.md); PowerShell format 0 files to change, analyzer 0 findings (final-qc-powershell-static.2026-12-06T13-04.md); Python Black "1072 files would be left unchanged.", Ruff "All checks passed!", Pyright 0 errors (final-qc-python-static.2026-12-06T13-04.md).
+- Pester: 33934 cases, 33912 passed, 4 failed (pending nodes 1 to 4), 18 skipped; PRC-LEDGER-CHAIN-HOLDS and PRC-LEDGER-SUBCHAIN-HOLDS PASS; repo-wide line coverage 97.04%, equal to the Phase 0 baseline (final-qc-pester.2026-12-06T13-04.md).
+- pytest: 17145 passed, 6 skipped, 0 failed; lines 98.03%, branches 95.52%, totals equal to the baseline (final-qc-pytest.2026-12-06T13-04.md).
+- jest-extension: 7266 passed, 14 failed (pending nodes 17 to 30); lines 97.68%, branches 95.18%; every coverageThreshold entry passed, including `./src/extension.ts` (97.17/88.46) and the five legacy-identity modules (100% lines) (final-qc-jest-extension.2026-12-06T13-04.md).
+- root jest: 7283 passed, 14 failed (pending nodes 17 to 30); lines 98.48%, branches 94.85% (final-qc-jest-root.2026-12-06T13-04.md).
+- Coverage comparison: no FAIL row; two rows attributed to pending nodes 5 to 16 and one test-support row N/A (coverage-comparison.2026-12-06T13-04.md, ED-21).
+- Acceptance: 55 of 61 AC checked; the 6 unchecked (AC-40 to AC-43, US-AC-15, US-AC-16) are pending integration CI (ac-verification.2026-12-06T13-04.md). Self-review: no FAIL row (self-review.2026-12-06T13-04.md).
+- Integration CI on the epic integration pull request is the gate for the 31 pending-integration nodes and the CI-dependent criteria.
+
+Head: 2d2e7c6531e571143bba475517bbce624a0af6ba
