@@ -14,8 +14,8 @@
 #>
 
 BeforeDiscovery {
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations'
-    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations'
+    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
     $script:ClaudeSkill = @(
         @{ Path = '.claude/skills/epic-orchestrate/SKILL.md' }
         @{ Path = "$claudeBundle/.claude/skills/epic-orchestrate/SKILL.md" }

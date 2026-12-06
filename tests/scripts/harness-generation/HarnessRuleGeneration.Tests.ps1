@@ -197,9 +197,9 @@ Describe 'HarnessRuleGeneration module' {
             $result = Get-HarnessRuleFileMap -Context $tree.Context
             @($result.Files.Keys) | Should -Be @(
                 '.claude/rules/python.md',
-                'extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md',
+                'extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md',
                 '.github/instructions/python-code-change.instructions.md',
-                'extensions/drm-copilot/resources/customizations/.github/instructions/python-code-change.instructions.md'
+                'extensions/drm-harness/resources/customizations/.github/instructions/python-code-change.instructions.md'
             )
             $result.Files['.claude/rules/python.md'] | Should -BeExactly "---`npaths:`n  - `"**/*.py`"`ndescription: Python rules.`n---`n# Python`n`nClaude text.`n`nClaude toolchain.`n"
             $result.Files['.github/instructions/python-code-change.instructions.md'] | Should -BeExactly "---`napplyTo: `"**/*.py`"`n---`n# Python`n`nShared text.`n`nCopilot toolchain.`n"
@@ -224,7 +224,7 @@ Describe 'HarnessRuleGeneration module' {
             $source = '{"targets":[{"kind":"codex","path":".agents/skills/python/SKILL.md","frontmatter":[],"sections":["intro"]}]}'
             $tree = New-RuleTree -Override @{ 'scripts/harness-generation/sources/rules/python.json' = $source }
             $result = Get-HarnessRuleFileMap -Context $tree.Context
-            $result.Files['extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md'] | Should -BeExactly "# Python`n`nShared text.`n"
+            $result.Files['extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md'] | Should -BeExactly "# Python`n`nShared text.`n"
         }
 
         It 'rejects a target produced by two sources' {
@@ -261,7 +261,7 @@ Describe 'HarnessRuleGeneration module' {
             $providers = @{ rules = { param($Context) Get-HarnessRuleFileMap -Context $Context } }
             $write = Invoke-HarnessGeneration -Surface rules -Context $tree.Context -Providers $providers -WriteFile $tree.Writer
             $write.Written.Count | Should -Be 4
-            $tree.Store['extensions/drm-copilot/resources/customizations/.github/instructions/python-code-change.instructions.md'] | Should -BeLike '---*'
+            $tree.Store['extensions/drm-harness/resources/customizations/.github/instructions/python-code-change.instructions.md'] | Should -BeLike '---*'
             $check = Invoke-HarnessGeneration -Surface rules -Context $tree.Context -Providers $providers -Check
             $check.ExitCode | Should -Be 0
         }

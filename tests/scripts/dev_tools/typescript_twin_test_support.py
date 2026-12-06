@@ -5,14 +5,14 @@ from __future__ import annotations
 from pathlib import Path
 
 TYPESCRIPT_TEST_ROOT = (
-    Path(__file__).resolve().parents[3] / "extensions" / "drm-copilot" / "test"
+    Path(__file__).resolve().parents[3] / "extensions" / "drm-harness" / "test"
 )
 
 
 def literals_missing_from_twin(messages: tuple[str, ...], twin: str) -> list[str]:
     """Return each message the TypeScript twin does not quote verbatim.
 
-    ``twin`` is relative to ``extensions/drm-copilot/test``. A message counts as
+    ``twin`` is relative to ``extensions/drm-harness/test``. A message counts as
     present only when the twin contains it as one double-quoted literal.
     A missing twin fails with an assertion that names it.
     """

@@ -149,7 +149,7 @@
 		},
 		{
 		"default": "no",
-		"description": "Confirm opening an extension-only version-bump PR (bump extensions/drm-copilot/package.json on a branch, open a PR against main). No publish, no tag.",
+		"description": "Confirm opening an extension-only version-bump PR (bump extensions/drm-harness/package.json on a branch, open a PR against main). No publish, no tag.",
 		"id": "MarketplacePublishConfirm",
 		"options": [
 			"no",
@@ -235,7 +235,7 @@
 				"${input:MarketplacePublishConfirm}"
 			],
 			"command": "pwsh",
-			"detail": "Patch-bumps extensions/drm-copilot/package.json on a release branch, commits, and opens a PR against main via gh. Does not upload to the Marketplace and does not create a release tag; CI publishes after the PR merges.",
+			"detail": "Patch-bumps extensions/drm-harness/package.json on a release branch, commits, and opens a PR against main via gh. Does not upload to the Marketplace and does not create a release tag; CI publishes after the PR merges.",
 			"label": "Release: Open Extension Version-Bump PR",
 			"options": {
 				"cwd": "${workspaceFolder}"
@@ -1384,9 +1384,9 @@
 		{
 			"type": "npm",
 			"script": "build",
-			"path": "extensions/drm-copilot",
+			"path": "extensions/drm-harness",
 			"label": "npm: build",
-			"detail": "Builds the extension package from extensions/drm-copilot/package.json.",
+			"detail": "Builds the extension package from extensions/drm-harness/package.json.",
 			"group": {
 				"kind": "build",
 				"isDefault": false

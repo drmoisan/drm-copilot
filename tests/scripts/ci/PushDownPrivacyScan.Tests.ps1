@@ -199,7 +199,7 @@ Describe 'ConvertTo-PushDownPrivacyComparableText' {
 
 Describe 'ConvertFrom-PushDownPrivacyLowercaseData' {
     BeforeAll {
-        $script:LowercaseDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/src/lib/push-down/push-down-privacy-lowercase.json') -Raw
+        $script:LowercaseDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-harness/src/lib/push-down/push-down-privacy-lowercase.json') -Raw
 
         function Get-LowercaseDataText {
             param([string] $Mappings = '{"00C0":"00E0"}', [string] $Schema = '1', [string] $Version = '"17.0"', [string] $Generator = '"g.ts"')
@@ -266,7 +266,7 @@ Describe 'ConvertFrom-PushDownPrivacyLowercaseData' {
 
 Describe 'ConvertFrom-PushDownPrivacyNfcSkipData' {
     BeforeAll {
-        $script:NfcSkipDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/src/lib/push-down/push-down-privacy-nfc-skip.json') -Raw
+        $script:NfcSkipDataText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-harness/src/lib/push-down/push-down-privacy-nfc-skip.json') -Raw
 
         function Get-NfcSkipDataText {
             param([hashtable] $Override = @{})

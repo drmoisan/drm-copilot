@@ -239,7 +239,7 @@ a `pr_gate` field already, the route-driven check will pass if the route is `lar
 `requires_pr_gate: true` after the matrix update).
 
 **Affected files:** `config/orchestration-routing.json` (add `requires_pr_gate`),
-`extensions/drm-copilot/resources/config/orchestration-routing.json` (mirror, must remain
+`extensions/drm-harness/resources/config/orchestration-routing.json` (mirror, must remain
 byte-identical per `test_orchestration_routing_config_parity.py`),
 `enforce-completion-consistency.ps1`, `enforce-orchestration-preimplementation-gate.ps1`,
 `scripts/dev_tools/validate_orchestrator_state.py`.
@@ -410,7 +410,7 @@ is higher effort and would require defining the agent personas, tools, and hooks
 Option A is recommended. The `feature-review` agent exists and performs the review function. The
 `commit-steward` function (if it means PR creation) is covered by `pr-author`. Update both
 `config/orchestration-routing.json` and its byte-identical mirror
-`extensions/drm-copilot/resources/config/orchestration-routing.json`.
+`extensions/drm-harness/resources/config/orchestration-routing.json`.
 
 This change is not addressed by any merged prior work (the issue-230 fix left the large route
 unchanged). This is a blocking defect for any large-route orchestration run.
@@ -427,7 +427,7 @@ unchanged). This is a blocking defect for any large-route orchestration run.
 | `scripts/dev_tools/validate_orchestrator_state.py` | Call `validate_route_membership` unconditionally (with `strict` param); call `validate_phase_completeness` under `require_complete` | Gap 5 |
 | `scripts/dev_tools/validate_orchestration_artifacts.py` | Add `__main__` CLI entry if absent (needed for subprocess call from Gap 1) | Gap 1 |
 | `config/orchestration-routing.json` | Add `requires_pr_gate: true` to `large` route; rename `feature-reviewer` → `feature-review`, remove `commit-steward` (or replace with `pr-author`) | Gaps 4, Agent-mismatch |
-| `extensions/drm-copilot/resources/config/orchestration-routing.json` | Same changes (byte-identical mirror) | Gaps 4, Agent-mismatch |
+| `extensions/drm-harness/resources/config/orchestration-routing.json` | Same changes (byte-identical mirror) | Gaps 4, Agent-mismatch |
 
 **Python test files:**
 
@@ -489,7 +489,7 @@ unchanged). This is a blocking defect for any large-route orchestration run.
 ### Gap 4 — Issue-Specific Hardcoding Removed; Route-Driven Requirements
 
 - [ ] `config/orchestration-routing.json` has a `requires_pr_gate` boolean field on applicable routes (true for `large`, absent or false for `small` and `remediation`).
-- [ ] `extensions/drm-copilot/resources/config/orchestration-routing.json` is byte-identical to the canonical config (enforced by `test_orchestration_routing_config_parity.py`).
+- [ ] `extensions/drm-harness/resources/config/orchestration-routing.json` is byte-identical to the canonical config (enforced by `test_orchestration_routing_config_parity.py`).
 - [ ] `enforce-completion-consistency.ps1` reads `requires_pr_gate` from the routing matrix for the checkpoint's route and applies `pr_gate` checks only when `true`.
 - [ ] The literal string `"232"` does not appear in any condition in `enforce-completion-consistency.ps1` after the change.
 - [ ] The literal string `"232"` does not appear in any condition in `enforce-orchestration-preimplementation-gate.ps1` after the change.

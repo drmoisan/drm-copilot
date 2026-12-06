@@ -17,9 +17,9 @@
 
 BeforeDiscovery {
     $claude = '.claude'
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations/.claude'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations/.claude'
     $agents = '.agents'
-    $agentsBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents'
+    $agentsBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents'
     $skill = 'Fast mode (issue #1246):'
     $brief = 'Fast mode (#1246):'
     $manifestTokens = @('fast_mode', 'malformed manifest', 'synthetic Blocking finding', 'child_ci: "integration_only"', 'per_child')
@@ -60,17 +60,17 @@ BeforeDiscovery {
     $script:RuleRows = @(
         @{ Path = 'scripts/harness-generation/sources/rules/orchestrator-state.md' }
         @{ Path = '.claude/rules/orchestrator-state.md' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
     )
     $script:TemplateRows = @(
         @{ Path = '.dev/templates/epic/epic.md' }
-        @{ Path = 'extensions/drm-copilot/resources/feature-templates/epic/epic.md' }
+        @{ Path = 'extensions/drm-harness/resources/feature-templates/epic/epic.md' }
     )
     $script:HintRows = @(
         @{ Path = '.claude/skills/epic-run/SKILL.md'; Hint = 'argument-hint: "[epic-slug] [--fast]"' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md'; Hint = 'argument-hint: "[epic-slug] [--fast]"' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md'; Hint = 'argument-hint: "[epic-slug] [--fast]"' }
         @{ Path = '.claude/skills/epic-plan/SKILL.md'; Hint = 'argument-hint: "[--fast] [epic objective or epic-manifest-path]"' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md'; Hint = 'argument-hint: "[--fast] [epic objective or epic-manifest-path]"' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md'; Hint = 'argument-hint: "[--fast] [epic objective or epic-manifest-path]"' }
     )
 }
 

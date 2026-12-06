@@ -18,7 +18,7 @@ Affected files, identically in both runtimes:
    with `allow_error=True`, and each query returns falsy when `code != 0` (lines 113-148 at capture
    time: `files_containing`, `is_tracked_file`, `is_tracked_directory` return empty/`False`, and
    `read_tracked_text` returns `""`).
-2. `extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts` — the TypeScript twin, with
+2. `extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts` — the TypeScript twin, with
    the same `result.code !== 0` to negative-answer translation (lines 103-148 at capture time).
 3. `.claude/rules/plan-acceptance-gates.md` § Graceful degradation — the governing prose the two
    adapters diverge from.

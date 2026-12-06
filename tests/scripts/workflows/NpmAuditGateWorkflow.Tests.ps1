@@ -33,7 +33,7 @@ Describe '_npm-audit-gate.yml gate step invariants' {
         $script:WorkflowLines | Should -Contain '  npm-audit:'
         $script:WorkflowLines | Should -Contain '    name: npm audit (${{ matrix.manifest }})'
         $script:WorkflowLines | Should -Contain '          - "."'
-        $script:WorkflowLines | Should -Contain '          - extensions/drm-copilot'
+        $script:WorkflowLines | Should -Contain '          - extensions/drm-harness'
         $script:WorkflowLines | Should -Contain '          - packages/mcp-server'
     }
 

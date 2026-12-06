@@ -137,7 +137,7 @@ def test_local_workspace_uses_live_source_and_isolated_linux_dependencies() -> N
     assert config["mounts"] == [
         "source=${localWorkspaceFolderBasename}-local-venv,target=/workspaces/drm-copilot/.venv,type=volume,volume-nocopy",
         "source=${localWorkspaceFolderBasename}-local-node-modules,target=/workspaces/drm-copilot/node_modules,type=volume,volume-nocopy",
-        "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-copilot/extensions/drm-copilot/node_modules,type=volume,volume-nocopy",
+        "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-copilot/extensions/drm-harness/node_modules,type=volume,volume-nocopy",
         "source=${localWorkspaceFolderBasename}-local-mcp-node-modules,target=/workspaces/drm-copilot/packages/mcp-server/node_modules,type=volume,volume-nocopy",
         "source=${localWorkspaceFolderBasename}-workspace-bg,target=/workspaces/drm-copilot-bg,type=volume",
     ]
@@ -185,7 +185,7 @@ def test_codespaces_resources_and_image_managed_clis_are_preserved() -> None:
 
 @pytest.mark.parametrize(
     ("path", "engine"),
-    [("package.json", "^1.118.0"), ("extensions/drm-copilot/package.json", "^1.138.0")],
+    [("package.json", "^1.118.0"), ("extensions/drm-harness/package.json", "^1.138.0")],
 )
 def test_consumer_engines_remain_independent_of_development_runtime(
     path: str, engine: str

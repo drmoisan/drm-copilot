@@ -42,8 +42,8 @@ Epic issue: #771.
 Make the halt and routing contract of the orchestrator-state checkpoint correct and consistent across the three validator runtimes:
 
 - Python: `scripts/dev_tools/validate_orchestrator_state.py` and `scripts/dev_tools/_orchestrator_state_routing.py`.
-- PowerShell: `.claude/lib/orchestrator-state/*.psm1` and the bundled copy under `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/`.
-- TypeScript: `extensions/drm-copilot/src/lib/validate/orchestrator-state-*.ts` (the MCP `validate_orchestration_artifacts` surface).
+- PowerShell: `.claude/lib/orchestrator-state/*.psm1` and the bundled copy under `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/`.
+- TypeScript: `extensions/drm-harness/src/lib/validate/orchestrator-state-*.ts` (the MCP `validate_orchestration_artifacts` surface).
 
 ## Scope
 
@@ -63,7 +63,7 @@ Make the halt and routing contract of the orchestrator-state checkpoint correct 
 ## Shared Design
 
 - Python is the authoritative validator. PowerShell and TypeScript mirror its behavior; every contract change lands in all three runtimes in the same child, with parity tests over shared fixtures.
-- The bundled PowerShell copy under `extensions/drm-copilot/resources/claude-customizations/` is updated in the same commit as `.claude/lib/orchestrator-state/`, and the existing bundle-parity tests must stay green.
+- The bundled PowerShell copy under `extensions/drm-harness/resources/claude-customizations/` is updated in the same commit as `.claude/lib/orchestrator-state/`, and the existing bundle-parity tests must stay green.
 - New fields and enum members are additive and presence-gated. A checkpoint that omits them validates byte-identically to today.
 - Child issues already exist on GitHub. Children do not call `potential_to_issue`. Each child records the substitution under `human_interaction.requirements[]` citing #509, which is the defect that makes the receipt otherwise unavoidable. Once #509 merges into the integration branch, later waves may use the evidence form that #509 introduces.
 

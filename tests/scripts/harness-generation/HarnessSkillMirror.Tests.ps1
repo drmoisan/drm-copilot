@@ -20,7 +20,7 @@ Describe 'HarnessSkillMirror module' {
 ]}
 '@
         $script:ClaudeAlpha = '.claude/skills/alpha'
-        $script:BundleAlpha = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/alpha'
+        $script:BundleAlpha = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/alpha'
 
         function New-SkillTree {
             [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Pure in-memory fixture factory in a test file; it changes no system state.')]

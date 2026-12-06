@@ -7,7 +7,7 @@ BeforeAll {
     $script:repositoryRoot = Join-Path -Path $PSScriptRoot -ChildPath '../../../..'
     $script:skillFolder = Join-Path -Path $script:repositoryRoot -ChildPath '.claude/skills/epic-progress-report'
     $script:skillPath = Join-Path -Path $script:skillFolder -ChildPath 'SKILL.md'
-    $script:bundleRoot = Join-Path -Path $script:repositoryRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations'
+    $script:bundleRoot = Join-Path -Path $script:repositoryRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations'
     $script:manifestPath = Join-Path -Path $script:bundleRoot -ChildPath 'pack-manifests/core.json'
     $script:canonicalInvocation = 'pwsh -NoProfile -File .claude/skills/epic-progress-report/scripts/Get-EpicProgressReport.ps1'
 

@@ -22,7 +22,7 @@ Date: 2026-05-04
 
 ### Evidence
 
-The MCP server entry point is `extensions/drm-copilot/src/mcp-server.ts`. Its import graph reaches:
+The MCP server entry point is `extensions/drm-harness/src/mcp-server.ts`. Its import graph reaches:
 
 | Module | VS Code API usage |
 |---|---|
@@ -38,11 +38,11 @@ The esbuild shim in `esbuild-mcp-server.cjs` resolves `vscode` as `module.export
 
 ### Three options evaluated
 
-**Option A — Publish `extensions/drm-copilot/` as-is.**
+**Option A — Publish `extensions/drm-harness/` as-is.**
 Rejected. The extension `package.json` contains `contributes` (24 commands, 1 MCP provider), `activationEvents`, `engines.vscode: "^1.108.0"`, and devDeps including `@types/vscode`, `@vscode/test-cli`, `@vscode/test-electron`. npm consumers would install none of the bundled Python/PowerShell template resources meaningfully via `npx`. The `main` field points to `out/extension.js` (the VS Code host entrypoint), not the MCP server. Repurposing this package for npm is not appropriate.
 
 **Option B — Introduce `packages/mcp-server/` (recommended).**
-A new directory with its own `package.json` declaring `bin`, `files`, `name`, `version`, and `dependencies: { "@modelcontextprotocol/sdk": "^1.29.0" }`. The esbuild bundle script (`esbuild-mcp-server.cjs`) is copied or symlinked. The compile step runs `tsc` against the same source tree (pointing at `extensions/drm-copilot/src/mcp-server.ts`) then esbuild produces `out/mcp-server.js`. The new package ships only the bundle; no source, no VS Code fields.
+A new directory with its own `package.json` declaring `bin`, `files`, `name`, `version`, and `dependencies: { "@modelcontextprotocol/sdk": "^1.29.0" }`. The esbuild bundle script (`esbuild-mcp-server.cjs`) is copied or symlinked. The compile step runs `tsc` against the same source tree (pointing at `extensions/drm-harness/src/mcp-server.ts`) then esbuild produces `out/mcp-server.js`. The new package ships only the bundle; no source, no VS Code fields.
 
 **Option C — Monorepo restructure with shared core.**
 Overkill for the current state. The MCP path is already cleanly separated from VS Code APIs at the source level. Introducing a shared `packages/core/` package adds build complexity (tsc project references or tsup) with no current benefit.
@@ -233,7 +233,7 @@ Fields required or strongly recommended for a public npm package, mapped to curr
 
 ### How the extension invokes the server today
 
-`extensions/drm-copilot/src/mcp-provider.ts` lines 34–41:
+`extensions/drm-harness/src/mcp-provider.ts` lines 34–41:
 
 ```ts
 const serverDef = new vscode.McpStdioServerDefinition(
@@ -329,14 +329,14 @@ Every MCP tool call accepts an optional `workspace_root` argument (string). When
 
 | File | Line(s) | Relevance |
 |---|---|---|
-| `extensions/drm-copilot/src/mcp-server.ts` | 1–136 | MCP server entry point; no vscode calls; `resolveExtensionRoot` uses `__dirname` |
-| `extensions/drm-copilot/src/command-runtime.ts` | 4, 98–99, 129, 407 | VS Code API call sites; none reachable from MCP path |
-| `extensions/drm-copilot/src/mcp-provider.ts` | 34–48 | Stdio server definition; CWD wiring |
-| `extensions/drm-copilot/src/mcp-tools.ts` | 62–75 | `inferWorkspaceRoot` fallback to `process.cwd()` |
-| `extensions/drm-copilot/src/workflow-command-arguments.ts` | 276–285 | `normalizeWorkspaceRoot` fallback to `process.cwd()` |
-| `extensions/drm-copilot/esbuild-mcp-server.cjs` | 1–36 | vscode shim plugin; bundle config |
-| `extensions/drm-copilot/package.json` | 28–30, 141–166 | VS Code engine field; single runtime dependency on `@modelcontextprotocol/sdk` |
+| `extensions/drm-harness/src/mcp-server.ts` | 1–136 | MCP server entry point; no vscode calls; `resolveExtensionRoot` uses `__dirname` |
+| `extensions/drm-harness/src/command-runtime.ts` | 4, 98–99, 129, 407 | VS Code API call sites; none reachable from MCP path |
+| `extensions/drm-harness/src/mcp-provider.ts` | 34–48 | Stdio server definition; CWD wiring |
+| `extensions/drm-harness/src/mcp-tools.ts` | 62–75 | `inferWorkspaceRoot` fallback to `process.cwd()` |
+| `extensions/drm-harness/src/workflow-command-arguments.ts` | 276–285 | `normalizeWorkspaceRoot` fallback to `process.cwd()` |
+| `extensions/drm-harness/esbuild-mcp-server.cjs` | 1–36 | vscode shim plugin; bundle config |
+| `extensions/drm-harness/package.json` | 28–30, 141–166 | VS Code engine field; single runtime dependency on `@modelcontextprotocol/sdk` |
 | `.github/workflows/ci.yml` | 295–318 | Extension test job (ubuntu + windows); baseline for release gate |
 | `.github/workflows/ci.yml` | 125–128 | LICENSE file check in `docs-validation` job |
-| `extensions/drm-copilot/src/repo-automation-service.ts` | 154–163, 455–465 | `extensionRoot` used to resolve bundled script paths |
-| `extensions/drm-copilot/src/repo-automation-service-workflows.ts` | 191–193 | `buildTemplateRoot` resolves `resources/feature-templates` from `extensionRoot` |
+| `extensions/drm-harness/src/repo-automation-service.ts` | 154–163, 455–465 | `extensionRoot` used to resolve bundled script paths |
+| `extensions/drm-harness/src/repo-automation-service-workflows.ts` | 191–193 | `buildTemplateRoot` resolves `resources/feature-templates` from `extensionRoot` |

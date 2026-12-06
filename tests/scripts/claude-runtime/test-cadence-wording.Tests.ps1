@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 # place with whitespace runs collapsed; the suite writes nothing.
 
 BeforeDiscovery {
-    $resources = 'extensions/drm-copilot/resources'
+    $resources = 'extensions/drm-harness/resources'
     $anchor = '## Test Cadence (Mandatory)'
 
     # The removed run-class tokens of issue #1094 and the QA-gate ban; no cadence text may hold them.
@@ -590,7 +590,7 @@ Describe 'Test cadence wording' {
 
     Context 'Per-task full-suite sweep' {
         BeforeAll {
-            $resourceRoot = 'extensions/drm-copilot/resources'
+            $resourceRoot = 'extensions/drm-harness/resources'
             $script:SweepRoot = @(
                 '.claude/skills', '.claude/agents', '.agents/skills', '.github/agents', '.github/prompts',
                 '.github/codex', '.codex/agents', '.dev/templates', '.claude/rules', '.github/instructions', 'AGENTS.md', 'CLAUDE.md', '.github/copilot-instructions.md',

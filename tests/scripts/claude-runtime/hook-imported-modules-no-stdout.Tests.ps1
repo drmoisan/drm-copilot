@@ -28,7 +28,7 @@ Describe 'hook-imported modules write nothing to the success or warning stream (
         $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path -replace '\\', '/'
         $script:Roots = @{
             repository = @{ Claude = $script:RepoRoot; Codex = $script:RepoRoot }
-            mirror     = @{ Claude = "$script:RepoRoot/extensions/drm-copilot/resources/claude-customizations"; Codex = "$script:RepoRoot/extensions/drm-copilot/resources/codex-and-agents-customizations" }
+            mirror     = @{ Claude = "$script:RepoRoot/extensions/drm-harness/resources/claude-customizations"; Codex = "$script:RepoRoot/extensions/drm-harness/resources/codex-and-agents-customizations" }
         }
 
         function Get-ImportedModuleStdoutFinding {

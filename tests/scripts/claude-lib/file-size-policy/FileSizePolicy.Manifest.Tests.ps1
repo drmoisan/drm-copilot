@@ -6,7 +6,7 @@
     Asserts that every .claude/lib/file-size-policy PowerShell file and the hook
     .claude/hooks/enforce-file-size-limit.ps1 (issue #990) are listed in the paths
     array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json)
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json)
     and ship byte-identical bundled counterparts, so push-down delivers the hook and
     the module it imports under --packs core.
 
@@ -19,9 +19,9 @@ BeforeAll {
     # Resolve the repo root four levels up: file-size-policy -> claude-lib ->
     # scripts -> tests -> repo root.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -Path $manifestPath -Raw | ConvertFrom-Json).paths)
-    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations'
 
     # Discover the library files from disk rather than restating them, so a file
     # added later cannot ship without also being listed. A missing directory

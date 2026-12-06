@@ -629,7 +629,7 @@ def test_thinking_beast_mode_bundle_mirror_matches_root_agent() -> None:
         repo_root / ".github/agents/5.1-Thinking-Beast-Mode-adjusted.agent.md"
     )
     mirror_agent_path = repo_root / (
-        "extensions/drm-copilot/resources/customizations/.github/agents/"
+        "extensions/drm-harness/resources/customizations/.github/agents/"
         "5.1-Thinking-Beast-Mode-adjusted.agent.md"
     )
 

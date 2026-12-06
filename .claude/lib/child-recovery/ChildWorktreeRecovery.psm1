@@ -36,7 +36,7 @@
     every file read through ReadText, every write through WriteText, and the time through Clock.
     Invoke-ChildWorktreeRecovery.ps1 binds the real seams.
     CONVENTION: this module fails fast at module scope and imports its siblings with -ErrorAction Stop.
-    Mirrored byte-identically under extensions/drm-copilot/resources/claude-customizations/.
+    Mirrored byte-identically under extensions/drm-harness/resources/claude-customizations/.
 #>
 
 Set-StrictMode -Version Latest

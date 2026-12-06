@@ -18,7 +18,7 @@ from scripts.dev_tools.plan_gate_discrimination import PlanGateReport
 from scripts.dev_tools.plan_gate_document import evaluate_document_gates
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_RESOURCES = "extensions/drm-copilot/resources"
+_RESOURCES = "extensions/drm-harness/resources"
 _BRIEF = ".claude/skills/execution-environment/SKILL.md"
 _BRIEF_COPIES = (
     _BRIEF,
@@ -53,7 +53,7 @@ _REQUIRED_CONTEXTS = (
     *(f"root-typescript-tests / Root TypeScript Tests ({o})" for o in _OS),
     *(f"quality-checks7 / Code Quality & Tests (3.{v})" for v in (11, 12, 13)),
     *(f"NPM Audit Gate / npm audit ({m})" for m in (".", "packages/mcp-server")),
-    "NPM Audit Gate / npm audit (extensions/drm-copilot)",
+    "NPM Audit Gate / npm audit (extensions/drm-harness)",
     *(f"poshqc / PowerShell QC{s}" for s in ("", " static", " shard 1", " shard 2")),
     "poshqc / PowerShell QC shard 3",
     "poshqc / PowerShell hook suites (Linux)",

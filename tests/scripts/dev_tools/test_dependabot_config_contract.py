@@ -18,7 +18,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEPENDABOT_CONFIG_PATH = ".github/dependabot.yml"
 ROOT_DIRECTORY = "/"
-EXTENSION_DIRECTORY = "/extensions/drm-copilot"
+EXTENSION_DIRECTORY = "/extensions/drm-harness"
 TARGET_DIRECTORIES = (ROOT_DIRECTORY, EXTENSION_DIRECTORY)
 NPM_ECOSYSTEM = "npm"
 TYPES_VSCODE_NAME = "@types/vscode"

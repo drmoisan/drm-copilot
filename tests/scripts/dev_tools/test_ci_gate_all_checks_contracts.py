@@ -28,8 +28,8 @@ from tests.scripts.dev_tools.parallel_orchestrator_surface_test_support import (
     read_repo_text,
 )
 
-CLAUDE_BUNDLE = Path("extensions/drm-copilot/resources/claude-customizations")
-CODEX_BUNDLE = Path("extensions/drm-copilot/resources/codex-and-agents-customizations")
+CLAUDE_BUNDLE = Path("extensions/drm-harness/resources/claude-customizations")
+CODEX_BUNDLE = Path("extensions/drm-harness/resources/codex-and-agents-customizations")
 
 CLAUDE_ORCHESTRATE = Path(".claude/skills/orchestrate/SKILL.md")
 PARALLEL_ORCHESTRATE = Path(".claude/skills/parallel-orchestrate/SKILL.md")

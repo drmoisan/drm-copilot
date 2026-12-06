@@ -17,7 +17,7 @@
 
 BeforeAll {
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-    $script:BundleRoot = 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = 'extensions/drm-harness/resources/claude-customizations'
 
     function Get-ReleasePullRequestParityText {
         # Read one repository file as text.
@@ -107,7 +107,7 @@ Describe 'release pull-request parity and documentation contracts (#1231)' {
 
     It 'places the receipt suffix immediately before the release suffix in the gate copy under <Root> (AC-09) (#1231)' -ForEach @(
         @{ Root = '.claude/hooks' }
-        @{ Root = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks' }
+        @{ Root = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks' }
     ) {
         # Arrange
         $text = Get-ReleasePullRequestParityText -RelativePath "$Root/enforce-orchestration-preimplementation-gate.ps1"
@@ -125,7 +125,7 @@ Describe 'release pull-request parity and documentation contracts (#1231)' {
 
     It 'states the release pull-request legs in <Path> (AC-17, AC-18) (#1231)' -ForEach @(
         @{ Path = '.claude/rules/orchestrator-state.md'; Tokens = @('RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_', 'policy-level control', 'destination-owned') }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md'; Tokens = @('RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_', 'policy-level control', 'destination-owned') }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md'; Tokens = @('RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_', 'policy-level control', 'destination-owned') }
         @{ Path = '.claude/skills/execution-environment/SKILL.md'; Tokens = @('Release pull-request legs (#1231)', 'RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_', 'release-pull-request.Parity.Tests.ps1') }
         @{ Path = '.agents/skills/execution-environment/SKILL.md'; Tokens = @('Release pull-request legs (#1231)', 'RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_', 'release-pull-request.Parity.Tests.ps1') }
         @{ Path = '.claude/skills/pr-author/SKILL.md'; Tokens = @('## Checkpoint-Free Release Delegation (issue #1231)', 'RELEASE_EXEMPTION_', 'RELEASE_DELEGATION_', 'RELEASE_RECEIPT_') }

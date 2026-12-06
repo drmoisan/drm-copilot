@@ -4,7 +4,7 @@ Parametrize over every ``tests/fixtures/parallel_cohort_barrier/*.json`` file an
 assert that the Python reference implementation emits exactly the barrier
 messages the fixture records in ``expected_barrier_errors``, in that order. The
 same corpus files are asserted by
-``extensions/drm-copilot/test/lib/validate/parallel-cohort-barrier-parity.test.ts``,
+``extensions/drm-harness/test/lib/validate/parallel-cohort-barrier-parity.test.ts``,
 so the corpus is the single artifact that pins the Python and TypeScript
 implementations together; neither suite may relax an expectation without the
 other observing the change.

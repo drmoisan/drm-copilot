@@ -9,26 +9,26 @@ BeforeDiscovery {
         '.claude/rules/general-unit-test.md'
         '.agents/skills/general-unit-test/SKILL.md'
         '.github/instructions/general-unit-test.instructions.md'
-        'extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-unit-test.md'
-        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-unit-test/SKILL.md'
-        'extensions/drm-copilot/resources/customizations/.github/instructions/general-unit-test.instructions.md'
+        'extensions/drm-harness/resources/claude-customizations/.claude/rules/general-unit-test.md'
+        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-unit-test/SKILL.md'
+        'extensions/drm-harness/resources/customizations/.github/instructions/general-unit-test.instructions.md'
     ) | ForEach-Object { @{ RelativePath = $_ } }
     $script:FeatureReviewCopies = @(
         @{ RelativePath = 'scripts/harness-generation/sources/agents/feature-review.md'; SectionCount = 2 }
         @{ RelativePath = '.claude/agents/feature-review.md'; SectionCount = 1 }
         @{ RelativePath = '.codex/agents/feature-review.toml'; SectionCount = 1 }
-        @{ RelativePath = 'extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md'; SectionCount = 1 }
-        @{ RelativePath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml'; SectionCount = 1 }
+        @{ RelativePath = 'extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md'; SectionCount = 1 }
+        @{ RelativePath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml'; SectionCount = 1 }
     )
     $script:BriefCopies = @(
         '.claude/skills/execution-environment/SKILL.md'
         '.agents/skills/execution-environment/SKILL.md'
-        'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
-        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
+        'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
+        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
     ) | ForEach-Object { @{ RelativePath = $_ } }
     $script:ReadmeCopies = @(
         'scripts/powershell/PoshQC/README.md'
-        'extensions/drm-copilot/resources/powershell/PoshQC/README.md'
+        'extensions/drm-harness/resources/powershell/PoshQC/README.md'
     ) | ForEach-Object { @{ RelativePath = $_ } }
 }
 

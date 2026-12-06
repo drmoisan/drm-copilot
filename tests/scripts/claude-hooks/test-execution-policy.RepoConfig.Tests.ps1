@@ -45,7 +45,7 @@ Describe 'committed test-execution policy configuration (issue #1158)' {
         $bats = $script:Policy['suites']['bats']
 
         # Assert
-        $jest['workingDirectory'] | Should -BeExactly 'extensions/drm-copilot'
+        $jest['workingDirectory'] | Should -BeExactly 'extensions/drm-harness'
         ($jest['command'] -join ' ') | Should -BeExactly 'node run-jest.cjs'
         $jest['runner'] | Should -BeExactly 'jest'
         ($bats['command'] -join ' ') | Should -BeExactly 'bash scripts/bash/shell-qc.sh test'
@@ -53,7 +53,7 @@ Describe 'committed test-execution policy configuration (issue #1158)' {
     }
 
     It 'classifies <Name> as an integration-lane name' -ForEach @(
-        @{ Name = 'extensions/drm-copilot/test/lib/pr-context/collector-integration.test.ts'; Runner = 'jest' }
+        @{ Name = 'extensions/drm-harness/test/lib/pr-context/collector-integration.test.ts'; Runner = 'jest' }
         @{ Name = 'tests/scripts/claude-lib/docs/DocsCompleteIntegration.Tests.ps1'; Runner = 'pester' }
         @{ Name = 'tests/scripts/claude-lib/docs/DocsReferenceIntegration.Tests.ps1'; Runner = 'pester' }
         @{ Name = 'tests/scripts/codex-hooks/codex-pretooluse-integration.Tests.ps1'; Runner = 'pester' }

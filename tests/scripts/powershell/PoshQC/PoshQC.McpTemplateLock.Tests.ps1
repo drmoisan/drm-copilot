@@ -7,8 +7,8 @@
 
 BeforeDiscovery {
     $script:Templates = @(
-        @{ Script = 'extensions/drm-copilot/resources/templates/run-poshqc-test.ps1'; Command = 'Invoke-PoshQCTest' }
-        @{ Script = 'extensions/drm-copilot/resources/templates/run-poshqc-suite.ps1'; Command = 'Invoke-PoshQCSuite' }
+        @{ Script = 'extensions/drm-harness/resources/templates/run-poshqc-test.ps1'; Command = 'Invoke-PoshQCTest' }
+        @{ Script = 'extensions/drm-harness/resources/templates/run-poshqc-suite.ps1'; Command = 'Invoke-PoshQCSuite' }
         @{ Script = 'scripts/dev-tools/run-poshqc-suite.ps1'; Command = 'Invoke-PoshQCSuite' }
     )
 }

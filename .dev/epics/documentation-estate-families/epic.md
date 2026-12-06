@@ -16,7 +16,7 @@ intent:
     - No new Python; the docs library stays PowerShell 7.4 (or bash), and TypeScript is used only for MCP and extension command surfaces.
     - Framework code is domain-neutral; repository specificity is runtime configuration in the docs profile.
     - Tested code reads no wall clock; calendar checks take an injected clock.
-    - Bundle copies under extensions/drm-copilot/resources/ and the Codex, Claude, and Copilot surfaces stay in parity per config/harness-parity-matrix.json and the harness generator.
+    - Bundle copies under extensions/drm-harness/resources/ and the Codex, Claude, and Copilot surfaces stay in parity per config/harness-parity-matrix.json and the harness generator.
     - Line coverage >= 85% on new PowerShell (no branch gate) and line >= 85% / branch >= 75% on new TypeScript; files stay within the 500/700/800 line tiers.
 features:
   - issue_num: 1218

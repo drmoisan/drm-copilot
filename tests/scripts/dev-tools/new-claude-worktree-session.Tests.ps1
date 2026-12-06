@@ -353,7 +353,7 @@ Describe "new-claude-worktree-session.ps1 - New-WorktreeParentDirectory" {
 Describe "new-claude-worktree-session.ps1 - Template parity" {
     Context "Script and bundled template are content-identical" {
         It "bundled template content equals the script content" {
-            $templatePath = Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-copilot/resources/templates/new-claude-worktree-session.ps1"
+            $templatePath = Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-harness/resources/templates/new-claude-worktree-session.ps1"
             $scriptContent = Get-Content -Path $script:scriptPath -Raw
             $templateContent = Get-Content -Path $templatePath -Raw
             $templateContent | Should -Be $scriptContent

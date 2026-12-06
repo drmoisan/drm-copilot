@@ -5,7 +5,7 @@
 .DESCRIPTION
     Asserts that .claude/lib/ci-gate/Invoke-MergeConfirmationParser.ps1 is listed in the
     paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json),
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json),
     so push-down delivers the parser with the orchestrate, parallel-orchestrate, and
     epic-orchestrate skills under --packs core (issue #952). This is a file-read-only
     assertion. It creates no temporary files and invokes no external process.
@@ -15,7 +15,7 @@ BeforeAll {
     # Resolve the repo root four levels up: ci-gate -> claude-lib -> scripts
     # -> tests -> repo root.
     $repoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path $repoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path $repoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:Manifest = Get-Content -Path $manifestPath -Raw | ConvertFrom-Json
     $script:ExpectedPath = '.claude/lib/ci-gate/Invoke-MergeConfirmationParser.ps1'
 }

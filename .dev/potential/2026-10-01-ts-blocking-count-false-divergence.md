@@ -22,7 +22,7 @@ The three orchestrator-state validators disagree on a remediation cycle whose `b
 
 1. Build a checkpoint with one remediation cycle carrying `"blocking_count": false` and `"exit_condition_met": true`.
 2. Validate it with the Python validator and the PowerShell `OrchestratorStateReceipts.psm1` remediation-loop check.
-3. Validate it with the TypeScript validator (`extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts`).
+3. Validate it with the TypeScript validator (`extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts`).
 
 ## Expected Behavior
 

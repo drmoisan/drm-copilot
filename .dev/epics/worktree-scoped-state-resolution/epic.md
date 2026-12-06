@@ -156,7 +156,7 @@ helpers file has ample headroom and F2 correctly dropped the extraction, removin
 files and four config edits from its change.
 
 **2. There are four mirror surfaces, not three.**
-`extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/` also carries the
+`extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/` also carries the
 gate files and is hash-asserted by an existing Codex contract test, so a three-surface change
 fails at the last gate. F3 discovered this independently despite being briefed with three.
 
@@ -173,7 +173,7 @@ at the literal `docs`. The four-segment slice at 272-277 removes a *suffix*, cam
 site — is a comment.
 
 **5. The PoshQC MCP tools return no captured script output.**
-`extensions/drm-copilot/src/repo-automation-service.ts:355-379` composes the `summary` before the
+`extensions/drm-harness/src/repo-automation-service.ts:355-379` composes the `summary` before the
 child process runs and passes no `stdoutArtifactPattern`, unlike `newPotentialEntry` at lines
 225-236 which passes one. Any acceptance condition reading a count, percentage, per-file finding,
 or per-node result *out of* a PoshQC MCP result is unsatisfiable. See the audit section below.
@@ -233,14 +233,14 @@ explicitly rather than trusting the gate.
 
 ### Bundled-payload mirroring
 
-`extensions/drm-copilot/resources/claude-customizations/.claude/hooks/` carries byte-identical
+`extensions/drm-harness/resources/claude-customizations/.claude/hooks/` carries byte-identical
 copies of the target hooks. The push-down serves the **installed extension's** payload, not the
 repository tree, so a repo-side-only edit is inert at the push-down surface.
 
 Every child editing `.claude/**` must also update the corresponding bundled path. A **new**
 module additionally requires registration: each `.claude/lib/` module is asserted to appear
 exactly once in the `paths` array of
-`extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json`, or push-down
+`extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json`, or push-down
 does not deliver it under `--packs core`.
 
 ### File-size pressure

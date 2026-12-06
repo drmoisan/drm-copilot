@@ -77,7 +77,7 @@ COMMITTED_CONFIG_PATH = Path("config/blast-radius.json")
 # tool surface; every other edge of the K3 triangle was an artefact of citations
 # that were evidence of a mandated read rather than of a write.
 EXPECTED_AFTER_EDGES: list[tuple[int, int]] = [(486, 487)]
-SURVIVING_OVERLAP = "extensions/drm-copilot/src/mcp-tools.ts"
+SURVIVING_OVERLAP = "extensions/drm-harness/src/mcp-tools.ts"
 
 # Two cohorts: 485 and 486 run concurrently, 487 follows.
 EXPECTED_AFTER_COHORTS: list[list[int]] = [[485, 486], [487]]

@@ -7,7 +7,7 @@
 ### File Analysis
 
 - `.github/agents/atomic_planning.agent.md`
-  - Compared against `extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md`; root and bundle diverge in allowed tool surface.
+  - Compared against `extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md`; root and bundle diverge in allowed tool surface.
 - `.github/agents/csharp-typed-engineer.agent.md`
   - Compared against bundled mirror; bundle retains `execute/awaitTerminal` while root does not.
 - `.github/agents/mentor.agent.md`
@@ -33,7 +33,7 @@
 
 ### Code Search Results
 
-- `.github/**` vs `extensions/drm-copilot/resources/customizations/.github/**`
+- `.github/**` vs `extensions/drm-harness/resources/customizations/.github/**`
   - Scoped inventory found `9` content divergences, `3` root-only files, `96` line-ending-only differences, `0` mirror-only files, and `1` exact byte-for-byte match in the current checkout.
 - `collect_pr_context|scripts.dev_tools.pr_context.collector|resolve_policy_audit_template_asset`
   - The divergent files cluster around three contract themes: PR-context collection surface, policy-audit template resolution surface, and direct command/tool exposure in agent metadata.
@@ -89,7 +89,7 @@ The substantive divergences are not random. They fall into these groups:
 ### Complete Examples
 
 ```diff
-diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/staged-review.agent.md
+diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/staged-review.agent.md
 -   - MCP server `drmCopilotExtension` tool `resolve_policy_audit_template_asset` with the selector appropriate to the needed artifact:
 -      - `asset: template` for `policy-audit.yyyy-MM-ddTHH-mm.md`
 -      - `asset: code-review-template` for `code-review.yyyy-MM-ddTHH-mm.md`
@@ -99,7 +99,7 @@ diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-copilot/reso
 ```
 
 ```diff
-diff --git a/.github/skills/pr-base-branch-merge-base/SKILL.md b/extensions/drm-copilot/resources/customizations/.github/skills/pr-base-branch-merge-base/SKILL.md
+diff --git a/.github/skills/pr-base-branch-merge-base/SKILL.md b/extensions/drm-harness/resources/customizations/.github/skills/pr-base-branch-merge-base/SKILL.md
 - Use this skill when:
 - - running via MCP server `drmCopilotExtension` tool `collect_pr_context`,
 + Use this skill when:
@@ -127,7 +127,7 @@ root-only: 3
 
 ### Technical Requirements
 
-- Any assessment in this note is limited to evidence visible inside `.github/**` and `extensions/drm-copilot/resources/customizations/.github/**`.
+- Any assessment in this note is limited to evidence visible inside `.github/**` and `extensions/drm-harness/resources/customizations/.github/**`.
 - Root-only files can only be judged from their absence in the bundled tree and their own in-tree git history.
 - Line-ending-only differences should not be treated as semantic contract drift.
 
@@ -285,7 +285,7 @@ Use the root `.github` copy as the preferred source for most substantive diverge
 
 ## Implementation Guidance
 
-- **Objectives**: keep the research strictly limited to `.github/**` and `extensions/drm-copilot/resources/customizations/.github/**`; identify only in-scope divergences; judge each substantive divergence using only in-scope content and in-scope git history.
+- **Objectives**: keep the research strictly limited to `.github/**` and `extensions/drm-harness/resources/customizations/.github/**`; identify only in-scope divergences; judge each substantive divergence using only in-scope content and in-scope git history.
 - **Key Tasks**: reconcile the 9 substantive divergences; decide whether to preserve `agents/mentor.agent.md` on the bundled side; repair the internal inconsistency in `skills/feature-promotion-lifecycle/SKILL.md`; optionally normalize line endings if byte-for-byte parity is needed locally.
 - **Dependencies**: only the two in-scope trees and their git history.
 - **Success Criteria**: the research note contains no out-of-scope evidence, every substantive divergence has a judgment, and the full in-scope divergence inventory is preserved.

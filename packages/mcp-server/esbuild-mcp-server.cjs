@@ -1,5 +1,5 @@
 /**
- * Bundles extensions/drm-copilot/src/mcp-server.ts into a self-contained
+ * Bundles extensions/drm-harness/src/mcp-server.ts into a self-contained
  * standalone Node.js executable at out/mcp-server.js.
  *
  * The vscode module is shimmed with an empty object because the MCP server
@@ -26,7 +26,7 @@ const vscodeShimPlugin = {
 
 esbuild
   .build({
-    entryPoints: ["../../extensions/drm-copilot/src/mcp-server.ts"],
+    entryPoints: ["../../extensions/drm-harness/src/mcp-server.ts"],
     bundle: true,
     platform: "node",
     target: "node18",
@@ -35,9 +35,9 @@ esbuild
     allowOverwrite: true,
     banner: { js: "#!/usr/bin/env node" },
     plugins: [vscodeShimPlugin],
-    tsconfig: "../../extensions/drm-copilot/tsconfig.json",
+    tsconfig: "../../extensions/drm-harness/tsconfig.json",
     // Ensure packages/mcp-server/node_modules is searched when resolving
-    // imports from the entry point, which lives under extensions/drm-copilot/.
+    // imports from the entry point, which lives under extensions/drm-harness/.
     // Without this, esbuild only walks up from the entry point directory and
     // misses dependencies installed in this package.
     nodePaths: [path.resolve(__dirname, "node_modules")],

@@ -68,7 +68,7 @@ def test_drift_stays_unresolved_when_only_some_escaped_paths_are_covered() -> No
     events = [
         event(
             446,
-            ["packages/mcp-server/src/index.ts", "extensions/drm-copilot/src/a.ts"],
+            ["packages/mcp-server/src/index.ts", "extensions/drm-harness/src/a.ts"],
             "2026-08-08T10-00",
         )
     ]
@@ -123,7 +123,7 @@ def test_one_items_resolution_does_not_mask_another_items_drift() -> None:
 
     events = [
         event(445, ["packages/mcp-server/src/index.ts"], "2026-08-08T10-00"),
-        event(446, ["extensions/drm-copilot/src/a.ts"], "2026-08-08T10-05"),
+        event(446, ["extensions/drm-harness/src/a.ts"], "2026-08-08T10-05"),
     ]
     items = [
         item(445, ["packages/mcp-server/**"]),
@@ -138,7 +138,7 @@ def test_the_latest_event_by_timestamp_decides_an_items_verdict() -> None:
     """Evaluate only the greatest-`at` event for an item, not the earlier ones."""
 
     events = [
-        event(446, ["extensions/drm-copilot/src/a.ts"], "2026-08-08T10-00"),
+        event(446, ["extensions/drm-harness/src/a.ts"], "2026-08-08T10-00"),
         event(446, ["packages/mcp-server/src/index.ts"], "2026-08-08T12-00"),
     ]
     items = [item(446, ["packages/mcp-server/**"])]
@@ -155,7 +155,7 @@ def test_an_out_of_order_event_does_not_displace_the_greatest_timestamp() -> Non
 
     events = [
         event(446, ["packages/mcp-server/src/index.ts"], "2026-08-08T12-00"),
-        event(446, ["extensions/drm-copilot/src/a.ts"], "2026-08-08T10-00"),
+        event(446, ["extensions/drm-harness/src/a.ts"], "2026-08-08T10-00"),
         event(445, ["docs/a.md"], "2026-08-08T11-00"),
     ]
     items = [
@@ -171,7 +171,7 @@ def test_append_order_breaks_a_timestamp_tie_between_two_events() -> None:
 
     events = [
         event(446, ["packages/mcp-server/src/index.ts"], "2026-08-08T10-00"),
-        event(446, ["extensions/drm-copilot/src/a.ts"], "2026-08-08T10-00"),
+        event(446, ["extensions/drm-harness/src/a.ts"], "2026-08-08T10-00"),
     ]
     items = [item(446, ["packages/mcp-server/**"])]
 

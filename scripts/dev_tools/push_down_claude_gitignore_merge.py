@@ -2,7 +2,7 @@
 
 Purpose:
     Port ``mergeClaudeGitignore`` from
-    ``extensions/drm-copilot/src/lib/push-down/claude-gitignore-merge.ts`` and
+    ``extensions/drm-harness/src/lib/push-down/claude-gitignore-merge.ts`` and
     ``deliverDestinationGitignore`` from ``claude-customizations.ts`` so a
     Python push-down leaves the same drm-copilot managed ignore block in the
     destination ``.gitignore`` as the TypeScript push-down (issue #790).

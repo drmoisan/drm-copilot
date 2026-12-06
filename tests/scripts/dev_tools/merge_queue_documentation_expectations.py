@@ -12,8 +12,8 @@ from pathlib import Path
 
 CONFIRMED = "only after the merge is confirmed by polling and ancestry check"
 
-_CLAUDE_BUNDLE = Path("extensions/drm-copilot/resources/claude-customizations")
-_CODEX_BUNDLE = Path("extensions/drm-copilot/resources/codex-and-agents-customizations")
+_CLAUDE_BUNDLE = Path("extensions/drm-harness/resources/claude-customizations")
+_CODEX_BUNDLE = Path("extensions/drm-harness/resources/codex-and-agents-customizations")
 
 PARALLEL_ORCHESTRATE = Path(".claude/skills/parallel-orchestrate/SKILL.md")
 PARALLEL_ORCHESTRATOR_AGENT = Path(".claude/agents/parallel-orchestrator.md")

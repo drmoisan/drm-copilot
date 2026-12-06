@@ -45,7 +45,7 @@ UNBUCKETED_PATH = "assets/logo.svg"
 
 #: Path of the TypeScript helper whose literals the parity test reads.
 TYPESCRIPT_SUMMARY_HELPERS = Path(
-    "extensions/drm-copilot/src/lib/pr-context/summary-helpers.ts"
+    "extensions/drm-harness/src/lib/pr-context/summary-helpers.ts"
 )
 
 

@@ -1,11 +1,11 @@
 {
-  "name": "@danmoisan/drm-copilot-mcp",
+  "name": "@danmoisan/drm-harness-mcp",
   "version": "2.0.4",
-  "description": "Stdio MCP server exposing drm-copilot repo-automation tools.",
+  "description": "Stdio MCP server exposing drm-harness repo-automation tools.",
   "license": "MIT",
   "type": "commonjs",
   "bin": {
-    "drm-copilot-mcp": "out/mcp-server.js"
+    "drm-harness-mcp": "out/mcp-server.js"
   },
   "files": [
     "out/mcp-server.js",

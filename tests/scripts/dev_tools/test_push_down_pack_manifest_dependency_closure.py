@@ -49,7 +49,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-RESOURCES_ROOT = REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+RESOURCES_ROOT = REPO_ROOT / "extensions" / "drm-harness" / "resources"
 CLAUDE_BUNDLE_ROOT = RESOURCES_ROOT / "claude-customizations"
 CODEX_BUNDLE_ROOT = RESOURCES_ROOT / "codex-and-agents-customizations"
 POWERSHELL_SUFFIXES = (".ps1", ".psm1")
@@ -189,7 +189,7 @@ def codex_surface() -> Surface:
 
     Returns:
         Surface: The Codex surface; virtual resources are read from their
-        path under `extensions/drm-copilot/resources`.
+        path under `extensions/drm-harness/resources`.
     """
 
     # Map each virtual destination to the resource file it is published from.

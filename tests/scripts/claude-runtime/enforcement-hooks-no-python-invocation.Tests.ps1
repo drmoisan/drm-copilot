@@ -250,7 +250,7 @@ function Invoke-HookDispatchRunner {
 
         It 'reports no finding for the runner call in <Label>' -ForEach @(
             @{ Label = '.claude/lib/hook-dispatch/HookDispatchRunner.psm1'; Codex = $false }
-            @{ Label = 'extensions/drm-copilot/resources/claude-customizations/.claude/lib/hook-dispatch/HookDispatchRunner.psm1'; Codex = $false }
+            @{ Label = 'extensions/drm-harness/resources/claude-customizations/.claude/lib/hook-dispatch/HookDispatchRunner.psm1'; Codex = $false }
             @{ Label = '.codex/hooks/hook-dispatch.ps1'; Codex = $true }
         ) {
             $fixture = if ($Codex) { $script:CodexRunnerFixture } else { $script:RunnerFixture }
@@ -563,7 +563,7 @@ function Invoke-Seam {
         }
 
         It 'AC-15 bundled mirror path is outside every scan root' {
-            Test-GuardedPathUnderScanRoot -RelativePath 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-bash.ps1' |
+            Test-GuardedPathUnderScanRoot -RelativePath 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-bash.ps1' |
                 Should -BeFalse -Because 'the bundled mirror is out of scan scope'
         }
 

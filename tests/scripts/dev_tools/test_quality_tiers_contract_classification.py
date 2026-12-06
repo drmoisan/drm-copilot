@@ -24,7 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 
 SPEC_TIER_ASSIGNMENTS: tuple[tuple[str, str], ...] = (
     (".", "T4"),
-    ("extensions/drm-copilot", "T3"),
+    ("extensions/drm-harness", "T3"),
     ("packages/mcp-server", "T4"),
     ("scripts/powershell/PoshQC", "T3"),
     ("scripts/dev_tools", "T4"),

@@ -15,8 +15,8 @@
 #>
 
 BeforeDiscovery {
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations/'
-    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations/'
+    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/'
     $enDash = [string][char]0x2013
 
     $orchestrateClaude = '.claude/skills/orchestrate/SKILL.md'
@@ -133,7 +133,7 @@ BeforeDiscovery {
             @{ Copy = 'codex-skill'; File = '.agents/skills/agent-memory/SKILL.md' }
             @{ Copy = 'codex-skill-bundle'; File = $codexBundle + '.agents/skills/agent-memory/SKILL.md' }
             @{ Copy = 'copilot-instruction'; File = '.github/instructions/agent-memory.instructions.md' }
-            @{ Copy = 'copilot-instruction-bundle'; File = 'extensions/drm-copilot/resources/customizations/.github/instructions/agent-memory.instructions.md' }
+            @{ Copy = 'copilot-instruction-bundle'; File = 'extensions/drm-harness/resources/customizations/.github/instructions/agent-memory.instructions.md' }
         )) {
         $rows.Add(@{ Case = "AC-36-RULE [$($copy.Copy)]"; File = $copy.File; Heading = '# Agent Memory'; Tokens = $ruleTokens })
     }

@@ -3,7 +3,7 @@
     guard (issues #475 and #737).
 
     This file is test support and is not mirrored under
-    `extensions/drm-copilot/resources/`. It is dot-sourced by
+    `extensions/drm-harness/resources/`. It is dot-sourced by
     `enforcement-hooks-no-python-invocation.Tests.ps1` after `$script:RepoRoot` has been
     resolved, because the scan roots below are built from that variable. The functions read `$script:RepoRoot` and
     `$script:ScanRoot` at call time and create, write, or delete no file.
@@ -11,7 +11,7 @@
 
 # Exactly four scan roots, anchored at the resolved repository root. A repo-wide
 # recursive glob is deliberately NOT used: the bundled mirror under
-# `extensions/drm-copilot/resources/claude-customizations/.claude/**` is a
+# `extensions/drm-harness/resources/claude-customizations/.claude/**` is a
 # byte-identical second copy of these files and must stay out of scope, because
 # allowlist keys are repo-root-relative paths. `.github/hooks` holds the Copilot
 # hooks (issue #1030).

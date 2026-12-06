@@ -8,10 +8,10 @@
 .DESCRIPTION
     Asserts that both .claude/lib/worktree-resolution modules are listed exactly once in
     the paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json), so
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json), so
     push-down delivers them under --packs core; that every on-disk module in the folder
     is registered; and that each module is mirrored with an identical SHA-256 hash into
-    extensions/drm-copilot/resources/claude-customizations/.claude/lib/worktree-resolution/.
+    extensions/drm-harness/resources/claude-customizations/.claude/lib/worktree-resolution/.
     Follows tests/scripts/claude-lib/discovery-validation/DiscoveryValidation.Manifest.Tests.ps1.
 
     This is a file-read-only assertion: it creates no temporary file, reads no wall
@@ -22,7 +22,7 @@ BeforeAll {
     # Resolve the repo root four levels up: worktree-resolution -> claude-lib ->
     # scripts -> tests -> repo root. The manifest is decoded once.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:Manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     $script:ExpectedPaths = @(
         '.claude/lib/worktree-resolution/WorktreeResolution.psm1'
@@ -103,7 +103,7 @@ Describe 'WorktreeResolution bundle mirror byte identity' {
     ) {
         # Arrange: the repo-side file and its bundle counterpart.
         $repoFile = Join-Path $script:RepoRoot $_
-        $bundleFile = Join-Path $script:RepoRoot "extensions/drm-copilot/resources/claude-customizations/$_"
+        $bundleFile = Join-Path $script:RepoRoot "extensions/drm-harness/resources/claude-customizations/$_"
 
         # Act: the bundle file must exist before its hash is compared.
         Test-Path -LiteralPath $bundleFile | Should -BeTrue -Because "$_ must exist in the bundle mirror"

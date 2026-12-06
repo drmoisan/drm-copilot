@@ -13,7 +13,7 @@
     Every function takes an optional -ReadSource script block (repository-relative path in, text
     or $null out), so fixtures run over in-memory text. No function creates a file, runs a
     process, or reads gitignored state. This file is not mirrored under
-    extensions/drm-copilot/resources/.
+    extensions/drm-harness/resources/.
 #>
 
 function Test-EpicStateSeamUnderTestForm {

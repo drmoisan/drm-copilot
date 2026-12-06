@@ -44,7 +44,7 @@ if TYPE_CHECKING:
 
 SOURCE = Path("C:/repo")
 DEST = Path("C:/dest")
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 MANIFEST = DEST / EXCLUSION_MANIFEST_RELATIVE_PATH
 QUALITY = ".claude/rules/quality-tiers.md"
 PYTHON = ".claude/rules/python.md"

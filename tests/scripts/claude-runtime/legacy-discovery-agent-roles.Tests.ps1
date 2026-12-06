@@ -27,7 +27,7 @@ BeforeAll {
     $script:AgentsDir = Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'agents'
     $script:CanonicalDir = Join-Path -Path $script:RepoRoot -ChildPath '.github' -AdditionalChildPath 'agents'
     $script:BundleAgentsDir = Join-Path -Path $script:RepoRoot -ChildPath 'extensions' -AdditionalChildPath `
-        'drm-copilot', 'resources', 'claude-customizations', '.claude', 'agents'
+        'drm-harness', 'resources', 'claude-customizations', '.claude', 'agents'
 
     $script:ExpectedSlugs = @(
         'legacy-parity-analyst',

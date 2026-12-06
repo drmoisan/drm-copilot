@@ -2,7 +2,7 @@
 
 Purpose:
     Python port of ``mergeRoutingDocuments`` in
-    ``extensions/drm-copilot/src/lib/push-down/claude-routing-merge.ts``. A
+    ``extensions/drm-harness/src/lib/push-down/claude-routing-merge.ts``. A
     destination workspace may already carry its own
     ``config/orchestration-routing.json`` with locally added routes; publishing
     the bundled document merges the source routes into it instead of

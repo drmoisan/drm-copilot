@@ -12,10 +12,10 @@ ROOT_ORCHESTRATOR_AGENT_PATHS = (
     ".github/agents/csharp-orchestrator.agent.md",
 )
 MIRRORED_ORCHESTRATOR_AGENT_PATHS = (
-    "extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md",
-    "extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md",
+    "extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md",
 )
 
 

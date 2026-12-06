@@ -35,31 +35,31 @@ jobs:
         with:
           node-version: "26.13.0"
           cache: npm
-          cache-dependency-path: extensions/drm-copilot/package-lock.json
+          cache-dependency-path: extensions/drm-harness/package-lock.json
 
       - name: Install extension dependencies
         if: ${{ inputs.run-heavy }}
-        run: npm --prefix extensions/drm-copilot ci
+        run: npm --prefix extensions/drm-harness ci
 
       - name: Type-check extension source and test tree
         if: ${{ inputs.run-heavy }}
-        run: npm --prefix extensions/drm-copilot run typecheck
+        run: npm --prefix extensions/drm-harness run typecheck
 
       - name: Run extension unit/integration tests
         if: ${{ inputs.run-heavy }}
-        run: npm --prefix extensions/drm-copilot run test
+        run: npm --prefix extensions/drm-harness run test
 
       - name: Compile extension for packaging
         if: ${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}
         shell: pwsh
         run: |
-          npm --prefix extensions/drm-copilot run compile
+          npm --prefix extensions/drm-harness run compile
           exit $LASTEXITCODE
 
       - name: Package extension VSIX
         if: ${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}
         shell: pwsh
-        working-directory: extensions/drm-copilot
+        working-directory: extensions/drm-harness
         run: |
           New-Item -ItemType Directory -Force -Path ../../artifacts/vsix | Out-Null
           npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix

@@ -11,7 +11,7 @@ Describe "claude-settings" {
         $script:ClaudeRegistry = Get-Content -Path (Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'hooks', 'pretooluse-dispatch.json') -Raw | ConvertFrom-Json
         $script:SettingsCopies = @(
             @{ Name = 'canonical'; Settings = (Get-Content -Path (Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'settings.json') -Raw | ConvertFrom-Json) },
-            @{ Name = 'bundled'; Settings = (Get-Content -Path (Join-Path -Path $script:RepoRoot -ChildPath 'extensions' -AdditionalChildPath 'drm-copilot', 'resources', 'claude-customizations', '.claude', 'settings.json') -Raw | ConvertFrom-Json) }
+            @{ Name = 'bundled'; Settings = (Get-Content -Path (Join-Path -Path $script:RepoRoot -ChildPath 'extensions' -AdditionalChildPath 'drm-harness', 'resources', 'claude-customizations', '.claude', 'settings.json') -Raw | ConvertFrom-Json) }
         )
 
         function Get-SubagentStopCommand {
@@ -164,7 +164,7 @@ Describe "claude-settings" {
 
     It "requires one dedicated prd-feature stop-hook registration in byte-identical settings files" {
         $canonicalPath = Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'settings.json'
-        $bundlePath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions', 'drm-copilot', 'resources', 'claude-customizations', '.claude', 'settings.json'
+        $bundlePath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions', 'drm-harness', 'resources', 'claude-customizations', '.claude', 'settings.json'
         $canonicalContent = Get-Content -Path $canonicalPath -Raw
         $bundleContent = Get-Content -Path $bundlePath -Raw
 

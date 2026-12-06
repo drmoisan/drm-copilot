@@ -7,7 +7,7 @@
 
 ## Problem / Why
 
-Issue #509 added an `issue_adoption` checkpoint object that lets the completion gate accept recorded evidence of a pre-existing GitHub issue in place of a `potential_to_issue` receipt, and documented it in the Claude and Codex/agents surfaces. The Copilot-native surface was deferred by #509: `.github/skills/feature-promotion-lifecycle/SKILL.md` and its bundled copy under `extensions/drm-copilot/resources/customizations/` still describe only the promote-a-potential-entry path.
+Issue #509 added an `issue_adoption` checkpoint object that lets the completion gate accept recorded evidence of a pre-existing GitHub issue in place of a `potential_to_issue` receipt, and documented it in the Claude and Codex/agents surfaces. The Copilot-native surface was deferred by #509: `.github/skills/feature-promotion-lifecycle/SKILL.md` and its bundled copy under `extensions/drm-harness/resources/customizations/` still describe only the promote-a-potential-entry path.
 
 ## Proposed Behavior
 
@@ -16,7 +16,7 @@ Add the pre-existing-issue (`issue_adoption`) path to the Copilot-surface featur
 ## Acceptance Criteria (early draft)
 
 - [ ] `.github/skills/feature-promotion-lifecycle/SKILL.md` documents the `issue_adoption` object, its required fields, and the waivable tools.
-- [ ] The bundled copy under `extensions/drm-copilot/resources/customizations/` is byte-identical to the source.
+- [ ] The bundled copy under `extensions/drm-harness/resources/customizations/` is byte-identical to the source.
 
 ## Constraints & Risks
 

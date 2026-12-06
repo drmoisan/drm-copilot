@@ -20,8 +20,8 @@
 #>
 
 BeforeDiscovery {
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations/'
-    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations/'
+    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/'
 
     $skill = '.claude/skills/child-worktree-recovery/SKILL.md'
     $epicRun = '.claude/skills/epic-run/SKILL.md'
@@ -73,8 +73,8 @@ BeforeDiscovery {
 
 BeforeAll {
     $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
-    $script:ClaudeBundle = 'extensions/drm-copilot/resources/claude-customizations/'
-    $script:CodexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/'
+    $script:ClaudeBundle = 'extensions/drm-harness/resources/claude-customizations/'
+    $script:CodexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/'
     $script:BulletLabel = 'Bound-child step-aside and child recovery leg (#1274)'
 
     function Get-CwrText {

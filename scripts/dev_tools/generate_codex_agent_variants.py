@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BUNDLE_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )

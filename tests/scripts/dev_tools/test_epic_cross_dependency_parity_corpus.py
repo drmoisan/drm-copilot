@@ -6,7 +6,7 @@ the case's ``features``, and its ``extra`` top-level keys), validated through
 the public text entry point of that type, and the errors that begin with
 ``EPIC_CROSS_DEPENDENCY_`` are compared, in order, with ``expected``. The
 TypeScript lane
-(``extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-cross-dependency.test.ts``)
+(``extensions/drm-harness/test/lib/validate/epic-orchestrator-state-cross-dependency.test.ts``)
 and the PowerShell lane
 (``tests/scripts/claude-lib/orchestrator-state/OrchestratorStateEpicCrossDependency.Parity.Tests.ps1``)
 read the same file, so the three runtimes are pinned to one set of strings.

@@ -325,7 +325,7 @@ Describe 'Invoke-TestSuiteLauncher argument and field reach (issue #1158, D26, D
         ($start.ArgumentList -join '|') | Should -BeExactly 'run|pytest|-n|auto|-m|not integration and not golden|--ignore-glob=*.integration.test.ts|--ignore-glob=*.integration.test.js|--ignore-glob=*_integration.py|--ignore-glob=*.integration.tests.ps1|--ignore-glob=*.golden.test.ts|--ignore-glob=*.golden.test.js|--ignore-glob=*_golden.py|--ignore-glob=*.golden.tests.ps1|-v|-s|--|-i'
     }
 
-    It 'starts jest-extension in extensions/drm-copilot with node run-jest.cjs' {
+    It 'starts jest-extension in extensions/drm-harness with node run-jest.cjs' {
         # Arrange
         $case = Get-LauncherCase -ConfigText $script:RepoConfigText
 
@@ -334,7 +334,7 @@ Describe 'Invoke-TestSuiteLauncher argument and field reach (issue #1158, D26, D
 
         # Assert
         $start = $case.State.Starts[0]
-        $start.WorkingDirectory | Should -BeExactly (Join-Path '/repo' 'extensions/drm-copilot')
+        $start.WorkingDirectory | Should -BeExactly (Join-Path '/repo' 'extensions/drm-harness')
         $start.FilePath | Should -BeExactly 'node'
         $start.ArgumentList[0] | Should -BeExactly 'run-jest.cjs'
     }
@@ -349,7 +349,7 @@ Describe 'Invoke-TestSuiteLauncher argument and field reach (issue #1158, D26, D
         # Assert
         $start = $case.State.Starts[0]
         $code | Should -Be 0
-        $start.WorkingDirectory | Should -BeExactly (Join-Path '/repo' 'extensions/drm-copilot')
+        $start.WorkingDirectory | Should -BeExactly (Join-Path '/repo' 'extensions/drm-harness')
         ($start.ArgumentList[0..2] -join '|') | Should -BeExactly 'run-jest.cjs|test/jest-config-resolution.test.ts|--testPathIgnorePatterns=/node_modules/'
     }
 

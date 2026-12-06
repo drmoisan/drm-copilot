@@ -90,7 +90,7 @@ are regenerated, and regeneration from the same snapshot is byte-identical.
 Six docs MCP tools wrap the subcommands that agents call: `run_docs_check`, `run_docs_inventory`,
 `run_docs_coverage`, `update_docs_ledger`, `generate_docs_reference` and `validate_docs_artifacts`.
 They run the workspace's `Invoke-DocsCommand.ps1 -Json` and return its envelope. Their definitions
-are in `extensions/drm-copilot/src/mcp-docs-tool-definitions.ts`.
+are in `extensions/drm-harness/src/mcp-docs-tool-definitions.ts`.
 
 ## Opt-In Hook
 

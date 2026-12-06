@@ -465,7 +465,7 @@ Describe "new-potential-entry.ps1 - Integration validation" {
         It "contains the parent-directory guard block before copying the template in both production scripts" {
             $scriptPaths = @(
                 (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/new-potential-entry.ps1"),
-                (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-copilot/resources/templates/new-potential-entry.ps1")
+                (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-harness/resources/templates/new-potential-entry.ps1")
             )
 
             # (?s) enables dot-all mode so .*? matches across newlines.
@@ -493,7 +493,7 @@ Describe "new-potential-entry.ps1 - Integration validation" {
         It "uses reuse-window CLI invocation without Start-Process inside Invoke-VSCodeOpen in both production scripts" {
             $scriptPaths = @(
                 (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/new-potential-entry.ps1"),
-                (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-copilot/resources/templates/new-potential-entry.ps1")
+                (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-harness/resources/templates/new-potential-entry.ps1")
             )
 
             foreach ($scriptPath in $scriptPaths) {

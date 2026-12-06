@@ -10,7 +10,7 @@
 			"type": "extensionHost",
 			"request": "launch",
 			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}/extensions/drm-copilot"
+				"--extensionDevelopmentPath=${workspaceFolder}/extensions/drm-harness"
 			],
 			"outFiles": [
 				"${workspaceFolder}/out/**/*.js"

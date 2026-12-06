@@ -20,7 +20,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-Path -MockWith { param($LiteralPath) $null = $LiteralPath; return $false }
 
             {
-                Test-ExtensionManifest -ManifestPath "/repo/extensions/drm-copilot/package.json" -ExtensionDir "/repo/extensions/drm-copilot"
+                Test-ExtensionManifest -ManifestPath "/repo/extensions/drm-harness/package.json" -ExtensionDir "/repo/extensions/drm-harness"
             } | Should -Throw "*Extension manifest not found*"
         }
 
@@ -35,7 +35,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             }
 
             {
-                Test-ExtensionManifest -ManifestPath "/repo/extensions/drm-copilot/package.json" -ExtensionDir "/repo/extensions/drm-copilot"
+                Test-ExtensionManifest -ManifestPath "/repo/extensions/drm-harness/package.json" -ExtensionDir "/repo/extensions/drm-harness"
             } | Should -Throw "*missing required fields*"
         }
     }

@@ -8,7 +8,7 @@
 .DESCRIPTION
     Reads the five pages under .dev/engineering/documentation-estate/ once. The expected subcommand
     set comes from Get-DocsCommandTable of the dot-sourced entry script and the expected docs MCP
-    tool set from extensions/drm-copilot/src/mcp-docs-tool-definitions.ts read as text, so a new
+    tool set from extensions/drm-harness/src/mcp-docs-tool-definitions.ts read as text, so a new
     subcommand or tool without a heading and a fenced example fails the suite. Statement checks
     replace CR LF with LF and collapse whitespace before a containment check, so a reflowed sentence
     still matches. A neutrality context hashes the tokens of the template pair and the pages against
@@ -27,7 +27,7 @@ BeforeAll {
         $path = Join-Path -Path $script:RepositoryRootPath -ChildPath "$script:PageRoot/$name"
         if (Test-Path -LiteralPath $path) { $script:PageText[$name] = (Get-Content -LiteralPath $path -Raw) -replace "`r`n", "`n" }
     }
-    $script:DefinitionText = Get-Content -LiteralPath (Join-Path -Path $script:RepositoryRootPath -ChildPath 'extensions/drm-copilot/src/mcp-docs-tool-definitions.ts') -Raw
+    $script:DefinitionText = Get-Content -LiteralPath (Join-Path -Path $script:RepositoryRootPath -ChildPath 'extensions/drm-harness/src/mcp-docs-tool-definitions.ts') -Raw
     $script:SubcommandName = @('init', 'validate-profile', 'check', 'inventory', 'coverage', 'update-ledger', 'validate', 'generate-reference', 'surface-delta')
     $script:ToolName = @('run_docs_check', 'run_docs_inventory', 'run_docs_coverage', 'update_docs_ledger', 'generate_docs_reference', 'validate_docs_artifacts')
 
@@ -287,7 +287,7 @@ Describe 'documentation-estate onboarding neutrality' {
             $script:Digest = [string[]]@([regex]::Matches($assignment.Groups[1].Value, '[0-9a-f]{64}') | ForEach-Object { $_.Value })
             $script:ScannedText = @{}
             foreach ($name in 'epic.md', 'README.md') {
-                $relative = "extensions/drm-copilot/resources/feature-templates/epic/documentation-estate/$name"
+                $relative = "extensions/drm-harness/resources/feature-templates/epic/documentation-estate/$name"
                 $script:ScannedText[$relative] = Get-Content -LiteralPath (Join-Path -Path $script:RepositoryRootPath -ChildPath $relative) -Raw
             }
             foreach ($name in $script:PageText.Keys) { $script:ScannedText["$script:PageRoot/$name"] = $script:PageText[$name] }

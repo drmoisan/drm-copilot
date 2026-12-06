@@ -18,19 +18,19 @@
 BeforeDiscovery {
     $script:RegistryFiles = @(
         @{ Runtime = 'claude'; Path = '.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite' }
-        @{ Runtime = 'claude'; Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite' }
+        @{ Runtime = 'claude'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite' }
         @{ Runtime = 'codex'; Path = '.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$' }
-        @{ Runtime = 'codex'; Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$' }
+        @{ Runtime = 'codex'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$' }
     )
     $script:DirectFiles = @(
         @{ Path = '.claude/settings.json' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json' }
         @{ Path = '.codex/config.toml' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml' }
     )
     $script:TimeoutPairs = @(
         @{ Config = '.codex/config.toml'; Registry = '.codex/hooks/pretooluse-dispatch.json' }
-        @{ Config = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml'; Registry = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json' }
+        @{ Config = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml'; Registry = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json' }
     )
 }
 

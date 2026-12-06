@@ -22,7 +22,7 @@ BeforeDiscovery {
     # binds the dot-source to the hook literal (issue #935 binding rule).
     $script:RootRows = @(
         @{ Root = 'repository'; HookPath = '.claude/hooks/enforce-completion-consistency.ps1' }
-        @{ Root = 'mirror'; HookPath = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1' }
+        @{ Root = 'mirror'; HookPath = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1' }
     )
 }
 

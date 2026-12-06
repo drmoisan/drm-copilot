@@ -35,8 +35,8 @@ PLAN_CONTRACT_SKILLS: tuple[tuple[str, Path], ...] = (
     ("agents", Path(".agents/skills/atomic-plan-contract/SKILL.md")),
 )
 
-_CLAUDE_BUNDLE = Path("extensions/drm-copilot/resources/claude-customizations")
-_CODEX_BUNDLE = Path("extensions/drm-copilot/resources/codex-and-agents-customizations")
+_CLAUDE_BUNDLE = Path("extensions/drm-harness/resources/claude-customizations")
+_CODEX_BUNDLE = Path("extensions/drm-harness/resources/codex-and-agents-customizations")
 
 # Each root atomic-plan-contract copy paired with its bundled extension mirror.
 PLAN_CONTRACT_MIRROR_PAIRS: tuple[tuple[str, tuple[Path, Path]], ...] = (

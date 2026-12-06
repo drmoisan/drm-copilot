@@ -19,8 +19,8 @@ Describe 'enforce-orchestration-preimplementation-gate-helpers.ps1 surface parit
         $script:HelpersSurfaceRoots = @(
             '.claude/hooks'
             '.codex/hooks'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         )
         $script:HelpersPaths = @(
             foreach ($root in $script:HelpersSurfaceRoots) {

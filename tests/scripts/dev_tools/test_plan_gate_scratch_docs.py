@@ -18,7 +18,7 @@ from tests.scripts.dev_tools.test_claude_rules_frontmatter import (
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _RULE_FILE = _REPO_ROOT / ".claude" / "rules" / "plan-acceptance-gates.md"
 _BUNDLE_ROOT = (
-    _REPO_ROOT / "extensions" / "drm-copilot" / "resources" / "claude-customizations"
+    _REPO_ROOT / "extensions" / "drm-harness" / "resources" / "claude-customizations"
 )
 _BUNDLED_RULE_FILE = _BUNDLE_ROOT / ".claude" / "rules" / "plan-acceptance-gates.md"
 _SKILL_FILE = _REPO_ROOT / ".claude" / "skills" / "atomic-plan-contract" / "SKILL.md"
@@ -135,7 +135,7 @@ def test_rule_frontmatter_paths_reach_scratch_gate_modules() -> None:
     # Arrange
     targets = (
         "scripts/dev_tools/plan_gate_scratch.py",
-        "extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts",
+        "extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts",
     )
 
     # Act / Assert

@@ -148,7 +148,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1' {
             $checkpoint = ConvertTo-CheckpointRaw -LifecycleReady $false
             $commands = @(
                 'poetry run black scripts/dev_tools/validate_orchestrator_state.py --check',
-                'npm --prefix extensions/drm-copilot run test:unit -- --coverage',
+                'npm --prefix extensions/drm-harness run test:unit -- --coverage',
                 'pwsh -NoProfile -Command "Invoke-Pester -Path tests/scripts/claude-hooks"'
             )
 
@@ -450,7 +450,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1' {
             # Issue #1159: the PreToolUse groups live in the dispatcher registry beside the hooks, in both copies.
             $settingsPaths = @(
                 Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'hooks', 'pretooluse-dispatch.json'
-                Join-Path -Path $script:RepoRoot -ChildPath 'extensions', 'drm-copilot', 'resources', 'claude-customizations', '.claude', 'hooks', 'pretooluse-dispatch.json'
+                Join-Path -Path $script:RepoRoot -ChildPath 'extensions', 'drm-harness', 'resources', 'claude-customizations', '.claude', 'hooks', 'pretooluse-dispatch.json'
             )
             $requiredMatchers = @('Bash', 'Write|Edit', 'Agent')
             $expectedCommand = 'pwsh -NoProfile -File .claude/hooks/enforce-orchestration-preimplementation-gate.ps1'

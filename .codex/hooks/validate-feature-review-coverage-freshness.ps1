@@ -18,7 +18,7 @@
 
 .NOTES
     Compatible with PowerShell 7+. Holds no script-scope state and invokes no Python. Mirrored
-    byte-identically under extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    byte-identically under extensions/drm-harness/resources/codex-and-agents-customizations/.
 #>
 
 function Get-FeatureReviewCoverageReportPath {

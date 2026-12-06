@@ -1,7 +1,7 @@
 """Python and TypeScript parity tests for the G11, G12, and G13 rules (issue #964).
 
 The expected rows below are duplicated as double-quoted string literals in
-`extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts`.
+`extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts`.
 Each Python expected string must appear verbatim in that file, so a message
 divergence in either runtime fails here and in the Jest suite. One row renders
 an apostrophe-bearing value through the message builder, because the
@@ -28,12 +28,12 @@ from scripts.dev_tools.plan_gate_document import (
 )
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_VALIDATE_DIR = _REPO_ROOT / "extensions" / "drm-copilot" / "src" / "lib" / "validate"
+_VALIDATE_DIR = _REPO_ROOT / "extensions" / "drm-harness" / "src" / "lib" / "validate"
 _TS_MODULE = _VALIDATE_DIR / "plan-gate-document.ts"
 _TS_PARITY_SUITE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "test"
     / "lib"
     / "validate"

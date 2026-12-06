@@ -37,7 +37,7 @@ render_feature_excerpts_extract: Callable[[str], list[str]] = vars(
 
 TYPESCRIPT_MODELS_PATH = (
     Path(__file__).resolve().parents[4]
-    / "extensions/drm-copilot/src/lib/pr-context/models.ts"
+    / "extensions/drm-harness/src/lib/pr-context/models.ts"
 )
 
 EXTRACTORS = [

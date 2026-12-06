@@ -14,13 +14,13 @@ import re
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_GB = "extensions/drm-copilot/resources/customizations"
-_FT = "extensions/drm-copilot/resources/feature-templates"
+_GB = "extensions/drm-harness/resources/customizations"
+_FT = "extensions/drm-harness/resources/feature-templates"
 _CONTRACTS = (
     ".claude/skills/atomic-plan-contract/SKILL.md",
     ".agents/skills/atomic-plan-contract/SKILL.md",
 )
-_RESOURCES = "extensions/drm-copilot/resources"
+_RESOURCES = "extensions/drm-harness/resources"
 _CONTRACT_COPIES = (
     *_CONTRACTS,
     f"{_RESOURCES}/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",

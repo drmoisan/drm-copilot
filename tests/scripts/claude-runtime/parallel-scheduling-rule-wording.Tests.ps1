@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 # Files are read in place; the suite writes nothing.
 
 BeforeDiscovery {
-    $script:MirrorPrefix = 'extensions/drm-copilot/resources/claude-customizations/'
+    $script:MirrorPrefix = 'extensions/drm-harness/resources/claude-customizations/'
     $script:PinnedSource = @(
         '.claude/skills/parallel-plan/SKILL.md', '.claude/skills/parallel-add/SKILL.md', '.claude/skills/parallel-run/SKILL.md',
         '.claude/agents/parallel-planner.md', '.claude/agents/parallel-orchestrator.md', '.claude/rules/parallel-orchestration.md'

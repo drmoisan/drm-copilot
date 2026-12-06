@@ -2,7 +2,7 @@
 
 The committed corpus under ``tests/fixtures/push_down_exclusions/`` is read by
 this module and by
-``extensions/drm-copilot/test/lib/push-down/claude-exclusion-parity.test.ts``;
+``extensions/drm-harness/test/lib/push-down/claude-exclusion-parity.test.ts``;
 both implementations must produce the pinned matcher results, parsed entries,
 exclusion plans, and rendered lines.
 """

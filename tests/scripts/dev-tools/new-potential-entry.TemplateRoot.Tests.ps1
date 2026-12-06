@@ -156,7 +156,7 @@ Describe "new-potential-entry.ps1 - template root resolution" {
     }
 
     It "resolves the bundled copy's workspace from the current location (issue #1035)" {
-        $bundledScript = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-copilot/resources/templates/new-potential-entry.ps1")).Path
+        $bundledScript = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../extensions/drm-harness/resources/templates/new-potential-entry.ps1")).Path
         $location = Join-Path ([System.IO.Path]::GetPathRoot($PSScriptRoot)) 'synthetic-destination'
         $expectedTemplate = Join-Path $location "docs/features/potential/template.md"
         $expectedTarget = Join-Path $location "docs/features/potential/2026-03-15-my-feature.md"

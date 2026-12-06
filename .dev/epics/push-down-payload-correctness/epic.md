@@ -43,7 +43,7 @@ Epic issue: #770.
 Make the Claude push-down deliver a consistent, self-sufficient payload that respects the state
 the destination repository already holds. The push-down has two implementations: Python in
 `scripts/dev_tools/push_down_claude_customizations.py` and TypeScript in
-`extensions/drm-copilot/src/lib/push-down/*`. Both implementations must publish the same payload.
+`extensions/drm-harness/src/lib/push-down/*`. Both implementations must publish the same payload.
 
 ## Scope
 

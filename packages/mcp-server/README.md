@@ -1,20 +1,20 @@
-# @danmoisan/drm-copilot-mcp
+# @danmoisan/drm-harness-mcp
 
-Stdio MCP server exposing drm-copilot repo-automation tools. Intended for use with MCP-compatible AI clients such as Claude Desktop, GitHub Copilot, and Codex CLI.
+Stdio MCP server exposing drm-harness repo-automation tools. Intended for use with MCP-compatible AI clients such as Claude Desktop, GitHub Copilot, and Codex CLI.
 
 ## Installation
 
 ### npx (recommended, no install required)
 
 ```bash
-npx -y @danmoisan/drm-copilot-mcp
+npx -y @danmoisan/drm-harness-mcp
 ```
 
 ### Global install
 
 ```bash
-npm install -g @danmoisan/drm-copilot-mcp
-drm-copilot-mcp
+npm install -g @danmoisan/drm-harness-mcp
+drm-harness-mcp
 ```
 
 ## MCP Client Configuration
@@ -24,9 +24,9 @@ Add the following to your MCP client configuration file (e.g., `claude_desktop_c
 ```json
 {
   "mcpServers": {
-    "drm-copilot": {
+    "drm-harness": {
       "command": "npx",
-      "args": ["-y", "@danmoisan/drm-copilot-mcp"],
+      "args": ["-y", "@danmoisan/drm-harness-mcp"],
       "cwd": "/absolute/path/to/your/workspace"
     }
   }
@@ -39,11 +39,11 @@ Set `cwd` to the absolute path of the workspace root that the MCP server tools s
 
 - Node >=18 required to run the MCP server process.
 - Python 3 and PowerShell 7+ required for script-backed tools (repo automation scripts).
-- The MCP server must be run from within the drm-copilot repository workspace.
+- The MCP server must be run from within the drm-harness repository workspace.
 
 ## Available Tools
 
-The server exposes the drm-copilot repo-automation MCP tools defined in the `extensions/drm-copilot` source. See the extension README for the full tool listing.
+The server exposes the drm-harness repo-automation MCP tools defined in the `extensions/drm-harness` source. See the extension README for the full tool listing.
 
 `resolve_additive_index_conflicts` (issue #1248) resolves purely additive merge conflicts in index files such as `MEMORY.md` for the worktree named by `workspace_root`, stages each resolved path, and creates no commit. Installed MCP clients get `resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed.
 
@@ -52,7 +52,7 @@ The server exposes the drm-copilot repo-automation MCP tools defined in the `ext
 The package bin also runs the `migrate_development_docs` tool (issue #1016) as a subcommand, without the VS Code extension:
 
 ```bash
-npx -y @danmoisan/drm-copilot-mcp migrate-development-docs --workspace <path> --mode dry-run|apply [--decisions <path>] [--report-dir <path>]
+npx -y @danmoisan/drm-harness-mcp migrate-development-docs --workspace <path> --mode dry-run|apply [--decisions <path>] [--report-dir <path>]
 ```
 
 - `--workspace`: repository root to migrate (required).

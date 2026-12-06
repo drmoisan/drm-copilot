@@ -49,8 +49,8 @@ EVIDENCE_SKILLS: tuple[tuple[str, Path], ...] = (
     ("agents", Path(".agents/skills/evidence-and-timestamp-conventions/SKILL.md")),
 )
 
-_CLAUDE_BUNDLE = Path("extensions/drm-copilot/resources/claude-customizations")
-_CODEX_BUNDLE = Path("extensions/drm-copilot/resources/codex-and-agents-customizations")
+_CLAUDE_BUNDLE = Path("extensions/drm-harness/resources/claude-customizations")
+_CODEX_BUNDLE = Path("extensions/drm-harness/resources/codex-and-agents-customizations")
 
 
 def _mirror(bundle: Path, source: Path) -> tuple[Path, Path]:

@@ -10,7 +10,7 @@
 
       1. Updates local main from origin (git pull origin main).
       2. Reads the merged versions from both committed manifests
-         (extensions/drm-copilot/package.json and
+         (extensions/drm-harness/package.json and
          packages/mcp-server/package.json).
       3. Derives the tags v<ext-version> and mcp-server-v<mcp-version>.
       4. Reads the release tags on origin (git ls-remote) and the HEAD commit,
@@ -240,7 +240,7 @@ function Invoke-ReleaseTagPushGuarded {
         return 2
     }
 
-    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot/package.json'
+    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness/package.json'
     $mcpManifest = Join-Path -Path $RepoRoot -ChildPath 'packages/mcp-server/package.json'
 
     if (-not (Test-Path -LiteralPath $extensionManifest)) {

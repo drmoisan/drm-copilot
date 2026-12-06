@@ -82,7 +82,7 @@ Both containers provide Node.js 26.13.0/npm 11.20.0, PowerShell 7.6.9, Poetry 2.
 - [x] [P3-T2] Update developer guidance in `README.md`, `.devcontainer/README.md`, `.devcontainer/CONFIG-GUIDE.md`, `.devcontainer/CODESPACES-SETUP.md`, `.devcontainer/RECREATE-CODESPACE.md`, `.devcontainer/QUICKSTART.md`, and `.devcontainer/TROUBLESHOOTING.md` where affected by the baseline/config paths.
   - Acceptance: current setup/verification examples satisfy AC6 and distinguish development tools from preserved consumer/runtime compatibility; historical feature documents remain untouched.
 
-- [x] [P3-T3] Reconcile changed environment facts in the six `execution-environment/SKILL.md` copies under `.agents/skills/`, `.claude/skills/`, `.github/skills/`, and their corresponding Codex/Claude/Copilot customization resource trees under `extensions/drm-copilot/resources/`.
+- [x] [P3-T3] Reconcile changed environment facts in the six `execution-environment/SKILL.md` copies under `.agents/skills/`, `.claude/skills/`, `.github/skills/`, and their corresponding Codex/Claude/Copilot customization resource trees under `extensions/drm-harness/resources/`.
   - Acceptance: all six remain byte-identical and describe the selected environment accurately; resource/generator contracts pass. Policy thresholds and routing rules are unchanged.
 
 - [x] [P3-T4] Apply necessary shfmt 3.14.1 normalization to P0-T4's bounded existing shell inventory, new `scripts/bash/container_versions.sh`, its Bats tests, and both `.devcontainer` scripts. Record exact formatter-only files in `evidence/regression-testing/formatter-delta.<timestamp>.md`.
@@ -96,7 +96,7 @@ Both containers provide Node.js 26.13.0/npm 11.20.0, PowerShell 7.6.9, Poetry 2.
 - [x] [P4-T2] Run final ordered Python QA and coverage-enabled tests including `test_host_environment_contracts.py`, existing quality-workflow/cleanup/resource contracts, and the Codex generator check; write separate command artifacts under `evidence/qa-gates/python-*.<timestamp>.md`.
   - Acceptance: format/lint/type/applicable architecture/contracts/integration/test stages pass in a clean loop; numeric coverage satisfies governing line/branch floors. Python runtime compatibility remains unchanged.
 
-- [x] [P4-T3] Run final ordered root and `extensions/drm-copilot` Node QA under Node 26.13.0/npm 11.20.0, including existing architecture/contracts/integration checks and coverage-enabled Jest suites; write separate artifacts under `evidence/qa-gates/node-*.<timestamp>.md`.
+- [x] [P4-T3] Run final ordered root and `extensions/drm-harness` Node QA under Node 26.13.0/npm 11.20.0, including existing architecture/contracts/integration checks and coverage-enabled Jest suites; write separate artifacts under `evidence/qa-gates/node-*.<timestamp>.md`.
   - Acceptance: both packages pass without unapproved dependencies; numeric line/branch coverage remains compliant and the selected runtime is exercised directly.
 
 - [x] [P4-T4] Run final shell format/lint/coverage-enabled Bats checks including the new helper; explicitly check both `.devcontainer` scripts and actionlint the modified workflows. Report numeric per-file covered/total lines and percentages for the shell-QC population, and inventory changed container entrypoints whose additional explicit measurements are required in P4-T6/P4-T7. Write one artifact per command under `evidence/qa-gates/shell-*.<timestamp>.md`; P4-T8 owns the final combined report after those runtime measurements exist.

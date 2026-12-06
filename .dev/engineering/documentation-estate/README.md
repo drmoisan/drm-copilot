@@ -46,9 +46,9 @@ subcommand or docs MCP tool has no heading and example in `command-reference.md`
 | Artifact schemas | `schemas/docs/v1/` (runtime copy `.claude/lib/docs/schemas/v1/`) |
 | Starter templates written by `init` | `.claude/lib/docs/templates/` |
 | Native Python analyzer (python pack) | `.claude/lib/docs/python/` |
-| Docs MCP tool definitions and inputs | `extensions/drm-copilot/src/mcp-docs-tool-definitions.ts`, `extensions/drm-copilot/src/mcp-tool-inputs-docs.ts` |
+| Docs MCP tool definitions and inputs | `extensions/drm-harness/src/mcp-docs-tool-definitions.ts`, `extensions/drm-harness/src/mcp-tool-inputs-docs.ts` |
 | Integration-PR gate hook | `.claude/hooks/enforce-docs-complete-gate.ps1` |
 | Roles | `.claude/agents/docs-architect.md`, `.claude/agents/docs-author.md`, `.claude/agents/docs-reconciler.md`, `.claude/agents/docs-coverage-reviewer.md` |
 | Skills | `.claude/skills/documentation-workflow/` and the `docs-*` skills under `.claude/skills/` |
-| Epic template | `extensions/drm-copilot/resources/feature-templates/epic/documentation-estate/` |
+| Epic template | `extensions/drm-harness/resources/feature-templates/epic/documentation-estate/` |
 | Tests | `tests/scripts/claude-lib/docs/` |

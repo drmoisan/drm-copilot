@@ -21,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_ROUTING_CONFIG = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "config"
     / "orchestration-routing.json"

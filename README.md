@@ -5,7 +5,7 @@
 The repository contains four primary deliverables:
 
 - a **multi-ecosystem agentic runtime** under `.github/`, `.claude/`, `.codex/`, and `.agents/` that defines standing instructions, skills, subagents, rules, and enforcement hooks;
-- a **VS Code extension and stdio MCP bridge** in [extensions/drm-copilot/](extensions/drm-copilot/) that runs bundled scripts against the active workspace and exposes them as MCP tools;
+- a **VS Code extension and stdio MCP bridge** in [extensions/drm-harness/](extensions/drm-harness/) that runs bundled scripts against the active workspace and exposes them as MCP tools;
 - a **standalone npm MCP package** in [packages/mcp-server/](packages/mcp-server/) that publishes the same stdio MCP server for `npx` or global npm usage outside the VS Code extension host.
 - a **Python/Poetry toolchain** at the repo root for documentation, context collection, customization conversion/publishing, shell quality checks, and developer workflows, plus a per-language quality toolchain for Python, TypeScript, PowerShell, modern C# (.NET 8+, No-COM), legacy VSTO C# (.NET Framework), and Bash;
 
@@ -14,7 +14,7 @@ The repository contains four primary deliverables:
 - [scripts/dev_tools/](scripts/dev_tools/) — Python developer tools and CLI entrypoints.
 - [scripts/powershell/](scripts/powershell/) — PowerShell tooling, including the PoshQC quality module.
 - [scripts/bash/](scripts/bash/) — shell tooling validated by `bash scripts/bash/shell-qc.sh`.
-- [extensions/drm-copilot/](extensions/drm-copilot/) — the VS Code extension that bundles and executes workspace-facing helpers and hosts the MCP server.
+- [extensions/drm-harness/](extensions/drm-harness/) — the VS Code extension that bundles and executes workspace-facing helpers and hosts the MCP server.
 - [packages/mcp-server/](packages/mcp-server/) — the standalone npm package for the `drm-copilot` stdio MCP server.
 - [.github/](.github/) — GitHub Copilot customization surface: `copilot-instructions.md`, `instructions/`, `prompts/`, `skills/`, `agents/`, `codex/`, and CI workflows.
 - [.claude/](.claude/) — the Claude Code runtime surface: `rules/`, `skills/`, `agents/`, `hooks/`, `agent-memory/`, and `settings.json`.
@@ -77,7 +77,7 @@ Selected CLI entrypoints exposed by Poetry:
 
 ## Codex-native converter
 
-The Codex-native converter reviews or applies a deterministic migration from GitHub Copilot or Claude runtime customization surfaces into the native Codex layout. It has two implementations that are kept in parity: the extension command `drmCopilotExtension.runCodexNativeConverter` and the MCP tool `run_codex_native_converter` run the in-process TypeScript port in [extensions/drm-copilot/src/lib/codex-native-converter/](extensions/drm-copilot/src/lib/codex-native-converter/), and the Poetry script `codex-native-converter` runs the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/). For the same input, both produce the same mapping, generated output, and report disposition.
+The Codex-native converter reviews or applies a deterministic migration from GitHub Copilot or Claude runtime customization surfaces into the native Codex layout. It has two implementations that are kept in parity: the extension command `drmCopilotExtension.runCodexNativeConverter` and the MCP tool `run_codex_native_converter` run the in-process TypeScript port in [extensions/drm-harness/src/lib/codex-native-converter/](extensions/drm-harness/src/lib/codex-native-converter/), and the Poetry script `codex-native-converter` runs the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/). For the same input, both produce the same mapping, generated output, and report disposition.
 
 ### Review and apply commands
 
@@ -105,11 +105,11 @@ The CLI prints the resolved artifact root and the final validation outcome to st
 
 ### Fail-closed validation model
 
-The converter blocks destination writes when it finds unresolved hard-gate mappings, unresolved handoff mappings, unresolved MCP rewrites, duplicate targets, lingering `.github`, `.claude`, or `CLAUDE.md` runtime references in generated native output, malformed artifacts, unsupported ecosystems, or missing required inputs. Review mode still writes the report set so the caller can inspect blocking findings without mutating the destination tree. Both implementations apply the same validation: the TypeScript port in [extensions/drm-copilot/src/lib/codex-native-converter/](extensions/drm-copilot/src/lib/codex-native-converter/) and the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/), each with modules split to satisfy the 500-line file-size policy.
+The converter blocks destination writes when it finds unresolved hard-gate mappings, unresolved handoff mappings, unresolved MCP rewrites, duplicate targets, lingering `.github`, `.claude`, or `CLAUDE.md` runtime references in generated native output, malformed artifacts, unsupported ecosystems, or missing required inputs. Review mode still writes the report set so the caller can inspect blocking findings without mutating the destination tree. Both implementations apply the same validation: the TypeScript port in [extensions/drm-harness/src/lib/codex-native-converter/](extensions/drm-harness/src/lib/codex-native-converter/) and the Python package in [scripts/dev_tools/codex_native_converter/](scripts/dev_tools/codex_native_converter/), each with modules split to satisfy the 500-line file-size policy.
 
 ## VS Code extension
 
-The active extension package lives in [extensions/drm-copilot/](extensions/drm-copilot/). It contributes a VS Code command surface and a Codex-facing stdio MCP server named `drm-copilot` (contributed through an `mcpServerDefinitionProviders` entry). The extension is the authoritative development surface; [packages/mcp-server/](packages/mcp-server/) provides an external distribution channel for the same MCP server source.
+The active extension package lives in [extensions/drm-harness/](extensions/drm-harness/). It contributes a VS Code command surface and a Codex-facing stdio MCP server named `drm-copilot` (contributed through an `mcpServerDefinitionProviders` entry). The extension is the authoritative development surface; [packages/mcp-server/](packages/mcp-server/) provides an external distribution channel for the same MCP server source.
 
 ### Contributed commands
 
@@ -195,7 +195,7 @@ Every tool requires a `workspace_root` argument. The MCP server cannot infer the
 
 ## Standalone npm MCP package
 
-[packages/mcp-server/](packages/mcp-server/) publishes the same stdio MCP server implemented in `extensions/drm-copilot/src/mcp-server.ts`, so consumers can run the server without cloning this repository or building from source.
+[packages/mcp-server/](packages/mcp-server/) publishes the same stdio MCP server implemented in `extensions/drm-harness/src/mcp-server.ts`, so consumers can run the server without cloning this repository or building from source.
 
 ### Consumer usage
 
@@ -224,8 +224,8 @@ Set `cwd` to the absolute path of the destination workspace root. Tool callers m
 ### Package behavior and contents
 
 - The published package name is `@danmoisan/drm-copilot-mcp`.
-- The package bundles `extensions/drm-copilot/src/mcp-server.ts` into `packages/mcp-server/out/mcp-server.js` as a CommonJS executable with a `#!/usr/bin/env node` shebang.
-- The `prepack` flow copies `extensions/drm-copilot/resources/` into `packages/mcp-server/resources/` so the published tarball contains the script-backed tools and templates required at runtime.
+- The package bundles `extensions/drm-harness/src/mcp-server.ts` into `packages/mcp-server/out/mcp-server.js` as a CommonJS executable with a `#!/usr/bin/env node` shebang.
+- The `prepack` flow copies `extensions/drm-harness/resources/` into `packages/mcp-server/resources/` so the published tarball contains the script-backed tools and templates required at runtime.
 - The npm tarball intentionally includes only `out/mcp-server.js` and `resources/`.
 - The MCP tool API surface matches the VS Code extension.
 
@@ -330,7 +330,7 @@ Leave `chat.useAgentsMdFile`, `chat.useClaudeHooks`, and `github.copilot.chat.co
 - Python commands expect `python` on `PATH`.
 - PowerShell commands prefer `pwsh` and fall back to `powershell` on Windows when available.
 - An open workspace folder is required for workspace-targeted extension commands.
-- The MCP bridge must be built before launch: `npm --prefix extensions/drm-copilot run build`.
+- The MCP bridge must be built before launch: `npm --prefix extensions/drm-harness run build`.
 - The standalone npm package requires `cwd` in the MCP client configuration to point at the target workspace root.
 - Script-backed MCP tools require Python 3 and PowerShell 7+ on the consumer machine even when the server is started through npm.
 - The checked-in workspace settings pin the VS Code PowerShell extension to `C:\Program Files\PowerShell\7\pwsh.exe` on Windows so the Pester Test Explorer runs under PowerShell 7 instead of Windows PowerShell 5.1. If your local `pwsh.exe` lives elsewhere, override `powershell.powerShellAdditionalExePaths` and `powershell.powerShellDefaultVersion` in local VS Code settings.
@@ -370,13 +370,13 @@ Canonical rule: [.claude/rules/python.md](.claude/rules/python.md).
 
 Canonical rule: [.claude/rules/typescript.md](.claude/rules/typescript.md). Architecture boundaries are enforced with `dependency-cruiser` (`.dependency-cruiser.cjs`); T1/T2 modules add `fast-check` property tests and T1 modules add `StrykerJS` mutation testing in pre-merge or nightly pipelines.
 
-The bundled VS Code extension uses the same format/lint/type-check stages with a Jest-based unit runner. Run extension checks from the extension folder or with `npm --prefix extensions/drm-copilot ...`:
+The bundled VS Code extension uses the same format/lint/type-check stages with a Jest-based unit runner. Run extension checks from the extension folder or with `npm --prefix extensions/drm-harness ...`:
 
-- build: `npm --prefix extensions/drm-copilot run build`
-- format: `npm --prefix extensions/drm-copilot run format`
-- lint: `npm --prefix extensions/drm-copilot run lint`
-- type-check: `npm --prefix extensions/drm-copilot run typecheck`
-- unit tests: `npm --prefix extensions/drm-copilot run test`
+- build: `npm --prefix extensions/drm-harness run build`
+- format: `npm --prefix extensions/drm-harness run format`
+- lint: `npm --prefix extensions/drm-harness run lint`
+- type-check: `npm --prefix extensions/drm-harness run typecheck`
+- unit tests: `npm --prefix extensions/drm-harness run test`
 
 ### PowerShell (PoshQC format → analyze → Pester)
 
@@ -402,7 +402,7 @@ Determinism is enforced through an injected `TimeProvider` (`FakeTimeProvider` i
 
 ### Legacy VSTO C# (.NET Framework)
 
-Distributed as the `csharp-legacy` Claude pack ([.claude-variants/csharp-legacy](extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/)), selectable through the `push_down_claude_customizations` tool with `csharp_variant: "legacy"`. It applies the same stage order on the .NET Framework / VSTO toolchain:
+Distributed as the `csharp-legacy` Claude pack ([.claude-variants/csharp-legacy](extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/)), selectable through the `push_down_claude_customizations` tool with `csharp_variant: "legacy"`. It applies the same stage order on the .NET Framework / VSTO toolchain:
 
 - format: `dotnet tool run csharpier format .` (apply) and `dotnet tool run csharpier check .` (verify)
 - analyze: `msbuild <solution>.sln /t:Rebuild /m /p:Configuration=Debug "/p:Platform=Any CPU" /p:EnableNETAnalyzers=true /p:EnforceCodeStyleInBuild=true`
@@ -440,7 +440,7 @@ When the current directory is inside this repository, the prompt renders as `(dr
 
 The repository uses the following GitHub Actions workflows under [.github/workflows/](.github/workflows/):
 
-- `ci.yml` — Python quality and tests across Python 3.11–3.13 (coverage measured on 3.13 only), security scanning, documentation validation (README and LICENSE presence), package build/install verification, PowerShell formatting/analysis/tests (PoshQC on Windows), shell coverage (Bats + kcov), and `extensions/drm-copilot` tests on Ubuntu and Windows.
+- `ci.yml` — Python quality and tests across Python 3.11–3.13 (coverage measured on 3.13 only), security scanning, documentation validation (README and LICENSE presence), package build/install verification, PowerShell formatting/analysis/tests (PoshQC on Windows), shell coverage (Bats + kcov), and `extensions/drm-harness` tests on Ubuntu and Windows.
 - `publish-mcp-npm.yml` — tag-driven npm publication of `@danmoisan/drm-copilot-mcp`, gated on the extension test matrix.
 - `publish-extension.yml` — tag-driven publication of the VS Code extension to the Marketplace, gated on the extension test matrix; pull requests that touch the extension build and package without publishing.
 - `npm-audit-gate.yml` — npm dependency audit gate.
@@ -451,7 +451,7 @@ The repository uses the following GitHub Actions workflows under [.github/workfl
 - Gate: the workflow runs the extension test matrix on Ubuntu and Windows before publish.
 - Publish steps: install `packages/mcp-server` dependencies, run `prepack`, build `out/mcp-server.js`, then `npm publish --provenance --access public`.
 - Credential: publication uses npm trusted publishing over OIDC (workflow permission `id-token: write`); no npm token secret is used.
-- Release prerequisite: keep `packages/mcp-server/package.json` and `extensions/drm-copilot/package.json` version values aligned before tagging.
+- Release prerequisite: keep `packages/mcp-server/package.json` and `extensions/drm-harness/package.json` version values aligned before tagging.
 - Idempotent publish: a step before publish runs `npm view` on the exact version; when that version already resolves, the publish step is skipped, so a re-run of the workflow does not fail on an existing version.
 - Propagation: after publish, the workflow polls the registry for about 10 minutes. A version that is still not listed produces a warning, not a failure; a registry that lists a different version fails the job. The extension workflow, not this workflow, waits for the version before it publishes.
 - Tag push: `scripts/dev-tools/Invoke-ReleaseTagPush.ps1` pushes the `mcp-server-v<version>` tag and the `v<version>` tag without waiting for npm, then confirms that each publish workflow started and prints the run URL of each. When an earlier run pushed only the `mcp-server-v<version>` tag at the current commit, the script resumes and pushes the remaining tag; it stops when the release tag already exists or when the remote `mcp-server-v<version>` tag points at a different commit.

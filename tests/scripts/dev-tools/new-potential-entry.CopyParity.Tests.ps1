@@ -6,7 +6,7 @@
 
 .DESCRIPTION
     The repository copy under scripts/dev-tools and the bundled template copy under
-    extensions/drm-copilot/resources/templates carry one text; the workspace rule inside the
+    extensions/drm-harness/resources/templates carry one text; the workspace rule inside the
     script distinguishes the two locations at run time. The suite reads both files and writes none.
 #>
 
@@ -14,7 +14,7 @@ Describe 'new-potential-entry.ps1 copy parity (issue #1035)' {
     BeforeAll {
         $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
         $script:RepositoryCopy = Join-Path $script:RepoRoot 'scripts/dev-tools/new-potential-entry.ps1'
-        $script:BundledCopy = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/templates/new-potential-entry.ps1'
+        $script:BundledCopy = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/templates/new-potential-entry.ps1'
     }
 
     It 'has equal SHA-256 hashes for the repository and bundled copies' {

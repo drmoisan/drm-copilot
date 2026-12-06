@@ -16,7 +16,7 @@ That list is the single registration point through which the Codex contract suit
 module to four checks. Because the module is absent from it, all four are unenforced for this file:
 
 1. **Byte identity against its bundle mirror.** The mirror
-   `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-orchestration-preimplementation-gate-modes.ps1`
+   `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-orchestration-preimplementation-gate-modes.ps1`
    exists, but no test compares the two. A canonical-side edit that is not mirrored, or a mirror-side
    edit that is not back-ported, produces a silent divergence between what the repository holds and
    what a push-down installs.
@@ -25,7 +25,7 @@ module to four checks. Because the module is absent from it, all four are unenfo
 3. **The 500-line cap.** At 477 lines the file has 23 lines of headroom and nothing reports when that
    headroom is consumed.
 4. **Pack-manifest membership.** Nothing asserts that the file is listed in
-   `extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json`, so a
+   `extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json`, so a
    packaging omission would not be reported by test.
 
 This gap is **pre-existing and is not caused by the issue #545 change**. Issue #545 rewires nine

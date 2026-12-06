@@ -19,7 +19,7 @@ BeforeDiscovery {
     $repoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path -replace '\\', '/'
     $pairs = [ordered]@{
         repository = @($repoRoot, $repoRoot)
-        mirror     = @("$repoRoot/extensions/drm-copilot/resources/claude-customizations", "$repoRoot/extensions/drm-copilot/resources/codex-and-agents-customizations")
+        mirror     = @("$repoRoot/extensions/drm-harness/resources/claude-customizations", "$repoRoot/extensions/drm-harness/resources/codex-and-agents-customizations")
     }
     $script:HookRows = foreach ($name in $pairs.Keys) {
         foreach ($r in @(Get-HookRegistration -ClaudeRoot $pairs[$name][0] -CodexRoot $pairs[$name][1] | Where-Object Hook -ne 'INLINE')) {
@@ -171,8 +171,8 @@ if ($null -ne $dependencyDecision) { $dependencyDecision | ConvertTo-Json -Compr
         # Arrange: every registered PreToolUse hook, enumerated from the registrations at test time (issue #1159, D13).
         # `exit (Invoke-<X>EntryPoint)` places the decision JSON the entry point writes to the pipeline inside the
         # exit operand, so the JSON never reaches stdout and a deny becomes an allow.
-        $claudeMirror = "$($script:RepoRoot)/extensions/drm-copilot/resources/claude-customizations"
-        $codexMirror = "$($script:RepoRoot)/extensions/drm-copilot/resources/codex-and-agents-customizations"
+        $claudeMirror = "$($script:RepoRoot)/extensions/drm-harness/resources/claude-customizations"
+        $codexMirror = "$($script:RepoRoot)/extensions/drm-harness/resources/codex-and-agents-customizations"
         $preToolUseRows = @(
             foreach ($pair in @(@($script:RepoRoot, $script:RepoRoot, 'repository'), @($claudeMirror, $codexMirror, 'mirror'))) {
                 foreach ($r in @(Get-HookRegistration -ClaudeRoot $pair[0] -CodexRoot $pair[1] | Where-Object { $_.Hook -ne 'INLINE' -and $_.Event -eq 'PreToolUse' })) {

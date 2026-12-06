@@ -1,0 +1,292 @@
+{
+  "name": "drm-harness",
+  "displayName": "drm-harness",
+  "description": "Repository automation, customization publishing, and MCP bridge for drm-harness workflows.",
+  "icon": "resources/icon.png",
+  "version": "2.0.4",
+  "publisher": "DanMoisan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drmoisan/drm-copilot.git",
+    "directory": "extensions/drm-harness"
+  },
+  "bugs": {
+    "url": "https://github.com/drmoisan/drm-copilot/issues"
+  },
+  "homepage": "https://github.com/drmoisan/drm-copilot#readme",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "copilot",
+    "claude",
+    "codex",
+    "automation",
+    "workflow"
+  ],
+  "engines": {
+    "vscode": "^1.138.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "drmHarnessMcpProvider",
+        "label": "drm-harness Repo Automation"
+      }
+    ],
+    "configuration": {
+      "title": "drm-harness",
+      "properties": {
+        "drmHarnessExtension.newClaudeWorktreeSession.preClaudeScriptPath": {
+          "type": "string",
+          "default": ".claude/hooks/pre-claude-session.ps1",
+          "description": "Worktree-relative path to a PowerShell script that the New Claude Worktree Session command runs immediately before 'claude'. The path is resolved relative to the worktree root. A missing script at this path is not an error; the command proceeds to 'claude'."
+        },
+        "drmHarnessExtension.newCodexWorktreeSession.postCodexScriptPath": {
+          "type": "string",
+          "default": ".codex/scripts/post-codex-worktree-session.ps1",
+          "description": "Source-root-relative path to a PowerShell script that the New Codex Worktree Session command runs after adding the worktree to Codex trusted projects and before starting 'codex'. The path is resolved relative to the source repository root so first-run Codex worktree sessions can prepare the new worktree. A missing script at this path is not an error; the command proceeds to 'codex'."
+        },
+        "drmHarnessExtension.newCodexWorktreeSession.codexExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Codex CLI executable path or command name. Leave blank to resolve 'codex' from PATH/PATHEXT first, then installed OpenAI/Codex extension package executable candidates, before explicit failure and before the New Codex Worktree Session terminal is created."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "drmHarnessExtension.helloPython",
+        "title": "drm-harness: Hello Python"
+      },
+      {
+        "command": "drmHarnessExtension.helloPowerShell",
+        "title": "drm-harness: Hello PowerShell"
+      },
+      {
+        "command": "drmHarnessExtension.collectCommitContext",
+        "title": "drm-harness: Collect Commit Context"
+      },
+      {
+        "command": "drmHarnessExtension.collectPrContext",
+        "title": "drm-harness: Collect PR Context"
+      },
+      {
+        "command": "drmHarnessExtension.newActiveFeatureFolder",
+        "title": "drm-harness: New Active Feature Folder"
+      },
+      {
+        "command": "drmHarnessExtension.potentialToIssue",
+        "title": "drm-harness: Potential To Issue"
+      },
+      {
+        "command": "drmHarnessExtension.newPotentialBugEntry",
+        "title": "drm-harness: New Potential Bug Entry"
+      },
+      {
+        "command": "drmHarnessExtension.newPotentialEntry",
+        "title": "drm-harness: New Potential Entry"
+      },
+      {
+        "command": "drmHarnessExtension.linkParentChild",
+        "title": "drm-harness: Link Parent/Child Issues"
+      },
+      {
+        "command": "drmHarnessExtension.pushDownCopilotCustomizations",
+        "title": "drm-harness: Push Down Copilot Customizations"
+      },
+      {
+        "command": "drmHarnessExtension.pushDownCodexAndAgentsCustomizations",
+        "title": "drm-harness: Push Down Codex and Agents Customizations"
+      },
+      {
+        "command": "drmHarnessExtension.pushDownClaudeCustomizations",
+        "title": "drm-harness: Push Down Claude Customizations"
+      },
+      {
+        "command": "drmHarnessExtension.runCodexNativeConverter",
+        "title": "drm-harness: Run Codex-native Converter"
+      },
+      {
+        "command": "drmHarnessExtension.runPoshQCSuite",
+        "title": "drm-harness: Run PoshQC Suite"
+      },
+      {
+        "command": "drmHarnessExtension.listMcpTools",
+        "title": "drm-harness: List MCP Tools"
+      },
+      {
+        "command": "drmHarnessExtension.runPoshQCFormat",
+        "title": "drm-harness: Run PoshQC Format"
+      },
+      {
+        "command": "drmHarnessExtension.runPoshQCAnalyze",
+        "title": "drm-harness: Run PoshQC Analyze"
+      },
+      {
+        "command": "drmHarnessExtension.runPoshQCTest",
+        "title": "drm-harness: Run PoshQC Test"
+      },
+      {
+        "command": "drmHarnessExtension.runPoshQCAnalyzeAutofix",
+        "title": "drm-harness: Run PoshQC Analyze Autofix"
+      },
+      {
+        "command": "drmHarnessExtension.resolvePolicyAuditTemplateAsset",
+        "title": "drm-harness: Resolve Policy Audit Template Asset"
+      },
+      {
+        "command": "drmHarnessExtension.resolveExecuteHardLockPrompt",
+        "title": "drm-harness: Resolve Execute Hard-Lock Prompt"
+      },
+      {
+        "command": "drmHarnessExtension.resolveAtomicPlanPrompt",
+        "title": "drm-harness: Resolve Atomic Plan Prompt"
+      },
+      {
+        "command": "drmHarnessExtension.newClaudeWorktreeSession",
+        "title": "drm-harness: New Claude Worktree Session"
+      },
+      {
+        "command": "drmHarnessExtension.newCodexWorktreeSession",
+        "title": "drm-harness: New Codex Worktree Session"
+      },
+      {
+        "command": "drmHarnessExtension.removeSecondaryWorktrees",
+        "title": "drm-harness: Remove Secondary Worktrees"
+      },
+      {
+        "command": "drmHarnessExtension.showSubagentTree",
+        "title": "drm-harness: Show Subagent Tree"
+      },
+      {
+        "command": "drmHarnessExtension.resolveAdditiveIndexConflicts",
+        "title": "drm-harness: Resolve Additive Index Conflicts",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "drmHarnessExtension.validateDiscoveryArtifacts",
+        "title": "drm-harness: Validate Discovery Artifacts"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryInit",
+        "title": "drm-harness: Run Discovery Init"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryRepoInventory",
+        "title": "drm-harness: Run Discovery Repo Inventory"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryDotnetAnalyzer",
+        "title": "drm-harness: Run Discovery .NET Analyzer"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryVstoAnalyzer",
+        "title": "drm-harness: Run Discovery VSTO Analyzer"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryScenarioGeneration",
+        "title": "drm-harness: Run Discovery Scenario Generation"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryReport",
+        "title": "drm-harness: Run Discovery Report"
+      },
+      {
+        "command": "drmHarnessExtension.runDiscoveryDoctor",
+        "title": "drm-harness: Run Discovery Doctor"
+      },
+      {
+        "command": "drmHarnessExtension.configureDiscoveryWorkspace",
+        "title": "drm-harness: Configure Discovery Workspace"
+      },
+      {
+        "command": "drmHarnessExtension.transferDiscoverySnapshot",
+        "title": "drm-harness: Transfer Discovery Snapshot"
+      },
+      {
+        "command": "drmHarnessExtension.migrateDiscoveryArtifacts",
+        "title": "drm-harness: Migrate Discovery Artifacts"
+      },
+      {
+        "command": "drmHarnessExtension.createDiscoveryArtifact",
+        "title": "drm-harness: Create Discovery Artifact"
+      },
+      {
+        "command": "drmHarnessExtension.linkDiscoveryEvidence",
+        "title": "drm-harness: Link Discovery Evidence"
+      }
+    ],
+    "menus": {
+      "scm/resourceGroup/context": [
+        {
+          "command": "drmHarnessExtension.resolveAdditiveIndexConflicts",
+          "when": "scmProvider == git && scmResourceGroup == merge",
+          "group": "drmHarness@1"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "drmHarnessExtension.resolveAdditiveIndexConflicts",
+          "when": "scmProvider == git && drmHarness.additiveIndexConflictsPresent",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "npm run sync:ci-workflows && tsc -p ./ --noEmit && npm run bundle:extension && npm run bundle:mcp-server",
+    "build": "npm run sync:ci-workflows && tsc -p ./ --noEmit && npm run bundle:extension && npm run bundle:mcp-server",
+    "vscode:prepublish": "npm run sync:ci-workflows",
+    "sync:ci-workflows": "esbuild src/tools/sync-ci-workflow-bundle.ts --bundle --platform=node --format=cjs --log-level=warning --outfile=out/tools/sync-ci-workflow-bundle.js && node out/tools/sync-ci-workflow-bundle.js",
+    "bundle:extension": "node esbuild-extension.cjs",
+    "bundle:mcp-server": "node esbuild-mcp-server.cjs",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"*.json\" \"*.cjs\"",
+    "lint": "eslint --no-error-on-unmatched-pattern src test",
+    "typecheck": "tsc -p ./ --noEmit && npm run typecheck:test",
+    "typecheck:test": "tsc -p tsconfig.jest.json --noEmit",
+    "test": "node run-jest.cjs",
+    "test:unit": "node run-jest.cjs",
+    "test:coverage": "node run-jest.cjs --coverage --coverageReporters=lcov --coverageReporters=text-summary"
+  },
+  "overrides": {
+    "fast-uri": "^3.1.8",
+    "proxy-addr": "^2.0.8",
+    "hono": "^4.12.27",
+    "ip-address": "^10.7.2",
+    "qs": "^6.15.2",
+    "@babel/core": "^7.29.6",
+    "js-yaml": "^4.2.0",
+    "@hono/node-server": "^2.0.5",
+    "brace-expansion": "^5.0.12",
+    "minimatch": "^11.0.3",
+    "glob": "^14.0.3",
+    "handlebars": "^4.7.10",
+    "babel-plugin-istanbul": {
+      "test-exclude": "^7.0.2"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@jest/globals": "^30.5.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "26.x",
+    "@types/vscode": "^1.138.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

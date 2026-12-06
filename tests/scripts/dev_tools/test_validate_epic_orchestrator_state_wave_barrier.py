@@ -7,7 +7,7 @@ validated through the public entry point
 ``validate_epic_orchestrator_state_text`` with default options, and the errors
 that begin with ``EPIC_WAVE_BARRIER_VIOLATION: `` are compared, in order, with
 the case's ``expected_barrier_errors``. The same fixture is asserted by
-``extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-wave-barrier.test.ts``,
+``extensions/drm-harness/test/lib/validate/epic-orchestrator-state-wave-barrier.test.ts``,
 so both runtimes are pinned to one set of expected strings.
 
 The fixture is committed and read-only here; no temporary file is created and no

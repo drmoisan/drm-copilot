@@ -6,7 +6,7 @@
     Asserts that .claude/lib/review-verdict/ReviewVerdictEligibility.psm1 and
     .claude/lib/review-verdict/Invoke-ReviewVerdictStatus.ps1 (issue #1097) are each listed exactly
     once in the paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json) and that each
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json) and that each
     ships a byte-identical bundled counterpart, so push-down delivers the entry point and the module
     it imports under --packs core.
 
@@ -17,9 +17,9 @@
 BeforeAll {
     # Resolve the repo root four levels up: review-verdict -> claude-lib -> scripts -> tests -> repo root.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -Path $manifestPath -Raw | ConvertFrom-Json).paths)
-    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations'
     $script:ExpectedPath = @(
         '.claude/lib/review-verdict/ReviewVerdictEligibility.psm1'
         '.claude/lib/review-verdict/Invoke-ReviewVerdictStatus.ps1'

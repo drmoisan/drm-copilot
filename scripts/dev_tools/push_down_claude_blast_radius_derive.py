@@ -2,7 +2,7 @@
 
 Purpose:
     Python port of the scan half of
-    ``extensions/drm-copilot/src/lib/push-down/claude-blast-radius-derive.ts``.
+    ``extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive.ts``.
     Collect a deterministic observation list by a depth-limited breadth-first
     scan of the destination root. Steps 2 through 8 belong to the pure core
     ``push_down_claude_blast_radius_derive_core``.

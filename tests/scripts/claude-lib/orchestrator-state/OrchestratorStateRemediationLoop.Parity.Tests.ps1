@@ -8,7 +8,7 @@
     errors containing 'remediation', reproduces the case's expected_errors list
     in order with case-sensitive element comparison. The same corpus is asserted
     by tests/scripts/dev_tools/test_orchestrator_state_remediation_loop_parity.py
-    and extensions/drm-copilot/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts,
+    and extensions/drm-harness/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts,
     so the corpus is the single artifact that pins the three runtimes together.
     The pattern follows tests/scripts/claude-lib/blast-radius/BlastRadius.Parity.Tests.ps1.
 

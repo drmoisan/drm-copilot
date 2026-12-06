@@ -175,7 +175,7 @@ def test_rule_section_names_authority_and_check_semantics() -> None:
     for phrase in (
         "`REQUIRED_STATE_KEYS`",
         "`scripts/dev_tools/validate_orchestrator_state.py`",
-        "`extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts`",
+        "`extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts`",
         "`.claude/lib/orchestrator-state/OrchestratorState.psm1`",
         "unconditional",
         "presence-only",

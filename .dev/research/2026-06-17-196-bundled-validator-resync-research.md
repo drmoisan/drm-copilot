@@ -10,7 +10,7 @@
 
 ### 1.1 The bundled monolith
 
-File: `extensions/drm-copilot/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
+File: `extensions/drm-harness/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
 Line count: 554 (verified via grep count)
 Last substantive change date: described in the problem statement as 2026-05-01
 
@@ -19,10 +19,10 @@ This file is a single-module monolith that contains every validator inline:
 `validate_feature_audit_text`, and `validate_orchestrator_state_text`.
 
 It is invoked by the MCP wrapper at:
-`extensions/drm-copilot/resources/templates/validate_orchestration_artifacts.py`
+`extensions/drm-harness/resources/templates/validate_orchestration_artifacts.py`
 
 The wrapper (lines 36–51) calls `_ensure_bundled_scripts_import_path()` which prepends
-`extensions/drm-copilot/resources/scripts` to `sys.path`, then imports
+`extensions/drm-harness/resources/scripts` to `sys.path`, then imports
 `dev_tools.validate_orchestration_artifacts` by module name. The wrapper owns no
 validation logic.
 
@@ -74,7 +74,7 @@ closest to the limit but within it.
 `sys.path` (enforced by `tests/conftest.py` line 57–61).
 
 **Bundle tree** imports use the `dev_tools.*` prefix because
-`extensions/drm-copilot/resources/scripts` is prepended to `sys.path` at runtime by every
+`extensions/drm-harness/resources/scripts` is prepended to `sys.path` at runtime by every
 wrapper template. That directory contains `dev_tools/` as a package, making
 `dev_tools.X` the correct import path inside the bundle.
 
@@ -82,7 +82,7 @@ Evidence — `scripts/dev_tools/new_active_feature_folder.py` line 5:
 ```python
 from scripts.dev_tools.new_active_feature_folder_docs import (
 ```
-Corresponding bundle `extensions/drm-copilot/resources/scripts/dev_tools/new_active_feature_folder.py` line 5:
+Corresponding bundle `extensions/drm-harness/resources/scripts/dev_tools/new_active_feature_folder.py` line 5:
 ```python
 from dev_tools.new_active_feature_folder_docs import (
 ```
@@ -105,7 +105,7 @@ The leading underscore in the module name is kept as-is; Python allows `import d
 
 ### 2.2 Dual-import fallback pattern (observed in push_down_claude_customizations.py)
 
-`extensions/drm-copilot/resources/scripts/dev_tools/push_down_claude_customizations.py`
+`extensions/drm-harness/resources/scripts/dev_tools/push_down_claude_customizations.py`
 (and its source counterpart) use a `try/except ModuleNotFoundError` block that attempts
 `from scripts.dev_tools.*` first and falls back to `from dev_tools.*`. This allows the
 same file to run in both the repo-root context (where `scripts.dev_tools` is importable)
@@ -134,7 +134,7 @@ Evidence:
   `typecheck`, `test`. None reference Python file copying or `resources/scripts`.
 - The five `push_down_*.py` scripts in `scripts/dev_tools/` push `.github` or `.claude`
   content to consumer workspaces; they do not copy `scripts/dev_tools/` files into
-  `extensions/drm-copilot/resources/scripts/dev_tools/`.
+  `extensions/drm-harness/resources/scripts/dev_tools/`.
 - No Makefile exists at the repo root.
 
 **Conclusion:** The bundle is maintained by hand-mirroring with manual import rewriting.
@@ -164,7 +164,7 @@ found. None of those test the bundled copy; they all import from `scripts.dev_to
 - Defines `POSHQC_PARITY_PATHS` — a tuple of repo-root-relative paths.
 - `read_repo_text(relative_path)` reads from `REPO_ROOT / relative_path`.
 - `read_bundle_text(relative_path)` derives the bundle path by applying a string
-  replacement: `"scripts/powershell/PoshQC/"` → `"extensions/drm-copilot/resources/powershell/PoshQC/"`.
+  replacement: `"scripts/powershell/PoshQC/"` → `"extensions/drm-harness/resources/powershell/PoshQC/"`.
 - The single test `test_poshqc_bundled_module_files_match_repo_root_sources` iterates
   the tuple and asserts exact byte-identical text for each pair.
 
@@ -183,7 +183,7 @@ equivalence test is required instead.
 `test_new_active_feature_folder.py` demonstrate the established pattern for testing
 bundled Python modules that use the `dev_tools.*` import namespace:
 
-1. Define `BUNDLED_SCRIPTS_DIR = ROOT / "extensions" / "drm-copilot" / "resources" / "scripts"`.
+1. Define `BUNDLED_SCRIPTS_DIR = ROOT / "extensions" / "drm-harness" / "resources" / "scripts"`.
 2. Insert `str(BUNDLED_SCRIPTS_DIR)` into `sys.path[0]` to make `dev_tools.*` importable.
 3. Use `importlib.util.spec_from_file_location` to load the bundled module by file path
    with a unique `module_name` registered in `sys.modules`.
@@ -242,14 +242,14 @@ until all four resync files are in place.
 
 ### 6.1 Bundle files to add/replace
 
-The monolith at `extensions/drm-copilot/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
+The monolith at `extensions/drm-harness/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
 must be **replaced** with four new files mirroring the repo-source structure. The bundled
 `validate_orchestration_artifacts.py` becomes the thin dispatcher (same role as the
 repo-source dispatcher).
 
 Files to create or update:
 
-**A. Replace** `extensions/drm-copilot/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
+**A. Replace** `extensions/drm-harness/resources/scripts/dev_tools/validate_orchestration_artifacts.py`
 with content copied from `scripts/dev_tools/validate_orchestration_artifacts.py` with
 import prefix substitution:
 - `from scripts.dev_tools.validate_orchestration_review_artifacts import`
@@ -259,25 +259,25 @@ import prefix substitution:
 - `from scripts.dev_tools.validate_policy_audit_artifact import`
   → `from dev_tools.validate_policy_audit_artifact import`
 
-**B. Add** `extensions/drm-copilot/resources/scripts/dev_tools/validate_orchestrator_state.py`
+**B. Add** `extensions/drm-harness/resources/scripts/dev_tools/validate_orchestrator_state.py`
 copied from `scripts/dev_tools/validate_orchestrator_state.py` with:
 - `from scripts.dev_tools._orchestrator_state_human_interaction import`
   → `from dev_tools._orchestrator_state_human_interaction import`
 
-**C. Add** `extensions/drm-copilot/resources/scripts/dev_tools/_orchestrator_state_human_interaction.py`
+**C. Add** `extensions/drm-harness/resources/scripts/dev_tools/_orchestrator_state_human_interaction.py`
 copied from `scripts/dev_tools/_orchestrator_state_human_interaction.py` — no import
 changes required (this module imports only from stdlib `typing`).
 
-**D. Add** `extensions/drm-copilot/resources/scripts/dev_tools/validate_orchestration_review_artifacts.py`
+**D. Add** `extensions/drm-harness/resources/scripts/dev_tools/validate_orchestration_review_artifacts.py`
 copied from `scripts/dev_tools/validate_orchestration_review_artifacts.py` with:
 - `from scripts.dev_tools.validate_policy_audit_artifact import`
   → `from dev_tools.validate_policy_audit_artifact import`
 
-**E. Add** `extensions/drm-copilot/resources/scripts/dev_tools/validate_policy_audit_artifact.py`
+**E. Add** `extensions/drm-harness/resources/scripts/dev_tools/validate_policy_audit_artifact.py`
 copied from `scripts/dev_tools/validate_policy_audit_artifact.py` — no import changes
 required (this module imports only from stdlib `re`).
 
-The MCP wrapper template (`extensions/drm-copilot/resources/templates/validate_orchestration_artifacts.py`)
+The MCP wrapper template (`extensions/drm-harness/resources/templates/validate_orchestration_artifacts.py`)
 requires no changes.
 
 ### 6.2 Sync approach: hand-mirror with parity test (no new sync tool)
@@ -302,7 +302,7 @@ source-to-bundle contract rather than the extension wrapper. The PoshQC parity t
 follows the same placement pattern.
 
 Design:
-1. Define `BUNDLED_SCRIPTS_DIR` as the absolute path to `extensions/drm-copilot/resources/scripts`.
+1. Define `BUNDLED_SCRIPTS_DIR` as the absolute path to `extensions/drm-harness/resources/scripts`.
 2. Define a helper that temporarily inserts `BUNDLED_SCRIPTS_DIR` into `sys.path[0]` and
    pops the bundled modules from `sys.modules` before and after import to prevent
    cross-test contamination.
@@ -372,7 +372,7 @@ Both new test files must follow existing patterns:
 ## 8. Automation Feasibility
 
 This is a local repository tooling fix. All affected files are Python source files under
-`extensions/drm-copilot/resources/scripts/dev_tools/` and `tests/`. No third-party UI
+`extensions/drm-harness/resources/scripts/dev_tools/` and `tests/`. No third-party UI
 interaction, no VS Code API calls, no subprocess invocations, and no network access is
 required. The fix is:
 1. Write/replace five bundled Python files (content copy with import prefix substitution).

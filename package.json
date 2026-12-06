@@ -1,7 +1,7 @@
 {
-  "name": "drm-copilot",
+  "name": "drm-harness",
   "publisher": "DanMoisan",
-  "displayName": "drm-copilot",
+  "displayName": "drm-harness",
   "description": "VS Code extension to facilitate standardized development tools to repos.",
   "version": "1.0.0",
   "engines": {

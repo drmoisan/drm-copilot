@@ -519,8 +519,8 @@ Describe 'hook-epic-fan-in.ps1 mirror parity (issue #1136)' {
         $copies = @(
             '.claude/hooks/hook-epic-fan-in.ps1'
             '.codex/hooks/hook-epic-fan-in.ps1'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/hook-epic-fan-in.ps1'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/hook-epic-fan-in.ps1'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks/hook-epic-fan-in.ps1'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/hook-epic-fan-in.ps1'
         )
 
         # Act

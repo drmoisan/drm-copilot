@@ -29,7 +29,7 @@ BeforeAll {
     $script:FixtureRoot = Join-Path ([System.IO.Path]::GetPathRoot($PSScriptRoot)) 'publish-sideloaded-extension-root'
     $script:Repo = Join-Path $script:FixtureRoot 'repo'
     $script:VsixDir = Join-Path $script:FixtureRoot 'vsix'
-    $script:fixtureVsixPath = Join-Path $script:VsixDir 'drm-copilot-20260102-030405.vsix'
+    $script:fixtureVsixPath = Join-Path $script:VsixDir 'drm-harness-20260102-030405.vsix'
 }
 
 AfterAll {
@@ -41,7 +41,7 @@ Describe 'publish-sideloaded-extension.ps1 entry point - real orchestrator' {
         # The mocks run while the entry script is executing, where $script: names the entry
         # script's scope, so they close over local copies of the fixture paths.
         $vsixDir = $script:VsixDir
-        $extensionRoot = Join-Path -Path $script:Repo -ChildPath 'extensions' -AdditionalChildPath 'drm-copilot'
+        $extensionRoot = Join-Path -Path $script:Repo -ChildPath 'extensions' -AdditionalChildPath 'drm-harness'
         Mock -CommandName Test-Path -ModuleName SideloadedExtensionPublish -MockWith {
             param([string]$LiteralPath)
             $LiteralPath -ne $vsixDir
@@ -60,7 +60,7 @@ Describe 'publish-sideloaded-extension.ps1 entry point - real orchestrator' {
         $output = @(& $script:entryPath -RepoRoot $script:Repo -VsixOutputDir $script:VsixDir -WhatIf)
 
         # Assert
-        $output[-1] | Should -BeLike '*drm-copilot-*.vsix'
+        $output[-1] | Should -BeLike '*drm-harness-*.vsix'
         Should -Invoke -CommandName New-Item -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
         Should -Invoke -CommandName Invoke-NpmCiWithRetry -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
         Should -Invoke -CommandName Invoke-ProjectCompile -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
@@ -76,7 +76,7 @@ Describe 'publish-sideloaded-extension.ps1 entry point - real orchestrator' {
             })
 
         # Assert
-        $output[-1] | Should -BeLike '*drm-copilot-*.vsix'
+        $output[-1] | Should -BeLike '*drm-harness-*.vsix'
         Should -Invoke -CommandName New-Item -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
         Should -Invoke -CommandName Invoke-NpmCiWithRetry -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
         Should -Invoke -CommandName Invoke-ProjectCompile -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
@@ -251,12 +251,12 @@ Describe 'publish-sideloaded-extension.ps1 entry point - parameter forwarding' {
 }
 
 Describe "scaffold extension package identity" {
-    It "uses canonical drm-copilot name metadata" {
+    It "uses canonical drm-harness name metadata" {
         $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "../../..")
-        $packageJsonPath = Join-Path $repoRoot "extensions/drm-copilot/package.json"
+        $packageJsonPath = Join-Path $repoRoot "extensions/drm-harness/package.json"
         $manifest = Get-Content -LiteralPath $packageJsonPath -Raw | ConvertFrom-Json
 
-        $manifest.name | Should -Be "drm-copilot"
-        $manifest.displayName | Should -Be "drm-copilot"
+        $manifest.name | Should -Be "drm-harness"
+        $manifest.displayName | Should -Be "drm-harness"
     }
 }
