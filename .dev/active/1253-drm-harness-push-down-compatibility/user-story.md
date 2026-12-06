@@ -59,7 +59,7 @@ Without legacy recognition, an old destination also loses its CI refresh (the CI
 - [x] `Set-CiRequiredChecks.ps1` recognizes an existing ruleset with the legacy name, so `-Apply` creates no second ruleset.
 - [ ] A dry run and an apply run produce the same item list, and detect reports the same items with `source: detect`.
 - [ ] No new validate rule is added, `schema_version` stays `1.0.0`, and the V4 check accepts both `drmoisan/drm-copilot` and `drmoisan/drm-harness` reference forms.
-- [ ] The `push-down-integration` skill lists `legacy-name` and `legacy-path` with their resolution options, through its source and `Invoke-HarnessGeneration.ps1` only.
+- [x] The `push-down-integration` skill lists `legacy-name` and `legacy-path` with their resolution options, through its source and `Invoke-HarnessGeneration.ps1` only.
 - [ ] The compatibility data lives only in `<ext>/src/lib/push-down/legacy-name-mapping.ts`, matches the rename tool's mapping table pair for pair and in order under a Jest parity test, and is a declared exclusion from the sweep and the guard.
 - [ ] The push-down surface is swept only by the rename tool run with `-Surface push-down` (dry run, then apply, then a zero-change dry run), and no swept content is edited by hand.
 - [ ] No old-name token remains in the push-down surface outside the exclusion list and compatibility mapping data; the surface's guard marker exists and the guard passes for it (pending integration CI).

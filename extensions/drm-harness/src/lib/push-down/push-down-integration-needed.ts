@@ -64,6 +64,8 @@ export const PUSH_DOWN_CONFLICT_CORE_KINDS: ReadonlyArray<IntegrationItemKind> =
     "missing-required-check",
     "version-matrix-difference",
     "workflow-name-collision",
+    "legacy-name",
+    "legacy-path",
   ];
 
 /** Inputs of {@link recordIntegrationNeeded}. */
