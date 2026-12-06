@@ -55,7 +55,7 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
             @{ Tool = 'Write'; Arguments = @{ file_path = 'discovery/coverage-ledger/coverage-ledger.json'; content = '{}' } }
             @{ Tool = 'Edit'; Arguments = @{ file_path = 'README.md'; old_string = 'a'; new_string = 'b' } }
             @{ Tool = 'Bash'; Arguments = @{ command = 'git status' } }
-            @{ Tool = 'mcp__drm-copilot__run_discovery_init'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace' } }
+            @{ Tool = 'mcp__drm-harness__run_discovery_init'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace' } }
         ) {
             $store = Get-StartStore
             $decision = Invoke-Gate -Json (Get-RootEnvelope -ToolName $Tool -ToolInput $Arguments) -Store $store
@@ -66,7 +66,7 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
 
         It 'allows a root prepare with a one-use root grant bound to this session' {
             $store = Get-StartStore
-            $decision = Invoke-Gate -Json (Get-RootEnvelope -ToolName 'mcp__drm-copilot__prepare_discovery_agent' -ToolInput @{ skill_id = 'inventory-legacy-system' }) -Store $store
+            $decision = Invoke-Gate -Json (Get-RootEnvelope -ToolName 'mcp__drm-harness__prepare_discovery_agent' -ToolInput @{ skill_id = 'inventory-legacy-system' }) -Store $store
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow'
             $store.Writes.Count | Should -Be 1
             $grant = $store.Files[$store.Writes[0]] | ConvertFrom-Json
@@ -77,7 +77,7 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
         }
 
         It 'allows every tool for an agent that is not a discovery specialist' {
-            foreach ($tool in @('Write', 'Bash', 'mcp__drm-copilot__prepare_discovery_agent')) {
+            foreach ($tool in @('Write', 'Bash', 'mcp__drm-harness__prepare_discovery_agent')) {
                 $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName $tool -ToolInput @{ x = 1 } -AgentId 'agent-other' -AgentType 'atomic-executor-c3')
                 $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because $tool
             }
@@ -93,10 +93,10 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
             @{ Name = 'a generic write to a schema'; Tool = 'Write'; Arguments = @{ file_path = 'schemas/discovery/v2/common.schema.json'; content = '{}' } }
             @{ Name = 'a nested agent'; Tool = 'Agent'; Arguments = @{ prompt = 'spawn' } }
             @{ Name = 'another MCP server'; Tool = 'mcp__github__create_issue'; Arguments = @{ title = 't' } }
-            @{ Name = 'a root-only operation'; Tool = 'mcp__drm-copilot__configure_discovery_workspace'; Arguments = @{ configuration_action = 'activate' } }
-            @{ Name = 'approval escalation'; Tool = 'mcp__drm-copilot__approve_discovery_decision'; Arguments = @{ decision_id = 'd' } }
-            @{ Name = 'caller-supplied identity'; Tool = 'mcp__drm-copilot__read_discovery_source'; Arguments = @{ paths = @('src'); agent_id = 'root' } }
-            @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drm-copilot__read_discovery_source'; Arguments = @{ paths = @('src') } }
+            @{ Name = 'a root-only operation'; Tool = 'mcp__drm-harness__configure_discovery_workspace'; Arguments = @{ configuration_action = 'activate' } }
+            @{ Name = 'approval escalation'; Tool = 'mcp__drm-harness__approve_discovery_decision'; Arguments = @{ decision_id = 'd' } }
+            @{ Name = 'caller-supplied identity'; Tool = 'mcp__drm-harness__read_discovery_source'; Arguments = @{ paths = @('src'); agent_id = 'root' } }
+            @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drm-harness__read_discovery_source'; Arguments = @{ paths = @('src') } }
         ) {
             $store = Get-GateStore
             $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName $Tool -ToolInput $Arguments) -Store $store
@@ -106,7 +106,7 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
         }
 
         It 'denies an envelope whose session holds no invocation for the agent' {
-            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -SessionId 'session-beta')
+            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -SessionId 'session-beta')
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
             $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'no prepared protected invocation'
         }
@@ -119,7 +119,7 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
         It 'authorizes a controlled draft mutation with a one-use record without any prior completion gate' {
             $store = Get-GateStore
             $toolInput = [ordered]@{ artifact_kind = 'feature-contract'; feature_id = 'orders'; name = 'Orders'; write = $true; invocation_ref = 'invocation-alpha' }
-            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-copilot__create_discovery_artifact' -ToolInput $toolInput) -Store $store
+            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-harness__create_discovery_artifact' -ToolInput $toolInput) -Store $store
 
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow'
             $store.Writes.Count | Should -Be 1
@@ -136,15 +136,15 @@ Describe 'enforce-discovery-artifact-gate.ps1' {
         It 'digests the raw controlled input, invocation_ref included, as the MCP gate does' {
             $store = Get-GateStore
             $inputs = [ordered]@{ analyzer_ids = @('repository'); repository_id = 'legacy-crm'; draft = $false; invocation_ref = 'invocation-alpha' }
-            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
+            $decision = Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow'
             ($store.Files[$store.Writes[0]] | ConvertFrom-Json).input_sha256 | Should -Be (Get-DiscoveryInputDigest -Tool 'run_discovery_repo_inventory' -Operation 'inventory' -Inputs $inputs)
         }
 
         It 'denies a controlled tool when discovery is inactive or no invocation is bound' {
             $inputs = [ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }
-            (Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput $inputs) -Store (Get-GateStore -ActivationAction 'deactivate')).hookSpecificOutput.permissionDecisionReason | Should -Match 'not active'
-            (Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput $inputs) -Store (Get-GateStore -NoInvocation)).hookSpecificOutput.permissionDecisionReason | Should -Match 'no prepared protected invocation'
+            (Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput $inputs) -Store (Get-GateStore -ActivationAction 'deactivate')).hookSpecificOutput.permissionDecisionReason | Should -Match 'not active'
+            (Invoke-Gate -Json (Get-GateEnvelope -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput $inputs) -Store (Get-GateStore -NoInvocation)).hookSpecificOutput.permissionDecisionReason | Should -Match 'no prepared protected invocation'
         }
     }
 

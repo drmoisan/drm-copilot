@@ -208,7 +208,7 @@ Describe 'Codex routing PowerShell wrappers match the Python CLI corpus (issue #
         Assert-CorpusOutcome -Record $_ -ExitCode $result.ExitCode -Stdout $result.Stdout -Stderr $result.Stderr
     }
 
-    It 'resolves modules through the .claude/lib fallback inside drm-copilot' {
+    It 'resolves modules through the .claude/lib fallback inside drm-harness' {
         Test-Path -LiteralPath (Join-Path $script:RepoRoot '.codex/lib') | Should -BeFalse
         $record = $script:TopologyById['topo-standalone-small']
 

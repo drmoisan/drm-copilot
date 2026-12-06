@@ -4,9 +4,9 @@ description: Inventory the documented surface and plan the information architect
 tools:
   - read/readFile
   - search
-  - drmcopilotextension/run_docs_inventory
-  - drmcopilotextension/run_docs_coverage
-  - drmcopilotextension/run_docs_check
+  - drmharnessextension/run_docs_inventory
+  - drmharnessextension/run_docs_coverage
+  - drmharnessextension/run_docs_check
 ---
 
 # Docs Architect

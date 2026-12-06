@@ -14,7 +14,7 @@ Describe 'Every registered Codex PreToolUse handler accepts every tool name its 
         # Candidate tool names probed against each matcher regex. A future
         # registration cannot silently escape coverage, because the registration
         # set and the admitted names are both derived from the dispatcher registry.
-        $script:CandidateToolNames = @('Bash', 'shell_command', 'apply_patch', 'Edit', 'Write', 'mcp__drm_copilot__run_poshqc_format')
+        $script:CandidateToolNames = @('Bash', 'shell_command', 'apply_patch', 'Edit', 'Write', 'mcp__drm_harness__run_poshqc_format')
 
         function Get-CodexPreToolUseRegistration {
             <#

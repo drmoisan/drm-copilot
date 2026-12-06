@@ -254,7 +254,7 @@ function New-DocsValidationReceipt {
         validation_result = $ValidationResult
         findings          = $findings
         issued_at         = $IssuedAt
-        writer            = [ordered]@{ tool = 'drm-copilot-docs'; version = (Get-DocsWriterVersion) }
+        writer            = [ordered]@{ tool = 'drm-harness-docs'; version = (Get-DocsWriterVersion) }
     }
 }
 

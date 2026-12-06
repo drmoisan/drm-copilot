@@ -389,7 +389,7 @@ re-established at the new head before the direct merge is retried.
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.

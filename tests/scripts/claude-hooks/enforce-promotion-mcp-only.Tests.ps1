@@ -60,7 +60,7 @@ Describe 'enforce-promotion-mcp-only.ps1' {
             $json = '{"tool_input":{"command":"gh issue create --title \"foo\" --body \"bar\""}}'
             $decision = Invoke-PromotionMcpOnlyDecision -ToolInputRaw $json
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
-            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-copilot__new_potential_entry'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-harness__new_potential_entry'
         }
 
         It 'blocks gh issue create with no flags' {
@@ -79,14 +79,14 @@ Describe 'enforce-promotion-mcp-only.ps1' {
             $json = '{"tool_input":{"command":"gh issue new --title \"foo\""}}'
             $decision = Invoke-PromotionMcpOnlyDecision -ToolInputRaw $json
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
-            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-copilot__new_potential_entry'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-harness__new_potential_entry'
         }
 
         It 'blocks gh api repos/owner/repo/issues -X POST -f title=foo' {
             $json = '{"tool_input":{"command":"gh api repos/owner/repo/issues -X POST -f title=foo"}}'
             $decision = Invoke-PromotionMcpOnlyDecision -ToolInputRaw $json
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
-            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-copilot__new_potential_entry'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -Match 'mcp__drm-harness__new_potential_entry'
         }
 
         It 'blocks gh api repos/owner/repo/issues --method POST' {
@@ -143,7 +143,7 @@ Describe 'enforce-promotion-mcp-only.ps1' {
         }
 
         It 'Get-PromotionMcpOnlyGhIssueBlockedReason mentions the MCP promotion path' {
-            Get-PromotionMcpOnlyGhIssueBlockedReason | Should -Match 'mcp__drm-copilot__new_potential_entry'
+            Get-PromotionMcpOnlyGhIssueBlockedReason | Should -Match 'mcp__drm-harness__new_potential_entry'
         }
     }
 

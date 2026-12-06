@@ -43,8 +43,8 @@ Describe 'Copilot discovery-pre-tool.ps1' {
         @{ Name = 'a file edit'; Tool = 'insert_edit_into_file'; Arguments = @{ filePath = 'src/Orders.cs'; code = 'x' } }
         @{ Name = 'a file creation'; Tool = 'create_file'; Arguments = @{ filePath = 'config/discovery.json'; content = '{}' } }
         @{ Name = 'a foreign MCP server'; Tool = 'mcp__github__create_issue'; Arguments = @{ title = 't' } }
-        @{ Name = 'a root-only discovery tool'; Tool = 'mcp__drm-copilot__migrate_discovery_artifacts'; Arguments = @{ destination = 'docs/v2' } }
-        @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drm-copilot__read_discovery_source'; Arguments = @{ paths = @('src') } }
+        @{ Name = 'a root-only discovery tool'; Tool = 'mcp__drm-harness__migrate_discovery_artifacts'; Arguments = @{ destination = 'docs/v2' } }
+        @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drm-harness__read_discovery_source'; Arguments = @{ paths = @('src') } }
     ) {
         $store = Get-GateStore -HostName 'github-copilot'
         $decision = Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName $Tool -ToolInput $Arguments) -Store $store
@@ -58,7 +58,7 @@ Describe 'Copilot discovery-pre-tool.ps1' {
         (Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'read_file' -ToolInput @{ filePath = 'src/Orders.cs' }) -Store $store).permissionDecision | Should -Be 'allow'
         $store.Writes.Count | Should -Be 0
         $inputs = [ordered]@{ analyzer_ids = @('repository'); repository_id = 'legacy-crm'; draft = $false; invocation_ref = 'invocation-alpha' }
-        $decision = Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
+        $decision = Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
         $decision.permissionDecision | Should -Be 'allow'
         $store.Writes.Count | Should -Be 1
         $record = $store.Files[$store.Writes[0]] | ConvertFrom-Json
@@ -70,7 +70,7 @@ Describe 'Copilot discovery-pre-tool.ps1' {
     It 'binds a Copilot specialist at its first controlled call when the harness supplied no start identity' {
         $store = Get-StartStore -HostName 'github-copilot'
         $store['ReadBytes'] = Get-StartProfileReader -HostName 'github-copilot'
-        $decision = Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3') -Store $store
+        $decision = Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3') -Store $store
         $decision.permissionDecision | Should -Be 'allow' -Because ($decision | ConvertTo-Json -Compress)
         $store.Writes.Count | Should -Be 2
         ($store.Files["$($script:GateInvocationDirectory)/invocation.json"] | ConvertFrom-Json).state | Should -Be 'started'
@@ -78,7 +78,7 @@ Describe 'Copilot discovery-pre-tool.ps1' {
 
     It 'grants a root prepare and denies an unreadable envelope' {
         $store = Get-StartStore -HostName 'github-copilot'
-        (Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-copilot__prepare_discovery_agent' -ToolInput @{ skill_id = 'inventory-legacy-system' } -AgentId $null -AgentType $null) -Store $store).permissionDecision | Should -Be 'allow'
+        (Get-CopilotDecision -Json (Get-GateEnvelope -HostName 'github-copilot' -ToolName 'mcp__drm-harness__prepare_discovery_agent' -ToolInput @{ skill_id = 'inventory-legacy-system' } -AgentId $null -AgentType $null) -Store $store).permissionDecision | Should -Be 'allow'
         ($store.Files[$store.Writes[0]] | ConvertFrom-Json).artifact_kind | Should -Be 'root-grant'
         (Get-CopilotDecision -Json '{').permissionDecision | Should -Be 'deny'
     }

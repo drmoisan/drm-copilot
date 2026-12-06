@@ -1,6 +1,6 @@
 ---
 name: repo-automation-adapter
-description: 'Centralize required drm-copilot MCP execution for Codex repo automation. Use when a workflow needs promotion, PR context, commit context, customization publishing, hard-lock resolution, or orchestration validation.'
+description: 'Centralize required drm-harness MCP execution for Codex repo automation. Use when a workflow needs promotion, PR context, commit context, customization publishing, hard-lock resolution, or orchestration validation.'
 ---
 
 # Repo Automation Adapter
@@ -9,7 +9,7 @@ Use this skill to keep host-specific workflow execution rules in one place.
 
 ## Canonical Rule
 
-The `drm-copilot` MCP server is the only approved execution surface for canonical repository automation covered by this skill.
+The `drm-harness` MCP server is the only approved execution surface for canonical repository automation covered by this skill.
 
 There is no fallback. If the server is unavailable, the required tool is unavailable, or the MCP call fails, the workflow must stop, persist blocked state when an orchestrator checkpoint is active, and report the missing dependency or failed MCP operation.
 
@@ -19,7 +19,7 @@ Do not replace a required MCP operation with local scripts, git reconstruction, 
 
 Use this skill when:
 
-- a migrated workflow previously depended on `drmCopilotExtension.*` commands,
+- a migrated workflow previously depended on `drmHarnessExtension.*` commands,
 - a workflow needs PR-context collection, issue promotion, feature-folder creation, commit-context collection, customization publishing, hard-lock prompt resolution, or orchestration-artifact validation,
 - multiple skills need the same MCP-required execution rule.
 
@@ -27,9 +27,9 @@ Use this skill when:
 
 The required Codex automation dependency for this repo is the published MCP server:
 
-- `drm-copilot`
+- `drm-harness`
 
-Downstream Codex skills must depend on the MCP server name `drm-copilot`, not on raw VS Code command IDs.
+Downstream Codex skills must depend on the MCP server name `drm-harness`, not on raw VS Code command IDs.
 
 ## Published MCP Tool Surface
 
@@ -82,23 +82,23 @@ envelope, is rejected before the service is invoked.
 
 Legacy VS Code command IDs are historical source material only and must not be invoked:
 
-- `drmCopilotExtension.collectCommitContext`
-- `drmCopilotExtension.collectPrContext`
-- `drmCopilotExtension.pushDownCopilotCustomizations`
-- `drmCopilotExtension.pushDownCodexAndAgentsCustomizations`
-- `drmCopilotExtension.newPotentialBugEntry`
-- `drmCopilotExtension.newPotentialEntry`
-- `drmCopilotExtension.potentialToIssue`
-- `drmCopilotExtension.newActiveFeatureFolder`
-- `drmCopilotExtension.resolveExecuteHardLockPrompt`
+- `drmHarnessExtension.collectCommitContext`
+- `drmHarnessExtension.collectPrContext`
+- `drmHarnessExtension.pushDownCopilotCustomizations`
+- `drmHarnessExtension.pushDownCodexAndAgentsCustomizations`
+- `drmHarnessExtension.newPotentialBugEntry`
+- `drmHarnessExtension.newPotentialEntry`
+- `drmHarnessExtension.potentialToIssue`
+- `drmHarnessExtension.newActiveFeatureFolder`
+- `drmHarnessExtension.resolveExecuteHardLockPrompt`
 
 ## Adapter Preconditions
 
 Before starting any workflow that depends on this skill, the orchestrator must assume these prerequisites are mandatory:
 
 - the Codex project is trusted so project `.codex/config.toml` loads,
-- the Codex client is configured with MCP server name `drm-copilot`,
-- the `drm-copilot` MCP server is active,
+- the Codex client is configured with MCP server name `drm-harness`,
+- the `drm-harness` MCP server is active,
 - the required MCP tool is exposed by the active server,
 - an open workspace folder exists for workspace-targeted operations.
 
@@ -108,7 +108,7 @@ If any prerequisite is missing, stop before mutating workflow state.
 
 For any host-specific workflow step:
 
-1. Identify the required `drm-copilot` MCP tool.
+1. Identify the required `drm-harness` MCP tool.
 2. Call that MCP tool.
 3. Validate the MCP response according to the calling workflow's contract.
 4. If the tool is unavailable, the call fails, or the response does not satisfy the contract, stop and record blocked state. Do not execute a replacement path.
@@ -192,6 +192,6 @@ When a workflow requires PoshQC execution through MCP, use only these tools. If 
 When this skill is used, the calling workflow must report:
 
 - which MCP operation was required,
-- which `drm-copilot` tool was called,
+- which `drm-harness` tool was called,
 - whether the MCP response satisfied the calling contract,
 - the blocked-state reason when the MCP dependency is unavailable or fails.

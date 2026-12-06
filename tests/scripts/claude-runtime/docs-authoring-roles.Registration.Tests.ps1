@@ -96,7 +96,7 @@ Describe 'docs_operations routing block' {
             if ($agent -eq 'root') { if (@($script:Operations[$skill]['mcp_tools']).Count -gt 0) { "$skill is root but lists tools" }; continue }
             $text = Read-DocsAuthoringText -RelativePath (Get-DocsAuthoringAgentPath -Role $agent).Claude
             $held = @(Get-DocsFrontMatterList -Text $text -Key 'tools')
-            foreach ($tool in @($script:Operations[$skill]['mcp_tools'])) { if ($held -notcontains "mcp__drm-copilot__$tool") { "$skill lists $tool, which $agent does not hold" } }
+            foreach ($tool in @($script:Operations[$skill]['mcp_tools'])) { if ($held -notcontains "mcp__drm-harness__$tool") { "$skill lists $tool, which $agent does not hold" } }
         }
 
         # Assert

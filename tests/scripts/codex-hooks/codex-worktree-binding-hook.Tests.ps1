@@ -312,7 +312,7 @@ Describe 'enforce-epic-child-worktree-binding.ps1 guard functions' {
                 Should -Match 'the launcher authorization receipt is missing'
         }
 
-        It 'denies an MCP tool outside the repository-scoped drm-copilot surface' {
+        It 'denies an MCP tool outside the repository-scoped drm-harness surface' {
             # Arrange
             $payloadRaw = (Get-BindingPayloadFixture -Properties @{
                     tool_name  = 'mcp__other-server__do_thing'
@@ -328,7 +328,7 @@ Describe 'enforce-epic-child-worktree-binding.ps1 guard functions' {
             # Assert
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
             $decision.hookSpecificOutput.permissionDecisionReason |
-                Should -Match 'only repository-scoped drm-copilot MCP tools are authorized'
+                Should -Match 'only repository-scoped drm-harness MCP tools are authorized'
         }
 
         It 'denies a nested Codex invocation from inside an epic child' {

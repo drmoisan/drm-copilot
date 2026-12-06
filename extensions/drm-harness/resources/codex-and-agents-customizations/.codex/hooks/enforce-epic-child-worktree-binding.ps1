@@ -6,7 +6,7 @@
     A launcher-created environment attestation activates this guard. The guard fails closed when
     the hook repository root, payload working directory, live branch, immutable launch receipt,
     specification hash, deployment profile, model, reasoning effort, or delegation differs from
-    the launch authorization. Every drm-copilot MCP call must name the authorized workspace_root.
+    the launch authorization. Every drm-harness MCP call must name the authorized workspace_root.
 #>
 [CmdletBinding()]
 param()
@@ -235,8 +235,8 @@ function Invoke-CodexEpicChildGuardDecision {
         return Get-CodexChildGuardDenyDecision -Reason 'the launcher authorization receipt is missing.'
     }
     $receipt = ConvertFrom-CodexChildGuardJson -Raw $ReceiptRaw -Name 'launch receipt'
-    if ($isMcp -and [string]$payload.tool_name -notlike 'mcp__drm-copilot__*') {
-        return Get-CodexChildGuardDenyDecision -Reason 'only repository-scoped drm-copilot MCP tools are authorized for an epic child.'
+    if ($isMcp -and [string]$payload.tool_name -notlike 'mcp__drm-harness__*') {
+        return Get-CodexChildGuardDenyDecision -Reason 'only repository-scoped drm-harness MCP tools are authorized for an epic child.'
     }
     if (Test-CodexChildGuardNestedCodexInvocation -Payload $payload) {
         return Get-CodexChildGuardDenyDecision -Reason 'nested Codex execution is prohibited inside an epic child.'
@@ -246,7 +246,7 @@ function Invoke-CodexEpicChildGuardDecision {
         $expected = Get-CodexChildGuardCanonicalPath -Path ([string]$receipt.worktree_path) -BasePath $HookRepositoryRoot
         if ([string]::IsNullOrWhiteSpace($workspaceRoot) -or
             (Get-CodexChildGuardCanonicalPath -Path $workspaceRoot -BasePath $HookRepositoryRoot) -ne $expected) {
-            return Get-CodexChildGuardDenyDecision -Reason 'drm-copilot MCP calls require workspace_root equal to the authorized worktree.'
+            return Get-CodexChildGuardDenyDecision -Reason 'drm-harness MCP calls require workspace_root equal to the authorized worktree.'
         }
     }
     if (Test-CodexChildGuardProtectedPathMutation -Payload $payload `

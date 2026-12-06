@@ -59,7 +59,7 @@ BeforeAll {
     $script:DocsLibrary = Join-Path -Path $PSScriptRoot -ChildPath '../../../.claude/lib/docs'
     Import-Module -Name (Join-Path -Path $script:DocsLibrary -ChildPath 'DocsPageFrontMatter.psm1') -Force -ErrorAction Stop
     $script:TemplateDirectory = '.claude/skills/docs-author-page/templates'
-    $script:BannedToken = @('drm-copilot', 'ALR-', 'Sev1', 'Sev2', 'Sev3', 'src/', 'tests/', 'docs/architecture/adr', 'SME input required', 'diataxis:')
+    $script:BannedToken = @('drm-harness', 'ALR-', 'Sev1', 'Sev2', 'Sev3', 'src/', 'tests/', 'docs/architecture/adr', 'SME input required', 'diataxis:')
 
     function Get-TemplateText {
         # Returns the text of one template from the Claude skill root.

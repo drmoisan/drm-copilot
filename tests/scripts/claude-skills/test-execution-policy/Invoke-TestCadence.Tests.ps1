@@ -84,7 +84,7 @@ BeforeAll {
         Mock Read-TestCadenceDirectory { param([string] $Path) if ($script:Directory.ContainsKey($Path)) { , @($script:Directory[$Path]) } else { , @() } }
     }
 
-    $script:PesterShard = '<testsuites><testsuite name="D:\a\drm-copilot\drm-copilot\tests\scripts\a.Tests.ps1" tests="2" failures="0" errors="0" skipped="0" time="1" /></testsuites>'
+    $script:PesterShard = '<testsuites><testsuite name="D:\a\drm-harness\drm-harness\tests\scripts\a.Tests.ps1" tests="2" failures="0" errors="0" skipped="0" time="1" /></testsuites>'
     $script:Koverage = '<report name="Pester"><package name="scripts/ci"><sourcefile name="c.psm1"><counter type="LINE" missed="1" covered="9" /></sourcefile></package><counter type="LINE" missed="1" covered="9" /></report>'
 }
 
@@ -171,10 +171,10 @@ Describe 'Invoke-TestCadence refresh run selection (TRN)' {
         @{ Case = 'NO-COMPLETED-AT'; Job = 'root-typescript-tests / Root TypeScript Tests (ubuntu-latest)'; Edit = 'noend' }
         @{ Case = 'NO-JOB-PYTEST'; Job = 'quality-checks7 / Python 3.13 coverage shard '; Edit = 'remove' }
         @{ Case = 'NO-JOB-JEST'; Job = 'root-typescript-tests / Root TypeScript Tests ('; Edit = 'remove' }
-        @{ Case = 'NO-JOB-JEST-EXTENSION'; Job = 'drm-copilot-extension-tests / drm-copilot Extension Tests ('; Edit = 'remove' }
+        @{ Case = 'NO-JOB-JEST-EXTENSION'; Job = 'drm-harness-extension-tests / drm-harness Extension Tests ('; Edit = 'remove' }
         @{ Case = 'JOB-NOT-SUCCESS-PYTEST'; Job = 'quality-checks7 / Python 3.13 coverage shard 2'; Edit = 'failure' }
         @{ Case = 'JOB-NOT-SUCCESS-JEST'; Job = 'root-typescript-tests / Root TypeScript Tests (windows-latest)'; Edit = 'failure' }
-        @{ Case = 'JOB-NOT-SUCCESS-JEST-EXTENSION'; Job = 'drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)'; Edit = 'failure' }
+        @{ Case = 'JOB-NOT-SUCCESS-JEST-EXTENSION'; Job = 'drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)'; Edit = 'failure' }
     ) {
         # Arrange: run A (newer) carries the defect; run B (older) qualifies.
         $a = Get-ItcRun -Id 200 -Created '2026-11-28T10:00:00Z'; $b = Get-ItcRun -Id 100 -Created '2026-11-27T10:00:00Z'

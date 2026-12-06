@@ -560,7 +560,7 @@ parent first; the numbered steps below are the escalation path.
   `mergeable` value is `CONFLICTING`, the parent runs the two commands
   `git -C <worktree_path> fetch origin main` and
   `git -C <worktree_path> merge --no-commit origin/main`.
-- (b) The parent first calls `mcp__drm-copilot__resolve_additive_index_conflicts` with
+- (b) The parent first calls `mcp__drm-harness__resolve_additive_index_conflicts` with
   `workspace_root` set to `<worktree_path>` (issue #1248); the tool stages each purely additive
   index union and creates no commit. When no unmerged path remains
   (`git -C <worktree_path> diff --name-only --diff-filter=U` is empty), the parent skips the #643
@@ -693,7 +693,7 @@ repeat: a substep whose outcome already holds is skipped. The five substeps run 
    path, stop and report without forcing, rebasing, or splitting the branch. The coordinator holds
    no `artifacts/orchestration/orchestrator-state.json`, so the existing documentation-only
    exemptions apply to these commands. Push the branch. Before the delegation, refresh the PR
-   context with `mcp__drm-copilot__collect_pr_context` at the coordinator root with base `main`,
+   context with `mcp__drm-harness__collect_pr_context` at the coordinator root with base `main`,
    then record the pr-author model selection in `artifacts/orchestration/parallel-orchestrator-state.json`:
    one `complexity_assessments[]` entry for the records phase and one `model_routing_receipts[]`
    entry of shape `{ agent, phase, complexity_band, fable_policy, table_model, clamped_from, model }`
@@ -821,7 +821,7 @@ re-derivable on resume from `git worktree list --porcelain` for worktree existen
 pull-request state, merge time, and merge commit. Where the checkpoint disagrees with those three
 commands, the commands win and the checkpoint is rewritten from them.
 
-Validate through `mcp__drm-copilot__validate_orchestration_artifacts` with
+Validate through `mcp__drm-harness__validate_orchestration_artifacts` with
 `artifact_type: "parallel-orchestrator-state"`. At the completion gate, pass the
 `require_complete` argument on that same MCP call; no repository-local Python
 interpreter is required at a destination runtime.

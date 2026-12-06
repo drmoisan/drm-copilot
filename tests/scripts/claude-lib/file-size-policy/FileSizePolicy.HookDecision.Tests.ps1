@@ -106,6 +106,6 @@ Describe 'Get-FileSizeHookDecision' {
         $reason = (Get-FileSizeHookDecision -RelativePath 'a.py' -ResultLineCount 900).Reason
 
         # Assert: the reason ships to consumer repositories through push-down.
-        $reason | Should -Not -Match 'drm-copilot'
+        $reason | Should -Not -Match 'drm-harness'
     }
 }

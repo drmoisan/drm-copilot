@@ -14,10 +14,10 @@ BeforeAll {
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
     Import-Module (Join-Path $script:RepoRoot '.claude/lib/discovery-validation/DiscoveryPayload.psm1') -Force
 
-    $script:ClaudeEnvelope = '{"session_id":"session-alpha","hook_event_name":"PreToolUse","tool_name":"mcp__drm-copilot__read_discovery_source","tool_input":{"paths":["src"]},"cwd":"C:/repo","agent_id":"agent-alpha","agent_type":"legacy-parity-analyst"}'
+    $script:ClaudeEnvelope = '{"session_id":"session-alpha","hook_event_name":"PreToolUse","tool_name":"mcp__drm-harness__read_discovery_source","tool_input":{"paths":["src"]},"cwd":"C:/repo","agent_id":"agent-alpha","agent_type":"legacy-parity-analyst"}'
     $script:CodexEnvelope = '{"session_id":"session-alpha","hook_event_name":"SubagentStop","agent_id":"agent-alpha","agent_type":"legacy-parity-analyst","cwd":"/repo"}'
     $script:CopilotEnvelope = '{"sessionId":"session-alpha","hookEventName":"PreToolUse","toolName":"read_discovery_source","toolInput":{"paths":["src"]},"cwd":"C:/repo"}'
-    $script:RootEnvelope = '{"session_id":"session-alpha","hook_event_name":"PreToolUse","tool_name":"mcp__drm-copilot__prepare_discovery_agent","tool_input":{"workspace_root":"C:/repo"},"cwd":"C:/repo"}'
+    $script:RootEnvelope = '{"session_id":"session-alpha","hook_event_name":"PreToolUse","tool_name":"mcp__drm-harness__prepare_discovery_agent","tool_input":{"workspace_root":"C:/repo"},"cwd":"C:/repo"}'
 }
 
 Describe 'ConvertFrom-DiscoveryHostEnvelope' {
@@ -26,7 +26,7 @@ Describe 'ConvertFrom-DiscoveryHostEnvelope' {
         $normalized.Anomaly | Should -BeNullOrEmpty
         $normalized.SessionId | Should -Be 'session-alpha'
         $normalized.Event | Should -Be 'PreToolUse'
-        $normalized.ToolName | Should -Be 'mcp__drm-copilot__read_discovery_source'
+        $normalized.ToolName | Should -Be 'mcp__drm-harness__read_discovery_source'
         $normalized.ToolInput.paths | Should -Be @('src')
         $normalized.Cwd | Should -Be 'C:/repo'
         $normalized.AgentType | Should -Be 'legacy-parity-analyst'

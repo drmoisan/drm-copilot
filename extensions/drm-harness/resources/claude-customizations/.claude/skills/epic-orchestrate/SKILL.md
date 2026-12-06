@@ -133,7 +133,7 @@ function of the DAG.
 6. At epic completion (every feature in the final wave has `merge_status: "merged"`),
    `epic-orchestrator` drives a final PR merging `epic/<epic-slug>-integration` into `main`,
    delegating PR authoring to `Agent(pr-author)` and refreshing context via
-   `mcp__drm-copilot__collect_pr_context`. `epic-orchestrator` runs the same S9 CI-green
+   `mcp__drm-harness__collect_pr_context`. `epic-orchestrator` runs the same S9 CI-green
    procedure (`pwsh -NoProfile -File .claude/lib/ci-gate/Invoke-CiGateParser.ps1`) directly against this PR, records
    the result under the epic checkpoint's `epic_merge_pr` object, then executes
    `gh pr merge --merge` once green, gated by `enforce-epic-merge-gate.ps1`. Under a merge queue
@@ -345,7 +345,7 @@ Procedure, triggered by S9 step 6's merge failure:
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -376,7 +376,7 @@ cross-call/conversation-state visibility.
   epic checkpoint through `WorktreeRunResolution.psm1`. The hook starts no Python process. Parity
   with `validate_epic_orchestrator_state_text` is pinned by the shared fixtures under
   `tests/fixtures/epic_wave_barrier/`, and the Python validator remains the authority used through
-  the `mcp__drm-copilot__validate_orchestration_artifacts` call. It checks only a dependent feature
+  the `mcp__drm-harness__validate_orchestration_artifacts` call. It checks only a dependent feature
   that is treated as started: one with a string `worktree_created_at`, or with a `merge_status`
   other than `not_started` (a missing or non-string `merge_status` counts as started). It appends
   exactly one error per violated dependency edge. When the dependency's `merge_status` is not
@@ -663,7 +663,7 @@ and `gh pr view --json state,mergedAt,headRefOid` — the checkpoint is a cache 
 state, not the source of truth.
 
 Validate the checkpoint through the
-`mcp__drm-copilot__validate_orchestration_artifacts` call with
+`mcp__drm-harness__validate_orchestration_artifacts` call with
 `artifact_type: "epic-orchestrator-state"`, supplying the `require_complete` argument on
 that same call at the completion gate. The validation is implemented in
 `scripts/dev_tools/validate_epic_orchestrator_state.py`.

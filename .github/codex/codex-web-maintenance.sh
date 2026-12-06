@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "=== drm-copilot [maintenance] Verifying environment ==="
+echo "=== drm-harness [maintenance] Verifying environment ==="
 python --version
 poetry --version || true
 ls -la
-echo "=== drm-copilot [maintenance] Done ==="
+echo "=== drm-harness [maintenance] Done ==="

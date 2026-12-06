@@ -16,7 +16,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Bash(git diff *)\"\n  - \"Bash(git log *)\"\n  - \"Write(/docs/features/active/**)\"\n  - \"Write(/.dev/active/**)\"\n  - \"mcp__drm-copilot__validate_orchestration_artifacts\""
+        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Bash(git diff *)\"\n  - \"Bash(git log *)\"\n  - \"Write(/docs/features/active/**)\"\n  - \"Write(/.dev/active/**)\"\n  - \"mcp__drm-harness__validate_orchestration_artifacts\""
       },
       {
         "key": "skills",

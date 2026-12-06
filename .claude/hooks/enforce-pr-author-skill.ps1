@@ -9,7 +9,7 @@
     bypass the pr-author skill workflow.
 
     Required sequence:
-      1. mcp__drm-copilot__collect_pr_context writes artifacts/pr_context.summary.txt
+      1. mcp__drm-harness__collect_pr_context writes artifacts/pr_context.summary.txt
       2. pr-author skill produces the body text; the pr-author agent writes
          artifacts/pr_body_<N>.md and a sibling integrity receipt
          artifacts/pr_body_<N>.receipt.json

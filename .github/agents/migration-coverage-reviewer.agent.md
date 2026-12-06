@@ -2,10 +2,10 @@
 name: migration-coverage-reviewer
 description: Review configured discovery coverage and parity through authoritative reports with explicit passing or failing results.
 tools:
-  - drmcopilotextension/read_discovery_source
-  - drmcopilotextension/validate_discovery_artifacts
-  - drmcopilotextension/run_discovery_report
-  - drmcopilotextension/finalize_discovery_agent
+  - drmharnessextension/read_discovery_source
+  - drmharnessextension/validate_discovery_artifacts
+  - drmharnessextension/run_discovery_report
+  - drmharnessextension/finalize_discovery_agent
 memory: project
 ---
 

@@ -59,7 +59,7 @@ BeforeDiscovery {
 
     # Epic coordinators (P5-T2): AC-26 and AC-29 on the memory paragraph, AC-30 on the index pass.
     $epicMemoryTokens = @('epic/<epic-slug>-integration', 'each fan-in commit', 'at halt or completion', 'never commits memory directly to the trunk', 'Invoke-AgentMemoryCommitCheck.ps1', 'git add -- <paths>', '"ignored, nothing to commit" and continues', 'stages nothing and halts')
-    $indexTokens = @('mcp__drm-copilot__resolve_additive_index_conflicts', '.claude/agent-memory/**/MEMORY.md', 'Note files are never passed to it', 'same-note conflict follows', 'Until the installed extension carries the tool')
+    $indexTokens = @('mcp__drm-harness__resolve_additive_index_conflicts', '.claude/agent-memory/**/MEMORY.md', 'Note files are never passed to it', 'same-note conflict follows', 'Until the installed extension carries the tool')
     $commitFormTokens = @('bookkeeping_roots', '`.claude/agent-memory/`', 'declared bookkeeping roots')
     $planCodex = '.agents/skills/epic-plan/SKILL.md'
     $planClaude = '.claude/skills/epic-plan/SKILL.md'

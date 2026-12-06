@@ -4,9 +4,9 @@ description: Record coverage dispositions, evidence pins and parity dimensions t
 tools:
   - read/readFile
   - search
-  - drmcopilotextension/run_docs_coverage
-  - drmcopilotextension/update_docs_ledger
-  - drmcopilotextension/validate_docs_artifacts
+  - drmharnessextension/run_docs_coverage
+  - drmharnessextension/update_docs_ledger
+  - drmharnessextension/validate_docs_artifacts
 ---
 
 # Docs Reconciler

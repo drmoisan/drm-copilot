@@ -255,7 +255,7 @@ If the user says “resume”, “continue”, or “try again”:
 - When completing a task or a plan, report the toolchain status explicitly: 
   - For python, this is Black, Ruff, Pyright, Pytest, and coverage.
   - For bash, this is shell QC and bats testing.
-  - For powershell, this is `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+  - For powershell, this is `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
   - For json, this is json formatting and json linting.
 - Always end with the updated checklist so the user can see progress.
 

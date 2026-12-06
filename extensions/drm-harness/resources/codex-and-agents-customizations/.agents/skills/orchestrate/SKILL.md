@@ -340,10 +340,10 @@ when policy permits, and resume from the corrective orchestration step.
 ## Hard Enforcement Boundary
 
 The hard completion boundary for Codex orchestration is the deterministic
-orchestrator-state validator exposed through the `drm-copilot` MCP server, not
+orchestrator-state validator exposed through the `drm-harness` MCP server, not
 a Codex lifecycle hook. Before any DONE transition, PR creation gate, or final
 completion report, the orchestrator must validate the canonical checkpoint with
-`validate_orchestration_artifacts` on the `drm-copilot` MCP server using
+`validate_orchestration_artifacts` on the `drm-harness` MCP server using
 `artifact_type: "orchestrator-state"`,
 `artifact_path: "artifacts/orchestration/orchestrator-state.json"`, and
 `require_complete: true`.

@@ -14,7 +14,7 @@ BeforeAll {
         outlier = @{ medianMultiplier = 10; floorSeconds = 60 }
         suites  = @{ pester = @{ junitArtifacts = @('poshqc-test-results-shard-1') }; pytest = @{ junitArtifacts = @('python-coverage-shard-1') }; jest = @{ junitArtifacts = @() } }
     }
-    $script:Workspace = 'D:\a\drm-copilot\drm-copilot\'
+    $script:Workspace = 'D:\a\drm-harness\drm-harness\'
 
     function Get-TcdPesterJUnit {
         # Returns Pester JUnit text with one testsuite per (path, seconds, tests) entry.

@@ -9,7 +9,7 @@ from typing import cast
 
 Registry = dict[str, object]
 MCP_TRANSPORT_ID = re.compile(r"^mcp__([a-z0-9_-]+)__([a-z0-9_]+)$")
-SERVER_ALIASES = frozenset({"drm-copilot", "drm_copilot"})
+SERVER_ALIASES = frozenset({"drm-harness", "drm_harness"})
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 
 
@@ -143,9 +143,9 @@ def parse_semantic_mcp_identity(
             registered_operation == operation
             and isinstance(aliases, list)
             and transport_id in aliases
-            and semantic_id == f"drm-copilot.{operation}"
+            and semantic_id == f"drm-harness.{operation}"
         ):
             return SemanticMcpIdentity(
-                semantic_id, "drm-copilot", operation, transport_id
+                semantic_id, "drm-harness", operation, transport_id
             )
     return None

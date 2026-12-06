@@ -26,7 +26,7 @@ BeforeAll {
         $text = Read-DocsAuthoringText -RelativePath $paths[$HostName]
         if ($HostName -eq 'Codex') { $text = Get-DocsCodexEmbeddedText -Text $text }
         $tools = @(Get-DocsFrontMatterList -Text $text -Key 'tools')
-        $mcpPrefix = if ($HostName -eq 'Copilot') { 'drmcopilotextension/' } else { 'mcp__drm-copilot__' }
+        $mcpPrefix = if ($HostName -eq 'Copilot') { 'drmharnessextension/' } else { 'mcp__drm-harness__' }
         return @{
             All    = $tools
             Native = @($tools | Where-Object { -not $_.StartsWith($mcpPrefix) })

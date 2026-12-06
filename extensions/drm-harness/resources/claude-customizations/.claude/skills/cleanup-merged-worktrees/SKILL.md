@@ -1,6 +1,6 @@
 ---
 name: cleanup-merged-worktrees
-description: 'Detect, consolidate, and delete git worktrees/branches that are fully merged into main; use after an epic or feature''s PRs have merged and stale drm-copilot-wt-* branches/worktrees remain, driving the detect -> report -> consolidate -> pr-author handoff -> post-merge deletion workflow.'
+description: 'Detect, consolidate, and delete git worktrees/branches that are fully merged into main; use after an epic or feature''s PRs have merged and stale drm-harness-wt-* branches/worktrees remain, driving the detect -> report -> consolidate -> pr-author handoff -> post-merge deletion workflow.'
 allowed-tools:
   - Read
   - Grep
@@ -19,9 +19,9 @@ allowed-tools:
   - "Bash(git worktree list*)"
   - "Bash(git worktree remove *)"
   - "Bash(gh issue view *)"
-  - mcp__drm-copilot__new_potential_bug_entry
-  - mcp__drm-copilot__potential_to_issue
-  - mcp__drm-copilot__resolve_additive_index_conflicts
+  - mcp__drm-harness__new_potential_bug_entry
+  - mcp__drm-harness__potential_to_issue
+  - mcp__drm-harness__resolve_additive_index_conflicts
 ---
 
 # Cleanup Merged Worktrees
@@ -43,7 +43,7 @@ and is out of the script's scope.
 ## When to Use This Skill
 
 - After an epic or feature's PRs have all merged and two to five stale
-  `drm-copilot-wt-*` branches or worktrees remain.
+  `drm-harness-wt-*` branches or worktrees remain.
 - When you need a trustworthy, machine-parseable report of which branches/worktrees are
   safe to delete (`MERGED_CLEAN`, `MERGED_CONTENT_NEUTRAL`, `MERGED_EQUIVALENT`) versus
   which carry unmerged or unique work (`NOT_MERGED`, `HAS_UNIQUE_RESIDUALS`).
@@ -99,7 +99,7 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
   content only and would leave the differing staged blob unaccounted for.
   `DISPOSABLE_SESSION_ARTIFACT` matches three fixed
   repository paths under `artifacts/`, is repository-agnostic, and cannot fire in a checkout
-  that gitignores `artifacts/` — which drm-copilot does at `.gitignore:6` — because the
+  that gitignores `artifacts/` — which drm-harness does at `.gitignore:6` — because the
   status read never carries `--ignored`; the verdict is retained for consumer checkouts
   where those paths are not ignored, and it must not be made reachable by adding
   `--ignored`. `AGENT_MEMORY` (issue #1273) is decided by path alone for an entry strictly
@@ -182,7 +182,7 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
 
    **Additive index pass (issue #1248).** After a `COMMIT|<branch>|<sha>|CONFLICT|` record, the
    session re-runs `git -C <consolidation root> cherry-pick -x <sha>` in the consolidation root
-   and calls `mcp__drm-copilot__resolve_additive_index_conflicts` with `workspace_root` set to
+   and calls `mcp__drm-harness__resolve_additive_index_conflicts` with `workspace_root` set to
    the consolidation root. When `refused` and `untouched` are empty and no unmerged path remains
    (`git -C <consolidation root> diff --name-only --diff-filter=U` is empty), it runs
    `git -c core.editor=true -C <consolidation root> cherry-pick --continue`, which keeps the
@@ -212,7 +212,7 @@ The script emits pipe-delimited, `LC_ALL=C`-ordered records, one per line:
    The push precedes `gh pr create`: the PR-author gate requires
    `refs/remotes/origin/documentationandmemories` to resolve to the same commit as the
    consolidation worktree `HEAD`, so push again after any later commit in that worktree. Refresh the
-   PR-context bundle with `mcp__drm-copilot__collect_pr_context` using base branch `main` and
+   PR-context bundle with `mcp__drm-harness__collect_pr_context` using base branch `main` and
    `workspace_root` set to the consolidation worktree, so that
    `artifacts/pr_context.summary.txt` and `artifacts/pr_context.appendix.txt` exist beneath the
    consolidation worktree. A consolidation pull request has no orchestrator-state checkpoint and
@@ -405,8 +405,8 @@ specific files or commit SHAs, before step 9 acts on any finding.
    Workflow above) before that worktree's dirty content is discarded. If a finding
    describes unresolved product scope rather than a process lesson, promote it to a
    real follow-up issue instead of folding it into the docs/memory PR: file it with
-   `mcp__drm-copilot__new_potential_bug_entry` and promote with
-   `mcp__drm-copilot__potential_to_issue` per
+   `mcp__drm-harness__new_potential_bug_entry` and promote with
+   `mcp__drm-harness__potential_to_issue` per
    `.claude/skills/feature-promotion-lifecycle/SKILL.md`. For a `SAFE_TO_DELETE`
    verdict, discard the content as a distinct, individually confirmed manual action —
    clear the dirty working tree, delete a disposable `NOT_MERGED`/`HAS_UNIQUE_RESIDUALS`
@@ -545,7 +545,7 @@ These records serve the consolidation consumer and are never read by either gate
   "removals": [
     {
       "worktree_path": "<repo-root>/.claude/worktrees/agent-0f1c2d",
-      "branch": "drm-copilot-wt-2026-08-14T09-02",
+      "branch": "drm-harness-wt-2026-08-14T09-02",
       "branch_state": "HAS_UNIQUE_RESIDUALS",
       "removal_disposition": "SAFE_TO_DELETE",
       "verdict": "ALREADY_SOLVED_ELSEWHERE",
@@ -663,7 +663,7 @@ and is prohibited by this skill, which is the term the residual rests on.
   `ACTION|delete|main|BLOCKED-PROTECTED-BASE` before any re-verification, worktree
   removal, or branch deletion runs.
 - Never use commit-message text matching as a classification input, and never
-  auto-resolve cherry-pick conflicts that `mcp__drm-copilot__resolve_additive_index_conflicts`
+  auto-resolve cherry-pick conflicts that `mcp__drm-harness__resolve_additive_index_conflicts`
   does not resolve.
 - Never delete an origin branch, or run plain filesystem removal on an orphaned
   worktree-tracking directory, without explicit per-item user confirmation — both are

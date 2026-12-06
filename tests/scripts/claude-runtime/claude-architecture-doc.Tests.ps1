@@ -30,33 +30,33 @@ Describe "claude-architecture-doc" {
         $powershellRulePath = Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'rules', 'powershell.md'
         $powershellRuleContent = Get-Content -Path $powershellRulePath -Raw
 
-        $powershellRuleContent | Should -Match 'mcp__drm-copilot__run_poshqc_format'
-        $powershellRuleContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze'
-        $powershellRuleContent | Should -Match 'mcp__drm-copilot__run_poshqc_test'
-        $powershellRuleContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze_autofix'
-        $powershellRuleContent | Should -Not -Match 'mcp_drmcopilotext_run_poshqc_test'
+        $powershellRuleContent | Should -Match 'mcp__drm-harness__run_poshqc_format'
+        $powershellRuleContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze'
+        $powershellRuleContent | Should -Match 'mcp__drm-harness__run_poshqc_test'
+        $powershellRuleContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze_autofix'
+        $powershellRuleContent | Should -Not -Match 'mcp_drmharnessext_run_poshqc_test'
     }
 
     It "requires .claude/agents/atomic-executor.md to use the active PowerShell MCP contract" {
         $atomicExecutorPath = Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'agents', 'atomic-executor.md'
         $atomicExecutorContent = Get-Content -Path $atomicExecutorPath -Raw
 
-        $atomicExecutorContent | Should -Match 'mcp__drm-copilot__run_poshqc_format'
-        $atomicExecutorContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze'
-        $atomicExecutorContent | Should -Match 'mcp__drm-copilot__run_poshqc_test'
-        $atomicExecutorContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze_autofix'
-        $atomicExecutorContent | Should -Not -Match 'mcp_drmcopilotext_run_poshqc_test'
+        $atomicExecutorContent | Should -Match 'mcp__drm-harness__run_poshqc_format'
+        $atomicExecutorContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze'
+        $atomicExecutorContent | Should -Match 'mcp__drm-harness__run_poshqc_test'
+        $atomicExecutorContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze_autofix'
+        $atomicExecutorContent | Should -Not -Match 'mcp_drmharnessext_run_poshqc_test'
     }
 
     It "requires .dev/engineering/claude-code-architecture.md to use the active PowerShell MCP contract" {
         $docPath = Join-Path -Path $script:RepoRoot -ChildPath '.dev' -AdditionalChildPath 'engineering', 'claude-code-architecture.md'
         $docContent = Get-Content -Path $docPath -Raw
 
-        $docContent | Should -Match 'mcp__drm-copilot__run_poshqc_format'
-        $docContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze'
-        $docContent | Should -Match 'mcp__drm-copilot__run_poshqc_test'
-        $docContent | Should -Match 'mcp__drm-copilot__run_poshqc_analyze_autofix'
-        $docContent | Should -Not -Match 'mcp_drmcopilotext_run_poshqc_test'
+        $docContent | Should -Match 'mcp__drm-harness__run_poshqc_format'
+        $docContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze'
+        $docContent | Should -Match 'mcp__drm-harness__run_poshqc_test'
+        $docContent | Should -Match 'mcp__drm-harness__run_poshqc_analyze_autofix'
+        $docContent | Should -Not -Match 'mcp_drmharnessext_run_poshqc_test'
     }
 
     It "requires the architecture document to describe the discovery controls and the planning prerequisite linkage (issue #980)" {

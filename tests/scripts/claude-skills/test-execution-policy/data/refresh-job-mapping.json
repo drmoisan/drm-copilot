@@ -19,8 +19,8 @@
     "quality-checks7 / Code Quality & Tests (3.12)": 970,
     "root-typescript-tests / Root TypeScript Tests (ubuntu-latest)": 66,
     "root-typescript-tests / Root TypeScript Tests (windows-latest)": 60,
-    "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)": 77,
-    "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)": 70,
+    "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)": 77,
+    "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)": 70,
     "Change scope": 999,
     "CI full run": 999,
     "CI Required Gate": 999,
@@ -189,16 +189,16 @@
       "suites": ["jest-extension"],
       "change": {
         "set": {
-          "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)": 250,
-          "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)": 200
+          "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)": 250,
+          "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)": 200
         }
       },
       "expected": {
         "jest-extension": {
           "seconds": 250,
           "names": [
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)",
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)"
+            "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)",
+            "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)"
           ]
         }
       }
@@ -215,8 +215,8 @@
             "root-typescript-tests / Root TypeScript Tests (windows-latest)"
           ],
           "excluded": [
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)",
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)"
+            "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)",
+            "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)"
           ]
         }
       }
@@ -229,8 +229,8 @@
         "jest-extension": {
           "seconds": 77,
           "names": [
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)",
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)"
+            "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)",
+            "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)"
           ],
           "excluded": [
             "root-typescript-tests / Root TypeScript Tests (ubuntu-latest)",
@@ -278,8 +278,8 @@
         "jest-extension": {
           "seconds": 77,
           "names": [
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (ubuntu-latest)",
-            "drm-copilot-extension-tests / drm-copilot Extension Tests (windows-latest)"
+            "drm-harness-extension-tests / drm-harness Extension Tests (ubuntu-latest)",
+            "drm-harness-extension-tests / drm-harness Extension Tests (windows-latest)"
           ]
         }
       }

@@ -2,11 +2,11 @@
 name: requirements-reconciler
 description: Reconcile pinned source facts with target requirements through parity, proposed decisions and traceable acceptance specifications.
 tools:
-  - drmcopilotextension/read_discovery_source
-  - drmcopilotextension/create_discovery_artifact
-  - drmcopilotextension/update_discovery_artifact
-  - drmcopilotextension/run_discovery_scenario_generation
-  - drmcopilotextension/finalize_discovery_agent
+  - drmharnessextension/read_discovery_source
+  - drmharnessextension/create_discovery_artifact
+  - drmharnessextension/update_discovery_artifact
+  - drmharnessextension/run_discovery_scenario_generation
+  - drmharnessextension/finalize_discovery_agent
 memory: project
 ---
 

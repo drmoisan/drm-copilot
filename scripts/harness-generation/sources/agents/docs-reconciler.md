@@ -79,7 +79,7 @@ Do not weaken validation-only preflight loops, QA gates, remediation triggers, r
 
 Applied rewrites:
 - The Copilot read and search tools are the Claude-form Read, Grep and Glob tools.
-- The Copilot extension MCP tool names are the mcp__drm-copilot__ tool names.
+- The Copilot extension MCP tool names are the mcp__drm-harness__ tool names.
 
 Canonical migration source:
 - .github/agents/docs-reconciler.agent.md
@@ -91,9 +91,9 @@ tools:
   - Read
   - Grep
   - Glob
-  - "mcp__drm-copilot__run_docs_coverage"
-  - "mcp__drm-copilot__update_docs_ledger"
-  - "mcp__drm-copilot__validate_docs_artifacts"
+  - "mcp__drm-harness__run_docs_coverage"
+  - "mcp__drm-harness__update_docs_ledger"
+  - "mcp__drm-harness__validate_docs_artifacts"
 ---
 
 # Docs Reconciler

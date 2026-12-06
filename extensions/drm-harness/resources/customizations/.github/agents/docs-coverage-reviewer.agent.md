@@ -4,9 +4,9 @@ description: Review documentation coverage and accuracy and validate docs-comple
 tools:
   - read/readFile
   - search
-  - drmcopilotextension/run_docs_coverage
-  - drmcopilotextension/validate_docs_artifacts
-  - drmcopilotextension/run_docs_check
+  - drmharnessextension/run_docs_coverage
+  - drmharnessextension/validate_docs_artifacts
+  - drmharnessextension/run_docs_check
 ---
 
 # Docs Coverage Reviewer
