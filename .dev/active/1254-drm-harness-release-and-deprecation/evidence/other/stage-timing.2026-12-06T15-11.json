@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "S5_atomic_execution",
+    "attempt": 1,
+    "started_at": "2026-12-06T13:19:51Z",
+    "ended_at": "2026-12-06T14:36:21Z"
+  },
+  {
+    "stage": "S7_feature_review",
+    "attempt": 1,
+    "started_at": "2026-12-06T14:37:30Z",
+    "ended_at": "2026-12-06T14:56:00Z"
+  },
+  {
+    "stage": "S7_feature_review",
+    "attempt": 2,
+    "started_at": "2026-12-06T15:04:02Z",
+    "ended_at": "2026-12-06T15:11:02Z"
+  }
+]
