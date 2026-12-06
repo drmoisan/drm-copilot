@@ -126,3 +126,89 @@ function Get-ProductRenameSpecData {
     $mapping = ConvertFrom-ProductRenameMappingJson -JsonText (Get-ProductRenameSpecMappingJson)
     return [pscustomobject]@{ Mapping = $mapping; Config = ConvertFrom-ProductRenameSurfaceJson -JsonText (Get-ProductRenameSpecSurfaceJson) -Mapping $mapping }
 }
+
+function Get-ProductRenameTestWorld {
+    # An in-memory repository for the tool and guard cases: a Dictionary[string, byte[]] holding the two
+    # data files serialized from the spec fixture plus -File (path to text or bytes), and a store
+    # { ReadBytes, WriteBytes, EnsureDirectory } over it that logs every write and directory creation.
+    param(
+        [System.Collections.IDictionary] $File = @{},
+        [System.Collections.IDictionary] $Mode = @{},
+        [string] $MappingJson = (Get-ProductRenameSpecMappingJson),
+        [string] $SurfaceJson = (Get-ProductRenameSpecSurfaceJson)
+    )
+    $utf8 = [System.Text.UTF8Encoding]::new($false)
+    $data = [System.Collections.Generic.Dictionary[string, byte[]]]::new([StringComparer]::Ordinal)
+    $data['scripts/product-rename/rename-mapping.json'] = $utf8.GetBytes($MappingJson)
+    $data['scripts/product-rename/rename-surfaces.json'] = $utf8.GetBytes($SurfaceJson)
+    foreach ($key in $File.Keys) {
+        if ($File[$key] -is [byte[]]) { $data[$key] = $File[$key] } else { $data[$key] = $utf8.GetBytes([string]$File[$key]) }
+    }
+    $world = [pscustomobject]@{
+        Data = $data; Mode = $Mode; Log = [System.Collections.Generic.List[string]]::new(); Writes = [System.Collections.Generic.List[string]]::new()
+        GhArgs = [System.Collections.Generic.List[object]]::new(); GhResult = @{}; Status = ''; FailGit = @{}; FailWrite = $false; FailEnsure = $false; Store = $null
+    }
+    $world.Store = @{
+        ReadBytes       = {
+            param([string] $Path)
+            $bytes = $null
+            if ($world.Data.TryGetValue($Path, [ref]$bytes)) { return , $bytes }
+            return $null
+        }.GetNewClosure()
+        WriteBytes      = {
+            param([string] $Path, [byte[]] $Bytes)
+            if ($world.FailWrite) { throw 'store write failed' }
+            $world.Log.Add("write $Path")
+            $world.Writes.Add($Path)
+            $world.Data[$Path] = $Bytes
+        }.GetNewClosure()
+        EnsureDirectory = {
+            param([string] $Path)
+            if ($world.FailEnsure) { throw 'directory creation failed' }
+            $world.Log.Add("ensure $Path")
+        }.GetNewClosure()
+    }
+    return $world
+}
+
+function Invoke-ProductRenameTestGit {
+    # Simulated git over a test world: ls-files -z, ls-files -s -z, status, and mv (which moves keys).
+    param([pscustomobject] $World, [string[]] $GitArgs)
+    $nul = [string][char]0
+    $tracked = [System.Collections.Generic.List[string]]::new($World.Data.Keys)
+    $tracked.Sort([StringComparer]::Ordinal)
+    $joined = $GitArgs -join ' '
+    if ($World.FailGit.ContainsKey($joined)) { return [pscustomobject]@{ ExitCode = 128; Output = '' } }
+    switch -CaseSensitive ($joined) {
+        'ls-files -z' { return [pscustomobject]@{ ExitCode = 0; Output = (($tracked | ForEach-Object { $_ + $nul }) -join '') } }
+        'ls-files -s -z' {
+            $records = foreach ($path in $tracked) {
+                $mode = '100644'
+                if ($World.Mode.Contains($path)) { $mode = $World.Mode[$path] }
+                "$mode 0000000000000000000000000000000000000000 0`t$path$nul"
+            }
+            return [pscustomobject]@{ ExitCode = 0; Output = (@($records) -join '') }
+        }
+        'status --porcelain=v1 -z' { return [pscustomobject]@{ ExitCode = 0; Output = $World.Status } }
+    }
+    if ($GitArgs.Count -eq 4 -and $GitArgs[0] -ceq 'mv' -and $GitArgs[1] -ceq '--') {
+        $World.Log.Add("mv $($GitArgs[2]) $($GitArgs[3])")
+        if ($World.FailGit.ContainsKey("mv $($GitArgs[2])")) { return [pscustomobject]@{ ExitCode = 1; Output = 'fatal: bad source' } }
+        foreach ($key in @($tracked)) {
+            if ($key -ceq $GitArgs[2] -or $key.StartsWith($GitArgs[2] + '/', [System.StringComparison]::Ordinal)) {
+                $World.Data[$GitArgs[3] + $key.Substring($GitArgs[2].Length)] = $World.Data[$key]
+                [void]$World.Data.Remove($key)
+            }
+        }
+        return [pscustomobject]@{ ExitCode = 0; Output = '' }
+    }
+    throw "unexpected git call: $joined"
+}
+
+function Invoke-ProductRenameTestGh {
+    # Simulated read-only gh over a test world: records each argument list; OPEN unless -GhResult says otherwise.
+    param([pscustomobject] $World, [string[]] $GhArgs)
+    $World.GhArgs.Add([string[]]$GhArgs)
+    if ($World.GhResult.ContainsKey($GhArgs[2])) { return $World.GhResult[$GhArgs[2]] }
+    return [pscustomobject]@{ ExitCode = 0; Output = '{"state":"OPEN"}' }
+}
