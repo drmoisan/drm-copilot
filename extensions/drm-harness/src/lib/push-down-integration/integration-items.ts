@@ -36,6 +36,8 @@ export const INTEGRATION_ITEM_KINDS = [
   "unmanaged-conflict",
   "deleted-locally",
   "yaml-unsupported",
+  "legacy-name",
+  "legacy-path",
 ] as const;
 
 /** One item kind. */
@@ -60,6 +62,8 @@ export const RESOLUTION_OPTIONS_BY_KIND: Readonly<
   "unmanaged-conflict": ["adopt-payload", "declare-destination-owned"],
   "deleted-locally": ["restore-from-payload", "declare-destination-owned"],
   "yaml-unsupported": ["rewrite-in-supported-subset"],
+  "legacy-name": ["convert-to-new-name", "keep-legacy-name"],
+  "legacy-path": ["remove-legacy-file", "keep-legacy-file"],
 };
 
 /** `detail` keys per kind, sorted (S4). */
@@ -75,6 +79,8 @@ export const DETAIL_KEYS_BY_KIND: Readonly<
   "unmanaged-conflict": [],
   "deleted-locally": [],
   "yaml-unsupported": ["construct", "line"],
+  "legacy-name": ["new_token", "occurrences", "old_token"],
+  "legacy-path": ["new_path"],
 };
 
 /** Producer of an item (S3). */
@@ -139,6 +145,8 @@ function discriminatorOf(
       return `${text("job_id")}.${text("key")}`;
     case "yaml-unsupported":
       return `L${text("line")}`;
+    case "legacy-name":
+      return text("old_token");
     default:
       return undefined;
   }

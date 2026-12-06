@@ -5,7 +5,7 @@
  *     Special-case the single destination-relative path
  *     `config/blast-radius.json` so publishing it into an unrelated workspace
  *     writes a module map derived from that workspace's own layout rather than
- *     the bundled map, which describes drm-copilot's layout and names none of
+ *     the bundled map, which describes drm-harness's layout and names none of
  *     the destination's modules. Every other path passes straight through to the
  *     wrapped adapter.
  *

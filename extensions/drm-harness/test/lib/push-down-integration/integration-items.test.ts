@@ -14,6 +14,19 @@ import {
   renderIntegrationNeeded,
   RESOLUTION_OPTIONS_BY_KIND,
 } from "../../../src/lib/push-down-integration/integration-items";
+import {
+  LEGACY_NAME_TOKENS,
+  toLegacyName,
+} from "../../../src/lib/push-down/legacy-name-mapping";
+import { CI_CALLER_RELATIVE_PATH } from "../../../src/lib/push-down/push-down-ci-workflows";
+
+/** The MCP tool-prefix pair of the compatibility module (issue #1253). */
+const PREFIX_PAIR = LEGACY_NAME_TOKENS.find((pair) =>
+  pair.new.startsWith("mcp__"),
+) ?? { old: "", new: "" };
+
+/** The legacy caller path, derived from the renamed constant (issue #1253). */
+const LEGACY_CALLER = toLegacyName(CI_CALLER_RELATIVE_PATH);
 
 /** One item of every kind, with realistic detail values. */
 function itemOfEveryKind(): IntegrationItem[] {
@@ -40,11 +53,11 @@ function itemOfEveryKind(): IntegrationItem[] {
     ),
     createIntegrationItem(
       "missing-required-check",
-      ".github/workflows/drm-copilot-ci.yml",
+      ".github/workflows/drm-harness-ci.yml",
       "push-down",
       {
         context: "CI Required Gate",
-        workflow_file: ".github/workflows/drm-copilot-ci.yml",
+        workflow_file: ".github/workflows/drm-harness-ci.yml",
       },
     ),
     createIntegrationItem(
@@ -81,6 +94,19 @@ function itemOfEveryKind(): IntegrationItem[] {
         construct: "anchor",
       },
     ),
+    createIntegrationItem(
+      "legacy-name",
+      ".claude/settings.local.json",
+      "push-down",
+      {
+        new_token: PREFIX_PAIR.new,
+        occurrences: 2,
+        old_token: PREFIX_PAIR.old,
+      },
+    ),
+    createIntegrationItem("legacy-path", LEGACY_CALLER, "detect", {
+      new_path: CI_CALLER_RELATIVE_PATH,
+    }),
   ];
 }
 
@@ -140,7 +166,10 @@ describe("integration-needed item model", () => {
   });
 
   it("S4 positive: every kind carries its ordered options and its detail keys", () => {
-    expect(INTEGRATION_ITEM_KINDS).toHaveLength(9);
+    expect(INTEGRATION_ITEM_KINDS).toHaveLength(11);
+    expect(new Set(itemOfEveryKind().map((item) => item.kind))).toEqual(
+      new Set(INTEGRATION_ITEM_KINDS),
+    );
     for (const item of itemOfEveryKind()) {
       expect(item.resolution_options).toEqual(
         RESOLUTION_OPTIONS_BY_KIND[item.kind],
@@ -155,6 +184,14 @@ describe("integration-needed item model", () => {
     ]);
     expect(RESOLUTION_OPTIONS_BY_KIND["yaml-unsupported"]).toEqual([
       "rewrite-in-supported-subset",
+    ]);
+    expect(RESOLUTION_OPTIONS_BY_KIND["legacy-name"]).toEqual([
+      "convert-to-new-name",
+      "keep-legacy-name",
+    ]);
+    expect(RESOLUTION_OPTIONS_BY_KIND["legacy-path"]).toEqual([
+      "remove-legacy-file",
+      "keep-legacy-file",
     ]);
   });
 
@@ -177,13 +214,32 @@ describe("integration-needed item model", () => {
       "workflow-name-collision:.github/workflows/ci.yml",
       "existing-ci-workflow:.github/workflows/ci.yml",
       "job-name-overlap:.github/workflows/b.yml#python",
-      "missing-required-check:.github/workflows/drm-copilot-ci.yml#CI Required Gate",
+      "missing-required-check:.github/workflows/drm-harness-ci.yml#CI Required Gate",
       "version-matrix-difference:.github/workflows/b.yml#build.node-version",
       "destination-edited-file:.claude/hooks/a.ps1",
       "unmanaged-conflict:AGENTS.md",
       "deleted-locally:.agents/skills/x/SKILL.md",
       "yaml-unsupported:.github/workflows/c.yml#L4",
+      `legacy-name:.claude/settings.local.json#${PREFIX_PAIR.old}`,
+      `legacy-path:${LEGACY_CALLER}`,
     ]);
+  });
+
+  it("S5 positive: a legacy-name id is discriminated by its old token (issue #1253)", () => {
+    const [first, second] = LEGACY_NAME_TOKENS;
+    const items = [first, second].map((pair) =>
+      createIntegrationItem("legacy-name", ".mcp.json", "detect", {
+        new_token: pair?.new ?? "",
+        occurrences: 1,
+        old_token: pair?.old ?? "",
+      }),
+    );
+
+    expect(items.map((item) => item.id)).toEqual([
+      `legacy-name:.mcp.json#${first?.old ?? ""}`,
+      `legacy-name:.mcp.json#${second?.old ?? ""}`,
+    ]);
+    expect(new Set(items.map((item) => item.id)).size).toBe(2);
   });
 
   it("S5 negative: kinds without a discriminator never carry '#'", () => {
@@ -194,6 +250,7 @@ describe("integration-needed item model", () => {
         "destination-edited-file",
         "unmanaged-conflict",
         "deleted-locally",
+        "legacy-path",
       ].includes(item.kind),
     );
 

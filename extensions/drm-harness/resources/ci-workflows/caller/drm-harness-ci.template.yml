@@ -1,7 +1,7 @@
-# Destination CI caller delivered by the drm-copilot push-down (issue #1050).
+# Destination CI caller delivered by the drm-harness push-down (issue #1050).
 # The push-down renders this file; edits are reported as conflicts on the next
 # push-down run. The workflow name and the gate job name are read by the
-# harness merge gate and recorded in .github/drm-copilot/ci-required-checks.json.
+# harness merge gate and recorded in .github/drm-harness/ci-required-checks.json.
 name: CI
 
 on:
@@ -19,11 +19,11 @@ permissions:
   contents: read
 
 jobs:
-  __DRM_COPILOT_CI_JOBS__
+  __DRM_HARNESS_CI_JOBS__
   ci-required-gate:
     name: CI Required Gate
     if: always()
-    __DRM_COPILOT_CI_GATE_NEEDS__
+    __DRM_HARNESS_CI_GATE_NEEDS__
     runs-on: ubuntu-latest
     steps:
       - name: Evaluate needed job results

@@ -64,6 +64,8 @@ export const PUSH_DOWN_CONFLICT_CORE_KINDS: ReadonlyArray<IntegrationItemKind> =
     "missing-required-check",
     "version-matrix-difference",
     "workflow-name-collision",
+    "legacy-name",
+    "legacy-path",
   ];
 
 /** Inputs of {@link recordIntegrationNeeded}. */
@@ -156,7 +158,9 @@ export function plannedWriteSet(
   writes.set(
     joinPosix(input.destinationRoot, DESTINATION_MANIFEST_RELATIVE_PATH),
     renderDestinationManifest(
-      buildNextManifest(input.planned, input.payloadVersion),
+      buildNextManifest(input.planned, input.payloadVersion, (relativePath) =>
+        input.fs.isFile(joinPosix(input.destinationRoot, relativePath)),
+      ),
     ),
   );
   return writes;

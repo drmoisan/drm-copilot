@@ -172,7 +172,7 @@ function queuePushDownPrompts(input: {
   });
 }
 
-describe("drm-copilot pushDownClaudeCustomizations command", () => {
+describe("drm-harness pushDownClaudeCustomizations command", () => {
   beforeEach(() => {
     resetExtensionHarnessState();
   });
@@ -181,9 +181,9 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
     jest.clearAllMocks();
   });
 
-  it("registers the command 'drmCopilotExtension.pushDownClaudeCustomizations' when activate() runs", () => {
+  it("registers the command 'drmHarnessExtension.pushDownClaudeCustomizations' when activate() runs", () => {
     // activateAndGetHandler throws if the command is not registered.
-    activateAndGetHandler("drmCopilotExtension.pushDownClaudeCustomizations");
+    activateAndGetHandler("drmHarnessExtension.pushDownClaudeCustomizations");
   });
 
   it("maps pack and memory selections through to the in-process port", async () => {
@@ -196,7 +196,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 
@@ -218,7 +218,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 
@@ -237,7 +237,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 
@@ -252,7 +252,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 
@@ -272,7 +272,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 
@@ -290,7 +290,7 @@ describe("drm-copilot pushDownClaudeCustomizations command", () => {
 
     // Act
     const handler = activateAndGetHandler(
-      "drmCopilotExtension.pushDownClaudeCustomizations",
+      "drmHarnessExtension.pushDownClaudeCustomizations",
     );
     await handler();
 

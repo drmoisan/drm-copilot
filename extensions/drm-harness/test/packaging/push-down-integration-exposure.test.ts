@@ -24,9 +24,9 @@ const NAMES = [
   "validate_push_down_integration",
 ] as const;
 
-/** Return the quoted names of the drm-copilot `enabled_tools` array. */
+/** Return the quoted names of the drm-harness `enabled_tools` array. */
 function enabledTools(text: string): string[] {
-  const start = text.indexOf("[mcp_servers.drm-copilot]");
+  const start = text.indexOf("[mcp_servers.drm-harness]");
   const block = text.slice(start);
   const open = block.indexOf("enabled_tools = [");
   const close = block.indexOf("]", open);
@@ -41,7 +41,7 @@ function enabledTools(text: string): string[] {
 /** Return whether either tool carries a per-tool approval table. */
 function hasApprovalTable(text: string): boolean {
   return NAMES.some((name) =>
-    text.includes(`[mcp_servers.drm-copilot.tools.${name}]`),
+    text.includes(`[mcp_servers.drm-harness.tools.${name}]`),
   );
 }
 
@@ -76,7 +76,7 @@ describe("push-down integration host exposure", () => {
 
   it("S55 negative: a config without the names, an approval table, or an adapter without the names is detected", () => {
     const withoutNames = CONFIG.replace(`    "${NAMES[0]}",\n`, "");
-    const approved = `${CONFIG}\n[mcp_servers.drm-copilot.tools.${NAMES[1]}]\napproval_mode = "approve"\n`;
+    const approved = `${CONFIG}\n[mcp_servers.drm-harness.tools.${NAMES[1]}]\napproval_mode = "approve"\n`;
     const adapter = ADAPTER.replace(`- \`${NAMES[1]}\`\n`, "");
 
     expect(enabledTools(withoutNames)).not.toContain(NAMES[0]);

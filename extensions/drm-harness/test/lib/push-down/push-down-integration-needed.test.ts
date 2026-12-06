@@ -31,7 +31,7 @@ import {
 } from "./push-down-pipeline.test-helpers";
 
 const CI_FILES = [
-  "ci-workflows/caller/drm-copilot-ci.template.yml",
+  "ci-workflows/caller/drm-harness-ci.template.yml",
   "ci-workflows/caller/jobs/python.yml",
   "ci-workflows/caller/jobs/powershell.yml",
   "ci-workflows/caller/jobs/typescript.yml",
@@ -220,7 +220,7 @@ describe("integration-needed writer", () => {
 
     expect(ids(result)).toEqual([
       "existing-ci-workflow:.github/workflows/ci.yml",
-      "missing-required-check:.github/workflows/drm-copilot-ci.yml#CI Required Gate",
+      "missing-required-check:.github/workflows/drm-harness-ci.yml#CI Required Gate",
       "unmanaged-conflict:.github/agents/a.agent.md",
       "version-matrix-difference:.github/workflows/build.yml#b.node-version",
       "workflow-name-collision:.github/workflows/ci.yml",

@@ -5,7 +5,7 @@
  *     Turn a deterministic, already-collected list of destination directory
  *     observations plus the bundled source document into the serialized
  *     `config/blast-radius.json` a destination workspace should receive. The
- *     bundled map describes drm-copilot's own layout, so publishing it verbatim
+ *     bundled map describes drm-harness's own layout, so publishing it verbatim
  *     gives an unrelated destination a module map that names none of its
  *     modules. Deriving the map from the destination's own layout is what makes
  *     the published document meaningful there.

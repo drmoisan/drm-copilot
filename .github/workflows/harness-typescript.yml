@@ -1,4 +1,4 @@
-# Destination-generic TypeScript quality workflow delivered by the drm-copilot
+# Destination-generic TypeScript quality workflow delivered by the drm-harness
 # push-down (issue #1050). It runs the npm scripts the TypeScript rule names.
 name: Harness TypeScript
 

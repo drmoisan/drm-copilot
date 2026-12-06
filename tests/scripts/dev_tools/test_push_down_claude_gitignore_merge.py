@@ -15,10 +15,10 @@ if TYPE_CHECKING:
     from types import ModuleType
 
 BLOCK_TEXT = (
-    "# BEGIN drm-copilot managed ignores\n"
+    "# BEGIN drm-harness managed ignores\n"
     ".claude/state/\n"
     ".codex/state/\n"
-    "# END drm-copilot managed ignores\n"
+    "# END drm-harness managed ignores\n"
 )
 
 
@@ -34,8 +34,8 @@ def test_constants_match_typescript_values() -> None:
     module = _module()
 
     assert module.GITIGNORE_RELATIVE_PATH == ".gitignore"
-    assert module.GITIGNORE_BEGIN_SENTINEL == "# BEGIN drm-copilot managed ignores"
-    assert module.GITIGNORE_END_SENTINEL == "# END drm-copilot managed ignores"
+    assert module.GITIGNORE_BEGIN_SENTINEL == "# BEGIN drm-harness managed ignores"
+    assert module.GITIGNORE_END_SENTINEL == "# END drm-harness managed ignores"
     assert module.MANAGED_IGNORE_ENTRIES == (".claude/state/", ".codex/state/")
 
 
@@ -64,12 +64,12 @@ def test_merge_replaces_stale_block_in_place() -> None:
 
     module = _module()
     current = (
-        "dist/\n# BEGIN drm-copilot managed ignores\n.claude/state/\n"
-        "# END drm-copilot managed ignores\ncoverage/\n"
+        "dist/\n# BEGIN drm-harness managed ignores\n.claude/state/\n"
+        "# END drm-harness managed ignores\ncoverage/\n"
     )
     expected = (
-        "dist/\n# BEGIN drm-copilot managed ignores\n.claude/state/\n.codex/state/\n"
-        "# END drm-copilot managed ignores\ncoverage/\n"
+        "dist/\n# BEGIN drm-harness managed ignores\n.claude/state/\n.codex/state/\n"
+        "# END drm-harness managed ignores\ncoverage/\n"
     )
 
     result = module.merge_claude_gitignore(current)
@@ -96,7 +96,7 @@ def test_merge_is_idempotent() -> None:
         "a/\n",
         BLOCK_TEXT,
         "x\r\ny\r\n",
-        "# BEGIN drm-copilot managed ignores\nz/\n",
+        "# BEGIN drm-harness managed ignores\nz/\n",
     ]
 
     for current in inputs:
@@ -161,10 +161,10 @@ def test_merge_begin_without_end_keeps_later_lines() -> None:
     """A BEGIN sentinel without END is replaced alone and later lines are kept."""
 
     module = _module()
-    current = "dist/\n# BEGIN drm-copilot managed ignores\nstale-entry/\n"
+    current = "dist/\n# BEGIN drm-harness managed ignores\nstale-entry/\n"
     expected = (
-        "dist/\n# BEGIN drm-copilot managed ignores\n.claude/state/\n.codex/state/\n"
-        "# END drm-copilot managed ignores\nstale-entry/\n"
+        "dist/\n# BEGIN drm-harness managed ignores\n.claude/state/\n.codex/state/\n"
+        "# END drm-harness managed ignores\nstale-entry/\n"
     )
 
     result = module.merge_claude_gitignore(current)
@@ -177,14 +177,14 @@ def test_merge_ignores_end_before_begin() -> None:
 
     module = _module()
     current = (
-        "# END drm-copilot managed ignores\nkeep/\n"
-        "# BEGIN drm-copilot managed ignores\nold/\n"
-        "# END drm-copilot managed ignores\n"
+        "# END drm-harness managed ignores\nkeep/\n"
+        "# BEGIN drm-harness managed ignores\nold/\n"
+        "# END drm-harness managed ignores\n"
     )
     expected = (
-        "# END drm-copilot managed ignores\nkeep/\n"
-        "# BEGIN drm-copilot managed ignores\n.claude/state/\n.codex/state/\n"
-        "# END drm-copilot managed ignores\n"
+        "# END drm-harness managed ignores\nkeep/\n"
+        "# BEGIN drm-harness managed ignores\n.claude/state/\n.codex/state/\n"
+        "# END drm-harness managed ignores\n"
     )
 
     result = module.merge_claude_gitignore(current)
@@ -208,8 +208,8 @@ def test_merge_sentinel_with_trailing_whitespace_does_not_match() -> None:
 
     module = _module()
     current = (
-        "# BEGIN drm-copilot managed ignores \n.claude/state/\n"
-        "# END drm-copilot managed ignores\n"
+        "# BEGIN drm-harness managed ignores \n.claude/state/\n"
+        "# END drm-harness managed ignores\n"
     )
 
     result = module.merge_claude_gitignore(current)
@@ -221,9 +221,9 @@ def test_merge_considers_only_first_begin_sentinel() -> None:
     """Only the first BEGIN sentinel opens the managed block."""
 
     module = _module()
-    current = BLOCK_TEXT + "x/\n# BEGIN drm-copilot managed ignores\ny/\n"
+    current = BLOCK_TEXT + "x/\n# BEGIN drm-harness managed ignores\ny/\n"
 
     result = module.merge_claude_gitignore(current)
 
     assert result == current
-    assert result.split("\n").count("# BEGIN drm-copilot managed ignores") == 2
+    assert result.split("\n").count("# BEGIN drm-harness managed ignores") == 2

@@ -18,8 +18,8 @@ import {
   type RecordingIntegrationFileSystem,
 } from "./integration-test-helpers";
 
-const DATA = ".github/drm-copilot/ci-required-checks.json";
-const CALLER = ".github/workflows/drm-copilot-ci.yml";
+const DATA = ".github/drm-harness/ci-required-checks.json";
+const CALLER = ".github/workflows/drm-harness-ci.yml";
 
 /** Files of a destination that passes every rule. */
 function validFiles(caller: string = CALLER_TEXT): Record<string, string> {

@@ -126,18 +126,18 @@ describe("inferCiWorkflowsMode", () => {
     expect(inferCiWorkflowsMode(undefined)).toBe("off");
     expect(
       inferCiWorkflowsMode(
-        manifestWith([".github/workflows/drm-copilot-ci.yml"]),
+        manifestWith([".github/workflows/drm-harness-ci.yml"]),
       ),
     ).toBe("off");
   });
 
-  it("infers copy from the data-file entry and a drm-copilot stem copy entry", () => {
+  it("infers copy from the data-file entry and a drm-harness stem copy entry", () => {
     expect(
       inferCiWorkflowsMode(
         manifestWith([
-          ".github/drm-copilot/ci-required-checks.json",
-          ".github/workflows/drm-copilot-ci.yml",
-          ".github/workflows/drm-copilot-dotnet.yml",
+          ".github/drm-harness/ci-required-checks.json",
+          ".github/workflows/drm-harness-ci.yml",
+          ".github/workflows/drm-harness-dotnet.yml",
         ]),
       ),
     ).toBe("copy");
@@ -147,8 +147,8 @@ describe("inferCiWorkflowsMode", () => {
     expect(
       inferCiWorkflowsMode(
         manifestWith([
-          ".github/drm-copilot/ci-required-checks.json",
-          ".github/workflows/drm-copilot-ci.yml",
+          ".github/drm-harness/ci-required-checks.json",
+          ".github/workflows/drm-harness-ci.yml",
         ]),
       ),
     ).toBe("reference");
@@ -264,7 +264,7 @@ describe("renderCiCaller", () => {
         `    uses: drmoisan/drm-copilot/.github/workflows/harness-${stem}.yml@v1.2.3`,
       );
     }
-    expect(text).not.toContain("drm-copilot-python.yml");
+    expect(text).not.toContain("drm-harness-python.yml");
   });
 
   it("reference mode passes no poshqc input", () => {

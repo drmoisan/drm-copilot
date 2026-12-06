@@ -9,7 +9,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import { toLegacyName } from "../../../src/lib/push-down/legacy-name-mapping";
 import {
+  CI_DATA_FILE_RELATIVE_PATH,
   CI_STEMS,
   ciFragmentSource,
   renderCiCaller,
@@ -62,7 +64,7 @@ const HARNESS = Object.fromEntries(
 ) as Record<(typeof CI_STEMS)[number], string>;
 
 const CONTRACT_INPUTS = {
-  callerTemplate: readBundle("caller/drm-copilot-ci.template.yml"),
+  callerTemplate: readBundle("caller/drm-harness-ci.template.yml"),
   dataText: readBundle("ci-required-checks.json"),
   mergeGateHookText: readFileSync(
     join(CLAUDE_HOOKS, "enforce-epic-merge-gate-child-ci.ps1"),
@@ -209,7 +211,7 @@ describe("destination CI contract", () => {
       required_contexts: ["CI Required Gate"],
       schema_version: "1.0.0",
       workflow: "CI",
-      workflow_file: ".github/workflows/drm-copilot-ci.yml",
+      workflow_file: ".github/workflows/drm-harness-ci.yml",
     });
   });
 
@@ -263,7 +265,7 @@ describe("destination CI contract", () => {
     // its byte identity is checked in push-down-ci-bundle-sync.test.ts.
     const declared = [
       "Set-CiRequiredChecks.ps1",
-      "caller/drm-copilot-ci.template.yml",
+      "caller/drm-harness-ci.template.yml",
       ...CI_STEMS.map((stem) => `caller/jobs/${stem}.yml`),
       "ci-required-checks.json",
     ].sort();
@@ -283,7 +285,12 @@ describe("destination CI contract", () => {
       ".agents/skills/execution-environment/SKILL.md",
       "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
     ];
-    const token = ".github/drm-copilot/ci-required-checks.json";
+    // Issue #1253: the token derives from the constant and its legacy form is
+    // accepted, so the assertion holds whichever side of the rename lands first.
+    const tokens = [
+      CI_DATA_FILE_RELATIVE_PATH,
+      toLegacyName(CI_DATA_FILE_RELATIVE_PATH),
+    ];
 
     for (const copy of copies) {
       const text = readRepo(copy).replace(/\r\n?/g, "\n");
@@ -292,7 +299,9 @@ describe("destination CI contract", () => {
       const section = text.slice(start, end < 0 ? undefined : end);
       const refresh = section.indexOf("- Refresh rule:");
       const skipped = section.indexOf("- Skipped-check semantics:");
-      const position = section.indexOf(token);
+      const position = Math.max(
+        ...tokens.map((token) => section.indexOf(token)),
+      );
 
       expect(start).toBeGreaterThanOrEqual(0);
       expect(refresh).toBeGreaterThanOrEqual(0);

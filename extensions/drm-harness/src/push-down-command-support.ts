@@ -62,5 +62,5 @@ export function countExclusionConflictLines(
  * @returns The notification message.
  */
 export function formatPushDownConflictMessage(count: number): string {
-  return `Push-down conflicts: ${String(count)}. See the drm-copilot output channel for the affected paths.`;
+  return `Push-down conflicts: ${String(count)}. See the drm-harness output channel for the affected paths.`;
 }

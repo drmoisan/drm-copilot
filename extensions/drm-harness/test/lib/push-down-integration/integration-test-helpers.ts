@@ -119,7 +119,7 @@ export const DATA_FILE_TEXT = `${JSON.stringify(
     required_contexts: ["CI Required Gate"],
     schema_version: "1.0.0",
     workflow: "CI",
-    workflow_file: ".github/workflows/drm-copilot-ci.yml",
+    workflow_file: ".github/workflows/drm-harness-ci.yml",
   },
   null,
   2,

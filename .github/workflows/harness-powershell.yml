@@ -1,4 +1,4 @@
-# Destination-generic PowerShell quality workflow delivered by the drm-copilot
+# Destination-generic PowerShell quality workflow delivered by the drm-harness
 # push-down (issue #1050). With poshqc true (reference mode) it loads PoshQC
 # from a side checkout of the harness source at the caller's pinned ref; with
 # poshqc false (copy mode) it runs Pester 6 directly.
@@ -60,7 +60,7 @@ jobs:
         with:
           repository: ${{ inputs.harness_repository }}
           ref: ${{ inputs.harness_ref }}
-          path: .drm-copilot-harness
+          path: .drm-harness-harness
 
       - name: Install Pester and PSScriptAnalyzer
         shell: pwsh
@@ -73,9 +73,9 @@ jobs:
         if: ${{ inputs.poshqc }}
         shell: pwsh
         run: |
-          Import-Module (Join-Path $env:GITHUB_WORKSPACE '.drm-copilot-harness/scripts/powershell/PoshQC/PoshQC.psd1') -Force
+          Import-Module (Join-Path $env:GITHUB_WORKSPACE '.drm-harness-harness/scripts/powershell/PoshQC/PoshQC.psd1') -Force
           New-Item -ItemType Directory -Force -Path artifacts/pester | Out-Null
-          $excluded = @('.git', '.venv', 'venv', 'node_modules', 'dist', 'build', '.pytest_cache', '__pycache__', '.mypy_cache', '.ruff_cache', '.vscode', '.idea', 'artifacts', '.vscode-test', '.drm-copilot-harness')
+          $excluded = @('.git', '.venv', 'venv', 'node_modules', 'dist', 'build', '.pytest_cache', '__pycache__', '.mypy_cache', '.ruff_cache', '.vscode', '.idea', 'artifacts', '.vscode-test', '.drm-harness-harness')
           Invoke-PoshQCTest -Root $PWD.Path -ExcludeDirs $excluded -TestResultPath artifacts/pester/pester-junit.xml -CoverageOutputPath artifacts/pester/powershell-coverage.xml
           exit 0
 

@@ -57,7 +57,7 @@ async function connect(server: Server): Promise<Session> {
 /** A repo-automation server over a real service and an in-memory destination. */
 function integrationServer(): Server {
   const fs = destination({
-    ".github/drm-copilot/ci-required-checks.json": DATA_FILE_TEXT,
+    ".github/drm-harness/ci-required-checks.json": DATA_FILE_TEXT,
     ".github/workflows/ci.yml": "name: CI\non: push\n",
   });
   return createRepoAutomationMcpServer({

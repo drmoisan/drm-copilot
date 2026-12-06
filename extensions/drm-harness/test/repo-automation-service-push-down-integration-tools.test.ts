@@ -30,7 +30,7 @@ function versionFixture(): RecordingIntegrationFileSystem {
     ".push-down-manifest.json": manifestText({
       codex: { packs: ["core", "typescript"] },
     }),
-    ".github/drm-copilot/ci-required-checks.json": DATA_FILE_TEXT,
+    ".github/drm-harness/ci-required-checks.json": DATA_FILE_TEXT,
     ".github/workflows/build.yml":
       "name: Build\non: push\njobs:\n  b:\n    steps:\n      - with:\n          node-version: '20'\n",
   });

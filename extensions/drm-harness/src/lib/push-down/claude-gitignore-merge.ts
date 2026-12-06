@@ -3,7 +3,7 @@
  *
  * Purpose:
  *     Compute the text a destination workspace's `.gitignore` should carry once
- *     the drm-copilot managed ignore entries are delivered into it. Issue #596:
+ *     the drm-harness managed ignore entries are delivered into it. Issue #596:
  *     the batch-budget and session-identity runtime state the pushed-down hooks
  *     write lives under `.claude/state/` and `.codex/state/`, and a destination
  *     workspace that does not ignore those paths reports them as untracked
@@ -35,16 +35,28 @@
  *     None. Every export is a constant or a pure function.
  */
 
+import { toLegacyName } from "./legacy-name-mapping";
+
 /** Destination-relative path of the file this module merges. */
 export const CLAUDE_GITIGNORE_RELATIVE_PATH = ".gitignore";
 
-/** Line that opens the drm-copilot managed ignore block. */
+/** Line that opens the drm-harness managed ignore block. */
 export const CLAUDE_GITIGNORE_BEGIN_SENTINEL =
-  "# BEGIN drm-copilot managed ignores";
+  "# BEGIN drm-harness managed ignores";
 
-/** Line that closes the drm-copilot managed ignore block. */
+/** Line that closes the drm-harness managed ignore block. */
 export const CLAUDE_GITIGNORE_END_SENTINEL =
-  "# END drm-copilot managed ignores";
+  "# END drm-harness managed ignores";
+
+/** Legacy opening sentinel of a block delivered under the old product name. */
+const LEGACY_GITIGNORE_BEGIN_SENTINEL = toLegacyName(
+  CLAUDE_GITIGNORE_BEGIN_SENTINEL,
+);
+
+/** Legacy closing sentinel of a block delivered under the old product name. */
+const LEGACY_GITIGNORE_END_SENTINEL = toLegacyName(
+  CLAUDE_GITIGNORE_END_SENTINEL,
+);
 
 /**
  * Ignore entries the push-down manages, in the order they are emitted.
@@ -102,7 +114,7 @@ function renderManagedBlock(): string[] {
 }
 
 /**
- * Merges the drm-copilot managed ignore block into a destination `.gitignore`.
+ * Merges the drm-harness managed ignore block into a destination `.gitignore`.
  *
  * @param currentText - The destination file's current text. The empty string
  *     represents an absent destination file and is a valid input.
@@ -113,7 +125,21 @@ export function mergeClaudeGitignore(currentText: string): string {
   const lines = toLines(normalizeLineEndings(currentText));
   const managedBlock = renderManagedBlock();
 
-  const beginIndex = lines.indexOf(CLAUDE_GITIGNORE_BEGIN_SENTINEL);
+  // Issue #1253: a destination that received the block under the old product
+  // name carries the legacy sentinels. When the renamed opener is absent, the
+  // legacy block is replaced in place by the renamed block, so no second block
+  // is appended; the legacy sentinels are derived from the renamed ones.
+  const legacy =
+    !lines.includes(CLAUDE_GITIGNORE_BEGIN_SENTINEL) &&
+    lines.includes(LEGACY_GITIGNORE_BEGIN_SENTINEL);
+  const opener = legacy
+    ? LEGACY_GITIGNORE_BEGIN_SENTINEL
+    : CLAUDE_GITIGNORE_BEGIN_SENTINEL;
+  const closer = legacy
+    ? LEGACY_GITIGNORE_END_SENTINEL
+    : CLAUDE_GITIGNORE_END_SENTINEL;
+
+  const beginIndex = lines.indexOf(opener);
   if (beginIndex === -1) {
     return appendManagedBlock(lines, managedBlock);
   }
@@ -122,9 +148,7 @@ export function mergeClaudeGitignore(currentText: string): string {
   // malformed block; only a closer at or after the opener delimits this one.
   // When no closer follows the opener the block is the opening line alone, so
   // every line after it is preserved as ordinary unmanaged content.
-  const endOffset = lines
-    .slice(beginIndex)
-    .indexOf(CLAUDE_GITIGNORE_END_SENTINEL);
+  const endOffset = lines.slice(beginIndex).indexOf(closer);
   const endIndex = endOffset === -1 ? beginIndex : beginIndex + endOffset;
 
   const merged = [
