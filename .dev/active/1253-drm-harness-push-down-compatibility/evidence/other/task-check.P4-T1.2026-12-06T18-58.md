@@ -1,0 +1,4 @@
+Timestamp: 2026-12-06T18-58
+Command: sh SCRATCH/issue-1253-dryrun.sh; pwsh -NoProfile -File scripts/product-rename/Invoke-ProductRenameGuard.ps1; sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester -TestPath tests/scripts/product-rename tests/scripts/workflows/ProductRenameGuardWorkflow.Tests.ps1
+EXIT_CODE: 0
+Output Summary: Changed files: scripts/product-rename/enforced/push-down.json (new marker). Selection rule: the tool and guard suites that validate markers and read the tool data (tests/scripts/product-rename, ProductRenameGuardWorkflow.Tests.ps1). JSON marker has no formatter in scope (the extension prettier globs do not cover scripts/). Final dry run 0 rewrites; guard exit 0, 0 findings, enforced=extension,harness,push-down,python,release; Pester 464 tests, 0 failures. Surface checks recorded in surface-checks.2026-12-06T18-57.md.

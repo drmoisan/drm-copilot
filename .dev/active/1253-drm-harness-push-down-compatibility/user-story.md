@@ -55,13 +55,13 @@ Without legacy recognition, an old destination also loses its CI refresh (the CI
 - [x] The server-key transition follows `MCP_SERVER_KEY_ALIASES`: with the empty list an old server key is reported; with `["drm-copilot"]` the alias key is accepted only when its server starts `@danmoisan/drm-harness-mcp`.
 - [x] An old destination keeps its CI refresh: the CI mode is inferred from legacy manifest entries, the legacy caller does not withhold the new caller, and the legacy caller and copies raise `legacy-path` items rather than collision, job-overlap, or version items.
 - [x] After a legacy CI file is removed, the next push-down drops its orphaned manifest entry, and the push-down deletes no file; orphaned entries whose file is present, or whose path is not a legacy path, are kept.
-- [ ] The `.gitignore` legacy managed block is replaced in place with no second block, idempotently, and no logic is added to the Python gitignore twin.
+- [x] The `.gitignore` legacy managed block is replaced in place with no second block, idempotently, and no logic is added to the Python gitignore twin.
 - [x] `Set-CiRequiredChecks.ps1` recognizes an existing ruleset with the legacy name, so `-Apply` creates no second ruleset.
 - [x] A dry run and an apply run produce the same item list, and detect reports the same items with `source: detect`.
-- [ ] No new validate rule is added, `schema_version` stays `1.0.0`, and the V4 check accepts both `drmoisan/drm-copilot` and `drmoisan/drm-harness` reference forms.
+- [x] No new validate rule is added, `schema_version` stays `1.0.0`, and the V4 check accepts both `drmoisan/drm-copilot` and `drmoisan/drm-harness` reference forms.
 - [x] The `push-down-integration` skill lists `legacy-name` and `legacy-path` with their resolution options, through its source and `Invoke-HarnessGeneration.ps1` only.
-- [ ] The compatibility data lives only in `<ext>/src/lib/push-down/legacy-name-mapping.ts`, matches the rename tool's mapping table pair for pair and in order under a Jest parity test, and is a declared exclusion from the sweep and the guard.
-- [ ] The push-down surface is swept only by the rename tool run with `-Surface push-down` (dry run, then apply, then a zero-change dry run), and no swept content is edited by hand.
+- [x] The compatibility data lives only in `<ext>/src/lib/push-down/legacy-name-mapping.ts`, matches the rename tool's mapping table pair for pair and in order under a Jest parity test, and is a declared exclusion from the sweep and the guard.
+- [x] The push-down surface is swept only by the rename tool run with `-Surface push-down` (dry run, then apply, then a zero-change dry run), and no swept content is edited by hand.
 - [ ] No old-name token remains in the push-down surface outside the exclusion list and compatibility mapping data; the surface's guard marker exists and the guard passes for it (pending integration CI).
 - [ ] Line >= 85% and branch >= 75% coverage on new TypeScript, with entries for both new modules in `<ext>/jest.push-down-coverage.json`.
 - [ ] The final QA loop passes locally and the full CI run on the epic integration PR is green (pending integration CI).
