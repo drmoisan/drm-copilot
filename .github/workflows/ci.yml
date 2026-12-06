@@ -121,6 +121,9 @@ jobs:
       contents: read
     uses: ./.github/workflows/_harness-self-test.yml
 
+  product-rename-guard:
+    uses: ./.github/workflows/_product-rename-guard.yml
+
   ci-required-gate:
     name: CI Required Gate
     needs:
@@ -136,6 +139,7 @@ jobs:
       - root-typescript-tests
       - npm-audit-gate
       - harness-self-test
+      - product-rename-guard
     if: always()
     runs-on: ubuntu-latest
     permissions:

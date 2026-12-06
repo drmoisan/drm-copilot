@@ -1,0 +1,29 @@
+name: Product Rename Guard (reusable)
+
+# Runs scripts/product-rename/Invoke-ProductRenameGuard.ps1 (issue #1250, epic #1249). Enforcement is
+# selected only by marker files under scripts/product-rename/enforced/, so this workflow never changes
+# when a surface is enforced. It reads no pull-request event field, declares no path filter, and needs
+# no gh token or network call.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  product-rename-guard:
+    name: Product Rename Guard
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run the product rename guard
+        shell: pwsh
+        run: ./scripts/product-rename/Invoke-ProductRenameGuard.ps1

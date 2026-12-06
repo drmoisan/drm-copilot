@@ -104,7 +104,7 @@ Describe 'ci.yml CI Required Gate job invariants' {
     It 'WG02-GATE-NEEDS-EVERY-OTHER-JOB needs exactly every other top-level ci.yml job (AC-02)' {
         $needs = @(& $script:GetNeedsList $script:JobText[$script:GateJobId])
 
-        $script:OtherJobIds.Count | Should -Be 12 -Because 'ci.yml has twelve jobs besides the gate'
+        $script:OtherJobIds.Count | Should -Be 13 -Because 'ci.yml has thirteen jobs besides the gate'
         (@($needs | Sort-Object) -join ',') | Should -BeExactly ($script:OtherJobIds -join ',') -Because 'a job missing from needs would not be enforced by the gate'
         @($needs | Select-Object -Unique).Count | Should -Be $needs.Count -Because 'needs lists each job once'
     }
