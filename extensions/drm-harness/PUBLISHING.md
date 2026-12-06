@@ -159,6 +159,16 @@ Newer `vsce` versions reject both. Use only `.vscodeignore`. Remove any
 PAT may have expired. Mint a new one (see One-Time Setup step 2) and run
 `vsce login DanMoisan` again.
 
+## First Release of the Renamed Listings
+
+The first release of the `DanMoisan.drm-harness` extension and the
+`@danmoisan/drm-harness-mcp` package follows a one-time procedure that differs
+from the routine release flow above: it includes an owner bootstrap of the new
+npm package, the creation of the npm trusted-publisher record and the
+Marketplace Trusted Publishing policy, and a verification step before any
+follow-up action. The procedure is recorded in issue #1254. Follow it for the
+first release, then use the routine flow for later releases.
+
 ## CI/CD
 
 The GitHub Actions workflow `.github/workflows/publish-extension.yml` publishes
@@ -187,6 +197,13 @@ warning, not a failure.
 waiting for npm, then confirms that each publish workflow started and prints
 the run URL of each. When an earlier run pushed only the `mcp-server-v<version>`
 tag at the current commit, the script resumes and pushes the remaining tag.
+
+The scheduled workflow `.github/workflows/verify-published-releases.yml` runs
+daily and on demand. It compares every pushed `mcp-server-v*` tag whose version
+is above the exclusive floor in `config/release-reconciliation-floor.json` with
+the versions published to npm, and fails when a tag has no published version.
+A failure of this workflow after a green publish run is not a failed release:
+query the registry and do not re-publish.
 
 Publishing uses Marketplace Trusted Publishing: the `publish` job requests a
 GitHub OIDC token (`id-token: write`) and `vsce` exchanges it for a short-lived
