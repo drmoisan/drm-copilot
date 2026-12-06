@@ -87,3 +87,83 @@ Describe "Invoke-ReleaseReconciliation.ps1 - tag-versus-registry reconciliation"
         @($report.UnpublishedVersion).Count | Should -Be 2
     }
 }
+
+# Issue #1254: the reconciliation gains an exclusive version floor so that the tags of
+# the pre-rename package are not compared with the registry of the renamed package. The
+# floor is always an in-memory input here; no file or manifest is read.
+Describe "Invoke-ReleaseReconciliation.ps1 - exclusive version floor" {
+    BeforeAll {
+        $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/Invoke-ReleaseReconciliation.ps1")).Path
+        . $script:scriptPath
+    }
+
+    It "drops a tag whose version equals the floor because the floor is exclusive" {
+        $result = @(Select-TagVersionAboveFloor -TagVersion @('1.1.0', '1.1.1') -VersionFloor '1.1.0')
+
+        $result.Count | Should -Be 1
+        $result[0] | Should -Be '1.1.1'
+    }
+
+    It "returns an empty result when the floor is above every tag version" {
+        $result = @(Select-TagVersionAboveFloor -TagVersion @('1.0.25', '1.1.0') -VersionFloor '9.0.0')
+
+        $result.Count | Should -Be 0
+    }
+
+    It "returns an empty result for an empty tag list" {
+        $result = @(Select-TagVersionAboveFloor -TagVersion @() -VersionFloor '1.0.0')
+
+        $result.Count | Should -Be 0
+    }
+
+    It "throws INVALID_VERSION_FLOOR for a floor that is not a version" {
+        { Select-TagVersionAboveFloor -TagVersion @('1.1.0') -VersionFloor 'not-a-version' } | Should -Throw -ExpectedMessage 'INVALID_VERSION_FLOOR:*'
+    }
+
+    It "throws INVALID_VERSION_FLOOR for a blank floor instead of disabling the filter" {
+        { Select-TagVersionAboveFloor -TagVersion @('1.1.0') -VersionFloor '   ' } | Should -Throw -ExpectedMessage 'INVALID_VERSION_FLOOR:*'
+        { Select-TagVersionAboveFloor -TagVersion @('1.1.0') -VersionFloor '' } | Should -Throw -ExpectedMessage 'INVALID_VERSION_FLOOR:*'
+    }
+
+    It "keeps only the tags above the floor from a mix and compares versions numerically" {
+        # '1.10.0' is greater than '1.9.0' numerically but smaller as a string.
+        $result = @(Select-TagVersionAboveFloor -TagVersion @('1.0.25', '1.9.0', '1.10.0', '2.0.0') -VersionFloor '1.9.0')
+
+        $result.Count | Should -Be 2
+        $result[0] | Should -Be '1.10.0'
+        $result[1] | Should -Be '2.0.0'
+    }
+
+    It "keeps a tag that does not parse as a version" {
+        $result = @(Select-TagVersionAboveFloor -TagVersion @('1.0.0', 'weird-tag', '3.0.0') -VersionFloor '2.0.0')
+
+        $result.Count | Should -Be 2
+        $result[0] | Should -Be 'weird-tag'
+        $result[1] | Should -Be '3.0.0'
+    }
+
+    It "excludes tags at or below the floor from the report when a floor is supplied" {
+        $report = Get-ReconciliationReport -TagVersion @('1.1.0', '2.0.1', '2.0.2') -PublishedVersion @('2.0.1') -VersionFloor '2.0.0'
+
+        $report.ExitCode | Should -Be 1
+        $report.Message | Should -Be 'UNPUBLISHED_TAG_VERSIONS: 2.0.2'
+    }
+
+    It "reports a floor-only comparison as clean when every tag above the floor is published" {
+        $report = Get-ReconciliationReport -TagVersion @('1.1.0', '2.0.1') -PublishedVersion @('2.0.1') -VersionFloor '2.0.0'
+
+        $report.ExitCode | Should -Be 0
+        $report.Message | Should -Be 'UNPUBLISHED_TAG_VERSIONS: none'
+    }
+
+    It "compares every tag version when no floor is supplied" {
+        $report = Get-ReconciliationReport -TagVersion @('1.1.0', '2.0.1') -PublishedVersion @('2.0.1')
+
+        $report.ExitCode | Should -Be 1
+        $report.Message | Should -Be 'UNPUBLISHED_TAG_VERSIONS: 1.1.0'
+    }
+
+    It "throws INVALID_VERSION_FLOOR from the report when a blank floor is supplied" {
+        { Get-ReconciliationReport -TagVersion @('1.1.0') -PublishedVersion @() -VersionFloor '' } | Should -Throw -ExpectedMessage 'INVALID_VERSION_FLOOR:*'
+    }
+}
