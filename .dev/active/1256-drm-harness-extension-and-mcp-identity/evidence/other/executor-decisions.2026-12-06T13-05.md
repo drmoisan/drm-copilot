@@ -1,0 +1,8 @@
+# Executor Decisions (#1256, final QA after the self-review fix)
+
+Timestamp: 2026-12-06T13-05
+Plan: .dev/active/1256-drm-harness-extension-and-mcp-identity/plan.2026-11-28T21-25.md
+Continues: executor-decisions.2026-12-06T12-36.md; ED-1 to ED-22 remain in force.
+
+- ED-23 ([P4-T3]): while the first self-review was being committed, the concurrent review's remediation-inputs.2026-12-06T11-52.md (written into this worktree by another agent; not staged by this run) reported finding F1: the README conflict sentence contradicts spec `## Constraints & Risks`. The finding was verified against the spec and `registerLegacyCommandAliases`, so the first self-review's PASS rows were wrong. Per [P4-T3] the FAIL was fixed (commit 2d2e7c6531e571143bba475517bbce624a0af6ba), [P4-T1] was re-run on that head (pass 4), and new comparison, verification, and self-review files were written with the stamp 2026-12-06T13-04. The reviewer's findings F2 (per-file TypeScript coverage) and F3 (full-suite PowerShell coverage) are answered by final-qc-jest-extension.2026-12-06T13-04.md and final-qc-pester.2026-12-06T13-04.md.
+- ED-24 ([P4-T1], finding F3): the launcher writes `artifacts/pester/pester-junit.xml` and `artifacts/pester/powershell-coverage.xml` only after a green run, and the full run carries the four pending-integration failures. The two files merged from the eight shard outputs of the pass-4 run (same PoshQC merge functions the launcher uses) were copied to `artifacts/pester/` (gitignored), so those paths hold full-suite data (97.04% repo-wide lines) at the final head. No Pester selection ran afterwards.
