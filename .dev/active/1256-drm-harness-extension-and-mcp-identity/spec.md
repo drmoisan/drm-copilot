@@ -159,7 +159,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [ ] AC-14: A second `-Surface extension` dry run after apply mode reports zero changes.
 - [ ] AC-15: The extension surface guard marker file `scripts/product-rename/enforced/extension.json` exists with `schema_version` 1, `surface` `extension`, and no `exclude` key, and the guard passes for the extension surface.
 - [x] AC-16: `.github/workflows/_drm-copilot-extension-tests.yml` keeps its file name, workflow `name:`, and job ids, and its path lines name `extensions/drm-harness`.
-- [ ] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
+- [x] AC-17: `src/lib/validate/semantic-mcp-identity.ts` rejects `mcp__drm-copilot__` transport ids (no dual acceptance).
 - [ ] AC-18: A planner test shows an old value with no new value at `Global` produces a `copy` operation for that key and target.
 - [ ] AC-19: A planner test shows an old value with no new value at `Workspace` produces a `copy` operation for that key and target.
 - [ ] AC-20: A planner test shows a new value with no old value produces no `copy` operation.
@@ -169,7 +169,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [ ] AC-24: An adapter test shows no `update` call names an old `drmCopilotExtension.` key.
 - [ ] AC-25: An adapter test shows the Global marker is written to `globalState` and the Workspace marker to `workspaceState` only after every update for that scope succeeds.
 - [ ] AC-26: An adapter test shows an `update` rejection logs the key and target and leaves that scope's marker unset.
-- [ ] AC-27: A contract test asserts that the alias suffix set equals the `contributes.commands` suffix set.
+- [x] AC-27: A contract test asserts that the alias suffix set equals the `contributes.commands` suffix set.
 - [ ] AC-28: A registrar test shows every alias forwards its arguments to the new id and returns the new command's result.
 - [ ] AC-29: A registrar test shows each alias shows a non-modal warning naming the old and new id.
 - [ ] AC-30: A registrar test shows each alias writes an output-channel line.
