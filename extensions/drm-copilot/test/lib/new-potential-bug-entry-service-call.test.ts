@@ -59,15 +59,14 @@ class InMemoryFileSystem implements FileSystem {
 }
 
 /**
- * Command runner stub that records invocations and returns a successful git
- * config result, so author resolution is deterministic.
+ * Command runner stub that records invocations. The author resolution starts
+ * no process (issue #1270), so a recorded call would be a defect.
  */
 function makeRunner(recordedArgs: string[][]): CommandRunner {
   return {
     run(args: readonly string[]): CommandResult {
       recordedArgs.push([...args]);
-      // Return a configured author for `git config user.name`.
-      return { stdout: "Jane Doe", stderr: "", code: 0 };
+      return { stdout: "Example Author", stderr: "", code: 0 };
     },
   };
 }
@@ -145,11 +144,8 @@ describe("newPotentialBugEntryServiceCall", () => {
       "WARNING: VS Code 'code' command not found. Open file manually:",
     );
     expect(logged[1]).toMatch(/^ {2}\/workspace\/docs\/features\/potential\//);
-    // The only runner invocation is the git author lookup; no `code` launch.
-    for (const args of recordedArgs) {
-      expect(args[0]).not.toMatch(/code/);
-    }
-    expect(recordedArgs.some((args) => args[0] === "git")).toBe(true);
+    // No runner invocation at all: no `code` launch and no `git config` call.
+    expect(recordedArgs).toEqual([]);
   });
 
   it("propagates the validation error for an invalid short name", () => {
@@ -169,5 +165,50 @@ describe("newPotentialBugEntryServiceCall", () => {
     ).toThrow(
       "Aborted: 'Invalid Name' is invalid. Use kebab-case letters/numbers only (e.g., api-timeout).",
     );
+  });
+
+  it("writes 'repository owner' by default and records no git config call", () => {
+    // Arrange
+    const fs = new InMemoryFileSystem();
+    fs.files.set(`${TEMPLATE_ROOT}/bug/potential_bug.md`, TEMPLATE);
+    const recordedArgs: string[][] = [];
+
+    // Act
+    newPotentialBugEntryServiceCall({
+      fileSystem: fs,
+      runner: makeRunner(recordedArgs),
+      workspaceRoot: "/workspace",
+      shortName: "api-timeout",
+      templateRoot: TEMPLATE_ROOT,
+    });
+
+    // Assert
+    const written = [...fs.files.entries()].find(([path]) =>
+      path.startsWith("/workspace/"),
+    );
+    expect(written?.[1]).toMatch(/by - Author: repository owner$/);
+    expect(recordedArgs).toEqual([]);
+  });
+
+  it("writes a trimmed author override", () => {
+    // Arrange
+    const fs = new InMemoryFileSystem();
+    fs.files.set(`${TEMPLATE_ROOT}/bug/potential_bug.md`, TEMPLATE);
+
+    // Act
+    newPotentialBugEntryServiceCall({
+      fileSystem: fs,
+      runner: makeRunner([]),
+      workspaceRoot: "/workspace",
+      shortName: "api-timeout",
+      templateRoot: TEMPLATE_ROOT,
+      author: "  Example Author  ",
+    });
+
+    // Assert
+    const written = [...fs.files.entries()].find(([path]) =>
+      path.startsWith("/workspace/"),
+    );
+    expect(written?.[1]).toMatch(/by - Author: Example Author$/);
   });
 });

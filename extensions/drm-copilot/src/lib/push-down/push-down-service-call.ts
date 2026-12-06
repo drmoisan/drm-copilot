@@ -26,7 +26,9 @@ import {
 } from "./codex-pack-selection";
 import { type CSharpVariant, type MemoryMode } from "./claude-pack-selection";
 import { type CiWorkflowsMode } from "./push-down-ci-workflows";
+import { type CommandRunner } from "../subprocess-runner";
 import { pushDownHarness } from "./push-down-harness";
+import { readGitUserName } from "./push-down-privacy-guard";
 import {
   type EcosystemName,
   type EcosystemSelectionInput,
@@ -63,6 +65,11 @@ export interface PushDownServiceCallInput {
   readonly overwriteUnmanaged?: boolean;
   /** Destination CI mode (issue #1050); omitted reuses the recorded mode. */
   readonly ciWorkflows?: CiWorkflowsMode;
+  /**
+   * Command runner that reads `git config user.name` for the privacy guard
+   * rule PD5 (issue #1270); omitted skips PD5.
+   */
+  readonly runner?: CommandRunner;
 }
 
 /** Input for the Copilot service call (adds the Copilot pack selection). */
@@ -124,6 +131,7 @@ function runServiceCall(
   selection: EcosystemSelectionInput,
   descriptor: ServiceCallDescriptor,
 ): PushDownServiceCallResult {
+  const runner = input.runner;
   const result = pushDownHarness({
     extensionRoot: input.extensionRoot,
     destinationRoot: toPosixPath(input.workspaceRoot),
@@ -135,6 +143,12 @@ function runServiceCall(
       ? {}
       : { ciWorkflows: input.ciWorkflows }),
     ...(input.clock === undefined ? {} : { clock: input.clock }),
+    ...(runner === undefined
+      ? {}
+      : {
+          gitUserName: (): string | undefined =>
+            readGitUserName(runner, input.workspaceRoot),
+        }),
   });
   // Exclusion and conflict lines reach the output channel through the log
   // sink and the caller through `warnings`; both stay silent when empty.

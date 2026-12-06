@@ -10,7 +10,8 @@
     For each skill copy, the ### Run Closing section (up to the next heading of level three
     or higher) must name every closing-step token, and ## Completion Requirements must name
     Run Closing. Every backticked git add or git commit span in the skill section must stage
-    or commit only literal paths under .dev/; the only
+    or commit only literal paths under .dev/ or, for agent memory (issue #1273),
+    .claude/agent-memory/; the only
     permitted git add -A or git add . spans are those inside a sentence that opens a
     prohibition with the word Never.
 
@@ -36,7 +37,8 @@ BeforeDiscovery {
 }
 
 BeforeAll {
-    $script:AllowedPathPrefixes = @('.dev/')
+    # Run Closing also stages agent memory notes (issue #1273, decision D-3).
+    $script:AllowedPathPrefixes = @('.dev/', '.claude/agent-memory/')
 
     # The staging sentence names the removed artifacts/orchestration/ alternative (issue #995).
     $script:RemovedAlternativePattern = 'or\s+`artifacts/orchestration/`'

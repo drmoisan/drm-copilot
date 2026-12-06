@@ -183,6 +183,11 @@ export const REPO_AUTOMATION_TOOL_DEFINITIONS: ReadonlyArray<ToolDefinition> = [
           type: "string",
           description: "Kebab-case short name for the potential bug entry.",
         },
+        author: {
+          type: "string",
+          description:
+            "Optional author written on the entry; trimmed, single line, no '<' or '>'. Defaults to 'repository owner'.",
+        },
       },
       required: ["workspace_root", "short_name"],
       additionalProperties: false,
@@ -199,6 +204,11 @@ export const REPO_AUTOMATION_TOOL_DEFINITIONS: ReadonlyArray<ToolDefinition> = [
         short_name: {
           type: "string",
           description: "Kebab-case short name for the potential entry.",
+        },
+        author: {
+          type: "string",
+          description:
+            "Optional author written on the entry; trimmed, single line, no '<' or '>'. Defaults to 'repository owner'.",
         },
       },
       required: ["workspace_root", "short_name"],

@@ -80,6 +80,26 @@ Describe 'Resolve-OrchestratorOutputItemTarget' {
         $target.WorktreeRoot | Should -BeNullOrEmpty
     }
 
+    It 'resolves a resume prompt with a branch label to the branch worktree among duplicate issue checkpoints' {
+        # Arrange: two item worktrees record issue 1274 (issue #1274, SH-4).
+        $duplicateText = @(
+            'worktree /synthetic-worktrees/main', 'branch refs/heads/main', '',
+            'worktree /synthetic-worktrees/item-1274-a', 'branch refs/heads/bug/sample-1274-a', '',
+            'worktree /synthetic-worktrees/item-1274-b', 'branch refs/heads/bug/sample-1274-b', ''
+        ) -join "`n"
+        $duplicateList = { param($SessionRoot) $null = $SessionRoot; $duplicateText }.GetNewClosure()
+        Mock Get-WorktreeItemCheckpointIssue { if ($WorktreeRoot -like '/synthetic-worktrees/item-1274-*') { 1274 } }
+        $reader = Get-TranscriptReader -Prompt "branch: bug/sample-1274-b`nCanonical issue number for this feature is 1274."
+
+        # Act
+        $target = Resolve-OrchestratorOutputItemTarget -ArtifactType 'orchestrator-state' -Envelope $script:Envelope -AgentOutput 'Done.' -CheckpointPath $script:Leaf `
+            -SessionRoot $script:SessionRoot -ReadTranscriptHead $reader -WorktreeListInvoker $duplicateList
+
+        # Assert
+        $target.Status | Should -Be 'Resolved' -Because 'the branch label selects one of the two worktrees recording the issue'
+        $target.WorktreeRoot | Should -Be '/synthetic-worktrees/item-1274-b'
+    }
+
     It 'returns Fallback when <Label>' -ForEach @(
         @{ Label = 'the envelope names no transcript'; Case = 'NoPath' }
         @{ Label = 'the reader returns null'; Case = 'NullReader' }

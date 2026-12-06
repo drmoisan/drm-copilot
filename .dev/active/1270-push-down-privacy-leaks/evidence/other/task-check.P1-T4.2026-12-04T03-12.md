@@ -1,0 +1,14 @@
+# Task Check P1-T4
+
+Timestamp: 2026-12-04T03-12
+Command: perl -pi substitutions (values read from git config at run time, never written to evidence); pwsh SCRATCH/issue-1270-static-ps.ps1 (6 hook test files); sh SCRATCH/issue-1270-ts-files-static.sh p1t4 (prettier, eslint, tsc, tsc test config); sh SCRATCH/issue-1270-static-py.sh (black, ruff, pyright); sh SCRATCH/issue-1270-sel.sh p1t4; launcher bats suite; sh SCRATCH/issue-1270-namecount.sh SCRATCH/issue-1270-ac6-files.txt
+EXIT_CODE: 0
+Output Summary:
+- Changed files (24): the six hook test files under tests/scripts/claude-hooks and tests/scripts/codex-hooks (account segment now example); extensions/drm-copilot/test/command-runtime.test.ts (/home/example, C:/Users/example); extensions/drm-copilot/test/fixtures/collect_commit_context.no_staged.fixture.txt and .staged.fixture.txt (Example Author <someone@example.invalid>); tests/fixtures/cleanup_worktrees/expected/report.residual_unique_doc.out; seven tests/fixtures/cleanup_worktrees/scenarios/*/rev-list.*.out files; tests/shell/test_cleanup_worktrees_classification.bats; tests/scripts/dev_tools/test_new_active_feature_folder_part3.py (Example Author)
+- Recount over the 23-file AC-6 set: user-name 0, given-name 0, home-account 0 in every file (counts only)
+- Static: PowerShell format drift 0, PSScriptAnalyzer findings 0 (6 files); prettier --check EXIT_CODE 0, eslint EXIT_CODE 0, tsc EXIT_CODE 0, tsc (tsconfig.jest.json) EXIT_CODE 0; black EXIT_CODE 0 (unchanged), ruff EXIT_CODE 0, pyright 0 errors
+- Selection rule: each changed test file itself, plus every test that reads a changed fixture (collect-commit-context suites read the two fixtures; the cleanup-worktrees bats files read the cleanup fixtures)
+- Pester (-TestPath the six hook suites): EXIT_CODE 0; 131 tests, 0 failures
+- Jest (test/command-runtime.test.ts, test/lib/collect-commit-context.test.ts, test/extension.collect-commit-context-inprocess.test.ts): EXIT_CODE 0; 3 suites, 23 tests passed
+- pytest (tests/scripts/dev_tools/test_new_active_feature_folder_part3.py): EXIT_CODE 0; 18 passed
+- bats (launcher suite bats; the runner accepts no file selection, so the whole bats suite ran): EXIT_CODE 1; 803 planned, 2 failed: tests/shell/test_cleanup_worktrees_dirt_classify.bats "dirt_typechange_delta ... (negative control)" and tests/shell/test_cleanup_worktrees_dirt_clear.bats "dirt_staged_tree_is_commit: injecting a git add call ... (negative control)". Both are negative-control tests that run git inside WSL against this linked worktree, whose .git pointer holds a Windows path that WSL git cannot follow; neither reads an author fixture or a file this task changed. Every test in tests/shell/test_cleanup_worktrees_classification.bats and every report-mode byte-identity test over the changed fixtures passed. Recorded as an environment failure; CI (shell-coverage job) is the authoritative bats run.

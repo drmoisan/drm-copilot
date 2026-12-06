@@ -23,6 +23,7 @@ tools:
   - "mcp__drm-copilot__run_poshqc_test"
   - "mcp__drm-copilot__run_poshqc_analyze_autofix"
   - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-copilot__resolve_policy_audit_template_asset"
 skills:
   - policy-compliance-order
   - atomic-plan-contract
@@ -73,6 +74,8 @@ For each task:
 5. **Check off**: Mark the task `[x]` in the canonical plan file on disk only when verification passes.
 
 `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
+
+**Task commits (issue #1274).** During the S5 execution delegation only, and not in an R3 remediation delegation, once a task is checked off the executor stages only the paths that task changed or created, with `git add -- <paths>` (or `git -C <abs W> add -- <paths>` when it is bound to a sibling worktree); it never runs `git add -A` or `git add .`, and never stages a path under `.claude/agent-memory/`. It then runs `git commit` with a single-quoted `-m` argument, or with `-F` and a message file under `SCRATCH`, never with a heredoc. After a `[phase-gate]` task passes and is committed, it runs `git push -u origin <branch>`, never a forced push.
 
 ## Toolchain Commands
 

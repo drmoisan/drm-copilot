@@ -75,6 +75,11 @@ export interface PushDownHarnessOptions {
    * the destination manifest, which is `off` without a CI data-file entry.
    */
   readonly ciWorkflows?: CiWorkflowsMode;
+  /**
+   * Provider of the git user name for the privacy guard rule PD5 (issue
+   * #1270); absent, empty, or throwing skips PD5.
+   */
+  readonly gitUserName?: () => string | undefined;
 }
 
 /** Result of {@link pushDownHarness}. */
@@ -280,6 +285,9 @@ export function pushDownHarness(
           payloadVersion,
           artifactRoot: options.destinationRoot,
           ...(options.clock === undefined ? {} : { clock: options.clock }),
+          ...(options.gitUserName === undefined
+            ? {}
+            : { gitUserName: options.gitUserName }),
         });
   const outcome = applied ?? planned;
   // Issue #1051: record the decisions the run could not make mechanically.

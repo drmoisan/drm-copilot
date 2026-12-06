@@ -91,6 +91,11 @@ You delegate exclusively through two channels:
 You do not delegate directly to `atomic-planner`, `atomic-executor`, or `feature-review`; those
 delegations belong to each child's own `orchestrator` instance.
 
+Every child delegation prompt carries the resolved `model_budget.fable_policy: <value>.` line
+(`.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`), and the coordinator
+never omits it. When the marker is absent, the value is `model_budget.fable_policy` in
+`config/orchestration-routing.json`, the single authority for the default.
+
 <!-- harness-section: wave-scheduling -->
 ## Wave Scheduling
 
@@ -152,6 +157,8 @@ full schema enforced by `validate_epic_orchestrator_state_text`, implemented in
 lifecycle timestamps), `epic_merge_pr`, `epic_issue_num`, `model_routing_receipts[]` (including the `pr-author` receipt recorded before the integration-to-`main` pull request, issue #663), and the three receipt arrays
 (`delegation_receipts[]`, `skill_receipts[]`, `mcp_call_receipts[]`) populated with the `epic`
 route's required names from `config/orchestration-routing.json`.
+
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `epic/<epic-slug>-integration` with each status-document or sync commit, after each child merge, and at halt or completion, never on the trunk, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
 
 <!-- harness-section: documentation-maintenance -->
 ## Documentation Maintenance
@@ -278,6 +285,8 @@ Maintain `artifacts/orchestration/epic-orchestrator-state.json` after every tran
 change, every wave change, and every final-PR transition. Persist the bounded maximum and each
 feature's issue/folder, unique branch/worktree, delegation receipt/id, delegation-bound model
 receipt, and launch receipt/status paths.
+
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `epic/<epic-slug>-integration` with each status-document or sync commit, after each child merge, and at halt or completion, never on the trunk, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
 
 <!-- harness-section: completion -->
 ## Completion

@@ -13,6 +13,7 @@ import {
   type ResolvePolicyAuditTemplateAssetInput,
   type RunPoshQCCommandInput,
   type RunPoshQCSuiteInput,
+  validateAuthorOverride,
   validateChoice,
   validateFeatureName,
   validateIssueNumber,
@@ -49,7 +50,11 @@ export function resolveNewPotentialEntryInvocation(
     return { mode: "interactive" };
   }
 
-  const parsedArgs = parseWorkflowCommandArguments(rawArgs, ["-ShortName"]);
+  const parsedArgs = parseWorkflowCommandArguments(rawArgs, [
+    "-ShortName",
+    "-Author",
+  ]);
+  const author = getOptionalFlagValue(parsedArgs, "-Author");
   return {
     mode: "direct",
     input: {
@@ -57,6 +62,9 @@ export function resolveNewPotentialEntryInvocation(
         getRequiredFlagValue(parsedArgs, "-ShortName"),
         "-ShortName",
       ),
+      ...(author === undefined
+        ? {}
+        : { author: validateAuthorOverride(author, "-Author") }),
     },
   };
 }
@@ -68,7 +76,11 @@ export function resolveNewPotentialBugEntryInvocation(
     return { mode: "interactive" };
   }
 
-  const parsedArgs = parseWorkflowCommandArguments(rawArgs, ["--short-name"]);
+  const parsedArgs = parseWorkflowCommandArguments(rawArgs, [
+    "--short-name",
+    "--author",
+  ]);
+  const author = getOptionalFlagValue(parsedArgs, "--author");
   return {
     mode: "direct",
     input: {
@@ -76,6 +88,9 @@ export function resolveNewPotentialBugEntryInvocation(
         getRequiredFlagValue(parsedArgs, "--short-name"),
         "--short-name",
       ),
+      ...(author === undefined
+        ? {}
+        : { author: validateAuthorOverride(author, "--author") }),
     },
   };
 }

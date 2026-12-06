@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "id": "PD1",
+      "kind": "regex",
+      "source": "[A-Za-z]:[\\\\/]+[Uu][Ss][Ee][Rr][Ss][\\\\/]+[A-Za-z0-9]",
+      "flags": "",
+      "description": "Windows drive-letter path under the Users folder with either separator; a placeholder segment that begins with < does not match."
+    },
+    {
+      "id": "PD2",
+      "kind": "regex",
+      "source": "/Users/[A-Za-z0-9][^/\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]*/",
+      "flags": "",
+      "description": "macOS home path /Users/<name>/; case-sensitive, so a lower-case /users/ URL path does not match. The name segment excludes / and the explicit whitespace class U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF (the PD5 trim set), because the JavaScript and .NET whitespace shorthand classes differ."
+    },
+    {
+      "id": "PD3",
+      "kind": "regex",
+      "source": "/home/[A-Za-z0-9][^/\\t\\n\\v\\f\\r \\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF]*/",
+      "flags": "",
+      "description": "Linux home path /home/<name>/; a placeholder segment that begins with < does not match. The name segment excludes / and the explicit whitespace class U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF (the PD5 trim set), because the JavaScript and .NET whitespace shorthand classes differ."
+    },
+    {
+      "id": "PD4",
+      "kind": "regex",
+      "source": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "flags": "",
+      "description": "Email address; an address whose local part or domain contains noreply is allowed by the allow rule."
+    },
+    {
+      "id": "PD5",
+      "kind": "git-user-name",
+      "description": "Literal match of the git config user.name value after the normalization below; skipped when the value is empty, unset, unreadable, or normalizes to an empty string. Publisher guard only.",
+      "normalization": "Applied to both the user name and the scanned text, identically in the TypeScript and PowerShell guards: (1) strip leading and trailing code points of the set U+0009 to U+000D, U+0020, U+0085, U+00A0, U+1680, U+2000 to U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF; (2) Unicode NFC, skipped when the string holds an unpaired surrogate, U+FFFE, or a code point of the pinned data file push-down-privacy-nfc-skip.json (in extensions/drm-copilot/src/lib/push-down/), which lists the code points unassigned in Unicode 17.0 and the code points newer than the baseline Unicode version B = 14.0 that have a canonical decomposition, a non-zero canonical combining class, or are a component of a decomposition, so that runtimes whose normalization data is Unicode 14.0 or later compose identically; (3) per-code-point lowering that reads no runtime case data: U+0130 maps to U+0069, A to Z map to a to z, every other code point maps through the pinned Unicode 17.0 data file push-down-privacy-lowercase.json (in extensions/drm-copilot/src/lib/push-down/) and is kept when that file does not list it, and unpaired surrogates pass through. PD5 is reported when the normalized name is non-empty and the normalized text contains it by ordinal comparison. No full case folding: U+00DF is not expanded, U+0131 stays distinct from i, and internal whitespace is not collapsed."
+    }
+  ],
+  "allow": [
+    {
+      "pattern_id": "PD4",
+      "rule": "noreply",
+      "reason": "Commit trailers and bot identities use noreply addresses, which identify no person."
+    }
+  ]
+}

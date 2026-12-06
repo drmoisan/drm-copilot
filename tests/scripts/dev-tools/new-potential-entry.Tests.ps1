@@ -84,46 +84,108 @@ Describe "new-potential-entry.ps1 - Get-AuthorName" {
         $script:scriptPath = Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/new-potential-entry.ps1"
     }
 
-    Context "Author name retrieval" {
+    Context "Author resolution (issue #1270)" {
         BeforeEach {
             . (Import-ScriptFunction -Path $script:scriptPath -Name "Get-AuthorName")
         }
 
-        It "returns git config user.name when available" {
-            $result = Get-AuthorName `
-                -GetCommand { param($Name) $null = $Name; [pscustomobject]@{ Name = 'git' } } `
-                -GetGitConfig { param($Key) $null = $Key; "John Doe" }
-            $result | Should -Be "John Doe"
+        It "returns 'repository owner' when no -Author is supplied" {
+            Get-AuthorName | Should -BeExactly 'repository owner'
         }
 
-        It "falls back to USERNAME environment variable when git fails" {
-            $result = Get-AuthorName `
-                -GetGitConfig { param($Key) $null = $Key; $null } `
-                -GetEnvironmentVariable { param($Name) $null = $Name; "WindowsUser" }
-            $result | Should -Be "WindowsUser"
+        It "returns the trimmed -Author override" {
+            Get-AuthorName -Author '  Example Author  ' | Should -BeExactly 'Example Author'
         }
 
-        It "falls back to USERNAME environment variable when git is unavailable" {
-            $result = Get-AuthorName `
-                -GetCommand { param($Name) $null = $Name; $null } `
-                -GetGitConfig { throw 'git should not be called when unavailable' } `
-                -GetEnvironmentVariable { param($Name) $null = $Name; "WindowsUser" }
-            $result | Should -Be "WindowsUser"
+        It "rejects an empty -Author naming Author and the rule" {
+            { Get-AuthorName -Author '   ' } | Should -Throw 'Aborted: Author must not be empty or whitespace only.'
         }
 
-        It "returns 'Unknown' when git returns empty and no USERNAME" {
-            $result = Get-AuthorName `
-                -GetGitConfig { param($Key) $null = $Key; "" } `
-                -GetEnvironmentVariable { param($Name) $null = $Name; $null }
-            $result | Should -Be "Unknown"
+        It "rejects a multi-line -Author" {
+            { Get-AuthorName -Author "Example`nAuthor" } | Should -Throw 'Aborted: Author must be a single line (no CR or LF).'
         }
 
-        It "returns 'Unknown' when git returns whitespace only" {
-            $result = Get-AuthorName `
-                -GetGitConfig { param($Key) $null = $Key; "   " } `
-                -GetEnvironmentVariable { param($Name) $null = $Name; $null }
-            $result | Should -Be "Unknown"
+        It "rejects an angle-bracketed -Author" {
+            { Get-AuthorName -Author 'Example <x>' } | Should -Throw "Aborted: Author must not contain '<' or '>'."
         }
+    }
+
+    Context "No git or USERNAME read (issue #1270)" {
+        It "holds no git command invocation and no USERNAME read in the script" {
+            # Arrange: an AST check replaces a git mock, which the PowerShell rule forbids.
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+                (Resolve-Path -Path $script:scriptPath).Path, [ref]$null, [ref]$null)
+
+            # Act
+            $gitCommands = @($ast.FindAll({
+                        param($node)
+                        $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'git'
+                    }, $true))
+            $usernameReads = @($ast.FindAll({
+                        param($node)
+                        $node -is [System.Management.Automation.Language.StringConstantExpressionAst] -and $node.Value -eq 'USERNAME'
+                    }, $true))
+
+            # Assert
+            $gitCommands.Count | Should -Be 0
+            $usernameReads.Count | Should -Be 0
+        }
+
+        It "declares no GetGitConfig or GetEnvironmentVariable parameter on Get-AuthorName" {
+            # Arrange
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+                (Resolve-Path -Path $script:scriptPath).Path, [ref]$null, [ref]$null)
+
+            # Act
+            $function = @($ast.FindAll({
+                        param($node)
+                        $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-AuthorName'
+                    }, $true))[0]
+            $names = @($function.Body.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+
+            # Assert
+            $names | Should -Be @('Author')
+        }
+    }
+}
+
+Describe "new-potential-entry.ps1 - written author line (issue #1270)" {
+    BeforeAll {
+        $script:entryScriptPath = (
+            Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/dev-tools/new-potential-entry.ps1")
+        ).Path
+    }
+
+    BeforeEach {
+        Mock -CommandName Get-Date -MockWith {
+            param([string] $Format)
+            switch ($Format) {
+                "yyyy-MM-dd" { return "2026-03-15" }
+                "yyyy-MM-ddTHH-mm" { return "2026-03-15T00-00" }
+                default { throw "Unexpected date format: $Format" }
+            }
+        }
+        Mock -CommandName Test-Path -MockWith { $true }
+        Mock -CommandName Copy-Item -MockWith { }
+        Mock -CommandName New-Item -MockWith { }
+        Mock -CommandName Get-Content -MockWith { "# <feature-name> (Potential)`n- Author: name" }
+        Mock -CommandName Set-Content -MockWith { }
+        Mock -CommandName Get-Command -MockWith { $null }
+        Mock -CommandName Get-Process -MockWith { $null }
+        Mock -CommandName Write-Output -MockWith { }
+        Mock -CommandName Write-Warning -MockWith { }
+    }
+
+    It "writes '- Author: repository owner' without -Author" {
+        & $script:entryScriptPath -ShortName 'my-feature'
+
+        Should -Invoke -CommandName Set-Content -Times 1 -Exactly -ParameterFilter { "$Value" -match '- Author: repository owner$' }
+    }
+
+    It "writes the trimmed override for a padded -Author" {
+        & $script:entryScriptPath -ShortName 'my-feature' -Author '  Example Author  '
+
+        Should -Invoke -CommandName Set-Content -Times 1 -Exactly -ParameterFilter { "$Value" -match '- Author: Example Author$' }
     }
 }
 

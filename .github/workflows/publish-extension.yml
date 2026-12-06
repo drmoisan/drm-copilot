@@ -40,6 +40,12 @@ jobs:
     name: Publish to Marketplace
     needs: drm-copilot-extension-tests
     runs-on: ubuntu-latest
+    # Issue #723: the gate step below may wait up to 244 minutes for npm; the job limit
+    # sits above the step limit and below the 360-minute ceiling of GitHub-hosted runners.
+    timeout-minutes: 330
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -47,7 +53,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install extension dependencies
         run: npm --prefix extensions/drm-copilot ci
@@ -57,9 +63,24 @@ jobs:
 
       - name: Package extension
         working-directory: extensions/drm-copilot
-        run: npx --yes @vscode/vsce package
+        run: npx --yes @vscode/vsce@^4.1.1 package
+
+      # Issue #723: the extension ships a Codex MCP configuration that pins an exact
+      # @danmoisan/drm-copilot-mcp version, so the Marketplace publish runs only after npm
+      # lists that version. The script reads the pin from the bundled configuration that
+      # 'vsce package' packed, polls npm once a minute for 244 minutes, and fails with a
+      # recovery message when the pin is unreadable or the version is not listed in time.
+      # A failure here leaves nothing published, so re-running the failed job is safe. The
+      # script runs in a child process and its explicit exit code is propagated.
+      - name: Wait for the pinned MCP server version on npm
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        timeout-minutes: 300
+        run: |
+          pwsh -NoProfile -File ./scripts/ci/Wait-PinnedMcpServerVersion.ps1 -IntervalSeconds 60 -MaxAttempts 245
+          exit $LASTEXITCODE
 
       - name: Publish to Marketplace
         if: startsWith(github.ref, 'refs/tags/v')
         working-directory: extensions/drm-copilot
-        run: npx --yes @vscode/vsce publish --pat ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce@^4.1.1 publish --oidc

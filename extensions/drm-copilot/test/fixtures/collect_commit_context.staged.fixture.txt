@@ -62,9 +62,9 @@ scripts/dev_tools/collect_commit_context.py
 ===== Last commit (header only) =====
 
 commit abcdef1234567890abcdef1234567890abcdef12
-Author:     Dan Moisan <dan@example.test>
+Author:     Example Author <someone@example.invalid>
 AuthorDate: Tue, 3 Mar 2026 20:11:00 +0000
-Commit:     Dan Moisan <dan@example.test>
+Commit:     Example Author <someone@example.invalid>
 CommitDate: Tue, 3 Mar 2026 20:11:00 +0000
 
     Add collect commit context scaffold wiring

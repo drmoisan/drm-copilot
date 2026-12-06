@@ -7,13 +7,18 @@
  */
 import { describe, expect, it } from "@jest/globals";
 
-import { splitIndexLines } from "../../../src/lib/additive-index/additive-index-lines";
+import {
+  decodeIndexBlob,
+  splitIndexLines,
+} from "../../../src/lib/additive-index/additive-index-lines";
 import {
   checkNeverDropPostcondition,
   mergeAdditiveIndex,
   REFUSAL_REASONS,
   type UnionOutcome,
 } from "../../../src/lib/additive-index/additive-index-union";
+
+import { blob } from "./additive-index-fakes";
 
 /** Build a decoded stage from lines joined with LF terminators. */
 function lf(...lines: string[]): { text: string; hasBom: boolean } {
@@ -522,5 +527,36 @@ describe("mergeAdditiveIndex: line endings and BOM", () => {
       }),
     );
     expect(outcome.text).toBe("a\no\nt\n");
+  });
+});
+
+describe("mergeAdditiveIndex: agent memory index (issue #1273)", () => {
+  it("AC-32: a MEMORY.md conflict keeps both appended entries and drops a duplicate link target", () => {
+    // Arrange: decode base, ours, and theirs stages of an agent MEMORY.md from blobs.
+    const decode = (text: string): { text: string; hasBom: boolean } => {
+      const decoded = decodeIndexBlob(blob(text));
+      if (decoded === null) {
+        throw new Error("the memory index stage must decode as UTF-8");
+      }
+      return decoded;
+    };
+    const head =
+      "# Agent Memory Index\n\n- [Existing](existing.md) - kept note\n";
+    const base = decode(head);
+    const ours = decode(`${head}- [Ours note](ours-note.md) - from ours\n`);
+    const theirs = decode(
+      `${head}- [Theirs note](theirs-note.md) - from theirs\n- [Ours again](./ours-note.md) - duplicate target\n`,
+    );
+
+    // Act
+    const outcome = expectResolved(mergeAdditiveIndex({ base, ours, theirs }));
+
+    // Assert
+    expect(outcome.text).toBe(
+      `${head}- [Ours note](ours-note.md) - from ours\n- [Theirs note](theirs-note.md) - from theirs\n`,
+    );
+    expect(outcome.addedFromOurs).toBe(1);
+    expect(outcome.addedFromTheirs).toBe(1);
+    expect(outcome.duplicatesDropped).toBe(1);
   });
 });

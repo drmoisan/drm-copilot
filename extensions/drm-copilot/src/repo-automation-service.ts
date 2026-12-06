@@ -173,6 +173,7 @@ class DefaultRepoAutomationService
       fs: options.pushDownFileSystem ?? new RealPushDownFileSystem(),
       extensionRoot: this.extensionRoot,
       log: (message) => this.output.appendLine(message),
+      runner: this.runner,
     };
   }
   async collectCommitContext(
@@ -235,7 +236,10 @@ class DefaultRepoAutomationService
     return runPushDownClaudeCustomizations(input, this.pushDownDeps);
   }
   async newPotentialBugEntry(
-    input: WorkspaceExecutionInput & { readonly shortName: string },
+    input: WorkspaceExecutionInput & {
+      readonly shortName: string;
+      readonly author?: string;
+    },
   ): Promise<RepoAutomationExecutionResult> {
     // In-process TS port of new_potential_bug_entry.py (F6): delegate to the
     // extracted helper instead of spawning the bundled Python script. The helper
@@ -246,11 +250,15 @@ class DefaultRepoAutomationService
       workspaceRoot: input.workspaceRoot,
       shortName: input.shortName,
       templateRoot: this.templateRoot,
+      ...(input.author === undefined ? {} : { author: input.author }),
       log: (message) => this.output.appendLine(message),
     });
   }
   async newPotentialEntry(
-    input: WorkspaceExecutionInput & { readonly shortName: string },
+    input: WorkspaceExecutionInput & {
+      readonly shortName: string;
+      readonly author?: string;
+    },
   ): Promise<RepoAutomationExecutionResult> {
     const args = [
       "-ShortName",
@@ -266,6 +274,11 @@ class DefaultRepoAutomationService
     );
     if (docsRoot !== DEFAULT_DEVELOPMENT_DOCS_ROOT) {
       args.push("-DevelopmentDocsRoot", docsRoot);
+    }
+    // Issue #1270: pass -Author only for an override, so the default argv
+    // stays byte-identical.
+    if (input.author !== undefined) {
+      args.push("-Author", input.author);
     }
     return this.executeScript({
       tool: "new_potential_entry",

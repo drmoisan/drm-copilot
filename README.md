@@ -452,12 +452,17 @@ The repository uses the following GitHub Actions workflows under [.github/workfl
 - Publish steps: install `packages/mcp-server` dependencies, run `prepack`, build `out/mcp-server.js`, then `npm publish --provenance --access public`.
 - Credential: publication uses npm trusted publishing over OIDC (workflow permission `id-token: write`); no npm token secret is used.
 - Release prerequisite: keep `packages/mcp-server/package.json` and `extensions/drm-copilot/package.json` version values aligned before tagging.
+- Idempotent publish: a step before publish runs `npm view` on the exact version; when that version already resolves, the publish step is skipped, so a re-run of the workflow does not fail on an existing version.
+- Propagation: after publish, the workflow polls the registry for about 10 minutes. A version that is still not listed produces a warning, not a failure; a registry that lists a different version fails the job. The extension workflow, not this workflow, waits for the version before it publishes.
+- Tag push: `scripts/dev-tools/Invoke-ReleaseTagPush.ps1` pushes the `mcp-server-v<version>` tag and the `v<version>` tag without waiting for npm, then confirms that each publish workflow started and prints the run URL of each. When an earlier run pushed only the `mcp-server-v<version>` tag at the current commit, the script resumes and pushes the remaining tag; it stops when the release tag already exists or when the remote `mcp-server-v<version>` tag points at a different commit.
 
 ### VS Code extension release procedure
 
 - Trigger: push a git tag matching `v*`.
 - Gate: the extension test matrix runs before publish.
-- Publish: the workflow builds and packages the extension with `@vscode/vsce` and publishes with `@vscode/vsce publish`, using the repository secret `VSCE_PAT`.
+- npm gate: before the Marketplace publish step, `scripts/ci/Wait-PinnedMcpServerVersion.ps1` reads the MCP server version pinned in the bundled Codex configuration and polls `npm view` on that exact version every 60 seconds for up to 245 attempts (about four hours). The gate step has a 300-minute timeout and the job has a 330-minute timeout. The extension is not published until npm lists the pinned version.
+- Gate-timeout recovery: when the gate fails, the Marketplace publish never ran. Wait until `npm view` lists the pinned version, then re-run the failed job of `publish-extension.yml`.
+- Publish: the workflow builds and packages the extension with `@vscode/vsce` and publishes with `@vscode/vsce publish --oidc` using Marketplace Trusted Publishing, so no secret is required; the trust policy is configured in the Marketplace publisher management page.
 
 ## Policy and skills references
 

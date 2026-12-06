@@ -159,15 +159,38 @@ Newer `vsce` versions reject both. Use only `.vscodeignore`. Remove any
 PAT may have expired. Mint a new one (see One-Time Setup step 2) and run
 `vsce login DanMoisan` again.
 
-## CI/CD (Future)
+## CI/CD
 
-A GitHub Actions workflow can automate publishing on tag push. Create
-`.github/workflows/publish-extension.yml` that:
+The GitHub Actions workflow `.github/workflows/publish-extension.yml` publishes
+the extension on push of a tag matching `v*`. After the extension test matrix
+passes, it restores Node, installs dependencies in `extensions/drm-copilot/`,
+runs `npm run compile`, packages the extension, and calls
+`vsce publish --oidc`.
 
-1. Triggers on push of tags matching `v*`.
-2. Restores Node and runs `npm install` in `extensions/drm-copilot/`.
-3. Runs `npm run compile`.
-4. Calls `vsce publish --pat ${{ secrets.VSCE_PAT }}`.
+Before the Marketplace publish step, the gate step runs
+`scripts/ci/Wait-PinnedMcpServerVersion.ps1`. The script reads the MCP server
+version pinned in the bundled Codex configuration and polls `npm view` on that
+exact version every 60 seconds for up to 245 attempts, about four hours. The
+gate step has a 300-minute timeout and the `publish` job has a 330-minute
+timeout, so an extension is never published before npm lists the pinned
+version.
 
-The PAT is stored as a repository secret named `VSCE_PAT`. This is not yet
-implemented; the manual script is the current workflow.
+When the gate fails, the Marketplace publish never ran. Wait until `npm view`
+lists the pinned version, then re-run the failed job of `publish-extension.yml`.
+
+The MCP server workflow, `.github/workflows/publish-mcp-npm.yml`, skips its npm
+publish step when the exact version already resolves, so a re-run is safe. Its
+propagation poll after publish reports a version that is still not listed as a
+warning, not a failure.
+
+`scripts/dev-tools/Invoke-ReleaseTagPush.ps1` pushes both release tags without
+waiting for npm, then confirms that each publish workflow started and prints
+the run URL of each. When an earlier run pushed only the `mcp-server-v<version>`
+tag at the current commit, the script resumes and pushes the remaining tag.
+
+Publishing uses Marketplace Trusted Publishing: the `publish` job requests a
+GitHub OIDC token (`id-token: write`) and `vsce` exchanges it for a short-lived
+Marketplace credential. No secret is required. The trust policy (repository
+owner, repository, workflow file `publish-extension.yml`, and an empty
+environment) is configured in the Marketplace publisher management page for the
+publisher.

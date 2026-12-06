@@ -195,7 +195,7 @@ Each entry records one delegation with the shape `{ agent, phase, complexity_ban
 <!-- harness-section: model-budget-contract -->
 ## Model-Budget Contract
 
-The session `model_budget.fable_policy` switch is a three-way enum `disabled | available | preferred` defined in `config/orchestration-routing.json`, defaulting to `disabled`. It governs only the delegation model tier and is not a route input. `disabled` removes `fable` from the consideration set and clamps `fable` cells to `opus`; `available` applies the base `complexity_to_model` table as-is; `preferred` applies the `preferred_overlay` (which redirects only the C3 cell to `fable` for the overlay agents `atomic-planner`, `prd-feature`, `feature-review`, `task-researcher`) and leaves `atomic-executor` and `pr-author` C3 cells at `opus`. `route` is never an input to model selection.
+The session `model_budget.fable_policy` switch is a three-way enum `disabled | available | preferred` defined in `config/orchestration-routing.json`. When the marker is absent, the value is `model_budget.fable_policy` in `config/orchestration-routing.json`, the single authority for the default. It governs only the delegation model tier and is not a route input. `disabled` removes `fable` from the consideration set and clamps `fable` cells to `opus`; `available` applies the base `complexity_to_model` table as-is; `preferred` applies the `preferred_overlay` (which redirects only the C3 cell to `fable` for the overlay agents `atomic-planner`, `prd-feature`, `feature-review`, `task-researcher`) and leaves `atomic-executor` and `pr-author` C3 cells at `opus`. `route` is never an input to model selection.
 
 <!-- harness-section: require-model-routing-mode-scope-and-backward-comp -->
 ## Require-Model-Routing Mode Scope and Backward Compatibility
@@ -442,6 +442,15 @@ At start, argv[0] resolves to an application through PATH (and PATHEXT on Window
 - **Preimplementation allowance.** `Get-EpicRegenerationAllowance` in `hook-epic-regeneration.ps1`, byte-identical in `.claude/hooks/` and `.codex/hooks/`, is called by the epic-scope gate only for the exact `merge-in-progress` readiness failure. It admits one `git add` or `git commit` of configured generated paths on the integration branch, and nothing when the config is absent or invalid.
 
 Honest disclosure: the merge-gate check and the preimplementation allowance are policy-level controls, not security controls. A writer in the same session can author `regeneration_events[]` and a delta outcome; the controls prove internal consistency, not origin. The delta outcome is not a full review, and the review/verdict status names the last full review's audit file.
+
+<!-- harness-section: gate-denial-key-issue-1274 -->
+## Gate Denial Key (issue #1274)
+
+An `orchestrator-state` checkpoint may carry the optional top-level key `gate_denial`, which records the preimplementation gate refusal that stopped an item.
+
+- **Fields.** `gate_denial` is an object with string fields `code` (for example `PREIMPLEMENTATION_GATE_BLOCKED`), `reason_code` (for example `target-mixed`), `detail` (the deny text with no absolute path; paths are reduced to their worktree-relative form or `<W>`), and `recovery` (for example `/child-worktree-recovery`, or an empty string).
+- **Vocabulary unchanged.** A checkpoint that carries `gate_denial` records `blocked_reason` `policy_hold`. The key adds no blocked-reason value, the existing validators accept it unchanged, and a checkpoint without the key validates exactly as before.
+- **Record and clear.** The orchestrator records `gate_denial` when a child or worker return reports a preimplementation gate denial, and clears it when the item resumes. The epic progress report renders `policy_hold (gate: <reason_code>; recovery: <recovery>)` from it.
 
 <!-- harness-section: release-commit-allowance-scope -->
 ## Release-Commit Allowance Scope

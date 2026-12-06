@@ -340,3 +340,114 @@ describe("applyPushDownPlan", () => {
     expect(applied.summary.finishedAt).toBeInstanceOf(Date);
   });
 });
+
+describe("applyPushDownPlan privacy guard (issue #1270)", () => {
+  /** Plan one layer whose single payload file holds the given text. */
+  function planWithPayload(name: "claude" | "codex" | "copilot", text: string) {
+    const fs = buildInMemoryFileSystem({ [`/src/${name}/.x/skill.md`]: text }, [
+      "/dest",
+    ]);
+    const planned = runPushDownPipeline({
+      repoRoot: "/src",
+      destinationRoot: "/dest",
+      fs,
+      buildLayers: () => [makeTestLayer(fs, name)],
+      clock: CLOCK,
+    });
+    return { fs, planned };
+  }
+
+  it.each([
+    ["claude", "C:\\Users\\example\\repos\\sample", "PD1"],
+    ["codex", "contact someone@example.invalid", "PD4"],
+    ["copilot", "path C:/Users/example/repos", "PD1"],
+  ] as const)(
+    "throws before any write for a %s payload with a finding",
+    (name, text, patternId) => {
+      // Arrange
+      const { fs, planned } = planWithPayload(name, text);
+      const writesBefore = fs.writtenPaths.length;
+
+      // Act
+      let message = "";
+      try {
+        applyPushDownPlan(planned, { payloadVersion: "1.0.0", clock: CLOCK });
+      } catch (error) {
+        message = (error as Error).message;
+      }
+
+      // Assert
+      expect(message).toContain(`.x/skill.md (${patternId})`);
+      expect(message).not.toContain("someone@example.invalid");
+      expect(message).not.toContain("Users\\example");
+      expect(fs.writtenPaths).toHaveLength(writesBefore);
+      expect(fs.isFile("/dest/.x/skill.md")).toBe(false);
+      expect(fs.isFile(MANIFEST_PATH)).toBe(false);
+    },
+  );
+
+  it("throws before any write when the payload holds the provider user name", () => {
+    // Arrange
+    const { fs, planned } = planWithPayload(
+      "codex",
+      "- Author: Example Author\n",
+    );
+
+    // Act and Assert
+    expect(() =>
+      applyPushDownPlan(planned, {
+        payloadVersion: "1.0.0",
+        clock: CLOCK,
+        gitUserName: () => "Example Author",
+      }),
+    ).toThrow(".x/skill.md (PD5)");
+    expect(fs.isFile("/dest/.x/skill.md")).toBe(false);
+  });
+
+  it("writes a clean payload when the provider throws", () => {
+    // Arrange
+    const { fs, planned } = planWithPayload(
+      "claude",
+      "- Author: Example Author\n",
+    );
+
+    // Act
+    applyPushDownPlan(planned, {
+      payloadVersion: "1.0.0",
+      clock: CLOCK,
+      gitUserName: () => {
+        throw new Error("git unavailable");
+      },
+    });
+
+    // Assert
+    expect(fs.readTextFile("/dest/.x/skill.md")).toBe(
+      "- Author: Example Author\n",
+    );
+  });
+
+  it("does not scan delivery entries and writes their merged text", () => {
+    // Arrange
+    const fs = buildInMemoryFileSystem({}, ["/dest", "/src/claude/.x"]);
+    const merged = "keep C:/Users/example/repos from the destination\n";
+    const planned = runPushDownPipeline({
+      repoRoot: "/src",
+      destinationRoot: "/dest",
+      fs,
+      buildLayers: () => [
+        makeTestLayer(fs, "claude", {
+          mergedDeliveries: [
+            { relativePath: ".gitignore", merge: () => merged },
+          ],
+        }),
+      ],
+      clock: CLOCK,
+    });
+
+    // Act
+    applyPushDownPlan(planned, { payloadVersion: "1.0.0", clock: CLOCK });
+
+    // Assert
+    expect(fs.readTextFile("/dest/.gitignore")).toBe(merged);
+  });
+});

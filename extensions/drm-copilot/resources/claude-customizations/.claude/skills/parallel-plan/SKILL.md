@@ -155,8 +155,10 @@ Properties of that line, each individually load-bearing:
 - Downstream attribution reads "executed later by parallel-orchestrator". The planner authors its
   own prompt; the `orchestrate` skill text is untouched.
 - The `model_budget.fable_policy` marker line is appended per the pattern in
-  `.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`. The default is `disabled` when
-  the marker is absent.
+  `.claude/skills/epic-orchestrate/SKILL.md` `## Model Selection`. When the marker is absent, the
+  value is `model_budget.fable_policy` in `config/orchestration-routing.json`,
+  the single authority for the default. Every child delegation prompt carries the resolved
+  `model_budget.fable_policy: <value>.` line, and the coordinator never omits it.
 
 **Deliberate omissions.** The kickoff line above carries neither mode marker. It contains no
 `Epic mode: true`, so `enforce-epic-wave-barrier.ps1` — which gates execution-phase delegations —
@@ -625,6 +627,8 @@ field; both are prohibited-key rejections in the schema. Commit it to `parallel/
 fully resolved form — every negative placeholder `issue_num` replaced by its promoted number —
 before the kickoff artifact is written.
 
+Agent memory (issue #1273): `parallel-planner` commits its own `.claude/agent-memory/` notes on `parallel/<slug>-plan` with the manifest commit and at each halt, using the commit point sequence of `## Agent Memory Commit Points` in the `orchestrate` skill (`Invoke-AgentMemoryCommitCheck.ps1`, then `git add -- <paths>`). Ignored mode records "ignored, nothing to commit" and continues; a privacy finding or invalid configuration stages nothing and halts. It never commits memory directly to the trunk (`main`).
+
 Validate the manifest with the **destination-runtime bash entry point**, which is published by
 push-down and needs no Python interpreter:
 
@@ -805,6 +809,8 @@ orchestration-bookkeeping trees:
 - `.dev/potential/`
 - `artifacts/orchestration/`
 
+The declared bookkeeping roots are also admitted (issue #1273): an operand strictly below a root named in `bookkeeping_roots` of the optional `config/preimplementation-gate.json` (default `.claude/agent-memory/`) is exempt as well.
+
 Use one of the two pathspec-bearing spellings:
 
 - the message option followed by a double-dash separator and then the exempt path operands, or
@@ -812,7 +818,7 @@ Use one of the two pathspec-bearing spellings:
 
 A pathless integration invocation — a message option with no path operand — is denied (D4 row 4),
 as are whole-tree operands, tree-wide flags, pathspec-from-file options, history-rewriting or
-content-widening options, and any operand that resolves outside the five exempt trees. Mixing one
+content-widening options, and any operand that resolves outside the five exempt trees and the declared bookkeeping roots. Mixing one
 exempt operand with one production operand denies the whole invocation. Name each exempt path
 explicitly; the exemption is allow-side only and every parse ambiguity denies.
 

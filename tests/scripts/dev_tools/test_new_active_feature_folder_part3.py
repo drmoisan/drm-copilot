@@ -389,7 +389,7 @@ def test_minor_audit_preserves_issue_frontmatter_and_spacing() -> None:
                 "# bootstrap-typescript (Issue #33)",
                 "",
                 "- Date captured: 2026-02-20",
-                "- Author: Dan Moisan",
+                "- Author: Example Author",
                 "- Status: Promoted -> "
                 ".dev/active/bootstrap-typescript/ (Issue #33)",
                 "- Risk: low",

@@ -4,12 +4,15 @@ import {
   normalizeWorkspaceDestinationPath,
   normalizeWorkspaceRoot,
   resolveLinkParentChildInvocation,
+  resolveNewPotentialBugEntryInvocation,
+  resolveNewPotentialEntryInvocation,
   resolvePolicyAuditTemplateAssetInvocation,
   resolveRunPoshQCAnalyzeAutofixInvocation,
   resolveRunPoshQCAnalyzeInvocation,
   resolveRunPoshQCFormatInvocation,
   resolveRunPoshQCSuiteInvocation,
   resolveRunPoshQCTestInvocation,
+  validateAuthorOverride,
   validatePolicyAuditTemplateAssetSelector,
 } from "../src/workflow-command-arguments";
 
@@ -219,5 +222,90 @@ describe("normalizeWorkspaceRoot (AC-4 fail-closed)", () => {
 
   it("rejects a whitespace-only workspace_root", () => {
     expect(() => normalizeWorkspaceRoot("   ")).toThrow();
+  });
+});
+
+describe("validateAuthorOverride (issue #1270)", () => {
+  it("returns the trimmed value", () => {
+    expect(validateAuthorOverride("  Example Author  ")).toBe("Example Author");
+  });
+
+  it.each([
+    ["a non-string", 42, "author must be a string."],
+    ["an empty", "", "author must not be empty or whitespace only."],
+    ["a whitespace-only", "  ", "author must not be empty or whitespace only."],
+    [
+      "a line-feed",
+      "Example\nAuthor",
+      "author must be a single line (no CR or LF).",
+    ],
+    [
+      "a carriage-return",
+      "Example\rAuthor",
+      "author must be a single line (no CR or LF).",
+    ],
+    ["a less-than", "Example <x", "author must not contain '<' or '>'."],
+    ["a greater-than", "Example x>", "author must not contain '<' or '>'."],
+  ] as const)(
+    "rejects %s value without echoing it",
+    (_label, value, message) => {
+      expect(() => validateAuthorOverride(value)).toThrow(message);
+    },
+  );
+
+  it("names the supplied field in the error", () => {
+    expect(() => validateAuthorOverride(" ", "-Author")).toThrow(
+      "-Author must not be empty or whitespace only.",
+    );
+  });
+});
+
+describe("new potential entry invocations author flag (issue #1270)", () => {
+  it("omits author when -Author is absent", () => {
+    const invocation = resolveNewPotentialEntryInvocation([
+      "-ShortName",
+      "stale-cache",
+    ]);
+    expect(invocation).toEqual({
+      mode: "direct",
+      input: { shortName: "stale-cache" },
+    });
+  });
+
+  it("parses a trimmed -Author override", () => {
+    const invocation = resolveNewPotentialEntryInvocation([
+      "-ShortName",
+      "stale-cache",
+      "-Author",
+      "  Example Author  ",
+    ]);
+    expect(invocation).toEqual({
+      mode: "direct",
+      input: { shortName: "stale-cache", author: "Example Author" },
+    });
+  });
+
+  it("parses a trimmed --author override for the bug entry", () => {
+    const invocation = resolveNewPotentialBugEntryInvocation([
+      "--short-name",
+      "stale-cache",
+      "--author",
+      "  Example Author  ",
+    ]);
+    expect(invocation).toEqual({
+      mode: "direct",
+      input: { shortName: "stale-cache", author: "Example Author" },
+    });
+  });
+
+  it("rejects an invalid --author naming the flag and the rule", () => {
+    expect(() =>
+      resolveNewPotentialBugEntryInvocation([
+        "--short-name",
+        "stale-cache",
+        "--author",
+        "Example <x>",
+      ]),
+    ).toThrow("--author must not contain '<' or '>'.");
   });
 });

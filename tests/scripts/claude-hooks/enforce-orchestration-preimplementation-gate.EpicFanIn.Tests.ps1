@@ -246,6 +246,28 @@ Describe 'preimplementation gate post-fan-in allowance (issue #1136)' {
         }
     }
 
+    Context 'agent memory in epic scope (issue #1273, spec AC-04)' {
+        BeforeEach {
+            Mock Get-OrchestrationGateBookkeepingConfigText { $null }
+            Set-EpicScopeSeam -CheckpointText (Get-FanInFixtureText -Kind 'pr-open')
+            Set-StagedIndexFixture -Kind 'exact'
+        }
+
+        It 'allows git add -- of a memory path when the readiness failure is merge-in-progress' {
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw (ConvertTo-GateBashPayload -Command 'git add -- .claude/agent-memory/example-agent/MEMORY.md') -CheckpointRaw $script:NotReadySingleFeature
+
+            $reason = [string]$decision.hookSpecificOutput.permissionDecisionReason
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because "a declared-root staging command is unclassified (decision reason: $reason)"
+        }
+
+        It 'denies git add -- of a production path with the unchanged epic-scope text' {
+            $decision = Invoke-OrchestrationPreimplementationGateDecision -ToolInputRaw (ConvertTo-GateBashPayload -Command 'git add -- scripts/powershell/Sample.ps1') -CheckpointRaw $script:NotReadySingleFeature
+
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly (Get-EpicScopeDenyReason -Failure 'merge-in-progress')
+        }
+    }
+
     Context 'outside epic scope' {
         It 'returns the unchanged single-feature deny for a receipt Write when <Case>' -ForEach @(
             @{ Case = 'HEAD is not the integration_branch'; Kind = 'fan-in'; Head = 'feature/standalone-item' }

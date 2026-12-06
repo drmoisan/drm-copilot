@@ -85,4 +85,25 @@ Describe "new-potential-entry.ps1 - entry guards" {
         Should -Invoke -CommandName Copy-Item -Times 1 -Exactly
         Should -Invoke -CommandName Write-Error -Times 0 -Exactly
     }
+
+    It "aborts before any write for an invalid -Author <Label> without echoing the value" -ForEach @(
+        @{ Label = 'empty'; Value = '   '; Rule = 'Aborted: Author must not be empty or whitespace only.'; Echo = $null },
+        @{ Label = 'multi-line'; Value = "Example`nAuthor"; Rule = 'Aborted: Author must be a single line (no CR or LF).'; Echo = 'Example' },
+        @{ Label = 'angle-bracketed'; Value = 'Example <x>'; Rule = "Aborted: Author must not contain '<' or '>'."; Echo = 'Example' }
+    ) {
+        # Act
+        $message = $null
+        try {
+            & $script:scriptPath -ShortName 'my-feature' -Author $Value
+        } catch {
+            $message = $_.Exception.Message
+        }
+
+        # Assert
+        $message | Should -BeExactly $Rule
+        if ($Echo) { $message | Should -Not -Match $Echo }
+        Should -Invoke -CommandName Copy-Item -Times 0 -Exactly
+        Should -Invoke -CommandName Set-Content -Times 0 -Exactly
+        Should -Invoke -CommandName New-Item -Times 0 -Exactly
+    }
 }

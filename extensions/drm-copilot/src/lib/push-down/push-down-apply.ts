@@ -35,6 +35,10 @@ import {
   type PushDownPipelineResult,
 } from "./push-down-pipeline";
 import { type PushDownReport } from "./push-down-report";
+import {
+  assertNoPrivacyFindings,
+  resolveGitUserName,
+} from "./push-down-privacy-guard";
 import { WriteIfChangedFileSystem } from "./push-down-write-if-changed";
 
 /** `payload_version` used when the extension version is not known (D6). */
@@ -50,6 +54,11 @@ export interface PushDownApplyOptions {
   readonly artifactDirectory?: string;
   /** Clock for the summary finish time. */
   readonly clock?: Clock;
+  /**
+   * Provider of the git user name for the privacy guard rule PD5 (issue
+   * #1270); absent, empty, or throwing skips PD5.
+   */
+  readonly gitUserName?: () => string | undefined;
 }
 
 /** Result of {@link applyPushDownPlan}. */
@@ -165,6 +174,17 @@ export function applyPushDownPlan(
   options: PushDownApplyOptions,
 ): PushDownApplyResult {
   const plan = result.plan;
+  // Issue #1270: scan every payload entry before the first write; delivery
+  // entries merge destination-owned content and are covered by the
+  // repository gate on their bundle side.
+  assertNoPrivacyFindings(
+    plan.entries.flatMap((entry) =>
+      entry.kind === "payload"
+        ? [{ relativePath: entry.relativePath, text: entry.payloadText }]
+        : [],
+    ),
+    resolveGitUserName(options.gitUserName),
+  );
   const base = new WriteIfChangedFileSystem(plan.fs);
   for (const entry of plan.entries) {
     applyEntry(entry, base);

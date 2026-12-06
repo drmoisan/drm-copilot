@@ -162,10 +162,18 @@ export interface RepoAutomationService {
     input: PushDownClaudeCustomizationsInput,
   ): Promise<RepoAutomationExecutionResult>;
   newPotentialBugEntry(
-    input: WorkspaceExecutionInput & { readonly shortName: string },
+    input: WorkspaceExecutionInput & {
+      readonly shortName: string;
+      /** Optional author override (issue #1270). */
+      readonly author?: string;
+    },
   ): Promise<RepoAutomationExecutionResult>;
   newPotentialEntry(
-    input: WorkspaceExecutionInput & { readonly shortName: string },
+    input: WorkspaceExecutionInput & {
+      readonly shortName: string;
+      /** Optional author override (issue #1270). */
+      readonly author?: string;
+    },
   ): Promise<RepoAutomationExecutionResult>;
   linkParentChild(
     input: WorkspaceExecutionInput & {

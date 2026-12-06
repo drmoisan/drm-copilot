@@ -282,14 +282,32 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
 # `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
 # epic skill. Only the skill digest moved; the agent digest is unchanged and the
 # pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
-        "47c4c5925c0ecbd53bcbbcab9672355826b971052939d3a81d2c7b82b00b549f",
+        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",
-        "4903337a39afbf024eda99acac4cd2de86c3335b435800111da348f98d1d8740",
+        "465003ac0867c3d7681065d84c9d31ae849a37bbac75b8697e78d0b32bba709e",
     ),
 )
 

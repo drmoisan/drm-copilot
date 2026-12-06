@@ -174,7 +174,7 @@ function Test-ImplementationCommand {
         # clear, and only when no other implementation pattern matches the same line: the
         # loop continues rather than returning, so a chained line carrying any non-git
         # implementation segment still classifies as implementation.
-        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand)) {
+        if ($index -eq 0 -and (Test-ExemptOrchestrationStagingCommand -CommandText $normalizedCommand -AdditionalTree (Get-OrchestrationBookkeepingDeclaredRoot))) {
             continue
         }
         return $true
@@ -383,7 +383,7 @@ function Invoke-OrchestrationPreimplementationGateDecision {
     # The command and path legs consult the epic checkpoint first (issue #663). A call that
     # is not epic scope yields $null and continues to the unchanged single-feature path.
     if ($filePath -or $command) {
-        $epicDecision = Get-OrchestrationEpicScopeDecision -Command $command -FilePath $filePath
+        $epicDecision = Get-OrchestrationEpicScopeDecision -Command $command -FilePath $filePath -Envelope $payload.Envelope
         if ($null -ne $epicDecision) {
             return $epicDecision
         }

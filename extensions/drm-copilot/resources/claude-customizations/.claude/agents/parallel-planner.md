@@ -147,6 +147,8 @@ Each `items[]` entry carries `issue_num`, `feature_folder`, `kind`, `state`, `co
 (issue #1164). No `epic_worthiness` analogue, no `depends_on` field, and no `wave` field is
 written at any level.
 
+Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on `parallel/<slug>-plan` with the manifest commit and at each halt, after `Invoke-AgentMemoryCommitCheck.ps1` lists the paths, following `## Agent Memory Commit Points` in the `orchestrate` skill. Workers do not commit memory. Ignored mode records "ignored, nothing to commit"; a privacy finding or invalid configuration stages nothing and halts.
+
 ## Completion Requirements
 
 Do not report completion until:

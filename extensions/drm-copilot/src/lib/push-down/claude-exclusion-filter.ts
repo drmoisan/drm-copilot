@@ -296,7 +296,8 @@ export function exclusionReportPayload(
       (skip) => skip.destinationStatus === "present",
     ).length,
     entries: report.entries.map((entry) => entry.normalized),
-    manifest_path: report.manifestPath,
+    // Issue #1270: destination-relative, so the record names no absolute path.
+    manifest_path: EXCLUSION_MANIFEST_RELATIVE_PATH,
     skipped: report.skipped.map((skip) => ({
       destination_status: skip.destinationStatus,
       entry: skip.entry,

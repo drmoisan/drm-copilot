@@ -366,3 +366,56 @@ AfterAll {
     . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
     Reset-EpicStateProbeModuleBinding
 }
+
+Describe 'branch-labelled child seam (issue #1274)' {
+    BeforeAll {
+        $script:DuplicateListing = "worktree /synthetic-worktrees/main`nbranch refs/heads/main`n`n" +
+        "worktree /synthetic-worktrees/item-1157-a`nbranch refs/heads/feature/item-1157-a`n`n" +
+        "worktree /synthetic-worktrees/item-1157-b`nbranch refs/heads/feature/item-1157-b`n`n" +
+        "worktree /synthetic-worktrees/item-1157-c`nbranch refs/heads/feature/item-1157-c`n"
+    }
+
+    It 'builds the branch label and canonical issue prompt when -Branch is non-empty' {
+        Mock Resolve-HookTargetWorktree { $script:CapturedPrompt = $DelegationPrompt; [pscustomobject]@{ WorktreeRoot = '/synthetic-worktrees/item-1157'; ReasonCode = $null } }
+        $null = Resolve-OrchestratorOutputOwnerPassDownChild -Issue '1157' -Branch 'feature/item-1157-b' -SessionRoot '/synthetic-worktrees/main'
+        $script:CapturedPrompt | Should -BeExactly "branch: feature/item-1157-b`nCanonical issue number for this feature is 1157." -Because 'SH-1 adds the branch label before the issue line'
+    }
+
+    It 'builds the canonical issue prompt alone when -Branch is empty' {
+        Mock Resolve-HookTargetWorktree { $script:CapturedPrompt = $DelegationPrompt; [pscustomobject]@{ WorktreeRoot = '/synthetic-worktrees/item-1157'; ReasonCode = $null } }
+        $null = Resolve-OrchestratorOutputOwnerPassDownChild -Issue '1157' -Branch '' -SessionRoot '/synthetic-worktrees/main'
+        $script:CapturedPrompt | Should -BeExactly 'Canonical issue number for this feature is 1157.' -Because 'SH-1 keeps the issue line alone without a branch'
+    }
+
+    It 'resolves the branch worktree among duplicate issue checkpoints with a branch label' {
+        Mock Get-WorktreeItemCheckpointIssue { if ($WorktreeRoot -like '/synthetic-worktrees/item-1157-*') { 1157 } }
+        # The resolver lists worktrees through this in-memory invoker instead of running git.
+        $listing = $script:DuplicateListing
+        $invoker = { param($SessionRoot) $null = $SessionRoot; $listing }.GetNewClosure()
+        # A script-block default value is evaluated at binding, so the default returns the invoker.
+        $PSDefaultParameterValues = @{ 'Resolve-HookTargetWorktree:WorktreeListInvoker' = { $invoker }.GetNewClosure() }
+        $result = Resolve-OrchestratorOutputOwnerPassDownChild -Issue '1157' -Branch 'feature/item-1157-b' -SessionRoot '/synthetic-worktrees/main'
+        $result.Status | Should -BeExactly 'Resolved' -Because 'SH-3: the branch label selects one of three worktrees recording the issue'
+        $result.WorktreeRoot | Should -BeExactly '/synthetic-worktrees/item-1157-b'
+    }
+
+    It 'stays TARGET_WORKTREE_AMBIGUOUS among duplicate issue checkpoints without a branch label' {
+        Mock Get-WorktreeItemCheckpointIssue { if ($WorktreeRoot -like '/synthetic-worktrees/item-1157-*') { 1157 } }
+        # The resolver lists worktrees through this in-memory invoker instead of running git.
+        $listing = $script:DuplicateListing
+        $invoker = { param($SessionRoot) $null = $SessionRoot; $listing }.GetNewClosure()
+        # A script-block default value is evaluated at binding, so the default returns the invoker.
+        $PSDefaultParameterValues = @{ 'Resolve-HookTargetWorktree:WorktreeListInvoker' = { $invoker }.GetNewClosure() }
+        $result = Resolve-OrchestratorOutputOwnerPassDownChild -Issue '1157' -SessionRoot '/synthetic-worktrees/main'
+        $result.Status | Should -BeExactly 'TARGET_WORKTREE_AMBIGUOUS' -Because 'SH-3 keeps the issue-only identity ambiguous'
+    }
+
+    It 'passes the record branch_name of <Kind> records to the child seam' -ForEach @(
+        @{ Kind = 'epic'; Type = 'epic-orchestrator-state'; Root = '/synthetic-worktrees/epic' }
+        @{ Kind = 'parallel'; Type = 'parallel-orchestrator-state'; Root = '/synthetic-worktrees/parallel' }
+    ) {
+        Register-PassDownStopSeam -Files @{ $script:ItemCheckpointPath = (Get-PassDownStopItem) }
+        $null = Invoke-PassDownStop -ArtifactType $Type -Root $Root -CheckpointText (Get-PassDownStopParent -Kind $Kind -Directive @(Get-PassDownStopEntry))
+        Should -Invoke Resolve-OrchestratorOutputOwnerPassDownChild -Times 1 -Exactly -ParameterFilter { $Branch -ceq 'feature/owner-directive-pass-down-1157' } -Because 'SH-2 passes the record branch_name'
+    }
+}

@@ -10,6 +10,7 @@
     synthetic consolidation worktree /synthetic-worktrees/documentationandmemories, the context
     summary exists, the orchestrator-state preflight fails, no checkpoint file exists,
     origin/main resolves, the branch diff lists docs/ and .claude/agent-memory/ paths, the
+    docs-only diff check denies through its seam (issue #1273 made it admit memory paths), the
     session-root manifest is fresh and valid, and the receipt seams describe a valid receipt for
     pr_body_7.md. Each row overrides one seam or the command.
 
@@ -24,6 +25,7 @@ Describe 'enforce-pr-author-skill.ps1 cleanup exemption (issue #1026)' {
         $script:UnderTest = (Resolve-Path "$PSScriptRoot/../../../.claude/hooks/enforce-pr-author-skill.ps1").Path
         . $script:UnderTest
         $script:RealPublishedHead = ${function:Get-PrAuthorCleanupPublishedHead}
+        $script:RealDocsOnlyDiffText = (Get-Command Get-DocsOnlyDiffTextViolation -CommandType Function).ScriptBlock
         . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
         Register-EpicStateBaselineMock -Seam 'Get-EpicScopeCheckpointText', 'Get-WorktreeItemCheckpointText', 'Get-WorktreeItemLiveRoot', 'Get-WorktreeRunCheckpointText', 'Get-OrchestratorStateCheckpoint', 'Get-CleanupWorktreeManifestContent' -Surface 'Claude'
         Mock Get-PrAuthorCheckpointContent { $null }
@@ -46,6 +48,13 @@ Describe 'enforce-pr-author-skill.ps1 cleanup exemption (issue #1026)' {
         function Set-CleanupPrFixture {
             [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseShouldProcessForStateChangingFunctions', '', Justification = 'Registers Pester mocks for one test only; it changes no system state.')]
             param([string] $Root = $script:Root, [string] $Status = 'OtherWorktree', [string] $Diff = "docs/research/y.md$($script:Nul).claude/agent-memory/x/y.md$($script:Nul)", [AllowNull()][string] $Manifest = $script:Manifest)
+            # Since issue #1273 the docs-only path rule admits .claude/agent-memory/ paths, so every
+            # cleanup-allowlisted diff is also docs-only exempt. A diff that names a memory path
+            # therefore makes the docs-only diff check deny through its seam, so the rows reach the
+            # cleanup leg; a docs/-only diff still runs the real check. The docs-only rule has its
+            # own suites (hook-docs-only-diff.Tests.ps1).
+            Mock Get-DocsOnlyDiffTextViolation { & $script:RealDocsOnlyDiffText @PesterBoundParameters }
+            Mock Get-DocsOnlyDiffTextViolation -ParameterFilter { ([string]$DiffText).Contains('.claude/agent-memory/') } -MockWith { 'DOCS_ONLY_EXEMPTION_NON_DOCS_PATH: synthetic denial for the cleanup leg (issue #1273).' }
             $target = [pscustomobject]@{ Status = $Status; WorktreeRoot = $Root; ReasonCode = $null; Detail = 'synthetic cleanup root' }
             $diffResult = [pscustomobject]@{ ExitCode = 0; Output = $Diff }
             $manifestText = $Manifest

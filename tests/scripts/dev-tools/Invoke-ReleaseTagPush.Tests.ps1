@@ -13,73 +13,37 @@ Describe "Invoke-ReleaseTagPush.ps1 - Invoke-ReleaseTagPushGuarded" {
     BeforeEach {
         $script:capturedMessage = $null
         $script:capturedGitArgsList = [System.Collections.Generic.List[object]]::new()
-        $script:capturedVerificationCalls = [System.Collections.Generic.List[object]]::new()
-        # The version pinned by .codex/config.toml, distinct from both manifest
-        # versions so the two opposite-polarity guards can be told apart.
-        $script:codexPinnedVersion = "9.9.9"
+        $script:capturedRunCalls = [System.Collections.Generic.List[object]]::new()
+        $script:capturedInfoLines = [System.Collections.Generic.List[string]]::new()
 
-        # Seams introduced by the Layer B verification module (issue #526). Every
-        # confirmed-token run of Invoke-ReleaseTagPushGuarded reaches these call
-        # sites, so they are declared here once and therefore apply to every
-        # context in this file, including "confirmed run pushes both tags", "tag
-        # push ordering", "git seam failures", and both missing-manifest
-        # contexts. Without them a confirmed run would spawn a real npm process,
-        # a real gh process, and read .codex/config.toml from disk. Any test
-        # needing different behaviour re-declares the mock inline, which wins.
+        # Seams of the release verification library (issues #526 and #723). Every
+        # confirmed-token run of Invoke-ReleaseTagPushGuarded that reaches the
+        # fresh path calls Test-NpmVersionResolved once, as the
+        # VERSION_CONSUMED_ELSEWHERE pre-check, and Wait-ForWorkflowRun once per
+        # pushed tag, so both are declared here once and apply to every context in
+        # this file. Without them a confirmed run would spawn a real npm process
+        # and a real gh process. Any test needing different behaviour re-declares
+        # the mock inline, which wins.
         #
-        # Test-NpmVersionResolved is consumed by two guards of OPPOSITE polarity,
-        # so this mock discriminates on the requested version rather than
-        # returning one blanket value. The pre-push guard aborts when the target
-        # mcp version resolves, so the success path needs it reported NOT
-        # resolved; the Codex pin guard needs the pinned version reported
-        # resolved.
+        # The pre-check aborts when the target mcp version resolves, so the
+        # success path needs it reported NOT resolved.
         Mock -CommandName Test-NpmVersionResolved -MockWith {
             param([string]$Version, [string]$PackageName)
-            $null = $PackageName
-            return ($Version -eq $script:codexPinnedVersion)
+            $null = $Version, $PackageName
+            return $false
         }
-        Mock -CommandName Invoke-TagPublishVerification -MockWith {
-            param(
-                [string]$TagName,
-                [string]$WorkflowFileName,
-                [string]$JobName,
-                [string]$StepName,
-                [string]$Version,
-                [string]$PackageName,
-                [int]$RunIntervalSeconds,
-                [int]$RunMaxAttempts,
-                [int]$StepIntervalSeconds,
-                [int]$StepMaxAttempts,
-                [int]$NpmIntervalSeconds,
-                [int]$NpmMaxAttempts,
-                [switch]$SkipRegistryResolutionCheck
-            )
-            $null = $JobName, $StepName, $Version, $PackageName
-            $null = $RunIntervalSeconds, $RunMaxAttempts, $StepIntervalSeconds
-            $null = $StepMaxAttempts, $NpmIntervalSeconds, $NpmMaxAttempts
-            $script:capturedVerificationCalls.Add([pscustomobject]@{
-                    TagName                     = $TagName
-                    WorkflowFileName            = $WorkflowFileName
-                    SkipRegistryResolutionCheck = [bool]$SkipRegistryResolutionCheck
+        Mock -CommandName Wait-ForWorkflowRun -MockWith {
+            param([string]$TagName, [string]$WorkflowFileName, [int]$IntervalSeconds, [int]$MaxAttempts)
+            $null = $IntervalSeconds, $MaxAttempts
+            $script:capturedRunCalls.Add([pscustomobject]@{
+                    TagName          = $TagName
+                    WorkflowFileName = $WorkflowFileName
                 })
-            return [pscustomobject]@{
-                State          = "RESOLVED"
-                ExitCode       = 0
-                RunExistence   = "4242"
-                StepConclusion = "SUCCESS"
-                Instruction    = ""
-            }
+            return "https://github.example/synthetic/actions/runs/$TagName"
         }
-        Mock -CommandName Get-CodexPinnedMcpVersion -MockWith {
-            param([string]$ConfigContent, [string]$PackageName)
-            $null = $ConfigContent, $PackageName
-            return $script:codexPinnedVersion
-        }
-        # The Codex config is supplied in memory; no test reads it from disk.
-        Mock -CommandName Get-Content -MockWith {
-            param($LiteralPath, [switch]$Raw)
-            $null = $LiteralPath, $Raw
-            return 'command = ["npx", "-y", "@danmoisan/drm-copilot-mcp@9.9.9"]'
+        Mock -CommandName Write-Information -MockWith {
+            param($MessageData)
+            $script:capturedInfoLines.Add([string]$MessageData)
         }
     }
 
@@ -131,9 +95,9 @@ Describe "Invoke-ReleaseTagPush.ps1 - Invoke-ReleaseTagPushGuarded" {
             $result | Should -Be 0
             $flattened = @($script:capturedGitArgsList | ForEach-Object { $_ }) -join " "
             $flattened | Should -Match "pull origin main"
-            # The invocation shape is now dependency-ordered: the mcp-server tag
-            # is created and pushed, verified, and only then is the extension tag
-            # created and pushed. Both pushes are present and the mcp-server push
+            # The invocation shape is dependency-ordered: the mcp-server tag is
+            # created and pushed, then the extension tag, with no wait between or
+            # after the pushes. Both pushes are present and the mcp-server push
             # precedes the extension push.
             $pushLines = @(
                 $script:capturedGitArgsList |
@@ -143,19 +107,16 @@ Describe "Invoke-ReleaseTagPush.ps1 - Invoke-ReleaseTagPushGuarded" {
             $pushLines.Count | Should -Be 2
             $pushLines[0] | Should -Be "push origin mcp-server-v0.0.2"
             $pushLines[1] | Should -Be "push origin v0.0.3"
-        }
 
-        It "verifies the mcp-server tag with the registry check and the extension tag without it" {
-            $result = Invoke-ReleaseTagPushGuarded -ConfirmToken "yes" -RepoRoot "/repo"
-
-            $result | Should -Be 0
-            $script:capturedVerificationCalls.Count | Should -Be 2
-            $script:capturedVerificationCalls[0].TagName | Should -Be "mcp-server-v0.0.2"
-            $script:capturedVerificationCalls[0].WorkflowFileName | Should -Be "publish-mcp-npm.yml"
-            $script:capturedVerificationCalls[0].SkipRegistryResolutionCheck | Should -BeFalse
-            $script:capturedVerificationCalls[1].TagName | Should -Be "v0.0.3"
-            $script:capturedVerificationCalls[1].WorkflowFileName | Should -Be "publish-extension.yml"
-            $script:capturedVerificationCalls[1].SkipRegistryResolutionCheck | Should -BeTrue
+            # Issue #723: a workflow run is confirmed for each pushed tag, against the
+            # workflow that tag triggers, and each run URL is printed.
+            $script:capturedRunCalls.Count | Should -Be 2
+            $script:capturedRunCalls[0].TagName | Should -Be "mcp-server-v0.0.2"
+            $script:capturedRunCalls[0].WorkflowFileName | Should -Be "publish-mcp-npm.yml"
+            $script:capturedRunCalls[1].TagName | Should -Be "v0.0.3"
+            $script:capturedRunCalls[1].WorkflowFileName | Should -Be "publish-extension.yml"
+            @($script:capturedInfoLines | Where-Object { $_ -match [regex]::Escape("https://github.example/synthetic/actions/runs/mcp-server-v0.0.2") }).Count | Should -Be 1
+            @($script:capturedInfoLines | Where-Object { $_ -match [regex]::Escape("https://github.example/synthetic/actions/runs/v0.0.3") }).Count | Should -Be 1
         }
     }
 
@@ -193,99 +154,6 @@ Describe "Invoke-ReleaseTagPush.ps1 - Invoke-ReleaseTagPushGuarded" {
         }
     }
 
-    Context "inter-push verification gate" {
-        BeforeEach {
-            Mock -CommandName Test-Path -MockWith { param($LiteralPath) $null = $LiteralPath; return $true }
-            Mock -CommandName Write-StderrLine -MockWith {
-                param([string]$Message)
-                $script:capturedMessage = $Message
-            }
-            Mock -CommandName Get-NpmVersion -MockWith {
-                param([string]$ManifestPath)
-                if ($ManifestPath -match 'mcp-server') { return "0.0.2" }
-                return "0.0.3"
-            }
-            Mock -CommandName Invoke-GitExe -MockWith {
-                param([string[]]$GitArgs)
-                $script:capturedGitArgsList.Add($GitArgs)
-                return @{ Output = @(); ExitCode = 0 }
-            }
-        }
-
-        It "performs zero extension tag operations when the mcp verification does not resolve" {
-            Mock -CommandName Invoke-TagPublishVerification -MockWith {
-                param([string]$TagName)
-                $null = $TagName
-                return [pscustomobject]@{
-                    State          = "STEP_SKIPPED"
-                    ExitCode       = 1
-                    RunExistence   = "4242"
-                    StepConclusion = "STEP_SKIPPED"
-                    Instruction    = "Fix the guard or the trigger, then re-dispatch."
-                }
-            }
-
-            $result = Invoke-ReleaseTagPushGuarded -ConfirmToken "yes" -RepoRoot "/repo"
-
-            $result | Should -Not -Be 0
-            $gitLines = @($script:capturedGitArgsList | ForEach-Object { $_ -join " " })
-            $pushLines = @($gitLines | Where-Object { $_ -match "^push " })
-            $pushLines.Count | Should -Be 1
-            $pushLines[0] | Should -Be "push origin mcp-server-v0.0.2"
-            @($gitLines | Where-Object { $_ -match "^tag .*(\s|^)v0\.0\.3(\s|$)" }).Count | Should -Be 0
-        }
-
-        It "returns non-zero when the extension post-push verification does not succeed" {
-            # The mcp-server tag verifies clean; only the extension tag fails, so
-            # the failure must still propagate rather than returning 0.
-            Mock -CommandName Invoke-TagPublishVerification -MockWith {
-                param([string]$TagName)
-                if ($TagName -match '^mcp-server-') {
-                    return [pscustomobject]@{
-                        State          = "RESOLVED"
-                        ExitCode       = 0
-                        RunExistence   = "4242"
-                        StepConclusion = "SUCCESS"
-                        Instruction    = ""
-                    }
-                }
-                return [pscustomobject]@{
-                    State          = "NO_RUN"
-                    ExitCode       = 1
-                    RunExistence   = "NO_RUN"
-                    StepConclusion = "NOT_REACHED"
-                    Instruction    = "No run started for the tag ref."
-                }
-            }
-
-            $result = Invoke-ReleaseTagPushGuarded -ConfirmToken "yes" -RepoRoot "/repo"
-
-            $result | Should -Not -Be 0
-            $script:capturedMessage | Should -Match "v0\.0\.3"
-            $script:capturedMessage | Should -Match "NO_RUN"
-        }
-
-        It "requires the Codex-pinned version itself to resolve after the mcp verification succeeds" {
-            # Neither the target version nor the pinned version resolves. The
-            # target not resolving is the success path of the pre-push guard, so
-            # execution reaches the Codex pin guard, which then fails.
-            Mock -CommandName Test-NpmVersionResolved -MockWith {
-                param([string]$Version, [string]$PackageName)
-                $null = $Version, $PackageName
-                return $false
-            }
-
-            $result = Invoke-ReleaseTagPushGuarded -ConfirmToken "yes" -RepoRoot "/repo"
-
-            $result | Should -Be 1
-            $script:capturedMessage | Should -Match "pinned by \.codex/config\.toml"
-            $gitLines = @($script:capturedGitArgsList | ForEach-Object { $_ -join " " })
-            # The mcp-server tag was pushed; the extension tag was never created.
-            @($gitLines | Where-Object { $_ -match "^push " }).Count | Should -Be 1
-            @($gitLines | Where-Object { $_ -match "^tag .*(\s|^)v0\.0\.3(\s|$)" }).Count | Should -Be 0
-        }
-    }
-
     Context "pre-push registry check" {
         It "aborts with VERSION_CONSUMED_ELSEWHERE and pushes nothing when the target version already resolves" {
             Mock -CommandName Test-Path -MockWith { param($LiteralPath) $null = $LiteralPath; return $true }
@@ -318,7 +186,7 @@ Describe "Invoke-ReleaseTagPush.ps1 - Invoke-ReleaseTagPushGuarded" {
             $gitLines = @($script:capturedGitArgsList | ForEach-Object { $_ -join " " })
             @($gitLines | Where-Object { $_ -match "^push " }).Count | Should -Be 0
             @($gitLines | Where-Object { $_ -match "^tag " }).Count | Should -Be 0
-            Should -Invoke -CommandName Invoke-TagPublishVerification -Times 0 -Exactly
+            Should -Invoke -CommandName Invoke-GitExe -Times 0 -Exactly -ParameterFilter { $GitArgs[0] -eq 'push' }
         }
     }
 

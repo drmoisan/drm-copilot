@@ -75,9 +75,6 @@
       "Read(./.env.*)",
       "Read(./secrets/**)",
       "Edit(./secrets/**)"
-    ],
-    "additionalDirectories": [
-      "c:\\Users\\DanMoisan\\repos\\drm-copilot\\.claude\\skills\\execute-hard-lock"
     ]
   },
   "hooks": {
@@ -201,6 +198,15 @@
           {
             "type": "command",
             "command": "pwsh -NoProfile -File .claude/hooks/validate-docs-role-output.ps1"
+          }
+        ]
+      },
+      {
+        "matcher": "orchestrator|epic-orchestrator|parallel-orchestrator|epic-planner|parallel-planner",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File .claude/hooks/validate-agent-memory-committed.ps1"
           }
         ]
       }

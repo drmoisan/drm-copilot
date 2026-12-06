@@ -61,39 +61,6 @@ def validate_short_name(short_name: str) -> None:
         )
 
 
-def default_git_config_lookup(key: str) -> str | None:
-    """Resolve a Git configuration value without failing when Git is unavailable.
-
-    Purpose:
-        Query Git configuration opportunistically so author discovery can
-            prefer repository settings.
-
-    Args:
-        key (str): Git configuration key to read, such as `user.name`.
-
-    Returns:
-        str | None: The trimmed configuration value when Git is available
-            and returns a non-blank value; otherwise `None`.
-
-    Raises:
-        None.
-
-    Side Effects:
-        Invokes the `git config` subprocess when Git is available on PATH.
-    """
-    git_cmd = shutil.which("git")
-    if not git_cmd:
-        return None
-    result = subprocess.run(  # noqa: S603
-        [git_cmd, "config", key],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    value = result.stdout.strip()
-    return value or None
-
-
 def default_env_lookup(name: str) -> str | None:
     """Return a non-blank environment variable value when one is defined.
 
@@ -118,38 +85,26 @@ def default_env_lookup(name: str) -> str | None:
     return value if value and value.strip() else None
 
 
-def get_author(
-    git_lookup: Callable[[str], str | None] = default_git_config_lookup,
-    env_lookup: Callable[[str], str | None] = default_env_lookup,
-) -> str:
-    """Resolve the author name from Git configuration before falling back to USERNAME.
+DEFAULT_AUTHOR = "repository owner"
+
+
+def get_author() -> str:
+    """Return the author written on a generated bug entry (issue #1270).
 
     Purpose:
-        Produce the best available author label for the generated
-            bug-entry markdown metadata.
-
-    Args:
-        git_lookup (Callable[[str], str | None]): Git-backed lookup
-            function for configuration values.
-        env_lookup (Callable[[str], str | None]): Environment-backed
-            lookup function for fallback variables.
+        Keep personal data out of generated entries: no Git configuration
+            and no environment variable is read.
 
     Returns:
-        str: The resolved author name, or `Unknown` when neither lookup yields a value.
+        str: The literal `repository owner`.
 
     Raises:
         None.
 
     Side Effects:
-        May read Git configuration and process environment state through
-            the injected lookup callables.
+        None.
     """
-    author = git_lookup("user.name")
-    if not author:
-        author = env_lookup("USERNAME")
-    if not author:
-        return "Unknown"
-    return author
+    return DEFAULT_AUTHOR
 
 
 def render_content(template: str, short_name: str, entry_date: str, author: str) -> str:
