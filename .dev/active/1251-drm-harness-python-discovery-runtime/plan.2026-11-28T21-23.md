@@ -31,7 +31,7 @@
 ## Implementation Plan (Atomic Tasks)
 
 ### Phase 0 — Baseline and Preconditions
-- [ ] [P0-T1] Verify that the #1250 tool and guard are on the branch and write `<FEATURE>/evidence/other/rename-tool-resolution.<timestamp>.md`. Resolve from the #1250 feature folder under `.dev/` and from `git ls-files`: the tool script path, its `-Surface` and dry-run and apply switch names, its report format, the guard script path and its surface switch, and the python surface marker file name and location.
+- [x] [P0-T1] Verify that the #1250 tool and guard are on the branch and write `<FEATURE>/evidence/other/rename-tool-resolution.<timestamp>.md`. Resolve from the #1250 feature folder under `.dev/` and from `git ls-files`: the tool script path, its `-Surface` and dry-run and apply switch names, its report format, the guard script path and its surface switch, and the python surface marker file name and location.
   - Acceptance: every resolved item is recorded; the tool script and guard script are tracked files. If any is absent or unresolvable, stop with `BLOCKED at P0-T1` and improvise nothing.
 - [ ] [P0-T2] Run `env -u VIRTUAL_ENV poetry install` from the worktree root on the unchanged tree; record `<FEATURE>/evidence/other/poetry-install.pre.<timestamp>.md` with `Timestamp:`, `Command:`, `EXIT_CODE:`, `Output Summary:`. Acceptance: exit 0.
 - [ ] [P0-T3] Capture static baselines over `packages/discovery-runtime/src`, `scripts/dev_tools`, `tests/discovery_runtime`, and `tests/scripts/dev_tools`: one artifact each, `<FEATURE>/evidence/baseline/static-black.<timestamp>.md` (`black --check`), `static-ruff.<timestamp>.md` (`ruff check --no-fix`, read-only), `static-pyright.<timestamp>.md` (`pyright`), each run as `env -u VIRTUAL_ENV poetry run <tool>`.
