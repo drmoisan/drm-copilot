@@ -76,11 +76,11 @@ Phase 1 changes no tracked file (evidence only), so it carries no `[phase-gate]`
 ### Phase 4 — Final QA
 - [x] [P4-T1] Run the final static loop (format, lint, type check) for each language and write `<FEATURE>/evidence/qa-gates/final-static-powershell.<timestamp>.md`, `final-static-python.<timestamp>.md`, and `final-static-typescript.<timestamp>.md`.
   - Acceptance: each artifact records every step's command, exit code, and finding count, with no more findings than the matching P0-T2 artifact; a step that changes a file restarts the loop.
-- [ ] [P4-T2] Run the final Pester gate (one `Invoke-PoshQCParallelTest` run through the launcher) and write `<FEATURE>/evidence/qa-gates/final-gate-pester.<timestamp>.md`.
+- [x] [P4-T2] Run the final Pester gate (one `Invoke-PoshQCParallelTest` run through the launcher) and write `<FEATURE>/evidence/qa-gates/final-gate-pester.<timestamp>.md`.
   - Acceptance: zero failures, no new failing test against `gate-pester.*.md`, no repo-wide or per-file coverage drop (renamed files compare by mapped name), line coverage thresholds met.
-- [ ] [P4-T3] Run the final pytest gate (one `pytest -n auto` run with coverage, terminal report, and JSON report) and write `<FEATURE>/evidence/qa-gates/final-gate-pytest.<timestamp>.md`.
+- [x] [P4-T3] Run the final pytest gate (one `pytest -n auto` run with coverage, terminal report, and JSON report) and write `<FEATURE>/evidence/qa-gates/final-gate-pytest.<timestamp>.md`.
   - Acceptance: zero failures, no coverage drop against `gate-pytest.*.md`, line at or above 85% and branch at or above 75% read from the JSON report.
-- [ ] [P4-T4] Run the final Jest gate (coverage run through its normal parallel workers) and write `<FEATURE>/evidence/qa-gates/final-gate-jest.<timestamp>.md`.
+- [x] [P4-T4] Run the final Jest gate (coverage run through its normal parallel workers) and write `<FEATURE>/evidence/qa-gates/final-gate-jest.<timestamp>.md`.
   - Acceptance: zero failures, no coverage drop against `gate-jest.*.md`, every per-file threshold in the `extensions/` Jest configuration met.
 - [ ] [P4-T5] Verify acceptance criteria and update `spec.md` (16 criteria) and `user-story.md` (9 criteria) per the `acceptance-criteria-tracking` skill, writing `<FEATURE>/evidence/qa-gates/ac-verification.<timestamp>.md`.
   - Acceptance: each criterion is checked off only against a cited evidence file from this plan. Criteria that depend on CI (guard CI job, full CI on the integration PR, Linux-only and case-sensitive path checks) stay unchecked and are marked pending integration CI (`child_ci: integration_only`).
