@@ -296,8 +296,8 @@ Describe 'enforce-test-execution-policy hidden wrappers (issue #1158)' {
 
 Describe 'enforce-test-execution-policy MCP tools (issue #1158)' {
     It 'denies <Tool> naming the holder when the lock is busy and allows it when free' -ForEach @(
-        @{ Tool = 'mcp__drm-copilot__run_poshqc_test' }
-        @{ Tool = 'mcp__drm-copilot__run_poshqc_suite' }
+        @{ Tool = 'mcp__drm-harness__run_poshqc_test' }
+        @{ Tool = 'mcp__drm-harness__run_poshqc_suite' }
     ) {
         # Act
         $busy = Invoke-HookCase -Tool $Tool -Busy
@@ -310,9 +310,9 @@ Describe 'enforce-test-execution-policy MCP tools (issue #1158)' {
         $disabled.Reason | Should -BeNullOrEmpty
     }
 
-    It 'allows mcp__drm-copilot__run_poshqc_analyze while the lock is busy' {
+    It 'allows mcp__drm-harness__run_poshqc_analyze while the lock is busy' {
         # Act
-        $result = Invoke-HookCase -Tool 'mcp__drm-copilot__run_poshqc_analyze' -Busy
+        $result = Invoke-HookCase -Tool 'mcp__drm-harness__run_poshqc_analyze' -Busy
 
         # Assert
         $result.Reason | Should -BeNullOrEmpty

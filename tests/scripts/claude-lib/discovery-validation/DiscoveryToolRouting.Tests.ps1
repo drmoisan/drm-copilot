@@ -23,9 +23,9 @@ BeforeAll {
 
 Describe 'Resolve-DiscoveryToolName' {
     It 'classifies <Name> as <Family>' -ForEach @(
-        @{ Name = 'mcp__drm-copilot__read_discovery_source'; Family = 'mcp-discovery' }
-        @{ Name = 'mcp__drmCopilotExtension__run_discovery_report'; Family = 'mcp-discovery' }
-        @{ Name = 'mcp__drm_copilot__finalize_discovery_agent'; Family = 'mcp-discovery' }
+        @{ Name = 'mcp__drm-harness__read_discovery_source'; Family = 'mcp-discovery' }
+        @{ Name = 'mcp__drmHarnessExtension__run_discovery_report'; Family = 'mcp-discovery' }
+        @{ Name = 'mcp__drm_harness__finalize_discovery_agent'; Family = 'mcp-discovery' }
         @{ Name = 'mcp__github__create_issue'; Family = 'mcp-other' }
         @{ Name = 'Bash'; Family = 'shell' }
         @{ Name = 'run_in_terminal'; Family = 'shell' }
@@ -45,8 +45,8 @@ Describe 'Resolve-DiscoveryToolName' {
     }
 
     It 'separates the MCP server from the tool name' {
-        $resolved = Resolve-DiscoveryToolName -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory'
-        $resolved.Server | Should -Be 'drm-copilot'
+        $resolved = Resolve-DiscoveryToolName -ToolName 'mcp__drm-harness__run_discovery_repo_inventory'
+        $resolved.Server | Should -Be 'drm-harness'
         $resolved.Name | Should -Be 'run_discovery_repo_inventory'
     }
 }

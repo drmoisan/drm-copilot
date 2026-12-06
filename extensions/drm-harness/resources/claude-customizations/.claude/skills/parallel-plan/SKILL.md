@@ -652,7 +652,7 @@ the frontmatter directly.
 `scripts/dev_tools/parallel_manifest_contract.py` (`validate_parallel_manifest_text`,
 `manifest_mode`, `manifest_max_concurrency`) remains the repository authority and the parity
 reference. Manifest validation is deliberately not an MCP `artifact_type`; do not attempt to
-validate the manifest through `mcp__drm-copilot__validate_orchestration_artifacts`.
+validate the manifest through `mcp__drm-harness__validate_orchestration_artifacts`.
 
 ## Checkpoint Persistence
 
@@ -703,7 +703,7 @@ re-derive ground truth from `git branch`, `git worktree list --porcelain`, and t
 Where the checkpoint and the repository disagree, the repository wins and the checkpoint is
 rewritten from it.
 
-Validate the checkpoint through `mcp__drm-copilot__validate_orchestration_artifacts` with
+Validate the checkpoint through `mcp__drm-harness__validate_orchestration_artifacts` with
 `artifact_type: "parallel-planner-state"` before reporting completion.
 
 ## F3 Ownership Boundary
@@ -788,7 +788,7 @@ item's `assess` `plan_hash` (the plan blob hash at the item branch head), the sa
 on the checkpoint item and in the durable scheduling record. The parallel orchestrator passes it to
 the item's execution child in kickoff element 4, which verifies it before any other step.
 
-Validate the artifact through `mcp__drm-copilot__validate_orchestration_artifacts` with
+Validate the artifact through `mcp__drm-harness__validate_orchestration_artifacts` with
 `artifact_type: "parallel-kickoff"`. That artifact type dispatches to
 `scripts/dev_tools/parallel_kickoff_contract.py`, which this feature delivers.
 

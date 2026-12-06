@@ -11,7 +11,7 @@ Do not weaken validation-only preflight loops, QA gates, remediation triggers, r
 Applied rewrites:
 - The Copilot read and search tools are the Claude-form Read, Grep and Glob tools.
 - The Copilot edit tools are the Claude-form Write and Edit tools.
-- The Copilot extension MCP tool names are the mcp__drm-copilot__ tool names.
+- The Copilot extension MCP tool names are the mcp__drm-harness__ tool names.
 
 Canonical migration source:
 - .github/agents/docs-author.agent.md
@@ -25,8 +25,8 @@ tools:
   - Glob
   - Write
   - Edit
-  - "mcp__drm-copilot__generate_docs_reference"
-  - "mcp__drm-copilot__run_docs_check"
+  - "mcp__drm-harness__generate_docs_reference"
+  - "mcp__drm-harness__run_docs_check"
 ---
 
 # Docs Author

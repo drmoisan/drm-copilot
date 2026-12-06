@@ -221,7 +221,7 @@ Describe 'TestCadenceTier configuration' {
         @($config['suites']['pester']['jobNamePrefixes']) | Should -BeExactly @('poshqc / PowerShell QC shard ')
         @($config['suites']['pytest']['jobNamePrefixes']) | Should -BeExactly @('quality-checks7 / Python 3.13 coverage shard ')
         @($config['suites']['jest']['jobNamePrefixes']) | Should -BeExactly @('root-typescript-tests / Root TypeScript Tests (')
-        @($config['suites']['jest-extension']['jobNamePrefixes']) | Should -BeExactly @('drm-copilot-extension-tests / drm-copilot Extension Tests (')
+        @($config['suites']['jest-extension']['jobNamePrefixes']) | Should -BeExactly @('drm-harness-extension-tests / drm-harness Extension Tests (')
         $config['suites']['pester']['perFileCoverageArtifact'] | Should -BeExactly 'poshqc-test-results'
         $config['suites']['pytest']['perFileCoverageArtifact'] | Should -BeExactly 'python-coverage'
         $config['suites']['jest']['perFileCoverageArtifact'] | Should -BeNullOrEmpty

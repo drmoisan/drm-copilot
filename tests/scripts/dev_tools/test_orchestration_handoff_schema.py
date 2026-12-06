@@ -107,7 +107,7 @@ def _valid_envelope(
         },
         "binding": {
             "repository_id": "github.com/drmoisan/drm-copilot",
-            "workspace_root": "C:/Users/operator/drm-copilot",
+            "workspace_root": "C:/Users/operator/drm-harness",
             "branch": "feature/portable-handoff-614",
             "source_head_sha": "0" * 40,
             "allowed_head_relationship": "equal_or_descendant",

@@ -26,7 +26,7 @@ tools:
   - "Write(docs/**)"
   - "Write(.dev/**)"
   - "Write(artifacts/**)"
-  - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-harness__validate_orchestration_artifacts"
 skills:
   - policy-compliance-order
   - atomic-plan-contract

@@ -97,11 +97,11 @@ Describe "claude-settings" {
         $settingsPath = Join-Path -Path $script:RepoRoot -ChildPath '.claude' -AdditionalChildPath 'settings.json'
         $content = Get-Content -Path $settingsPath -Raw
 
-        $content | Should -Match 'mcp__drm-copilot__run_poshqc_format'
-        $content | Should -Match 'mcp__drm-copilot__run_poshqc_analyze'
-        $content | Should -Match 'mcp__drm-copilot__run_poshqc_test'
-        $content | Should -Match 'mcp__drm-copilot__run_poshqc_analyze_autofix'
-        $content | Should -Not -Match 'mcp_drmcopilotext_run_poshqc_test'
+        $content | Should -Match 'mcp__drm-harness__run_poshqc_format'
+        $content | Should -Match 'mcp__drm-harness__run_poshqc_analyze'
+        $content | Should -Match 'mcp__drm-harness__run_poshqc_test'
+        $content | Should -Match 'mcp__drm-harness__run_poshqc_analyze_autofix'
+        $content | Should -Not -Match 'mcp_drmharnessext_run_poshqc_test'
     }
 
     It "registers the native discovery start, tool, stop and planning handlers for the four discovery agents (issue #980)" {
@@ -115,7 +115,7 @@ Describe "claude-settings" {
 
         $tool = @($script:ClaudeRegistry.hooks.PreToolUse | Where-Object { ($_.hooks | ForEach-Object { $_.command }) -match 'enforce-discovery-artifact-gate\.ps1' })
         $tool.Count | Should -Be 1
-        foreach ($name in @('Bash', 'Write', 'Edit', 'Agent', 'mcp__drm-copilot__run_discovery_repo_inventory', 'mcp__drm-copilot__discovery_capability_sentinel')) { $name | Should -Match $tool[0].matcher }
+        foreach ($name in @('Bash', 'Write', 'Edit', 'Agent', 'mcp__drm-harness__run_discovery_repo_inventory', 'mcp__drm-harness__discovery_capability_sentinel')) { $name | Should -Match $tool[0].matcher }
         # The sentinel agent is not a discovery role: no SubagentStart or SubagentStop matcher names it.
         foreach ($entry in @($settings.hooks.SubagentStart) + @($settings.hooks.SubagentStop)) { 'discovery-capability-sentinel' | Should -Not -Match "^($($entry.matcher))$" }
 

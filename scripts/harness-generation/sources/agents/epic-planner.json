@@ -16,7 +16,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - \"Agent(orchestrator)\"\n  - Read\n  - Grep\n  - Glob\n  - \"Write(docs/features/epics/**)\"\n  - \"Write(.dev/epics/**)\"\n  - \"Edit(docs/features/epics/**)\"\n  - \"Edit(.dev/epics/**)\"\n  - \"Write(docs/features/potential/**)\"\n  - \"Write(.dev/potential/**)\"\n  - \"Write(artifacts/orchestration/**)\"\n  - \"Edit(artifacts/orchestration/**)\"\n  - \"Bash(git *)\"\n  - \"Bash(gh *)\"\n  - \"Bash(pwsh -NoProfile -File .claude/lib/epic-wave/Invoke-EpicWave.ps1*)\"\n  - \"mcp__drm-copilot__validate_orchestration_artifacts\"\n  - \"mcp__drm-copilot__potential_to_issue\""
+        "value": "\n  - \"Agent(orchestrator)\"\n  - Read\n  - Grep\n  - Glob\n  - \"Write(docs/features/epics/**)\"\n  - \"Write(.dev/epics/**)\"\n  - \"Edit(docs/features/epics/**)\"\n  - \"Edit(.dev/epics/**)\"\n  - \"Write(docs/features/potential/**)\"\n  - \"Write(.dev/potential/**)\"\n  - \"Write(artifacts/orchestration/**)\"\n  - \"Edit(artifacts/orchestration/**)\"\n  - \"Bash(git *)\"\n  - \"Bash(gh *)\"\n  - \"Bash(pwsh -NoProfile -File .claude/lib/epic-wave/Invoke-EpicWave.ps1*)\"\n  - \"mcp__drm-harness__validate_orchestration_artifacts\"\n  - \"mcp__drm-harness__potential_to_issue\""
       },
       {
         "key": "skills",

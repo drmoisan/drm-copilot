@@ -47,7 +47,7 @@ Describe 'Test-HookDispatchMatcher' {
     }
 
     It 'treats any other matcher as an unanchored regular expression' {
-        Test-HookDispatchMatcher -Matcher 'mcp__.*' -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' | Should -BeTrue
+        Test-HookDispatchMatcher -Matcher 'mcp__.*' -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' | Should -BeTrue
         Test-HookDispatchMatcher -Matcher 'Bash|mcp__.*' -ToolName 'xBashx' | Should -BeTrue
         Test-HookDispatchMatcher -Matcher '^Agent$' -ToolName 'Agents' | Should -BeFalse
     }

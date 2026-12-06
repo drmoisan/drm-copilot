@@ -97,7 +97,7 @@ Describe 'page-check template content' {
 
     It 'contains no framework repository name in any template' {
         foreach ($file in $script:TemplateFile) {
-            [System.IO.File]::ReadAllText($file.FullName).IndexOf('drm-copilot', [System.StringComparison]::OrdinalIgnoreCase) | Should -Be -1 -Because $file.Name
+            [System.IO.File]::ReadAllText($file.FullName).IndexOf('drm-harness', [System.StringComparison]::OrdinalIgnoreCase) | Should -Be -1 -Because $file.Name
         }
     }
 
@@ -185,7 +185,7 @@ Describe 'DocsTonality styles' {
         if ($Name -ceq 'Intensifiers') {
             foreach ($word in 'just', 'very', 'easy', 'easily', 'absent') { $comment | Should -Match "\b$word\b" -Because "the Intensifiers comment names '$word'" }
         }
-        foreach ($token in 'drm-copilot', 'rgf', 'Rgf') { $text.Contains($token, [System.StringComparison]::Ordinal) | Should -BeFalse -Because "$Name names no repository ('$token')" }
+        foreach ($token in 'drm-harness', 'rgf', 'Rgf') { $text.Contains($token, [System.StringComparison]::Ordinal) | Should -BeFalse -Because "$Name names no repository ('$token')" }
     }
 
     It 'lists perfect and world-class in Hyperbole and the nonword exclamation tokens' {

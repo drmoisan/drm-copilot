@@ -152,10 +152,10 @@ function Test-CodexWaveMutation {
     if ($toolName -in @('apply_patch', 'Edit', 'Write')) {
         return $true
     }
-    if ($toolName -like 'mcp__*' -and $toolName -notlike 'mcp__drm-copilot__*') {
+    if ($toolName -like 'mcp__*' -and $toolName -notlike 'mcp__drm-harness__*') {
         return $true
     }
-    if ($toolName -like 'mcp__drm-copilot__*') {
+    if ($toolName -like 'mcp__drm-harness__*') {
         return $toolName -notmatch '__(?:collect_|validate_|resolve_)'
     }
     if ($toolName -in @('Bash', 'shell_command')) {

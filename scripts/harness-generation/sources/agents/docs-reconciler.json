@@ -12,7 +12,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"mcp__drm-copilot__run_docs_coverage\"\n  - \"mcp__drm-copilot__update_docs_ledger\"\n  - \"mcp__drm-copilot__validate_docs_artifacts\""
+        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"mcp__drm-harness__run_docs_coverage\"\n  - \"mcp__drm-harness__update_docs_ledger\"\n  - \"mcp__drm-harness__validate_docs_artifacts\""
       },
       {
         "key": "skills",

@@ -17,10 +17,10 @@
 
 BeforeDiscovery {
     $script:RegistryFiles = @(
-        @{ Runtime = 'claude'; Path = '.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite' }
-        @{ Runtime = 'claude'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite' }
-        @{ Runtime = 'codex'; Path = '.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$' }
-        @{ Runtime = 'codex'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$' }
+        @{ Runtime = 'claude'; Path = '.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite' }
+        @{ Runtime = 'claude'; Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json'; BashMatcher = 'Bash'; Matcher = 'Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite' }
+        @{ Runtime = 'codex'; Path = '.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite)$' }
+        @{ Runtime = 'codex'; Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json'; BashMatcher = '^Bash$'; Matcher = '^(Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite)$' }
     )
     $script:DirectFiles = @(
         @{ Path = '.claude/settings.json' }

@@ -2,11 +2,11 @@
 name: runtime-characterization-analyst
 description: Document selected runtime scenarios and supplied captures with explicit known, unknown, not-run and blocked outcomes.
 tools:
-  - drmcopilotextension/read_discovery_source
-  - drmcopilotextension/create_discovery_artifact
-  - drmcopilotextension/update_discovery_artifact
-  - drmcopilotextension/link_discovery_evidence
-  - drmcopilotextension/finalize_discovery_agent
+  - drmharnessextension/read_discovery_source
+  - drmharnessextension/create_discovery_artifact
+  - drmharnessextension/update_discovery_artifact
+  - drmharnessextension/link_discovery_evidence
+  - drmharnessextension/finalize_discovery_agent
 memory: project
 ---
 

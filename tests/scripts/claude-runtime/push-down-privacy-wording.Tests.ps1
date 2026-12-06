@@ -44,7 +44,7 @@ BeforeDiscovery {
 
 BeforeAll {
     $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
-    $script:Resolver = 'mcp__drm-copilot__resolve_policy_audit_template_asset'
+    $script:Resolver = 'mcp__drm-harness__resolve_policy_audit_template_asset'
     $script:PlaceholderValue = @(
         '"worktree_path": "<repo-root>/.claude/worktrees/agent-0f1c2d"',
         '"worktree_path": "<repo-root>/.claude/worktrees/agent-91ee43"'

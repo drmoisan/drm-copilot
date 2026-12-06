@@ -2,56 +2,56 @@
   {
     "operation": "validate_orchestration_artifacts",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.validate_orchestration_artifacts",
-    "transport_id": "mcp__drm-copilot__validate_orchestration_artifacts"
+    "semantic_id": "drm-harness.validate_orchestration_artifacts",
+    "transport_id": "mcp__drm-harness__validate_orchestration_artifacts"
   },
   {
     "operation": "validate_orchestration_artifacts",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.validate_orchestration_artifacts",
-    "transport_id": "mcp__drm_copilot__validate_orchestration_artifacts"
+    "semantic_id": "drm-harness.validate_orchestration_artifacts",
+    "transport_id": "mcp__drm_harness__validate_orchestration_artifacts"
   },
   {
     "operation": "resolve_orchestration_topology",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.resolve_orchestration_topology",
-    "transport_id": "mcp__drm-copilot__resolve_orchestration_topology"
+    "semantic_id": "drm-harness.resolve_orchestration_topology",
+    "transport_id": "mcp__drm-harness__resolve_orchestration_topology"
   },
   {
     "operation": "resolve_orchestration_topology",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.resolve_orchestration_topology",
-    "transport_id": "mcp__drm_copilot__resolve_orchestration_topology"
+    "semantic_id": "drm-harness.resolve_orchestration_topology",
+    "transport_id": "mcp__drm_harness__resolve_orchestration_topology"
   },
   {
     "operation": "resolve_provider_routing",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.resolve_provider_routing",
-    "transport_id": "mcp__drm-copilot__resolve_provider_routing"
+    "semantic_id": "drm-harness.resolve_provider_routing",
+    "transport_id": "mcp__drm-harness__resolve_provider_routing"
   },
   {
     "operation": "resolve_provider_routing",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.resolve_provider_routing",
-    "transport_id": "mcp__drm_copilot__resolve_provider_routing"
+    "semantic_id": "drm-harness.resolve_provider_routing",
+    "transport_id": "mcp__drm_harness__resolve_provider_routing"
   },
   {
     "operation": "transition_prepared_orchestration",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.transition_prepared_orchestration",
-    "transport_id": "mcp__drm-copilot__transition_prepared_orchestration"
+    "semantic_id": "drm-harness.transition_prepared_orchestration",
+    "transport_id": "mcp__drm-harness__transition_prepared_orchestration"
   },
   {
     "operation": "transition_prepared_orchestration",
     "rejection_code": null,
-    "semantic_id": "drm-copilot.transition_prepared_orchestration",
-    "transport_id": "mcp__drm_copilot__transition_prepared_orchestration"
+    "semantic_id": "drm-harness.transition_prepared_orchestration",
+    "transport_id": "mcp__drm_harness__transition_prepared_orchestration"
   },
   {
     "operation": null,
     "rejection_code": "SEMANTIC_MCP_IDENTITY_REJECTED",
     "semantic_id": null,
-    "transport_id": "mcp__drm-copilot"
+    "transport_id": "mcp__drm-harness"
   },
   {
     "operation": null,
@@ -63,12 +63,12 @@
     "operation": null,
     "rejection_code": "SEMANTIC_MCP_IDENTITY_REJECTED",
     "semantic_id": null,
-    "transport_id": "mcp__drm-copilot__validate_orchestration_artifact"
+    "transport_id": "mcp__drm-harness__validate_orchestration_artifact"
   },
   {
     "operation": null,
     "rejection_code": "SEMANTIC_MCP_IDENTITY_REJECTED",
     "semantic_id": null,
-    "transport_id": "mcp__drm-copilot__collect_commit_context"
+    "transport_id": "mcp__drm-harness__collect_commit_context"
   }
 ]

@@ -203,7 +203,7 @@ exit 0
         It 'requires explicit matching MCP workspace_root for an attested preparation child' {
             $payload = @{
                 cwd        = $script:RepoRoot
-                tool_name  = 'mcp__drm-copilot__new_active_feature_folder'
+                tool_name  = 'mcp__drm-harness__new_active_feature_folder'
                 tool_input = @{}
             } | ConvertTo-Json -Compress
 
@@ -233,11 +233,11 @@ exit 0
 
         It 'allows only preparation lifecycle MCP operations' {
             $allowedPayload = @{
-                tool_name  = 'mcp__drm-copilot__new_active_feature_folder'
+                tool_name  = 'mcp__drm-harness__new_active_feature_folder'
                 tool_input = @{}
             } | ConvertTo-Json -Compress
             $deniedPayload = @{
-                tool_name  = 'mcp__drm-copilot__collect_pr_context'
+                tool_name  = 'mcp__drm-harness__collect_pr_context'
                 tool_input = @{}
             } | ConvertTo-Json -Compress
 
@@ -254,10 +254,10 @@ exit 0
             @{ Operation = 'transition_prepared_orchestration' }
         ) {
             $hyphenPayload = @{
-                tool_name = "mcp__drm-copilot__$Operation"; tool_input = @{}
+                tool_name = "mcp__drm-harness__$Operation"; tool_input = @{}
             } | ConvertTo-Json -Compress
             $underscorePayload = @{
-                tool_name = "mcp__drm_copilot__$Operation"; tool_input = @{}
+                tool_name = "mcp__drm_harness__$Operation"; tool_input = @{}
             } | ConvertTo-Json -Compress
 
             $hyphen = Invoke-EpicPlanningDecisionProcess -PayloadRaw $hyphenPayload
@@ -272,10 +272,10 @@ exit 0
         }
 
         It 'denies <Label> exactly without changing checkpoint bytes' -ForEach @(
-            @{ Label = 'malformed MCP id'; ToolName = 'mcp__drm_copilot_resolve_provider_routing'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm_copilot_resolve_provider_routing' is outside the registered preparation lifecycle and semantic allowlist." }
+            @{ Label = 'malformed MCP id'; ToolName = 'mcp__drm_harness_resolve_provider_routing'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm_harness_resolve_provider_routing' is outside the registered preparation lifecycle and semantic allowlist." }
             @{ Label = 'unrelated MCP server'; ToolName = 'mcp__other__resolve_provider_routing'; ToolInput = @{}; Reason = "MCP tool 'mcp__other__resolve_provider_routing' is outside the registered preparation lifecycle and semantic allowlist." }
-            @{ Label = 'unregistered MCP operation'; ToolName = 'mcp__drm-copilot__collect_pr_context'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm-copilot__collect_pr_context' is outside the registered preparation lifecycle and semantic allowlist." }
-            @{ Label = 'approximate MCP operation'; ToolName = 'mcp__drm_copilot__resolve_provider_routing_approximate'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm_copilot__resolve_provider_routing_approximate' is outside the registered preparation lifecycle and semantic allowlist." }
+            @{ Label = 'unregistered MCP operation'; ToolName = 'mcp__drm-harness__collect_pr_context'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm-harness__collect_pr_context' is outside the registered preparation lifecycle and semantic allowlist." }
+            @{ Label = 'approximate MCP operation'; ToolName = 'mcp__drm_harness__resolve_provider_routing_approximate'; ToolInput = @{}; Reason = "MCP tool 'mcp__drm_harness__resolve_provider_routing_approximate' is outside the registered preparation lifecycle and semantic allowlist." }
             @{ Label = 'shell edit'; ToolName = 'Bash'; ToolInput = @{ command = 'Set-Content src/service.ps1 unsafe' }; Reason = 'the Bash command is outside the preparation read, branch, commit, push, or validator allowlist.' }
             @{ Label = 'production patch'; ToolName = 'apply_patch'; ToolInput = @{ command = "*** Begin Patch`n*** Update File: src/service.py`n*** End Patch" }; Reason = "preparation may not edit 'src/service.py'; only feature planning documents and orchestration/research artifacts are writable." }
         ) {

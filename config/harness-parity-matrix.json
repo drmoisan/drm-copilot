@@ -773,10 +773,10 @@
       "notes": "GAP:DEFER: the Claude source imports .claude/lib/orchestrator-state/OrchestratorStateOwnerDirectives.psm1, .claude/lib/worktree-resolution and .claude/lib/hook-payload modules; .claude/rules/orchestrator-state.md records the pass-down hook as Claude only; lib-dependent ports wait for .codex/lib publication by child 4 (spec OQ-3)."
     },
     {
-      "id": "claude:hook-registration:PreToolUse/Bash%7Cmcp__drm-copilot__run_poshqc_test%7Cmcp__drm-copilot__run_poshqc_suite/enforce-test-execution-policy",
+      "id": "claude:hook-registration:PreToolUse/Bash%7Cmcp__drm-harness__run_poshqc_test%7Cmcp__drm-harness__run_poshqc_suite/enforce-test-execution-policy",
       "ecosystem": "claude",
       "kind": "hook-registration",
-      "name": "PreToolUse/Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite/enforce-test-execution-policy",
+      "name": "PreToolUse/Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite/enforce-test-execution-policy",
       "source_path": ".claude/hooks/pretooluse-dispatch.json",
       "source_pointer": "/hooks/PreToolUse/1/hooks/0",
       "disposition": "native",
@@ -1621,19 +1621,19 @@
       "decision_ref": "#1025:runbooks/e6-copilot-default-double-load.runbook.md"
     },
     {
-      "id": "claude:mcp-server:drm-copilot",
+      "id": "claude:mcp-server:drm-harness",
       "ecosystem": "claude",
       "kind": "mcp-server",
-      "name": "drm-copilot",
+      "name": "drm-harness",
       "source_path": ".mcp.json",
-      "source_pointer": "/mcpServers/drm-copilot",
+      "source_pointer": "/mcpServers/drm-harness",
       "disposition": "generated",
       "target_paths": [
         ".mcp.json"
       ],
       "generated_from": "scripts/harness-generation/sources/mcp-servers.json",
       "generator": "harness-generation/mcp",
-      "parity_group": "mcp:drm-copilot",
+      "parity_group": "mcp:drm-harness",
       "consumers": [
         "claude-code"
       ],
@@ -6396,10 +6396,10 @@
       "decision_ref": "#1030:hook-parity-dispositions.md"
     },
     {
-      "id": "codex:hook-registration:PreToolUse/%5E%28Bash%7Cmcp__drm-copilot__run_poshqc_test%7Cmcp__drm-copilot__run_poshqc_suite%29%24/enforce-test-execution-policy",
+      "id": "codex:hook-registration:PreToolUse/%5E%28Bash%7Cmcp__drm-harness__run_poshqc_test%7Cmcp__drm-harness__run_poshqc_suite%29%24/enforce-test-execution-policy",
       "ecosystem": "codex",
       "kind": "hook-registration",
-      "name": "PreToolUse/^(Bash|mcp__drm-copilot__run_poshqc_test|mcp__drm-copilot__run_poshqc_suite)$/enforce-test-execution-policy",
+      "name": "PreToolUse/^(Bash|mcp__drm-harness__run_poshqc_test|mcp__drm-harness__run_poshqc_suite)$/enforce-test-execution-policy",
       "source_path": ".codex/hooks/pretooluse-dispatch.json",
       "source_pointer": "/hooks/PreToolUse/1/hooks/0",
       "disposition": "native",
@@ -6865,19 +6865,19 @@
       "decision_ref": "#1030:hook-parity-dispositions.md"
     },
     {
-      "id": "codex:mcp-server:drm-copilot",
+      "id": "codex:mcp-server:drm-harness",
       "ecosystem": "codex",
       "kind": "mcp-server",
-      "name": "drm-copilot",
+      "name": "drm-harness",
       "source_path": ".codex/config.toml",
-      "source_pointer": "[mcp_servers.drm-copilot]",
+      "source_pointer": "[mcp_servers.drm-harness]",
       "disposition": "generated",
       "target_paths": [
         ".codex/config.toml"
       ],
       "generated_from": "scripts/harness-generation/sources/mcp-servers.json",
       "generator": "harness-generation/mcp",
-      "parity_group": "mcp:drm-copilot",
+      "parity_group": "mcp:drm-harness",
       "consumers": [
         "codex"
       ],

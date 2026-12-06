@@ -8,7 +8,7 @@
     },
     {
       "file": "SKILL.md",
-      "find": "- invoke promotion/folder lifecycle steps through the `drm-copilot` MCP tools required by `repo-automation-adapter`. If the MCP server or required tool is unavailable, stop before promotion,\n",
+      "find": "- invoke promotion/folder lifecycle steps through the `drm-harness` MCP tools required by `repo-automation-adapter`. If the MCP server or required tool is unavailable, stop before promotion,\n",
       "replace": "- invoke promotion/folder lifecycle steps through `vscode/runCommand` + extension access per `feature-promotion-lifecycle` when available; use script/CLI fallback only when direct extension command execution is unavailable,\n"
     },
     {

@@ -163,7 +163,7 @@ Describe 'checkpoint hygiene and delegation identity skill contract' {
 
         # Assert: the promotion route, its type, the recorded field, and the gated checkpoint.
         $section | Should -Not -BeNullOrEmpty
-        $section | Should -BeLike '*mcp__drm-copilot__potential_to_issue*'
+        $section | Should -BeLike '*mcp__drm-harness__potential_to_issue*'
         $section | Should -BeLike '*promotion_type: epic*'
         $section | Should -BeLike '*epic_issue_num*'
         $section | Should -BeLike '*epic-orchestrator-state.json*'
@@ -177,7 +177,7 @@ Describe 'checkpoint hygiene and delegation identity skill contract' {
         $section = Get-SkillSection -Path $script:EpicPlannerAgent -Heading '## Checkpoint Persistence'
 
         # Assert: containment for the tool entries, because '*' in a wildcard pattern is not literal.
-        $frontmatter.Contains('"mcp__drm-copilot__potential_to_issue"') | Should -BeTrue
+        $frontmatter.Contains('"mcp__drm-harness__potential_to_issue"') | Should -BeTrue
         $frontmatter.Contains('"Write(docs/features/potential/**)"') | Should -BeTrue
         $section | Should -BeLike '*epic_issue_num*'
         $section | Should -BeLike '*promotion_type: epic*'

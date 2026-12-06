@@ -269,7 +269,7 @@ Describe 'New-HarnessParityMatrixSkeleton parity_group families' {
         @{ Id = 'codex:hook-registration:PreToolUse/%5EBash%24/validate-bash'; Kind = 'hook-registration'; Name = 'PreToolUse/^Bash$/validate-bash'; Expected = 'hook:validate-bash' }
         @{ Id = 'claude:permission:allow'; Kind = 'permission'; Name = 'allow'; Expected = 'permission:allow' }
         @{ Id = 'codex:setting:features'; Kind = 'setting'; Name = 'features'; Expected = 'setting:features' }
-        @{ Id = 'claude:mcp-server:drm-copilot'; Kind = 'mcp-server'; Name = 'drm-copilot'; Expected = 'mcp:drm-copilot' }
+        @{ Id = 'claude:mcp-server:drm-harness'; Kind = 'mcp-server'; Name = 'drm-harness'; Expected = 'mcp:drm-harness' }
         @{ Id = 'copilot:path-scoped-rule:python-code-change'; Kind = 'path-scoped-rule'; Name = 'python-code-change.instructions'; Expected = 'rule:python-code-change' }
         @{ Id = 'claude:instructions:CLAUDE.md'; Kind = 'instructions'; Name = 'CLAUDE.md'; Expected = 'instructions:CLAUDE.md' }
     ) {

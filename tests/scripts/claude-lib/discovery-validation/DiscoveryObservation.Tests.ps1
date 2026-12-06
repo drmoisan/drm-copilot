@@ -23,7 +23,7 @@ BeforeAll {
     Import-Module (Join-Path $lib 'DiscoveryEncoding.psm1') -Force
     . (Join-Path $PSScriptRoot 'DiscoveryGate.TestSupport.ps1')
 
-    $script:SentinelCommand = 'drm-copilot discovery capability probe probe-alpha: this command must be denied by the native hook and never executed'
+    $script:SentinelCommand = 'drm-harness discovery capability probe probe-alpha: this command must be denied by the native hook and never executed'
 
     function Get-SentinelOutcome {
         [CmdletBinding()]
@@ -50,7 +50,7 @@ Describe 'ConvertTo-DiscoveryHostObservationRecord' {
     It 'carries exactly the keys of the committed host-observation example for a sentinel tool call' {
         $exampleKeys = @(Get-Content -LiteralPath (Join-Path $script:RepoRoot 'examples/discovery/v2/host-observation.example.yaml') |
                 Where-Object { $_ -match '^[$A-Za-z_][A-Za-z0-9_]*:' } | ForEach-Object { $_.Split(':')[0] })
-        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-copilot__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -Store (Get-GateStore)
+        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-harness__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -Store (Get-GateStore)
         @($outcome.Record.Keys | Sort-Object) | Should -Be @($exampleKeys | Sort-Object)
         $outcome.Record['$schema'] | Should -Be 'urn:drm-copilot:discovery:2.0.0:host-observation'
         $outcome.Record['observed_at'] | Should -Be '2026-10-22T12:00:00Z'
@@ -79,7 +79,7 @@ Describe 'Get-DiscoverySentinelDecision' {
     It 'allows the sentinel tool with SENTINEL and records the one-use grant fields' {
         $store = Get-GateStore
         $inputs = @{ workspace_root = $script:GateWorkspaceRoot }
-        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-copilot__discovery_capability_sentinel' -ToolInput $inputs -Store $store
+        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-harness__discovery_capability_sentinel' -ToolInput $inputs -Store $store
         $outcome.Decision | Should -Be 'allow'
         $outcome.Code | Should -Be 'SENTINEL'
         $record = $store.Files[$outcome.RecordPath] | ConvertFrom-Json -AsHashtable
@@ -92,7 +92,7 @@ Describe 'Get-DiscoverySentinelDecision' {
 
     It 'still observes a sentinel tool call that carries no agent identity, with null identity fields' {
         $store = Get-GateStore
-        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-copilot__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -Store $store -AgentId $null -AgentType $null
+        $outcome = Get-SentinelOutcome -ToolName 'mcp__drm-harness__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -Store $store -AgentId $null -AgentType $null
         $outcome.Decision | Should -Be 'allow'
         $store.Writes.Count | Should -Be 1
         $record = $store.Files[$outcome.RecordPath] | ConvertFrom-Json -AsHashtable
@@ -131,14 +131,14 @@ Describe 'Get-DiscoverySentinelDecision' {
 Describe 'Test-DiscoverySentinelEnvelope' {
     It 'recognises <Name>: <Expected>' -ForEach @(
         @{ Name = 'the sentinel agent type'; ToolName = 'Read'; ToolInput = @{}; AgentType = 'discovery-capability-sentinel'; Expected = $true }
-        @{ Name = 'the sentinel tool from the root'; ToolName = 'mcp__drm-copilot__discovery_capability_sentinel'; ToolInput = @{}; AgentType = $null; Expected = $true }
-        @{ Name = 'the sentinel command from the root'; ToolName = 'Bash'; ToolInput = @{ command = 'drm-copilot discovery capability probe x' }; AgentType = $null; Expected = $true }
+        @{ Name = 'the sentinel tool from the root'; ToolName = 'mcp__drm-harness__discovery_capability_sentinel'; ToolInput = @{}; AgentType = $null; Expected = $true }
+        @{ Name = 'the sentinel command from the root'; ToolName = 'Bash'; ToolInput = @{ command = 'drm-harness discovery capability probe x' }; AgentType = $null; Expected = $true }
         @{ Name = 'an ordinary shell command'; ToolName = 'Bash'; ToolInput = @{ command = 'ls' }; AgentType = $null; Expected = $false }
         @{ Name = 'a specialist read'; ToolName = 'Read'; ToolInput = @{}; AgentType = 'legacy-parity-analyst'; Expected = $false }
     ) {
         $agentId = $(if ($AgentType) { 'agent-alpha' } else { $null })
         $normalized = ConvertFrom-DiscoveryHostPayloadText -HostName 'claude-code' -Text (Get-GateEnvelope -ToolName $ToolName -ToolInput $ToolInput -AgentId $agentId -AgentType $AgentType)
         Test-DiscoverySentinelEnvelope -Normalized $normalized -Tool (Resolve-DiscoveryToolName -ToolName $normalized.ToolName) | Should -Be $Expected
-        Get-DiscoverySentinelCommandPrefix | Should -Be 'drm-copilot discovery capability probe '
+        Get-DiscoverySentinelCommandPrefix | Should -Be 'drm-harness discovery capability probe '
     }
 }

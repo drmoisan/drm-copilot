@@ -5,8 +5,8 @@ Set-StrictMode -Version Latest
 # Issue #980 made `.github/agents/<role>.agent.md` the canonical contract for the four
 # constrained specialist roles. The Claude personas under `.claude/agents/` are generated
 # from those contracts: the body is copied verbatim and each Copilot tool identifier
-# `drmcopilotextension/<operation>` becomes the Claude MCP identifier
-# `mcp__drm-copilot__<operation>`. The personas declare no model, because the existing
+# `drmharnessextension/<operation>` becomes the Claude MCP identifier
+# `mcp__drm-harness__<operation>`. The personas declare no model, because the existing
 # resolver selects the exact deployment, and no general Write/Edit/Bash grant.
 #
 # Following the `test-name-uniqueness.Tests.ps1` precedent, reusable detection helpers are
@@ -169,12 +169,12 @@ BeforeAll {
     }
 
     function Test-ConstrainedToolList {
-        <# True when every tool is a drm-copilot MCP identifier and none is a general grant. #>
+        <# True when every tool is a drm-harness MCP identifier and none is a general grant. #>
         param([Parameter(Mandatory = $true)][AllowEmptyCollection()][string[]]$Tools)
 
         if ($Tools.Count -eq 0) { return $false }
         foreach ($tool in $Tools) {
-            if ($tool -notmatch '^mcp__drm-copilot__[a-z_]+$') { return $false }
+            if ($tool -notmatch '^mcp__drm-harness__[a-z_]+$') { return $false }
         }
         return $true
     }
@@ -185,8 +185,8 @@ BeforeAll {
 
         return [regex]::Replace(
             $CanonicalFrontmatter,
-            '(?m)^  - drmcopilotextension/([A-Za-z0-9_]+)$',
-            '  - "mcp__drm-copilot__$1"')
+            '(?m)^  - drmharnessextension/([A-Za-z0-9_]+)$',
+            '  - "mcp__drm-harness__$1"')
     }
 
     function Get-PersonaContent {
@@ -203,8 +203,8 @@ BeforeAll {
 name: sample-analyst
 description: Domain-neutral sample persona used only for fixture testing.
 tools:
-  - "mcp__drm-copilot__read_discovery_source"
-  - "mcp__drm-copilot__finalize_discovery_agent"
+  - "mcp__drm-harness__read_discovery_source"
+  - "mcp__drm-harness__finalize_discovery_agent"
 memory: project
 ---
 
@@ -223,7 +223,7 @@ Derive facts from the validated profile and call `finalize_discovery_agent`.
 name: sample-analyst
 description: Synthetic persona used only to exercise the banned-substring scan.
 tools:
-  - "mcp__drm-copilot__read_discovery_source"
+  - "mcp__drm-harness__read_discovery_source"
 memory: project
 ---
 
@@ -303,8 +303,8 @@ Describe "legacy-discovery-agent-roles structural test" {
         }
 
         It "rewrites a Copilot tool identifier to the Claude MCP identifier" {
-            $canonical = "name: x`ntools:`n  - drmcopilotextension/read_discovery_source`nmemory: project"
-            $expected = "name: x`ntools:`n  - `"mcp__drm-copilot__read_discovery_source`"`nmemory: project"
+            $canonical = "name: x`ntools:`n  - drmharnessextension/read_discovery_source`nmemory: project"
+            $expected = "name: x`ntools:`n  - `"mcp__drm-harness__read_discovery_source`"`nmemory: project"
 
             (ConvertTo-ExpectedClaudeFrontmatter -CanonicalFrontmatter $canonical) | Should -BeExactly $expected
         }
@@ -337,7 +337,7 @@ Describe "legacy-discovery-agent-roles structural test" {
             $failures.Count | Should -Be 0 -Because ($failures -join '; ')
         }
 
-        It "assertion 4 - each persona declares no model override and only drm-copilot MCP tools" {
+        It "assertion 4 - each persona declares no model override and only drm-harness MCP tools" {
             $failures = [System.Collections.Generic.List[string]]::new()
             foreach ($slug in $script:ExpectedSlugs) {
                 $frontmatter = Get-FrontmatterBlock -Content (Get-PersonaContent -Slug $slug)
@@ -348,7 +348,7 @@ Describe "legacy-discovery-agent-roles structural test" {
                 if (-not (Test-ConstrainedToolList -Tools $tools)) {
                     $failures.Add("$slug tools: $($tools -join ', ')")
                 }
-                foreach ($required in @('mcp__drm-copilot__read_discovery_source', 'mcp__drm-copilot__finalize_discovery_agent')) {
+                foreach ($required in @('mcp__drm-harness__read_discovery_source', 'mcp__drm-harness__finalize_discovery_agent')) {
                     if ($tools -notcontains $required) { $failures.Add("$slug lacks $required") }
                 }
             }
@@ -398,7 +398,7 @@ Describe "legacy-discovery-agent-roles structural test" {
                 $expectedFrontmatter = ConvertTo-ExpectedClaudeFrontmatter -CanonicalFrontmatter (Get-FrontmatterBlock -Content $canonical)
                 if ((Get-FrontmatterBlock -Content $content) -cne $expectedFrontmatter) { $failures.Add("$slug frontmatter differs from the canonical rewrite") }
                 if ((Get-BodyText -Content $content) -cne (Get-BodyText -Content $canonical)) { $failures.Add("$slug body differs from the canonical contract") }
-                if ($content -match 'drmcopilotextension' -or $content -match 'Write\(') { $failures.Add("$slug retains an untranslated or broad grant") }
+                if ($content -match 'drmharnessextension' -or $content -match 'Write\(') { $failures.Add("$slug retains an untranslated or broad grant") }
                 $bundled = Get-Content -Path (Join-Path -Path $script:BundleAgentsDir -ChildPath "$slug.md") -Raw
                 if ($bundled -cne $content) { $failures.Add("$slug bundle mirror differs") }
             }

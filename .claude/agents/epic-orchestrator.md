@@ -22,8 +22,8 @@ tools:
   - "Bash(poetry run python -m scripts.dev_tools.validate_orchestration_artifacts *)"
   - "Bash(pwsh -NoProfile -File .claude/lib/epic-wave/Invoke-EpicWave.ps1*)"
   - "Bash(pwsh -NoProfile -File .claude/lib/epic-wave/Invoke-EpicCrossReadiness.ps1*)"
-  - "mcp__drm-copilot__collect_pr_context"
-  - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-harness__collect_pr_context"
+  - "mcp__drm-harness__validate_orchestration_artifacts"
 skills:
   - policy-compliance-order
   - epic-orchestrate
@@ -145,7 +145,7 @@ retrospective wave-barrier ordering check, which runs at your own `SubagentStop`
 check inside `validate_epic_orchestrator_state_text` invoked by
 `.claude/hooks/validate-orchestrator-output.ps1`; parity is pinned by
 `tests/fixtures/epic_wave_barrier/`, and the Python validator remains the authority used through
-the `mcp__drm-copilot__validate_orchestration_artifacts` call. If the check reports a violation,
+the `mcp__drm-harness__validate_orchestration_artifacts` call. If the check reports a violation,
 report it to the operator and halt. The `SubagentStop` transport and exit-code defect this check
 previously depended on was resolved by epic #904 and issue #928: a violation blocks the stop with
 exit 2 and a stderr reason.

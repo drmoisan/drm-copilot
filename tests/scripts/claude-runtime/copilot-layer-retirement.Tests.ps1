@@ -416,7 +416,7 @@ Describe 'Copilot layer retirement (issue #1032)' {
     It 'CLR-WRITER-COMMAND-ABSENT-REJECTS a command id and a script reference' {
         # Arrange
         $text = [ordered]@{
-            'package.json' = """command"": ""drmCopilotExtension.$($script:WriterCommandName)"""
+            'package.json' = """command"": ""drmHarnessExtension.$($script:WriterCommandName)"""
             'tasks.json'   = '"${workspaceFolder}/scripts/dev-tools/' + $script:WriterScriptName + '.ps1"'
         }
 

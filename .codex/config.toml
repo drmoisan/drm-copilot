@@ -1,8 +1,8 @@
 default_permissions = ":danger-full-access"
 
-[mcp_servers.drm-copilot]
+[mcp_servers.drm-harness]
 command = "npx"
-args = ["-y", "@danmoisan/drm-copilot-mcp@2.0.4"]
+args = ["-y", "@danmoisan/drm-harness-mcp@2.0.4"]
 required = true
 enabled_tools = [
     "collect_commit_context",
@@ -31,52 +31,52 @@ enabled_tools = [
 ]
 default_tools_approval_mode = "prompt"
 
-[mcp_servers.drm-copilot.tools.collect_commit_context]
+[mcp_servers.drm-harness.tools.collect_commit_context]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.collect_pr_context]
+[mcp_servers.drm-harness.tools.collect_pr_context]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.new_potential_bug_entry]
+[mcp_servers.drm-harness.tools.new_potential_bug_entry]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.new_potential_entry]
+[mcp_servers.drm-harness.tools.new_potential_entry]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.link_parent_child]
+[mcp_servers.drm-harness.tools.link_parent_child]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.potential_to_issue]
+[mcp_servers.drm-harness.tools.potential_to_issue]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.new_active_feature_folder]
+[mcp_servers.drm-harness.tools.new_active_feature_folder]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.run_poshqc_format]
+[mcp_servers.drm-harness.tools.run_poshqc_format]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.run_poshqc_analyze]
+[mcp_servers.drm-harness.tools.run_poshqc_analyze]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.run_poshqc_test]
+[mcp_servers.drm-harness.tools.run_poshqc_test]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.run_poshqc_analyze_autofix]
+[mcp_servers.drm-harness.tools.run_poshqc_analyze_autofix]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.run_poshqc_suite]
+[mcp_servers.drm-harness.tools.run_poshqc_suite]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.resolve_policy_audit_template_asset]
+[mcp_servers.drm-harness.tools.resolve_policy_audit_template_asset]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.resolve_execute_hard_lock_prompt]
+[mcp_servers.drm-harness.tools.resolve_execute_hard_lock_prompt]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.resolve_atomic_plan_prompt]
+[mcp_servers.drm-harness.tools.resolve_atomic_plan_prompt]
 approval_mode = "approve"
 
-[mcp_servers.drm-copilot.tools.validate_orchestration_artifacts]
+[mcp_servers.drm-harness.tools.validate_orchestration_artifacts]
 approval_mode = "approve"
 
 [permissions.orchestrator-workspace]

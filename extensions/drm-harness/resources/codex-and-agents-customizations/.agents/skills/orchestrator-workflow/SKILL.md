@@ -450,7 +450,7 @@ Do not claim mission completion until all of the following are true:
 
 - Do not stop after one delegation when required downstream steps remain.
 - Do not infer specialist unavailability from missing nicknames or absent prior subagent instances.
-- Do not call `drmCopilotExtension.*` directly from this workflow.
+- Do not call `drmHarnessExtension.*` directly from this workflow.
 - Do not bypass `repo-automation-adapter` for host-specific lifecycle steps.
 - Do not rename, back up, or create sidecar checkpoint files to avoid using the canonical checkpoint path.
 - Do not proceed when the canonical checkpoint belongs to another in-progress mission; stop and report the conflict.

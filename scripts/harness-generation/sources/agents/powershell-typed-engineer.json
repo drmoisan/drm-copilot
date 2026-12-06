@@ -16,7 +16,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Bash(pwsh *)\"\n  - mcp__drm-copilot__.*\n  - Write\n  - Edit"
+        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Bash(pwsh *)\"\n  - mcp__drm-harness__.*\n  - Write\n  - Edit"
       },
       {
         "key": "skills",

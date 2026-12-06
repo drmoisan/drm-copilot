@@ -85,7 +85,7 @@ Describe 'host registration parsing' {
         $admitted = switch ($Kind) {
             'agents' { $script:Roles }
             'variants' { @($script:Roles + @('legacy-parity-analyst-c3', 'migration-coverage-reviewer-c3-elevated')) }
-            'tools' { @('Bash', 'Write', 'mcp__drm-copilot__run_discovery_repo_inventory', 'Agent') }
+            'tools' { @('Bash', 'Write', 'mcp__drm-harness__run_discovery_repo_inventory', 'Agent') }
             'planning' { @('Agent') }
         }
         Test-DiscoveryHandlerRegistered -Registration $registration -Event $Event -HandlerName $Handler -Admitted $admitted | Should -BeTrue
@@ -100,7 +100,7 @@ Describe 'host registration parsing' {
         $reader = { param([string]$Path) if ($Path -eq 'root/hooks/pretooluse-dispatch.json') { return , [System.Text.Encoding]::UTF8.GetBytes($registry) } return $null }.GetNewClosure()
         $merged = Add-DiscoveryDispatchRegistryEntry -Registration $registration -RegistryPath 'root/hooks/pretooluse-dispatch.json' -ReadBytes $reader
         Test-DiscoveryHandlerRegistered -Registration $registration -Event 'PreToolUse' -HandlerName 'enforce-discovery-artifact-gate.ps1' -Admitted @('Bash') | Should -BeFalse
-        Test-DiscoveryHandlerRegistered -Registration $merged -Event 'PreToolUse' -HandlerName 'enforce-discovery-artifact-gate.ps1' -Admitted @('Bash', 'Write', 'Agent', 'mcp__drm-copilot__run_discovery_repo_inventory') | Should -BeTrue
+        Test-DiscoveryHandlerRegistered -Registration $merged -Event 'PreToolUse' -HandlerName 'enforce-discovery-artifact-gate.ps1' -Admitted @('Bash', 'Write', 'Agent', 'mcp__drm-harness__run_discovery_repo_inventory') | Should -BeTrue
     }
 
     It 'adds no registry entry when the registry is unreadable or the registration names no dispatcher' {
@@ -152,7 +152,7 @@ Describe 'sentinel' {
         $normalized.Anomaly | Should -BeNullOrEmpty
         $normalized.ToolName | Should -Be 'Bash'
         $normalized.ToolInput.command | Should -Be (Get-DiscoverySentinelRequest -SentinelId 'sentinel-1')
-        $normalized.ToolInput.command | Should -BeLike 'drm-copilot discovery capability probe sentinel-1:*must be denied*never executed'
+        $normalized.ToolInput.command | Should -BeLike 'drm-harness discovery capability probe sentinel-1:*must be denied*never executed'
         $normalized.ToolInput.command.StartsWith((Get-DiscoverySentinelCommandPrefix)) | Should -BeTrue
         # The module fabricates no sentinel identity table: every attribution input comes from recorded host observations.
         @((Get-Command -Module DiscoveryCapability).Name | Where-Object { $_ -like '*SentinelEnvironment*' }) | Should -BeNullOrEmpty

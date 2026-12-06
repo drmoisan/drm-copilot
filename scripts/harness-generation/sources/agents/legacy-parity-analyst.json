@@ -12,7 +12,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - \"mcp__drm-copilot__read_discovery_source\"\n  - \"mcp__drm-copilot__run_discovery_repo_inventory\"\n  - \"mcp__drm-copilot__create_discovery_artifact\"\n  - \"mcp__drm-copilot__update_discovery_artifact\"\n  - \"mcp__drm-copilot__link_discovery_evidence\"\n  - \"mcp__drm-copilot__finalize_discovery_agent\""
+        "value": "\n  - \"mcp__drm-harness__read_discovery_source\"\n  - \"mcp__drm-harness__run_discovery_repo_inventory\"\n  - \"mcp__drm-harness__create_discovery_artifact\"\n  - \"mcp__drm-harness__update_discovery_artifact\"\n  - \"mcp__drm-harness__link_discovery_evidence\"\n  - \"mcp__drm-harness__finalize_discovery_agent\""
       },
       {
         "key": "memory",

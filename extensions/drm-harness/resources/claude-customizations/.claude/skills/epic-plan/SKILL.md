@@ -82,7 +82,7 @@ manifest is committed in final, resolved form before the kickoff artifact is wri
 
 ## Epic-Level Issue Promotion
 
-Issue #663. Before the first preparation-mode child delegation, `epic-planner` promotes one epic-level GitHub issue for the epic itself. It authors a potential entry under `.dev/potential/` describing the epic and promotes it through `mcp__drm-copilot__potential_to_issue` with `promotion_type: epic`; `gh issue create` is not used. It records the resulting number as `epic_issue_num` in the epic planning checkpoint (`artifacts/orchestration/epic-planner-state.json`) and in the kickoff prompt artifact, and `epic-orchestrator` copies it into the epic checkpoint `artifacts/orchestration/epic-orchestrator-state.json` at its first checkpoint write. The integration-to-`main` pull request uses `epic_issue_num` as its canonical issue number.
+Issue #663. Before the first preparation-mode child delegation, `epic-planner` promotes one epic-level GitHub issue for the epic itself. It authors a potential entry under `.dev/potential/` describing the epic and promotes it through `mcp__drm-harness__potential_to_issue` with `promotion_type: epic`; `gh issue create` is not used. It records the resulting number as `epic_issue_num` in the epic planning checkpoint (`artifacts/orchestration/epic-planner-state.json`) and in the kickoff prompt artifact, and `epic-orchestrator` copies it into the epic checkpoint `artifacts/orchestration/epic-orchestrator-state.json` at its first checkpoint write. The integration-to-`main` pull request uses `epic_issue_num` as its canonical issue number.
 
 ## Complexity Assessment
 
@@ -164,7 +164,7 @@ As each child preparation completes:
    decomposition defect; on conflict, halt fan-in and record blocked state rather than resolving
    ad hoc.
    Additive index pass (issue #1273): when the merge conflicts in `.claude/agent-memory/**/MEMORY.md`
-   index files, resolve those files through `mcp__drm-copilot__resolve_additive_index_conflicts`
+   index files, resolve those files through `mcp__drm-harness__resolve_additive_index_conflicts`
    before the conflict halts fan-in. Note files are never passed to it, and a same-note conflict
    follows the existing conflict procedure. Until the installed extension carries the tool,
    today's procedure runs unchanged.
@@ -216,7 +216,7 @@ Do not emit a kickoff until the manifest is valid and every child has a promoted
 folder, `issue.md`, research, `spec.md`, `user-story.md`, approved atomic plan, `PREFLIGHT: ALL
 CLEAR` evidence, and a pushed preparation commit fanned in to the integration branch.
 
-Invoke `mcp__drm-copilot__validate_orchestration_artifacts` for `epic-planner-state` with
+Invoke `mcp__drm-harness__validate_orchestration_artifacts` for `epic-planner-state` with
 `require_ready_for_execution: true` and the explicit workspace root. Do not write the kickoff
 until this canonical gate succeeds.
 

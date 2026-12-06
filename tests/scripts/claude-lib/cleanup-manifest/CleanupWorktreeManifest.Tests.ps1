@@ -65,9 +65,9 @@ Describe 'CleanupWorktreeManifest' {
     Context 'path normalization' {
         It 'normalizes trailing-slash, Windows-separator, and POSIX paths to one value' {
             # Arrange: three spellings of one worktree location.
-            $posix = 'C:/repos/drm-copilot/.claude/worktrees/agent-0f1c2d'
-            $trailingSlash = 'C:/repos/drm-copilot/.claude/worktrees/agent-0f1c2d/'
-            $windows = 'C:\repos\drm-copilot\.claude\worktrees\agent-0f1c2d'
+            $posix = 'C:/repos/drm-harness/.claude/worktrees/agent-0f1c2d'
+            $trailingSlash = 'C:/repos/drm-harness/.claude/worktrees/agent-0f1c2d/'
+            $windows = 'C:\repos\drm-harness\.claude\worktrees\agent-0f1c2d'
 
             # Act: normalize each spelling.
             $normalizedPosix = ConvertTo-CleanupWorktreeManifestNormalizedPath -Path $posix
@@ -118,7 +118,7 @@ Describe 'CleanupWorktreeManifest' {
             # through the read seam, and a clock 20 minutes after generated_at so
             # the freshness bound is met without reading a wall clock.
             Mock -CommandName Get-CleanupWorktreeManifestContent -ModuleName 'CleanupWorktreeManifest' -MockWith {
-                '{"tool":"cleanup-merged-worktrees","schema_version":1,"generated_at":"2026-09-07T03:40:00Z","run_id":"cleanup-2026-09-07T03-40-00Z-a47a5e33","removals":[{"worktree_path":"C:/repos/wt/agent-0f1c2d","branch":"drm-copilot-wt-2026-08-14T09-02","branch_state":"HAS_UNIQUE_RESIDUALS","removal_disposition":"SAFE_TO_DELETE","verdict":"ALREADY_SOLVED_ELSEWHERE","evidence":"Unique residual commit 3f9a1c2 is already fixed on main under issue #612."}],"preserved_files":[]}'
+                '{"tool":"cleanup-merged-worktrees","schema_version":1,"generated_at":"2026-09-07T03:40:00Z","run_id":"cleanup-2026-09-07T03-40-00Z-a47a5e33","removals":[{"worktree_path":"C:/repos/wt/agent-0f1c2d","branch":"drm-harness-wt-2026-08-14T09-02","branch_state":"HAS_UNIQUE_RESIDUALS","removal_disposition":"SAFE_TO_DELETE","verdict":"ALREADY_SOLVED_ELSEWHERE","evidence":"Unique residual commit 3f9a1c2 is already fixed on main under issue #612."}],"preserved_files":[]}'
             }
             Mock -CommandName Get-CleanupWorktreeManifestUtcNow -ModuleName 'CleanupWorktreeManifest' -MockWith {
                 [datetime]::new(2026, 9, 7, 4, 0, 0, [System.DateTimeKind]::Utc)

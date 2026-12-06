@@ -166,7 +166,7 @@ Agent memory commit duty (issue #1273): commit `.claude/agent-memory/` notes on 
 
 ## Native Automation Surface
 
-Use the `drm-copilot` MCP server as the preferred host automation surface. Do not call VS Code command IDs such as `drmCopilotExtension.*` directly.
+Use the `drm-harness` MCP server as the preferred host automation surface. Do not call VS Code command IDs such as `drmHarnessExtension.*` directly.
 
 Required lifecycle and validation automation must use the native MCP tools when available:
 

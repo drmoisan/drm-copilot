@@ -431,17 +431,17 @@ config = [
                 Should -Match 'EPIC_WORKTREE_BINDING_BLOCKED'
         }
 
-        It 'requires explicit matching workspace_root on every drm-copilot MCP call' {
+        It 'requires explicit matching workspace_root on every drm-harness MCP call' {
             $missing = @{
                 cwd        = $script:RepoRoot
                 session_id = '019f-session-id'
-                tool_name  = 'mcp__drm-copilot__validate_orchestration_artifacts'
+                tool_name  = 'mcp__drm-harness__validate_orchestration_artifacts'
                 tool_input = @{}
             } | ConvertTo-Json -Compress
             $matching = @{
                 cwd        = $script:RepoRoot
                 session_id = '019f-session-id'
-                tool_name  = 'mcp__drm-copilot__validate_orchestration_artifacts'
+                tool_name  = 'mcp__drm-harness__validate_orchestration_artifacts'
                 tool_input = @{ workspace_root = $script:RepoRoot }
             } | ConvertTo-Json -Compress
 

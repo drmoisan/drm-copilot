@@ -16,7 +16,7 @@
       },
       {
         "key": "tools",
-        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Edit(docs/**)\"\n  - \"Edit(.dev/**)\"\n  - \"Edit(artifacts/**)\"\n  - \"Write(docs/**)\"\n  - \"Write(.dev/**)\"\n  - \"Write(artifacts/**)\"\n  - \"mcp__drm-copilot__validate_orchestration_artifacts\""
+        "value": "\n  - Read\n  - Grep\n  - Glob\n  - \"Edit(docs/**)\"\n  - \"Edit(.dev/**)\"\n  - \"Edit(artifacts/**)\"\n  - \"Write(docs/**)\"\n  - \"Write(.dev/**)\"\n  - \"Write(artifacts/**)\"\n  - \"mcp__drm-harness__validate_orchestration_artifacts\""
       },
       {
         "key": "skills",

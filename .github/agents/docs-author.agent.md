@@ -6,8 +6,8 @@ tools:
   - search
   - edit/createFile
   - edit/editFiles
-  - drmcopilotextension/generate_docs_reference
-  - drmcopilotextension/run_docs_check
+  - drmharnessextension/generate_docs_reference
+  - drmharnessextension/run_docs_check
 ---
 
 # Docs Author
