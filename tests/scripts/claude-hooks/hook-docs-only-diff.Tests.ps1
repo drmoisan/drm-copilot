@@ -384,7 +384,7 @@ Describe 'hook-docs-only-diff shared helper (issue #927)' {
     Context 'shared copies' {
         It 'is byte-identical across all four copies (issue #927)' {
             # Arrange
-            $paths = @('.claude/hooks/hook-docs-only-diff.ps1', '.codex/hooks/hook-docs-only-diff.ps1', 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/hook-docs-only-diff.ps1', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/hook-docs-only-diff.ps1')
+            $paths = @('.claude/hooks/hook-docs-only-diff.ps1', '.codex/hooks/hook-docs-only-diff.ps1', 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/hook-docs-only-diff.ps1', 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/hook-docs-only-diff.ps1')
 
             # Act
             $hashes = @($paths | ForEach-Object { (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $script:RepoRoot $_)).Hash })

@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "description": "Sentinel consumption contract shared by the PowerShell gate and probe, the TypeScript sentinel consumer and the Python schema check. The envelopes are Claude PreToolUse payloads of the discovery-capability-sentinel agent; the records are what ConvertTo-DiscoveryHostObservationRecord builds from them (state issued); the latch is the exact text consumeSentinelGrant writes beside the tool record at consumer_now. Replayed by tests/discovery_runtime/test_sentinel_consumption_fixture.py, extensions/drm-copilot/test/discovery-sentinel.contract.test.ts and tests/scripts/claude-lib/discovery-validation/DiscoverySentinelConsumption.Contract.Tests.ps1.",
+  "description": "Sentinel consumption contract shared by the PowerShell gate and probe, the TypeScript sentinel consumer and the Python schema check. The envelopes are Claude PreToolUse payloads of the discovery-capability-sentinel agent; the records are what ConvertTo-DiscoveryHostObservationRecord builds from them (state issued); the latch is the exact text consumeSentinelGrant writes beside the tool record at consumer_now. Replayed by tests/discovery_runtime/test_sentinel_consumption_fixture.py, extensions/drm-harness/test/discovery-sentinel.contract.test.ts and tests/scripts/claude-lib/discovery-validation/DiscoverySentinelConsumption.Contract.Tests.ps1.",
   "workspace": {
     "workspace_root": "C:/Users/Example/Repos/Workspace",
     "workspace_sha256": "77f077989d4b47c3249dcb4b1f5d5c59fa91f1045e244879660ef1ef212a19b6",

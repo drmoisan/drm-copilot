@@ -7,7 +7,7 @@ Set-StrictMode -Version Latest
 # reports every file that holds a forbidden phrase; the suite writes nothing.
 
 BeforeDiscovery {
-    $script:Resources = 'extensions/drm-copilot/resources'
+    $script:Resources = 'extensions/drm-harness/resources'
 }
 
 Describe 'Policy toolchain naming' {

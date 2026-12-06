@@ -108,8 +108,8 @@ Describe 'HarnessAgentGeneration module' {
         It 'writes the bundle copy of every target and reports no finding' {
             $result = Get-HarnessAgentFileMap -Context (New-AgentTree).Context
             $result.Files.Count | Should -Be 8
-            $result.Files['extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/alpha.toml'] | Should -BeExactly $result.Files['.codex/agents/alpha.toml']
-            $result.Files['extensions/drm-copilot/resources/claude-customizations/.claude/agents/beta.md'] | Should -BeExactly $result.Files['.claude/agents/beta.md']
+            $result.Files['extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/alpha.toml'] | Should -BeExactly $result.Files['.codex/agents/alpha.toml']
+            $result.Files['extensions/drm-harness/resources/claude-customizations/.claude/agents/beta.md'] | Should -BeExactly $result.Files['.claude/agents/beta.md']
             $result.Findings.Count | Should -Be 0
         }
 

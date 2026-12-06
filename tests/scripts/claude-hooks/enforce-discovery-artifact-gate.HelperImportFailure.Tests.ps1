@@ -19,7 +19,7 @@
 BeforeDiscovery {
     $script:RootRows = @(
         @{ Root = 'repository'; HookRelative = '.claude/hooks/enforce-discovery-artifact-gate.ps1' }
-        @{ Root = 'mirror'; HookRelative = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-discovery-artifact-gate.ps1' }
+        @{ Root = 'mirror'; HookRelative = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-discovery-artifact-gate.ps1' }
     )
     $script:LeafRows = @(
         @{ Leaf = 'HookPayload.psm1' }

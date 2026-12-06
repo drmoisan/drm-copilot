@@ -64,59 +64,59 @@ The reduction narrows the policy rule `## Mandatory Toolchain Loop`: stage 7 int
 - `docs/features/templates/bug/plan.yyyy-MM-ddTHH-mm.md`
 - `docs/features/templates/feature/plan.yyyy-MM-ddTHH-mm.md`
 - `docs/features/templates/refactor/plan.yyyy-MM-ddTHH-mm.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md`
 - `.agents/skills/execution-environment/SKILL.md`, a byte-identical copy of `.claude/skills/execution-environment/SKILL.md`
 - `.github/skills/execution-environment/SKILL.md`, a byte-identical copy of `.claude/skills/execution-environment/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md`, a byte-identical copy of `.claude/agents/atomic-executor.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md`, a byte-identical copy of `.claude/agents/atomic-planner.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/csharp.md`, a byte-identical copy of `.claude/rules/csharp.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md`, a byte-identical copy of `.claude/rules/general-code-change.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/powershell.md`, a byte-identical copy of `.claude/rules/powershell.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/python.md`, a byte-identical copy of `.claude/rules/python.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/shell.md`, a byte-identical copy of `.claude/rules/shell.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/typescript.md`, a byte-identical copy of `.claude/rules/typescript.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.claude/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/csharp-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, a byte-identical copy of `.claude/skills/execution-environment/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical copy of `.claude/skills/orchestrate/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/powershell-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/python-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-executor/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-planner/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/csharp-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md`, a byte-identical copy of `.agents/skills/csharp/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, a byte-identical copy of `.agents/skills/execution-environment/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md`, a byte-identical copy of `.agents/skills/general-code-change/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical copy of `.agents/skills/orchestrate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/powershell-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md`, a byte-identical copy of `.agents/skills/powershell/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/python-qa-gate/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md`, a byte-identical copy of `.agents/skills/python/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md`, a byte-identical copy of `.agents/skills/typescript/SKILL.md`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`, a byte-identical copy of `.codex/agents/atomic-executor.toml`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`, a byte-identical copy of `.codex/agents/atomic-planner.toml`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md`, a byte-identical copy of `AGENTS.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md`, a byte-identical copy of `.github/agents/atomic_executor.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md`, a byte-identical copy of `.github/agents/atomic_planning.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/csharp-atomic-executor.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/csharp-atomic-planning.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/powershell-atomic-executor.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/powershell-atomic-planning.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/python-atomic-executor.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/python-atomic-planning.agent.md`
-- `extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md`, a byte-identical copy of `.github/codex/execute-hard-lock.prompt.md`
-- `extensions/drm-copilot/resources/customizations/.github/codex/resume-hard-lock.prompt.md`, a byte-identical copy of `.github/codex/resume-hard-lock.prompt.md`
-- `extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md`, a byte-identical copy of `.github/instructions/general-code-change.instructions.md`
-- `extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md`, a byte-identical copy of `.github/prompts/execute-hard-lock.prompt.md`
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.github/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`, a byte-identical copy of `.github/skills/execution-environment/SKILL.md`
-- `extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/bug/plan.yyyy-MM-ddTHH-mm.md`
-- `extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/feature/plan.yyyy-MM-ddTHH-mm.md`
-- `extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/refactor/plan.yyyy-MM-ddTHH-mm.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md`, a byte-identical copy of `.claude/agents/atomic-executor.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md`, a byte-identical copy of `.claude/agents/atomic-planner.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/csharp.md`, a byte-identical copy of `.claude/rules/csharp.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md`, a byte-identical copy of `.claude/rules/general-code-change.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md`, a byte-identical copy of `.claude/rules/powershell.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/python.md`, a byte-identical copy of `.claude/rules/python.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/shell.md`, a byte-identical copy of `.claude/rules/shell.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/typescript.md`, a byte-identical copy of `.claude/rules/typescript.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.claude/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/csharp-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, a byte-identical copy of `.claude/skills/execution-environment/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical copy of `.claude/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/powershell-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md`, a byte-identical copy of `.claude/skills/python-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-executor/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-executor/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md`, a byte-identical copy of `.agents/skills/atomic-planner/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/csharp-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md`, a byte-identical copy of `.agents/skills/csharp/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, a byte-identical copy of `.agents/skills/execution-environment/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md`, a byte-identical copy of `.agents/skills/general-code-change/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical copy of `.agents/skills/orchestrate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/powershell-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md`, a byte-identical copy of `.agents/skills/powershell/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md`, a byte-identical copy of `.agents/skills/python-qa-gate/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python/SKILL.md`, a byte-identical copy of `.agents/skills/python/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/typescript/SKILL.md`, a byte-identical copy of `.agents/skills/typescript/SKILL.md`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`, a byte-identical copy of `.codex/agents/atomic-executor.toml`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`, a byte-identical copy of `.codex/agents/atomic-planner.toml`
+- `extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md`, a byte-identical copy of `AGENTS.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md`, a byte-identical copy of `.github/agents/atomic_executor.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md`, a byte-identical copy of `.github/agents/atomic_planning.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/csharp-atomic-executor.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/csharp-atomic-planning.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/powershell-atomic-executor.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/powershell-atomic-planning.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md`, a byte-identical copy of `.github/agents/python-atomic-executor.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md`, a byte-identical copy of `.github/agents/python-atomic-planning.agent.md`
+- `extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md`, a byte-identical copy of `.github/codex/execute-hard-lock.prompt.md`
+- `extensions/drm-harness/resources/customizations/.github/codex/resume-hard-lock.prompt.md`, a byte-identical copy of `.github/codex/resume-hard-lock.prompt.md`
+- `extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md`, a byte-identical copy of `.github/instructions/general-code-change.instructions.md`
+- `extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md`, a byte-identical copy of `.github/prompts/execute-hard-lock.prompt.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, a byte-identical copy of `.github/skills/atomic-plan-contract/SKILL.md`
+- `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`, a byte-identical copy of `.github/skills/execution-environment/SKILL.md`
+- `extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/bug/plan.yyyy-MM-ddTHH-mm.md`
+- `extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/feature/plan.yyyy-MM-ddTHH-mm.md`
+- `extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`, a byte-identical copy of `docs/features/templates/refactor/plan.yyyy-MM-ddTHH-mm.md`
 - `.codex/agents/atomic-executor-c1.toml`, a generated Codex variant
 - `.codex/agents/atomic-executor-c2.toml`, a generated Codex variant
 - `.codex/agents/atomic-executor-c3-elevated.toml`, a generated Codex variant
@@ -127,18 +127,18 @@ The reduction narrows the policy rule `## Mandatory Toolchain Loop`: stage 7 int
 - `.codex/agents/atomic-planner-c3-elevated.toml`, a generated Codex variant
 - `.codex/agents/atomic-planner-c3.toml`, a generated Codex variant
 - `.codex/agents/atomic-planner-c4.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`, a generated Codex variant
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`, a generated Codex variant
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`, a generated Codex variant
 - `tests/scripts/claude-runtime/test-cadence-wording.Tests.ps1`, a new contract test
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Prior Text
 
@@ -1106,7 +1106,7 @@ This loop is the phase-gate and final-QA requirement; integration tests run in C
 
 ````
 
-### Revert Block: extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
+### Revert Block: extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/rules/csharp.md
 
 ````Current
 
@@ -1120,7 +1120,7 @@ Run the toolchain in order: format → lint → type-check → test. Restart fro
 
 ````
 
-### Revert Block: extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+### Revert Block: extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 
 ````Current
 - `csharp-typed-engineer` is about to declare a change complete.
@@ -1134,7 +1134,7 @@ Run the toolchain in order: format → lint → type-check → test. Restart fro
 - A reviewer needs to confirm the toolchain was actually run and produced a clean pass.
 ````
 
-### Revert Block: extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
+### Revert Block: extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md
 
 ````Current
 - `csharp-typed-engineer` is about to declare a change complete.
@@ -1148,7 +1148,7 @@ Run the toolchain in order: format → lint → type-check → test. Restart fro
 - A reviewer needs to confirm the toolchain was actually run and produced a clean pass.
 ````
 
-### Revert Block: extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
+### Revert Block: extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp/SKILL.md
 
 ````Current
 

@@ -146,7 +146,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             Mock -CommandName Invoke-GitExe -MockWith {
                 param([string[]]$GitArgs)
                 $script:capturedGitArgsList.Add($GitArgs)
-                return @{ Output = @(" M extensions/drm-copilot/package.json"); ExitCode = 0 }
+                return @{ Output = @(" M extensions/drm-harness/package.json"); ExitCode = 0 }
             }
 
             $result = Invoke-FullReleaseGuarded -ConfirmToken "yes" -RepoRoot "/repo"
@@ -349,7 +349,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             Mock -CommandName Test-Path -MockWith { param($LiteralPath) $null = $LiteralPath; return $true }
             Mock -CommandName Get-Content -MockWith { param($LiteralPath, [switch]$Raw) $null = $LiteralPath; $null = $Raw; return '{ "version": "2.3.4" }' }
 
-            Get-NpmVersion -ManifestPath "/repo/extensions/drm-copilot/package.json" | Should -Be "2.3.4"
+            Get-NpmVersion -ManifestPath "/repo/extensions/drm-harness/package.json" | Should -Be "2.3.4"
         }
 
         It "throws when the manifest file does not exist" {
@@ -362,7 +362,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             Mock -CommandName Test-Path -MockWith { param($LiteralPath) $null = $LiteralPath; return $true }
             Mock -CommandName Get-Content -MockWith { param($LiteralPath, [switch]$Raw) $null = $LiteralPath; $null = $Raw; return '{ "name": "no-version" }' }
 
-            { Get-NpmVersion -ManifestPath "/repo/extensions/drm-copilot/package.json" } | Should -Throw "*no 'version' field*"
+            { Get-NpmVersion -ManifestPath "/repo/extensions/drm-harness/package.json" } | Should -Throw "*no 'version' field*"
         }
     }
 

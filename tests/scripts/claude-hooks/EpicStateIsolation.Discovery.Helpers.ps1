@@ -37,7 +37,7 @@
     this file replaces every memo with an empty one, and each suite dot-sources it before calling
     these functions, so no suite reads another suite's memo entries.
 
-    This file is not mirrored under extensions/drm-copilot/resources/.
+    This file is not mirrored under extensions/drm-harness/resources/.
 #>
 
 $script:EpicStateNamedSeam = @(

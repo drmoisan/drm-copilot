@@ -3,7 +3,7 @@
     Build, validate, and locally package the drm-copilot VS Code extension.
 
 .DESCRIPTION
-    Provides the local-only modes for the extensions/drm-copilot/ extension.
+    Provides the local-only modes for the extensions/drm-harness/ extension.
     Always runs pre-flight validation against the extension manifest. Modes:
 
       -DryRun    : Validate manifest and run vsce ls. No package, no upload.
@@ -326,7 +326,7 @@ function Invoke-ExtensionPackage {
 # Entry point: skipped when the script is dot-sourced for testing.
 if ($MyInvocation.InvocationName -ne '.') {
     $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-    $extensionDir = Join-Path $repoRoot 'extensions\drm-copilot'
+    $extensionDir = Join-Path $repoRoot 'extensions\drm-harness'
     $manifestPath = Join-Path $extensionDir 'package.json'
     $vsixOutDir = Join-Path $repoRoot 'artifacts\vsix'
 

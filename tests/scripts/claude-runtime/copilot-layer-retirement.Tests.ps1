@@ -15,7 +15,7 @@
 
 BeforeAll {
     $script:RepoRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
-    $script:Bundle = 'extensions/drm-copilot/resources'
+    $script:Bundle = 'extensions/drm-harness/resources'
     $script:RetiredPath = (@('.github', 'skills') -join '/')
     $script:RetiredRoots = @($script:RetiredPath, "$($script:Bundle)/customizations/$($script:RetiredPath)")
     $script:BriefCopies = @(
@@ -70,9 +70,9 @@ BeforeAll {
         "tests/scripts/dev-tools/$($script:WriterScriptName).Tests.ps1"
     )
     $script:WriterCommandFiles = @(
-        'extensions/drm-copilot/package.json'
-        'extensions/drm-copilot/src/repo-automation-command-registration-admin.ts'
-        'extensions/drm-copilot/src/lib/push-down/reference-rewrites.ts'
+        'extensions/drm-harness/package.json'
+        'extensions/drm-harness/src/repo-automation-command-registration-admin.ts'
+        'extensions/drm-harness/src/lib/push-down/reference-rewrites.ts'
         'scripts/dev_tools/push_down_copilot_customizations_rewrites.py'
         '.vscode/tasks.json'
         'config/poshqc-shard-weights.json'
@@ -426,7 +426,7 @@ Describe 'Copilot layer retirement (issue #1032)' {
 
     It 'CLR-WRITER-CHANGELOG records the command removal under Unreleased' {
         # Act
-        $violations = @(Test-ClrWriterChangelog -Text (Read-ClrText -RelativePath 'extensions/drm-copilot/CHANGELOG.md'))
+        $violations = @(Test-ClrWriterChangelog -Text (Read-ClrText -RelativePath 'extensions/drm-harness/CHANGELOG.md'))
 
         # Assert
         $violations | Should -BeNullOrEmpty

@@ -14,7 +14,7 @@ intent:
     - Enforcement hooks gain no Python legs.
     - No production file exceeds the 500-line cap.
     - Line coverage >= 85% for every changed PowerShell file.
-    - Bundled mirrors under extensions/drm-copilot/resources stay byte-identical to their sources.
+    - Bundled mirrors under extensions/drm-harness/resources stay byte-identical to their sources.
 features:
   - issue_num: 897
     feature_folder: subagentstop-envelope-core-897

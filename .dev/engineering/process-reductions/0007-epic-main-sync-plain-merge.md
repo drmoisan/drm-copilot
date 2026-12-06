@@ -18,9 +18,9 @@ On Epic #1019 the fourth sync took about 1 hour 12 minutes (19:04Z to 20:16Z on 
 ## Files Changed
 
 - `.claude/skills/epic-orchestrate/SKILL.md`, step 3 of `## Epic Integration Branch Lifecycle`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, a byte-identical bundled copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, a byte-identical bundled copy
 - `.agents/skills/epic-orchestrate/SKILL.md`, the main-sync paragraph of `## Integration Branch and Child Worktrees`
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`, a byte-identical bundled copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`, a byte-identical bundled copy
 - `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`, the pinned digest of the Claude skill in `PINNED_FROZEN_SURFACE_HASHES`
 - `tests/scripts/dev_tools/test_epic_orchestrate_main_sync_contract.py`, the pinned fragments, the retired child-item phrases, and the case-insensitive `contains_phrase`
 - `docs/engineering/process-reductions/0007-epic-main-sync-plain-merge.md`, this entry
@@ -78,7 +78,7 @@ issue number for it. Run at most one main-sync child per wave, then re-fetch the
 ## Revert Steps
 
 1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file.
-2. Re-copy mirrors and bundles: copy `.claude/skills/epic-orchestrate/SKILL.md` to `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, and copy `.agents/skills/epic-orchestrate/SKILL.md` to `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`.
+2. Re-copy mirrors and bundles: copy `.claude/skills/epic-orchestrate/SKILL.md` to `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, and copy `.agents/skills/epic-orchestrate/SKILL.md` to `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`.
 3. Regenerate Codex variants: not applicable.
 4. Restore pinned hashes: set the digest of `.claude/skills/epic-orchestrate/SKILL.md` in `PINNED_FROZEN_SURFACE_HASHES` to the digest of the reverted file, and replace the `RE-BASELINED by issue #1117` comment paragraph with a re-baseline note for the revert.
 5. Restore contract-test literals: in `tests/scripts/dev_tools/test_epic_orchestrate_main_sync_contract.py`, restore the six retired phrases to `MAIN_SYNC_FRAGMENTS`, remove the two added pins, remove `REMOVED_CHILD_ITEM_PHRASES` with its two tests, and restore the case-sensitive comparison in `contains_phrase`.

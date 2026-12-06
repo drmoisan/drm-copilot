@@ -11,7 +11,7 @@
       1. Verifies a clean working tree (git status --porcelain). A non-empty
          status blocks the run with a reported error and a non-zero exit.
       2. Creates a release branch from the current HEAD.
-      3. Patch-bumps both manifests (extensions/drm-copilot/package.json and
+      3. Patch-bumps both manifests (extensions/drm-harness/package.json and
          packages/mcp-server/package.json) via npm with --no-git-tag-version
          (smallest increment; npm does not create a tag).
       4. Pins the root and bundled Codex MCP transports to the newly bumped
@@ -236,13 +236,13 @@ function Invoke-FullReleaseGuarded {
         return 2
     }
 
-    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot/package.json'
+    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness/package.json'
     $mcpManifest = Join-Path -Path $RepoRoot -ChildPath 'packages/mcp-server/package.json'
-    $extensionLockfile = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot/package-lock.json'
+    $extensionLockfile = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness/package-lock.json'
     $mcpLockfile = Join-Path -Path $RepoRoot -ChildPath 'packages/mcp-server/package-lock.json'
     $rootCodexConfig = Join-Path -Path $RepoRoot -ChildPath '.codex/config.toml'
-    $bundledCodexConfig = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml'
-    $extensionDir = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot'
+    $bundledCodexConfig = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml'
+    $extensionDir = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness'
     $mcpServerDir = Join-Path -Path $RepoRoot -ChildPath 'packages/mcp-server'
 
     if (-not (Test-Path -LiteralPath $extensionManifest)) {

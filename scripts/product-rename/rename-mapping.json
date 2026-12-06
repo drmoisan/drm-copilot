@@ -42,6 +42,25 @@
       "paths": ["scripts/ci/Set-CiRequiredChecks.ps1", "extensions/*/resources/ci-workflows/Set-CiRequiredChecks.ps1", "tests/scripts/ci/Set-CiRequiredChecks.Tests.ps1"],
       "line_contains": "Legacy"
     },
-    { "kind": "literal", "value": "drmCopilotExtension.", "paths": ["extensions/*/README.md"], "line_contains": "deprecated" }
+    { "kind": "literal", "value": "drmCopilotExtension.", "paths": ["extensions/*/README.md"], "line_contains": "deprecated" },
+    {
+      "kind": "literal",
+      "value": "drm_copilot_discovery-2.0.0-py3-none-any.whl",
+      "paths": [
+        "tests/scripts/dev_tools/test_discovery_documentation_contracts.py",
+        ".dev/engineering/legacy-discovery-and-parity/examples/taskmaster-tmw.md",
+        ".dev/active/0980-legacy-discovery-and-parity/handoff.md"
+      ]
+    },
+    {
+      "kind": "literal",
+      "value": "drm-copilot.vsix",
+      "paths": ["tests/scripts/dev_tools/test_discovery_documentation_contracts.py", ".dev/active/0980-legacy-discovery-and-parity/handoff.md"]
+    },
+    {
+      "kind": "literal",
+      "value": "danmoisan-drm-copilot-mcp-1.1.22.tgz",
+      "paths": ["tests/scripts/dev_tools/test_discovery_documentation_contracts.py", ".dev/active/0980-legacy-discovery-and-parity/handoff.md"]
+    }
   ]
 }

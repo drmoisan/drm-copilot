@@ -15,7 +15,7 @@ The C# guidance surfaces still describe a per-batch cap of production and test f
 - `.claude/agents/csharp-typed-engineer.md`.
 - `.github/agents/csharp-typed-engineer.agent.md`.
 - `.codex/agents/csharp-typed-engineer*.toml` (base and variants, regenerated with `scripts/dev_tools/generate_codex_agent_variants.py`).
-- The csharp-legacy variants under `extensions/drm-copilot/resources/claude-customizations/.claude-variants/` and `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/`.
+- The csharp-legacy variants under `extensions/drm-harness/resources/claude-customizations/.claude-variants/` and `extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/`.
 - The bundle mirrors of every file above.
 
 ## Acceptance Criteria (early draft)

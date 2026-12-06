@@ -6,7 +6,7 @@
 
 ### File Analysis
 
-- `extensions/drm-copilot/resources/templates/new-potential-entry.ps1`
+- `extensions/drm-harness/resources/templates/new-potential-entry.ps1`
   - Line 145: `$target = Join-Path $workspace "docs/features/potential/$today-$ShortName.md"` — constructs target path under `docs/features/potential/`
   - Line 158: `Copy-Item $template $target -Force` — **no parent-directory guard**; fails if `docs/features/potential/` does not exist
   - Line 159: `Write-Output "Created: $target"` — runs unconditionally even after `Copy-Item` failure (misleading output)
@@ -19,7 +19,7 @@
 
 ### Code Search Results
 
-- `Copy-Item $template $target` in `extensions/drm-copilot/resources/templates/*.ps1`
+- `Copy-Item $template $target` in `extensions/drm-harness/resources/templates/*.ps1`
   - 1 match: `new-potential-entry.ps1` line 158
 - `Copy-Item $template $target` in `scripts/dev-tools/new-potential-entry.ps1`
   - 1 match: line 149
@@ -59,7 +59,7 @@ Both scripts share the same defect:
 
 | File | Defective Line |
 |------|---------------|
-| `extensions/drm-copilot/resources/templates/new-potential-entry.ps1` | 158 |
+| `extensions/drm-harness/resources/templates/new-potential-entry.ps1` | 158 |
 | `scripts/dev-tools/new-potential-entry.ps1` | 149 |
 
 ### Fix
@@ -144,7 +144,7 @@ Copy-Item $template $target -Force
 
 ---
 
-### Step 3 — Fix `extensions/drm-copilot/resources/templates/new-potential-entry.ps1`
+### Step 3 — Fix `extensions/drm-harness/resources/templates/new-potential-entry.ps1`
 
 **Replace** (exact literal, line 156 area):
 

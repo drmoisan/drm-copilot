@@ -194,7 +194,7 @@ def test_cli_reference_lists_every_console_script() -> None:
 def test_cli_reference_lists_every_discovery_mcp_tool_and_command() -> None:
     """Every discovery MCP tool and VS Code command is documented."""
 
-    names = read("extensions/drm-copilot/src/repo-automation-tool-names.ts")
+    names = read("extensions/drm-harness/src/repo-automation-tool-names.ts")
     tools = [
         token for token in re.findall(r'"([a-z_]+)"', names) if "discovery" in token
     ]
@@ -202,7 +202,7 @@ def test_cli_reference_lists_every_discovery_mcp_tool_and_command() -> None:
     for tool in tools:
         assert f"`{tool}`" in reference, f"MCP tool {tool} is not documented"
     assert len(tools) == 19
-    manifest = json.loads(read("extensions/drm-copilot/package.json"))
+    manifest = json.loads(read("extensions/drm-harness/package.json"))
     commands = sorted(
         entry["command"]
         for entry in manifest["contributes"]["commands"]
@@ -210,7 +210,7 @@ def test_cli_reference_lists_every_discovery_mcp_tool_and_command() -> None:
     )
     assert len(commands) == 13
     for command in commands:
-        short = command.removeprefix("drmCopilotExtension.")
+        short = command.removeprefix("drmHarnessExtension.")
         assert f"`{short}`" in reference or f"`{command}`" in reference, command
 
 
@@ -218,7 +218,7 @@ def test_gateway_operations_and_modes_match_the_service_contract() -> None:
     """The documented operation and mode lists equal the runtime literals."""
 
     contract = read(
-        "packages/discovery-runtime/src/drm_copilot_discovery/service_contracts.py"
+        "packages/discovery-runtime/src/drm_harness_discovery/service_contracts.py"
     )
     operations = re.search(
         r"Operation: TypeAlias = Literal\[(.*?)\]", contract, re.DOTALL
@@ -377,8 +377,8 @@ def test_host_principal_path_is_documented() -> None:
     ):
         assert f"`{record}`" in enforcement, f"{record} is not documented"
     gateway_client = read(
-        "extensions/drm-copilot/src/discovery-finalization.ts"
-    ) + read("extensions/drm-copilot/src/discovery-authorization-record.ts")
+        "extensions/drm-harness/src/discovery-finalization.ts"
+    ) + read("extensions/drm-harness/src/discovery-authorization-record.ts")
     # Every finalization and authorization refusal code the client defines is named.
     codes = re.findall(r'"((?:FINALIZATION|AUTHORIZATION)_[A-Z_]+)"', gateway_client)
     assert len(set(codes)) >= 20
@@ -432,17 +432,17 @@ def test_architecture_document_links_the_planning_prerequisite() -> None:
     (
         (
             ".agents/skills/orchestrator-workflow/SKILL.md",
-            "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+            "extensions/drm-harness/resources/codex-and-agents-customizations/"
             ".agents/skills/orchestrator-workflow/SKILL.md",
         ),
         (
             ".agents/skills/atomic-planner/SKILL.md",
-            "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+            "extensions/drm-harness/resources/codex-and-agents-customizations/"
             ".agents/skills/atomic-planner/SKILL.md",
         ),
         (
             ".claude/skills/orchestrate/SKILL.md",
-            "extensions/drm-copilot/resources/claude-customizations/"
+            "extensions/drm-harness/resources/claude-customizations/"
             ".claude/skills/orchestrate/SKILL.md",
         ),
     ),

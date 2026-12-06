@@ -17,7 +17,7 @@ intent:
   nfrs:
     - Line coverage >= 85% for every new or modified PowerShell and TypeScript module, per .claude/rules/quality-tiers.md.
     - The PowerShell/bash lane-assertion port produces output identical to scripts/dev_tools/parallel_lane_assertion.py over a shared parity corpus.
-    - Every edit to a .claude/** file is mirrored byte-identically into extensions/drm-copilot/resources/claude-customizations/.claude/**, as enforced by tests/scripts/dev_tools/test_push_down_claude_resource_contracts.py.
+    - Every edit to a .claude/** file is mirrored byte-identically into extensions/drm-harness/resources/claude-customizations/.claude/**, as enforced by tests/scripts/dev_tools/test_push_down_claude_resource_contracts.py.
 features:
   - issue_num: 598
     feature_folder: 2026-08-29-blast-radius-powershell-calling-convention-598
@@ -67,7 +67,7 @@ ordering.
 `tests/scripts/dev_tools/test_push_down_claude_resource_contracts.py`
 (`test_bundled_claude_payload_contains_all_repo_runtime_contracts`, lines 101-126) asserts that every
 repository `.claude/**` file — excluding `settings.local.json` and the `.claude/agent-memory/**`
-subtree — exists in `extensions/drm-copilot/resources/claude-customizations/.claude/**` and is
+subtree — exists in `extensions/drm-harness/resources/claude-customizations/.claude/**` and is
 **byte-identical** to its repository counterpart.
 
 Every feature in this epic that edits a `.claude/**` file must therefore make the identical edit in
@@ -132,11 +132,11 @@ Verified scope inputs:
 - **Corrected, and larger than stated.** The push-down mechanism does not merely fail to deliver the
   `.claude/state/` ignore line — **no destination-side `.gitignore` writer exists anywhere in the
   push-down pipeline.** `pushDownClaudeCustomizationsServiceCall`
-  (`extensions/drm-copilot/src/lib/push-down/push-down-service-call.ts:166-201`) copies from the
+  (`extensions/drm-harness/src/lib/push-down/push-down-service-call.ts:166-201`) copies from the
   pre-built bundle root, and `enumerateSourceFiles`
-  (`extensions/drm-copilot/src/lib/push-down/copilot-customizations-engine.ts:156-175`) walks the
+  (`extensions/drm-harness/src/lib/push-down/copilot-customizations-engine.ts:156-175`) walks the
   two root folders `.claude` and `config`, excluding only `.claude/settings.local.json`. Nothing in
-  `extensions/drm-copilot/src` reads or writes a `.gitignore`. Fixing this is net-new TypeScript
+  `extensions/drm-harness/src` reads or writes a `.gitignore`. Fixing this is net-new TypeScript
   capability in the extension, not a one-line addition, which is why Feature B is banded C3 rather
   than C2.
 

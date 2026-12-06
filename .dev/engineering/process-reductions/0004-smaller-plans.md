@@ -18,12 +18,12 @@ Research section 2 of `docs/features/active/reduce-feature-cycle-time-with-rever
 - `.claude/skills/atomic-plan-contract/SKILL.md`
 - `.agents/skills/atomic-plan-contract/SKILL.md`
 - `.github/skills/atomic-plan-contract/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, a byte-identical bundle copy
 - `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`, the `PCW-TASK-TARGET` row
 - `docs/engineering/process-reductions/README.md`, the index row of this entry
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Prior Text
 
@@ -50,7 +50,7 @@ Research section 2 of `docs/features/active/reduce-feature-cycle-time-with-rever
 ## Revert Steps
 
 1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, which removes the bullet and its line. Revert this entry before `0001`: the bullet sits inside a hunk of `patches/0001-parallel-only-test-gates.patch`, so that patch does not reverse-apply to the six contract copies while the bullet is present.
-2. Re-copy mirrors and bundles: copy each of the three contract sources to its bundle path under `extensions/drm-copilot/resources/`: `claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `customizations/.github/skills/atomic-plan-contract/SKILL.md`.
+2. Re-copy mirrors and bundles: copy each of the three contract sources to its bundle path under `extensions/drm-harness/resources/`: `claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `customizations/.github/skills/atomic-plan-contract/SKILL.md`.
 3. Regenerate Codex variants: not applicable, because no base agent changed; still run the generator `--check`.
 4. Restore pinned hashes: not applicable, because no pinned surface moved.
 5. Restore contract-test literals: remove the `PCW-TASK-TARGET` row from `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`.

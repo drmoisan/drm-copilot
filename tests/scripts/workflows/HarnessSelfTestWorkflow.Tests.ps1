@@ -251,8 +251,8 @@ Describe '_drm-copilot-extension-tests.yml packaging contract (table W)' {
     }
 
     It '_drm-copilot-extension-tests.yml matches contract row <Id>' -ForEach @(
-        @{ Id = 'W26'; Step = 'Compile extension for packaging'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = 'npm --prefix extensions/drm-copilot run compile' }
-        @{ Id = 'W27'; Step = 'Package extension VSIX'; Keys = @('name', 'if', 'shell', 'working-directory', 'run'); WorkingDirectory = 'extensions/drm-copilot'; Contains = 'npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix' }
+        @{ Id = 'W26'; Step = 'Compile extension for packaging'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = 'npm --prefix extensions/drm-harness run compile' }
+        @{ Id = 'W27'; Step = 'Package extension VSIX'; Keys = @('name', 'if', 'shell', 'working-directory', 'run'); WorkingDirectory = 'extensions/drm-harness'; Contains = 'npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix' }
         @{ Id = 'W28'; Step = 'Verify packaged harness workflows'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = './scripts/ci/Invoke-HarnessSelfTest.ps1 -Mode VerifyPackage -VsixPath artifacts/vsix/ci-check.vsix' }
         @{ Id = 'W29'; Order = @('Compile extension for packaging', 'Package extension VSIX', 'Verify packaged harness workflows') }
     ) {

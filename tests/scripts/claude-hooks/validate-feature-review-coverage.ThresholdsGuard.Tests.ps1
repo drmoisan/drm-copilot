@@ -65,12 +65,12 @@ Describe 'validate-feature-review-coverage.ps1 thresholds dot-source guard (issu
     AfterAll {
         # Issue #1105: the bundle hook copy imports the bundle lib modules, which load beside the repository
         # copies of the same names; remove them so a later suite in this process sees one copy of each module.
-        Get-Module | Where-Object { ([string]$_.Path -replace '\\', '/') -like '*/extensions/drm-copilot/resources/claude-customizations/*' } | Remove-Module -Force
+        Get-Module | Where-Object { ([string]$_.Path -replace '\\', '/') -like '*/extensions/drm-harness/resources/claude-customizations/*' } | Remove-Module -Force
     }
 
     It 'TG1: <Copy> exits 2 naming feature-review-coverage-thresholds.ps1 when the thresholds dot-source fails' -ForEach @(
         @{ Copy = 'claude'; Hook = '.claude/hooks/validate-feature-review-coverage.ps1' }
-        @{ Copy = 'bundle'; Hook = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
+        @{ Copy = 'bundle'; Hook = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
     ) {
         # Arrange: fail only the thresholds dot-source; every other Join-Path call runs normally.
         $originalJoinPath = Get-Command Join-Path -CommandType Cmdlet
@@ -93,7 +93,7 @@ Describe 'validate-feature-review-coverage.ps1 thresholds dot-source guard (issu
 
     It 'TG2: <Copy> records the thresholds load failure through Add-HookDependencyFailure when dot-sourced' -ForEach @(
         @{ Copy = 'claude'; Hook = '.claude/hooks/validate-feature-review-coverage.ps1' }
-        @{ Copy = 'bundle'; Hook = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
+        @{ Copy = 'bundle'; Hook = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
     ) {
         # Arrange: fail only the thresholds dot-source and start from an empty failure list.
         $originalJoinPath = Get-Command Join-Path -CommandType Cmdlet
@@ -122,7 +122,7 @@ Describe 'validate-feature-review-coverage.ps1 thresholds dot-source guard (issu
 
     It 'TG3: <Copy> Invoke-FeatureReviewCoverageValidation returns ExitCode 2 when the thresholds dependency failure is recorded' -ForEach @(
         @{ Copy = 'claude'; Hook = '.claude/hooks/validate-feature-review-coverage.ps1' }
-        @{ Copy = 'bundle'; Hook = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
+        @{ Copy = 'bundle'; Hook = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
     ) {
         # Arrange: the TG2 arrangement, which records the thresholds failure in this It.
         $originalJoinPath = Get-Command Join-Path -CommandType Cmdlet
@@ -148,7 +148,7 @@ Describe 'validate-feature-review-coverage.ps1 thresholds dot-source guard (issu
 
     It 'E4-TG4: <Copy> exits 2 naming subagentstop-envelope.ps1 when the E1 helper dot-source fails' -ForEach @(
         @{ Copy = 'claude'; Hook = '.claude/hooks/validate-feature-review-coverage.ps1' }
-        @{ Copy = 'bundle'; Hook = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
+        @{ Copy = 'bundle'; Hook = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage.ps1' }
     ) {
         # Arrange: fail only the E1 helper dot-source; every other Join-Path call runs normally.
         $originalJoinPath = Get-Command Join-Path -CommandType Cmdlet

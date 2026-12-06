@@ -4,7 +4,7 @@ Purpose:
     Assert that the Python ``merge_claude_gitignore`` reproduces every case of
     the shared fixture ``tests/fixtures/push_down/gitignore-merge-parity.json``
     byte-for-byte. The same fixture is asserted against the TypeScript merge by
-    ``extensions/drm-copilot/test/lib/push-down/claude-gitignore-merge-parity.test.ts``.
+    ``extensions/drm-harness/test/lib/push-down/claude-gitignore-merge-parity.test.ts``.
     The merge module is imported inside the test body so this file collects
     before the module exists.
 """

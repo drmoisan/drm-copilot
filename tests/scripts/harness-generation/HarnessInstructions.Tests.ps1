@@ -13,7 +13,7 @@ Describe 'HarnessInstructions module' {
 
         $script:GoodAgents = "# AGENTS.md`n`n## Tone Policy`n`nUse a professional tone.`n`n## Skills`n`nSee ``.agents/skills/tone/SKILL.md``.`n"
         $script:GoodClaude = "---`ndescription: d`n---`n@AGENTS.md`n`n# CLAUDE.md`n`n## Claude Only`n`nClaude-specific text.`n"
-        $script:BundlePath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md'
+        $script:BundlePath = 'extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md'
 
         function Get-Finding {
             param([System.Collections.IDictionary] $Override = @{})
@@ -54,7 +54,7 @@ Describe 'HarnessInstructions module' {
         @{ Kind = 'MISSING-SKILL'; Override = @{ 'AGENTS.md' = "# AGENTS.md`n`nSee .agents/skills/absent/SKILL.md.`n" } }
         @{ Kind = 'CLAUDE-IMPORT'; Override = @{ 'CLAUDE.md' = "---`ndescription: d`n---`n`n@AGENTS.md`n" } }
         @{ Kind = 'DUPLICATE-SECTION'; Override = @{ 'CLAUDE.md' = "---`ndescription: d`n---`n@AGENTS.md`n`n# CLAUDE.md`n`n## Tone Again`n`nUse a professional tone.`n" } }
-        @{ Kind = 'BUNDLE-DRIFT'; Override = @{ 'extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md' = "stale`n" } }
+        @{ Kind = 'BUNDLE-DRIFT'; Override = @{ 'extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md' = "stale`n" } }
         @{ Kind = 'COVERAGE-THRESHOLD'; Override = @{ 'AGENTS.md' = "# AGENTS.md`n`n## Testing`n`nLine coverage must stay at or above 85% for every file.`n" } }
     ) {
         $kinds = @(Get-Finding -Override $Override | ForEach-Object Kind)
@@ -67,7 +67,7 @@ Describe 'HarnessInstructions module' {
     }
 
     It 'reports an absent bundle copy as drift' {
-        @(Get-Finding -Override @{ 'extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md' = $null } | ForEach-Object Kind) | Should -Contain 'BUNDLE-DRIFT'
+        @(Get-Finding -Override @{ 'extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md' = $null } | ForEach-Object Kind) | Should -Contain 'BUNDLE-DRIFT'
     }
 
     It 'reads no heading inside a fenced code block' {

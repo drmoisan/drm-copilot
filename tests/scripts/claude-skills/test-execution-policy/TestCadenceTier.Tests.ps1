@@ -296,10 +296,10 @@ Describe 'TestCadenceTier restart triggers (SR-4)' {
         @{ Case = 'Doubt'; Paths = @('src/a.ts'); Switch = 'Doubt'; Trigger = 'EXECUTOR_DOUBT'; Files = @() }
         @{ Case = 'PyprojectToml'; Paths = @('pyproject.toml'); Trigger = 'MANIFEST'; Files = @('pyproject.toml') }
         @{ Case = 'Psd1'; Paths = @('scripts/powershell/Example/Example.psd1'); Trigger = 'MANIFEST'; Files = @('scripts/powershell/Example/Example.psd1') }
-        @{ Case = 'PackageLockJson'; Paths = @('extensions/drm-copilot/package-lock.json'); Trigger = 'LOCKFILE'; Files = @('extensions/drm-copilot/package-lock.json') }
-        @{ Case = 'JestConfigCjs'; Paths = @('extensions/drm-copilot/jest.config.cjs'); Trigger = 'TOOL_CONFIG'; Files = @('extensions/drm-copilot/jest.config.cjs') }
+        @{ Case = 'PackageLockJson'; Paths = @('extensions/drm-harness/package-lock.json'); Trigger = 'LOCKFILE'; Files = @('extensions/drm-harness/package-lock.json') }
+        @{ Case = 'JestConfigCjs'; Paths = @('extensions/drm-harness/jest.config.cjs'); Trigger = 'TOOL_CONFIG'; Files = @('extensions/drm-harness/jest.config.cjs') }
         @{ Case = 'PoshQCSettings'; Paths = @('scripts/powershell/PoshQC/settings/rules.txt'); Trigger = 'TOOL_CONFIG'; Files = @('scripts/powershell/PoshQC/settings/rules.txt') }
-        @{ Case = 'TestSupport'; Paths = @('extensions/drm-copilot/src/test-support/fake-clock.ts'); Trigger = 'SHARED_TEST_SUPPORT'; Files = @('extensions/drm-copilot/src/test-support/fake-clock.ts') }
+        @{ Case = 'TestSupport'; Paths = @('extensions/drm-harness/src/test-support/fake-clock.ts'); Trigger = 'SHARED_TEST_SUPPORT'; Files = @('extensions/drm-harness/src/test-support/fake-clock.ts') }
         @{ Case = 'HelperModule'; Paths = @('tests/scripts/shared/Shared.Helpers.ps1'); Helper = 'path:tests/scripts/shared/Shared.Helpers.ps1'; Trigger = 'SHARED_TEST_SUPPORT'; Files = @('tests/scripts/shared/Shared.Helpers.ps1') }
         @{ Case = 'TsxWithPs1'; Paths = @('src/view.tsx', 'scripts/a.ps1'); Trigger = 'MULTI_LANGUAGE'; Files = @('src/view.tsx', 'scripts/a.ps1') }
         @{ Case = 'MtsWithPs1'; Paths = @('src/mod.mts', 'scripts/a.ps1'); Trigger = 'MULTI_LANGUAGE'; Files = @('src/mod.mts', 'scripts/a.ps1') }

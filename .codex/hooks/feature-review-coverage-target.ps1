@@ -23,7 +23,7 @@
 
 .NOTES
     Compatible with PowerShell 7+. Invokes no Python and holds no script-scope state. Mirrored
-    byte-identically under extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    byte-identically under extensions/drm-harness/resources/codex-and-agents-customizations/.
 #>
 
 function Invoke-CodexReviewCoverageGitExe {

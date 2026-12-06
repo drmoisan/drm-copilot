@@ -71,7 +71,7 @@ of docs/features/epics/subagentstop-envelope/epic-kickoff.md before the first wa
   normally rejects at parameter binding, so that registration likely never runs. E2 deferred it to
   E3 (agent owner) and E3's plan asserts that its branch leaves agent files unchanged. The
   coordinator assigned it to E2: tell E2's executing orchestrator to fix that registration (and its
-  bundled mirror under `extensions/drm-copilot/resources/claude-customizations/.claude/agents/`)
+  bundled mirror under `extensions/drm-harness/resources/claude-customizations/.claude/agents/`)
   inside E2. `.claude/agents/*.md` may be outside the executing agents' write scope; if E2 cannot
   edit it, E2 records it as an operator item in its feature folder and the epic report, and does
   not work around the permission.

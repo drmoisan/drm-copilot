@@ -78,7 +78,7 @@ The engine exposes thirty-one `dev.discovery.*` console scripts and the gateway 
 
 ### TypeScript gateway client
 
-`extensions/drm-copilot/src/discovery-runtime.ts` launches
+`extensions/drm-harness/src/discovery-runtime.ts` launches
 `python -I -m drm_copilot_discovery.gateway --workspace-root <absolute> --principal
 <principal>` without a shell, writes exactly one canonical JSON `service-request` to stdin
 and validates the single JSON `service-result` on stdout. No module, program or code string
@@ -86,7 +86,7 @@ chosen by a caller is executed and no stdout sentence is parsed. When the module
 the client names the wheel file explicitly so the operator can install it.
 
 Two hosts embed the same client and the same tool set
-(`extensions/drm-copilot/src/mcp-server.ts` is the shared entry):
+(`extensions/drm-harness/src/mcp-server.ts` is the shared entry):
 
 - the VS Code extension, which registers the `drmCopilotMcpProvider` MCP server definition
   and thirteen `drmCopilotExtension.*Discovery*` commands;

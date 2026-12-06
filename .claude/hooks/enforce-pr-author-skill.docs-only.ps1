@@ -35,7 +35,7 @@
     Get-CommandLineStructuralMatch, and Get-CommandLineFlagValue from the command parsers the
     helpers file loads. It reads no file content. The git executable runs only through
     Invoke-PrAuthorDocsOnlyGitExe, the single executable seam, which never throws. Mirrored
-    byte-identically under extensions/drm-copilot/resources/claude-customizations/.
+    byte-identically under extensions/drm-harness/resources/claude-customizations/.
     Dot-sources hook-docs-only-diff.ps1 (issue #927), whose Get-DocsOnlyDiffTextViolation
     performs the E5 NUL check and the E6 and E7 path classification.
 #>

@@ -14,8 +14,8 @@
 setup() {
     REPO_ROOT="$(cd "${BATS_TEST_DIRNAME}/../.." && pwd)"
     LIB_DIR="${REPO_ROOT}/.claude/lib/bash"
-    BUNDLE_DIR="${REPO_ROOT}/extensions/drm-copilot/resources/claude-customizations/.claude/lib/bash"
-    CORE_MANIFEST="${REPO_ROOT}/extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json"
+    BUNDLE_DIR="${REPO_ROOT}/extensions/drm-harness/resources/claude-customizations/.claude/lib/bash"
+    CORE_MANIFEST="${REPO_ROOT}/extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json"
     # The library is an eleven-file module; a discovery below this floor means
     # the tree moved rather than that the library shrank.
     MINIMUM_LIB_FILE_COUNT=11

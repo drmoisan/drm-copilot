@@ -177,10 +177,10 @@ function Get-ProcessReductionMappedSource {
         [Parameter(Mandatory = $true)][string]$Path
     )
 
-    if ($Path -cmatch '^extensions/drm-copilot/resources/(?:claude-customizations|codex-and-agents-customizations|customizations)/(?<rest>.+)$') {
+    if ($Path -cmatch '^extensions/drm-harness/resources/(?:claude-customizations|codex-and-agents-customizations|customizations)/(?<rest>.+)$') {
         return $Matches['rest']
     }
-    if ($Path -cmatch '^extensions/drm-copilot/resources/(?:feature-templates|templates)/(?<rest>.+)$') {
+    if ($Path -cmatch '^extensions/drm-harness/resources/(?:feature-templates|templates)/(?<rest>.+)$') {
         return 'docs/features/templates/' + $Matches['rest']
     }
     if ($Path -cmatch '^\.(?:agents|github)/skills/(?<name>[^/]+)/SKILL\.md$') {
@@ -206,7 +206,7 @@ function Get-ProcessReductionDerivedSource {
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][hashtable]$LiveText
     )
 
-    if ($Path -cmatch '^(?:extensions/drm-copilot/resources/codex-and-agents-customizations/)?\.codex/agents/[^/]+-(?:c[1-4]|c3-elevated)\.toml$') {
+    if ($Path -cmatch '^(?:extensions/drm-harness/resources/codex-and-agents-customizations/)?\.codex/agents/[^/]+-(?:c[1-4]|c3-elevated)\.toml$') {
         return 'generated'
     }
 

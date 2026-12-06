@@ -17,7 +17,7 @@
 
 .NOTES
     Compatible with PowerShell 7+. Mirrored byte-identically under
-    extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    extensions/drm-harness/resources/codex-and-agents-customizations/.
 #>
 
 function ConvertTo-HookTargetWorktreeNormalizedPath {

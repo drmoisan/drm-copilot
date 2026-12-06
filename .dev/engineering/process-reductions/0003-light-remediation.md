@@ -22,18 +22,18 @@ Research section 5 of `docs/features/active/reduce-feature-cycle-time-with-rever
 - `tests/fixtures/orchestrator_state_remediation_loop/` (seventeen corpus files, new): `light_valid_accepted.json`, `light_three_findings_accepted.json`, `light_design_scope.json`, `light_absent_scope.json`, `light_four_findings.json`, `light_consecutive_light.json`, `light_preflight_present.json`, `light_opened_by_absent.json`, `light_opened_by_halt_outcome.json`, `light_non_autonomous_finding.json`, `full_no_preflight_fails_invariant_2.json`, `full_with_preflight_and_scope_accepted.json`, `path_value_case_variant.json`, `path_value_null.json`, `light_path_key_case_variant.json`, `light_scope_key_case_variant.json`, `light_design_path_key_case_variant.json`
 - `.claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1`
 - `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, a byte-identical bundle copy
 - `.claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1`, the ordinal key read of review item N1 (`Get-CheckpointObjectOrdinalMember`)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1`, a byte-identical bundle copy
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateCheckpointValue.Tests.ps1`, the `Checkpoint ordinal member accessor` rows
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateLightCycle.Tests.ps1`, new
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateRemediationLoop.Parity.Tests.ps1`, the corpus floor
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-light-cycle.ts`, new
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts`
-- `extensions/drm-copilot/jest.config.cjs`, the coverage threshold of the new module
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-light-cycle.test.ts`, new
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts`, the corpus floor
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-light-cycle.ts`, new
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts`
+- `extensions/drm-harness/jest.config.cjs`, the coverage threshold of the new module
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-light-cycle.test.ts`, new
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts`, the corpus floor
 - `tests/scripts/claude-hooks/validate-executor-output.LightRemediation.Tests.ps1`, new
 - `.claude/skills/feature-review-workflow/SKILL.md`
 - `.agents/skills/feature-review-workflow/SKILL.md`
@@ -48,31 +48,31 @@ Research section 5 of `docs/features/active/reduce-feature-cycle-time-with-rever
 - `.codex/agents/atomic-executor-c1.toml`, `-c2`, `-c3`, `-c3-elevated`, and `-c4`, generated variants
 - `.claude/rules/orchestrator-state.md`
 - `.agents/skills/orchestrator-state/SKILL.md`
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/orchestrator.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md`, a byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml` and its five variants, generated bundle copies
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/orchestrator.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md`, a byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml` and its five variants, generated bundle copies
 - `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`, new
 - `.claude/skills/atomic-plan-contract/SKILL.md`, `.agents/skills/atomic-plan-contract/SKILL.md`, and `.github/skills/atomic-plan-contract/SKILL.md`, the light-cycle paragraph of `### Single-Pass Preflight` (deferred wording)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, byte-identical bundle copies
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`, byte-identical bundle copies
 - `.claude/skills/execution-environment/SKILL.md`, the light-route and contract-suite bullets (deferred wording)
-- `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`, byte-identical copies of the brief
+- `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`, byte-identical copies of the brief
 - `.claude/skills/remediation-handoff-atomic-planner/SKILL.md`, `.agents/skills/remediation-handoff-atomic-planner/SKILL.md`, and `.github/skills/remediation-handoff-atomic-planner/SKILL.md`, the third mode value (review item N4)
 - `.github/agents/orchestrator.agent.md`, the third mode value (review item N4)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md`, `extensions/drm-copilot/resources/customizations/.github/skills/remediation-handoff-atomic-planner/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md`, byte-identical bundle copies
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/remediation-handoff-atomic-planner/SKILL.md`, `extensions/drm-harness/resources/customizations/.github/skills/remediation-handoff-atomic-planner/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md`, byte-identical bundle copies
 - `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`, the `PCW-LIGHT-WORDING`, `PCW-BRIEF-LIGHT-ROUTE`, `PCW-BRIEF-LIGHT-CONTRACT-TEST`, and `PCW-MODE-LIGHT` rows
 - `docs/engineering/process-reductions/README.md`, the index row of this entry
 
 Deferred wording (K3, K6): the light-cycle paragraph of `### Single-Pass Preflight` in `atomic-plan-contract` and the light route and contract suite in the `execution-environment` brief landed in a later commit, which updated this entry. The same commit added the third mode value `Remediation-Mode: light` of review item N4 to the three `remediation-handoff-atomic-planner` sources and `.github/agents/orchestrator.agent.md`. The `.claude` sentence of `### Single-Pass Preflight` that names proportionate cycles is unchanged.
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Prior Text
 
@@ -150,7 +150,7 @@ from scripts.dev_tools._orchestrator_state_light_cycle import (
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts
 
 ````Current
  *     - Invariant 8 (issue #1097): a `remediation_path` cycle is checked by
@@ -162,7 +162,7 @@ from scripts.dev_tools._orchestrator_state_light_cycle import (
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts
 
 ````Current
 import {
@@ -176,7 +176,7 @@ import {
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts
 
 ````Current
   // cycle's preflight gate reports exactly the cleared status. An exact light
@@ -194,7 +194,7 @@ import {
 
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts
 
 ````Current
  * Validate the accounting invariants: per cycle R5, R6, R11; then R7a or R7b;
@@ -207,7 +207,7 @@ import {
 
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-remediation.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-remediation.ts
 
 ````Current
   errors.push(
@@ -219,7 +219,7 @@ import {
 ````Prior
 ````
 
-### Revert Block: extensions/drm-copilot/jest.config.cjs
+### Revert Block: extensions/drm-harness/jest.config.cjs
 
 ````Current
       lines: 85,
@@ -655,7 +655,7 @@ Blocking is permitted only during preflight validation (before `[P0-T1]`), inclu
 
 ````Current
 
-8. **Light remediation (issue #1097).** When a cycle object carries `remediation_path`, the rules below run in the accounting stage, after the R7 checks, per cycle in order, with byte-identical messages in `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-copilot/src/lib/validate/orchestrator-state-light-cycle.ts`, and `Get-RemediationLightCycleError` in `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, pinned by the corpus `tests/fixtures/orchestrator_state_remediation_loop/`. A cycle without the key reaches none of them, so every existing checkpoint validates as before. `scope` on a finding is read only by these rules.
+8. **Light remediation (issue #1097).** When a cycle object carries `remediation_path`, the rules below run in the accounting stage, after the R7 checks, per cycle in order, with byte-identical messages in `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-harness/src/lib/validate/orchestrator-state-light-cycle.ts`, and `Get-RemediationLightCycleError` in `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, pinned by the corpus `tests/fixtures/orchestrator_state_remediation_loop/`. A cycle without the key reaches none of them, so every existing checkpoint validates as before. `scope` on a finding is read only by these rules.
    1. A value other than exactly `light` or `full`, null included: `Checkpoint remediation cycle #N remediation_path must be light or full.` Nothing further runs for the cycle, and nothing further runs for `full`.
    2. A `preflight` key, whatever its value: `Checkpoint remediation cycle #N remediation_path is light but the cycle carries preflight.`
    3. `opened_by_review` absent, or not naming a `REMEDIATION_REQUIRED` outcome by the R11 predicate: `Checkpoint remediation cycle #N remediation_path is light but opened_by_review does not name its opening review.` Rules 4 to 6 are then skipped.
@@ -687,7 +687,7 @@ Blocking is permitted only during preflight validation (before `[P0-T1]`), inclu
 
 ````Current
 
-8. **Light remediation (issue #1097).** When a cycle object carries `remediation_path`, the rules below run in the accounting stage, after the R7 checks, per cycle in order, with byte-identical messages in `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-copilot/src/lib/validate/orchestrator-state-light-cycle.ts`, and `Get-RemediationLightCycleError` in `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, pinned by the corpus `tests/fixtures/orchestrator_state_remediation_loop/`. A cycle without the key reaches none of them, so every existing checkpoint validates as before. `scope` on a finding is read only by these rules.
+8. **Light remediation (issue #1097).** When a cycle object carries `remediation_path`, the rules below run in the accounting stage, after the R7 checks, per cycle in order, with byte-identical messages in `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-harness/src/lib/validate/orchestrator-state-light-cycle.ts`, and `Get-RemediationLightCycleError` in `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, pinned by the corpus `tests/fixtures/orchestrator_state_remediation_loop/`. A cycle without the key reaches none of them, so every existing checkpoint validates as before. `scope` on a finding is read only by these rules.
    1. A value other than exactly `light` or `full`, null included: `Checkpoint remediation cycle #N remediation_path must be light or full.` Nothing further runs for the cycle, and nothing further runs for `full`.
    2. A `preflight` key, whatever its value: `Checkpoint remediation cycle #N remediation_path is light but the cycle carries preflight.`
    3. `opened_by_review` absent, or not naming a `REMEDIATION_REQUIRED` outcome by the R11 predicate: `Checkpoint remediation cycle #N remediation_path is light but opened_by_review does not name its opening review.` Rules 4 to 6 are then skipped.
@@ -889,11 +889,11 @@ Describe 'Ordinal key sorting' {
 
 ## Revert Steps
 
-1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, in the order of this entry. Then delete `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-copilot/src/lib/validate/orchestrator-state-light-cycle.ts`, the five new test files `tests/scripts/dev_tools/test_orchestrator_state_light_cycle.py`, `extensions/drm-copilot/test/lib/validate/orchestrator-state-light-cycle.test.ts`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateLightCycle.Tests.ps1`, `tests/scripts/claude-hooks/validate-executor-output.LightRemediation.Tests.ps1`, and `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`, and the seventeen corpus rows listed under `## Files Changed`.
-2. Re-copy mirrors and bundles: copy each of these to its bundle path under `extensions/drm-copilot/resources/`: `.claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1`, `.claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1`, `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, `.claude/skills/feature-review-workflow/SKILL.md`, `.claude/agents/feature-review.md`, `.claude/skills/orchestrate/SKILL.md`, `.claude/agents/orchestrator.md`, `.claude/agents/atomic-executor.md`, and `.claude/rules/orchestrator-state.md` under `claude-customizations/`; `.agents/skills/feature-review-workflow/SKILL.md`, `.agents/skills/feature-review/SKILL.md`, `.agents/skills/orchestrate/SKILL.md`, and `.agents/skills/orchestrator-state/SKILL.md` under `codex-and-agents-customizations/`; and `.github/skills/feature-review-workflow/SKILL.md` under `customizations/`. For the deferred wording and review item N4, also copy `.claude/skills/atomic-plan-contract/SKILL.md` and `.claude/skills/remediation-handoff-atomic-planner/SKILL.md` under `claude-customizations/`; `.agents/skills/atomic-plan-contract/SKILL.md` and `.agents/skills/remediation-handoff-atomic-planner/SKILL.md` under `codex-and-agents-customizations/`; and `.github/skills/atomic-plan-contract/SKILL.md`, `.github/skills/remediation-handoff-atomic-planner/SKILL.md`, and `.github/agents/orchestrator.agent.md` under `customizations/`; then copy `.claude/skills/execution-environment/SKILL.md` to its five byte-identical copies: `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, and the three bundle copies under `claude-customizations/`, `codex-and-agents-customizations/`, and `customizations/`.
+1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file, in the order of this entry. Then delete `scripts/dev_tools/_orchestrator_state_light_cycle.py`, `extensions/drm-harness/src/lib/validate/orchestrator-state-light-cycle.ts`, the five new test files `tests/scripts/dev_tools/test_orchestrator_state_light_cycle.py`, `extensions/drm-harness/test/lib/validate/orchestrator-state-light-cycle.test.ts`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateLightCycle.Tests.ps1`, `tests/scripts/claude-hooks/validate-executor-output.LightRemediation.Tests.ps1`, and `tests/scripts/claude-runtime/light-remediation-skill-contract.Tests.ps1`, and the seventeen corpus rows listed under `## Files Changed`.
+2. Re-copy mirrors and bundles: copy each of these to its bundle path under `extensions/drm-harness/resources/`: `.claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1`, `.claude/lib/orchestrator-state/OrchestratorStateReceipts.psm1`, `.claude/lib/orchestrator-state/OrchestratorStateRemediationAccounting.psm1`, `.claude/skills/feature-review-workflow/SKILL.md`, `.claude/agents/feature-review.md`, `.claude/skills/orchestrate/SKILL.md`, `.claude/agents/orchestrator.md`, `.claude/agents/atomic-executor.md`, and `.claude/rules/orchestrator-state.md` under `claude-customizations/`; `.agents/skills/feature-review-workflow/SKILL.md`, `.agents/skills/feature-review/SKILL.md`, `.agents/skills/orchestrate/SKILL.md`, and `.agents/skills/orchestrator-state/SKILL.md` under `codex-and-agents-customizations/`; and `.github/skills/feature-review-workflow/SKILL.md` under `customizations/`. For the deferred wording and review item N4, also copy `.claude/skills/atomic-plan-contract/SKILL.md` and `.claude/skills/remediation-handoff-atomic-planner/SKILL.md` under `claude-customizations/`; `.agents/skills/atomic-plan-contract/SKILL.md` and `.agents/skills/remediation-handoff-atomic-planner/SKILL.md` under `codex-and-agents-customizations/`; and `.github/skills/atomic-plan-contract/SKILL.md`, `.github/skills/remediation-handoff-atomic-planner/SKILL.md`, and `.github/agents/orchestrator.agent.md` under `customizations/`; then copy `.claude/skills/execution-environment/SKILL.md` to its five byte-identical copies: `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, and the three bundle copies under `claude-customizations/`, `codex-and-agents-customizations/`, and `customizations/`.
 3. Regenerate Codex variants: applicable, because the base agent `.codex/agents/atomic-executor.toml` changed. Run `scripts/dev_tools/generate_codex_agent_variants.py` in module form to rewrite the variants and their bundle copies, then run it with `--check`.
 4. Restore pinned hashes: not applicable, because no pinned surface moved.
-5. Restore contract-test literals: set the corpus floor back to 41 in `tests/scripts/dev_tools/test_orchestrator_state_remediation_loop_parity.py` (`MINIMUM_CORPUS_COUNT`), `extensions/drm-copilot/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts` (`MINIMUM_CORPUS_COUNT`), and `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateRemediationLoop.Parity.Tests.ps1` (`$MinimumCorpusCount`). Remove the `PCW-LIGHT-WORDING`, `PCW-BRIEF-LIGHT-ROUTE`, `PCW-BRIEF-LIGHT-CONTRACT-TEST`, and `PCW-MODE-LIGHT` row groups from `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`.
+5. Restore contract-test literals: set the corpus floor back to 41 in `tests/scripts/dev_tools/test_orchestrator_state_remediation_loop_parity.py` (`MINIMUM_CORPUS_COUNT`), `extensions/drm-harness/test/lib/validate/orchestrator-state-remediation-loop-parity.test.ts` (`MINIMUM_CORPUS_COUNT`), and `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateRemediationLoop.Parity.Tests.ps1` (`$MinimumCorpusCount`). Remove the `PCW-LIGHT-WORDING`, `PCW-BRIEF-LIGHT-ROUTE`, `PCW-BRIEF-LIGHT-CONTRACT-TEST`, and `PCW-MODE-LIGHT` row groups from `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`.
 6. Run the contract tests: run `test_single_pass_preflight_contracts.py`, `test_orchestrator_state_remediation_docs.py`, `test_codex_handoff_contract_parity.py`, `test_push_down_claude_resource_contracts.py`, `test_push_down_codex_and_agents_resource_contracts.py`, `test_codex_agent_wrapper_contracts.py`, `parallel-gate-wording.Tests.ps1`, `ProcessReductionLedger.Tests.ps1`, the three remediation-loop parity suites, `planning-contract-wording.Tests.ps1`, and `test_execution_environment_brief_contracts.py`.
 
 ## Revert Signals

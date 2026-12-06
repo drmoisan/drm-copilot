@@ -5,10 +5,10 @@
 .DESCRIPTION
     Asserts that every .claude/lib/orchestrator-state/*.psm1 module is listed in the
     paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json),
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json),
     so push-down delivers all modules under --packs core, and that each module is
     mirrored byte-identically into
-    extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/.
+    extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/.
     Mirrors tests/scripts/claude-lib/model-routing/ModelRouting.Manifest.Tests.ps1. This is a
     file-read-only assertion; it creates no temporary files and invokes no external
     process.
@@ -23,7 +23,7 @@ BeforeAll {
     # scripts -> tests -> repo root.
     $repoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
     $script:RepoRoot = $repoRoot
-    $manifestPath = Join-Path $repoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path $repoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:Manifest = Get-Content -Path $manifestPath -Raw | ConvertFrom-Json
     $script:ExpectedPaths = @(
         '.claude/lib/orchestrator-state/OrchestratorState.psm1',
@@ -102,7 +102,7 @@ Describe 'OrchestratorState bundle mirror byte identity' {
         # Arrange / Act / Assert: per module, compare repo and bundle SHA-256 hashes.
         foreach ($relative in $script:ExpectedPaths) {
             $repoFile = Join-Path $script:RepoRoot $relative
-            $bundleFile = Join-Path $script:RepoRoot "extensions/drm-copilot/resources/claude-customizations/$relative"
+            $bundleFile = Join-Path $script:RepoRoot "extensions/drm-harness/resources/claude-customizations/$relative"
 
             Test-Path -LiteralPath $bundleFile | Should -BeTrue -Because "$relative must exist in the bundle mirror"
 

@@ -98,7 +98,7 @@ Consequences applied in this document:
 
 - Withdrawn: the Python package design (`packages/docs-runtime` as `drm_copilot_docs`,
   `packages/docs-page-check` as `drm_copilot_docs_check`, `dev.docs.*` Poetry console commands, a
-  Python wheel build script) and the interim TypeScript runtime design (`extensions/drm-copilot/src/docs/`
+  Python wheel build script) and the interim TypeScript runtime design (`extensions/drm-harness/src/docs/`
   and a `drm-copilot-docs` npm bin), which ran pushed-down logic in TypeScript.
 - Children 1020, 1021, 1022, 1023 and 1024 were prepared, or were being prepared, against a
   withdrawn design. Each is re-prepared with one planner revision against this document.
@@ -110,13 +110,13 @@ Consequences applied in this document:
 
 | Class | Language | Location |
 |---|---|---|
-| Pushed-down helper/lib (profile, schemas, analyzers, checker, ledger, generator, surface delta) | PowerShell modules | `.claude/lib/docs/`, mirrored byte-identical to `extensions/drm-copilot/resources/claude-customizations/.claude/lib/docs/` |
+| Pushed-down helper/lib (profile, schemas, analyzers, checker, ledger, generator, surface delta) | PowerShell modules | `.claude/lib/docs/`, mirrored byte-identical to `extensions/drm-harness/resources/claude-customizations/.claude/lib/docs/` |
 | Helper entry point called by skills, CI and the MCP wrapper | PowerShell script | `.claude/lib/docs/Invoke-DocsCommand.ps1` |
 | Hook | PowerShell | `.claude/hooks/`, mirrored to the push-down tree |
 | Skill, agent | Markdown | `.claude/skills/`, `.claude/agents/` and generated mirrors |
-| MCP tool wrapper | TypeScript | `extensions/drm-copilot/src/` (bundled into `packages/mcp-server`) |
+| MCP tool wrapper | TypeScript | `extensions/drm-harness/src/` (bundled into `packages/mcp-server`) |
 | Schema, example, configuration | JSON/YAML/INI data | `schemas/docs/v1/`, `examples/docs/v1/`, consumer configuration templates |
-| Test | Pester for PowerShell, Jest for TypeScript | `tests/scripts/claude-lib/docs/`, `tests/scripts/claude-hooks/`, `extensions/drm-copilot/test/` |
+| Test | Pester for PowerShell, Jest for TypeScript | `tests/scripts/claude-lib/docs/`, `tests/scripts/claude-hooks/`, `extensions/drm-harness/test/` |
 
 ## Owner Decisions (2026-10-30, received through the coordinator)
 
@@ -278,11 +278,11 @@ provisional defaults.
 
 - Helper root: `.claude/lib/docs/`; PowerShell modules named `Docs<Area>.psm1`; one entry script
   `Invoke-DocsCommand.ps1 -Command <subcommand> [arguments]` with a subcommand dispatch table
-  (1020). Push-down mirror: `extensions/drm-copilot/resources/claude-customizations/.claude/lib/docs/`
+  (1020). Push-down mirror: `extensions/drm-harness/resources/claude-customizations/.claude/lib/docs/`
   (byte-identical; 1020 confirms whether the Codex customization tree also carries libs).
 - Tests: Pester under `tests/scripts/claude-lib/docs/<Module>.Tests.ps1`, following
   `tests/scripts/claude-lib/mermaid/`; hook tests under `tests/scripts/claude-hooks/`; MCP tests
-  under `extensions/drm-copilot/test/`.
+  under `extensions/drm-harness/test/`.
 - Subcommands and owners: `init`, `validate-profile` (1020); `check` (1021); `inventory` (1022;
   1033 adds analyzers only); `coverage`, `update-ledger`, `validate` (1023);
   `generate-reference` (1024); `surface-delta` (1034). Each owner adds its own command module
@@ -310,7 +310,7 @@ provisional defaults.
   `urn:drm-copilot:docs:1.0.0:common`), holds shared definitions; the six artifact schema names
   are unchanged. Evidence pins are stored as one collection document.
 - The neutrality test configures consumer identifiers only as SHA-256 digests, never as text.
-- `extensions/drm-copilot/resources/templates/` is not a push-down root. Consumer configuration
+- `extensions/drm-harness/resources/templates/` is not a push-down root. Consumer configuration
   and the 1034 workflow template are delivered either through a tree a push-down command copies
   or by `Invoke-DocsCommand.ps1 init` writing them; 1020's re-preparation decides which, and
   1021/1034 follow it.
@@ -468,7 +468,7 @@ Outcome of 1037's preparation (2026-10-31, `PREFLIGHT: ALL CLEAR`), open items:
 - The existing generators do not produce mirrors for new agents or skills; the plan runs only the
   Codex agent-variant generator and authors or byte-copies the other mirrors (the 900009/1037
   Files bullet's generator wording is superseded).
-- The push-down copy `extensions/drm-copilot/resources/claude-customizations/config/orchestration-routing.json`
+- The push-down copy `extensions/drm-harness/resources/claude-customizations/config/orchestration-routing.json`
   is not updated by the plan, so push-down destinations would not receive the `docs_operations`
   block. Owner decision pending (1037 OQ-5).
 
@@ -705,13 +705,13 @@ Acceptance criteria:
 Band rationale: cross-language contract (TypeScript MCP wrappers over PowerShell helpers) following
 the existing MCP tool pattern for PowerShell-backed tools.
 
-Files (create), under `extensions/drm-copilot/src/`: `mcp-docs-tool-definitions.ts`,
+Files (create), under `extensions/drm-harness/src/`: `mcp-docs-tool-definitions.ts`,
 `mcp-handlers/docs-handlers.ts`, `mcp-tool-inputs-docs.ts`, `repo-automation-execute-docs.ts`
 (invokes `pwsh -NoProfile -File .claude/lib/docs/Invoke-DocsCommand.ps1`); Jest tests under
-`extensions/drm-copilot/test/`.
+`extensions/drm-harness/test/`.
 
-Files (edit): `extensions/drm-copilot/src/mcp-tools.ts`,
-`extensions/drm-copilot/src/repo-automation-tool-names.ts`; every existing test that enumerates the
+Files (edit): `extensions/drm-harness/src/mcp-tools.ts`,
+`extensions/drm-harness/src/repo-automation-tool-names.ts`; every existing test that enumerates the
 MCP tool set (research identifies them and the plan records each disposition).
 
 Acceptance criteria:
@@ -761,8 +761,8 @@ Files (create):
   `Invoke-DocsCommand.ps1` or the MCP tools; any new skill helper is PowerShell.
 - Mirrors produced by the existing repository generators (existing Python tooling, called, not
   extended): `.github/agents/`, `.github/skills/`, `.codex/agents/` variants, `.agents/skills/`, and
-  the push-down trees under `extensions/drm-copilot/resources/claude-customizations/` and
-  `extensions/drm-copilot/resources/codex-and-agents-customizations/`.
+  the push-down trees under `extensions/drm-harness/resources/claude-customizations/` and
+  `extensions/drm-harness/resources/codex-and-agents-customizations/`.
 - A SubagentStop output check for the four roles (PowerShell) with a Pester suite.
 
 Files (edit): `config/orchestration-routing.json` (role routing entries), `.claude/settings.json`
@@ -780,7 +780,7 @@ Band rationale: composition of all prior features into a template, onboarding an
 test.
 
 Files (create):
-- `extensions/drm-copilot/resources/feature-templates/epic/documentation-estate/epic.md` and
+- `extensions/drm-harness/resources/feature-templates/epic/documentation-estate/epic.md` and
   `README.md` (wave 0 foundation: profile, IA, page templates, metadata, docs CI; wave 1 page
   families; final docs-complete exit gate)
 - `docs/engineering/documentation-estate/README.md`, `architecture.md`, `consumer-onboarding.md`,
@@ -819,7 +819,7 @@ Files (create):
   interpreter, invokes the helper, validates its output and falls back to the scanner.
 - Python tests under the repository's Python test tree and Pester tests for the adapter.
 
-Files (edit): `extensions/drm-copilot/resources/claude-customizations/pack-manifests/python.json`
+Files (edit): `extensions/drm-harness/resources/claude-customizations/pack-manifests/python.json`
 (and the Codex pack manifest if the python pack carries libs there), `DocsAnalyzerRegistry.psm1`
 (append under the 1031 anchor), `pack-manifests/core.json` for the PowerShell adapter.
 

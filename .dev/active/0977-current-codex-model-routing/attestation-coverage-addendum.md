@@ -20,10 +20,10 @@ The parent owns preflight and execution sequencing. Complete this auxiliary impl
 ## Exact File Scope and Existing Test Dispositions
 
 - SOURCE: .codex/hooks/record-subagent-routing-attestation.ps1.
-- MIRROR: extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/record-subagent-routing-attestation.ps1.
+- MIRROR: extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/record-subagent-routing-attestation.ps1.
 - PERSISTENCE-TEST: tests/scripts/codex-hooks/subagent-attestation-persistence.Tests.ps1.
 - COMMAND-TEST: tests/scripts/codex-hooks/subagent-attestation-command.Tests.ps1.
-- Conditional HELPER, only if SOURCE would otherwise exceed 500 physical lines: .codex/hooks/codex-subagent-attestation-command.ps1 and its same-relative-path mirror under extensions/drm-copilot/resources/codex-and-agents-customizations/. Register that one helper in extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json. If not necessary, create none of these conditional changes.
+- Conditional HELPER, only if SOURCE would otherwise exceed 500 physical lines: .codex/hooks/codex-subagent-attestation-command.ps1 and its same-relative-path mirror under extensions/drm-harness/resources/codex-and-agents-customizations/. Register that one helper in extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json. If not necessary, create none of these conditional changes.
 - Existing model-profile-attestation.Tests.ps1, epic-provenance.Tests.ps1, epic-child-launch-attestation.Tests.ps1, codex-bundle-hook-probe.Tests.ps1, and codex-epic-runtime-contracts.Tests.ps1 under tests/scripts/codex-hooks/ retain their behavioral assertions; existing calls remain valid because seam parameters have defaults. Model literal changes remain parent-plan work. No probe/process test is treated as evidence of unexecuted hook paths.
 - Existing test_push_down_codex_and_agents_resource_contracts.py, test_push_down_codex_and_agents_pack_manifest_completeness.py, and test_codex_core_manifest_closure.py under tests/scripts/dev_tools/ remain unchanged and execute in parent QA; they assert mirror/manifest completeness. New helper dot-sourcing, if needed, follows the existing guarded dependency convention.
 

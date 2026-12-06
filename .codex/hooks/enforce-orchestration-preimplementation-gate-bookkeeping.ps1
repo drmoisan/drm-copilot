@@ -54,7 +54,7 @@
     Test-EpicMergedFeaturePath (hook-epic-fan-in.ps1), Split-OrchestrationCommandLine,
     ConvertTo-OrchestrationCommandToken, and Test-ExemptOrchestrationSelector (helpers file),
     and Get-OrchestrationGateStagedIndex (cleanup sibling). Byte-identical at .claude/hooks/,
-    .codex/hooks/, and both bundle mirrors under extensions/drm-copilot/resources/.
+    .codex/hooks/, and both bundle mirrors under extensions/drm-harness/resources/.
     AUTHORITY: PowerShell-authoritative. This hook file starts no interpreter process.
 #>
 

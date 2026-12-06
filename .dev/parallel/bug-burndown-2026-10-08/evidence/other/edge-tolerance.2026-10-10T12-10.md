@@ -19,7 +19,7 @@ append-style/mirror files, cost of a few minutes because the later item merges m
 
 | Edge | Overlapping paths and intent | Class | Cost estimate | Decision |
 | --- | --- | --- | --- | --- |
-| 543-790 | enforce-python-batch-budget.ps1 (both cite only); extensions/drm-copilot/package.json (both run scripts); test_push_down_claude_resource_contracts.py (both run) | a | 0 | tolerated |
+| 543-790 | enforce-python-batch-budget.ps1 (both cite only); extensions/drm-harness/package.json (both run scripts); test_push_down_claude_resource_contracts.py (both run) | a | 0 | tolerated |
 | 543-824 | same three paths; 824 diff writes none of them | a | 0 | tolerated |
 | 543-841 | test_push_down_claude_resource_contracts.py (both run) | a | 0 | tolerated |
 | 543-842 | test_push_down_claude_resource_contracts.py (both run) | a | 0 | tolerated |

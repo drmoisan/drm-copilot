@@ -24,8 +24,8 @@ BeforeAll {
     if (Get-Command Get-EpicOrchestratorCheckpointContent -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Get-EpicOrchestratorCheckpointContent' -Surface 'Codex' }
     if (Get-Command Get-ParallelOrchestratorCheckpointContent -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Get-ParallelOrchestratorCheckpointContent' -Surface 'Codex' }
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-    $script:ClaudeBundle = 'extensions/drm-copilot/resources/claude-customizations'
-    $script:CodexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+    $script:ClaudeBundle = 'extensions/drm-harness/resources/claude-customizations'
+    $script:CodexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
 
     function Get-ReleaseMergeParityText {
         # Read one repository file as text.
@@ -68,8 +68,8 @@ Describe 'release merge parity and documentation contracts (#1234)' {
     }
 
     It 'keeps the <Tree> merge gate byte-identical to its bundle copy (AC-30) (#1234)' -ForEach @(
-        @{ Tree = '.claude/hooks'; Bundle = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks' }
-        @{ Tree = '.codex/hooks'; Bundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks' }
+        @{ Tree = '.claude/hooks'; Bundle = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks' }
+        @{ Tree = '.codex/hooks'; Bundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks' }
     ) {
         # Act
         $source = Get-ReleaseMergeParityHash -RelativePath "$Tree/enforce-epic-merge-gate.ps1"
@@ -85,7 +85,7 @@ Describe 'release merge parity and documentation contracts (#1234)' {
         @{ Pack = 'codex-and-agents-customizations'; Path = '.codex/hooks/hook-release-pull-request-context.ps1' }
     ) {
         # Arrange
-        $manifest = Get-ReleaseMergeParityText -RelativePath "extensions/drm-copilot/resources/$Pack/pack-manifests/core.json" | ConvertFrom-Json
+        $manifest = Get-ReleaseMergeParityText -RelativePath "extensions/drm-harness/resources/$Pack/pack-manifests/core.json" | ConvertFrom-Json
 
         # Act and Assert
         @($manifest.paths) -ccontains $Path | Should -BeTrue -Because "core.json of $Pack lists $Path"
@@ -110,9 +110,9 @@ Describe 'release merge parity and documentation contracts (#1234)' {
 
     It 'ends the explicit-number deny with the release suffix in <Path> (AC-23) (#1234)' -ForEach @(
         @{ Path = '.claude/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $greenCi.Suffix + $release.Suffix)' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $greenCi.Suffix + $release.Suffix)' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $greenCi.Suffix + $release.Suffix)' }
         @{ Path = '.codex/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $docsOnlySuffix + $release.Suffix' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $docsOnlySuffix + $release.Suffix' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1'; Ending = '+ $docsOnlySuffix + $release.Suffix' }
     ) {
         # Arrange
         $text = Get-ReleaseMergeParityText -RelativePath $Path
@@ -162,8 +162,8 @@ Describe 'release merge parity and documentation contracts (#1234)' {
         @{ Path = '.claude/rules/orchestrator-state.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision', 'policy-level control') }
         @{ Path = '.claude/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
         @{ Path = '.agents/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision') }
         @{ Path = '.claude/skills/pr-author/SKILL.md'; Tokens = @('RELEASE_MERGE_', 'Get-EpicMergeGateReleaseDecision', '## Checkpoint-Free Release Delegation (issue #1231)') }
     ) {
         # Act

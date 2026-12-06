@@ -69,7 +69,7 @@ Describe 'Committed blast-radius truth table cross-copy key partition' {
         # destination repository. It is a separate committed artifact that can
         # drift from the repo-root copy, so the negative pin below reads both.
         $script:BundledConfigPath = Join-Path $script:RepoRoot `
-            'extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json'
+            'extensions/drm-harness/resources/claude-customizations/config/blast-radius.json'
         $script:BundledConfig = Get-Content -Path $script:BundledConfigPath -Raw | ConvertFrom-Json -AsHashtable
     }
 

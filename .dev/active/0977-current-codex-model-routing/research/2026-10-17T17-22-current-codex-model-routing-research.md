@@ -12,7 +12,7 @@
   - Python resolver duplicates the policy tables in `BASE_PROFILES`, `C3_ELEVATED_PROFILE`, and `FORCED_PERSONA_PROFILES`. It rejects unavailable exact models and validates bands, context, ceiling, and logical family.
 - `scripts/dev_tools/generate_codex_agent_variants.py`
   - Imports the Python profile tables. Generates five variants for each family, normalizes twelve base compatibility aliases to C3/high, writes source and bundled agents, and synchronizes six pack manifests. Forced epic personas are outside its generated families and need explicit updates. Its alias docstring and error message still name Terra/high.
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-codex-model-routing.ts`
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-codex-model-routing.ts`
   - TypeScript resolver duplicates the same profile tables. Validation re-resolves every receipt against current tables; extra metadata does not change the required exact model comparison.
 - `.claude/lib/codex-routing/CodexDeployment.psm1` and `.claude/lib/orchestrator-state/OrchestratorStateCodexModelReceipts.psm1`
   - Portable PowerShell resolver has the same model defaults; receipt validator calls that resolver and compares all resolved keys.
@@ -54,9 +54,9 @@ The canonical policy and three language resolvers must change together. The gene
 
 | Surface | Source and required mirror |
 | --- | --- |
-| Routing policy | `config/orchestration-routing.json`; `extensions/drm-copilot/resources/config/orchestration-routing.json`; `extensions/drm-copilot/resources/claude-customizations/config/orchestration-routing.json` |
-| Generated agents | `.codex/agents/`; same relative paths under `extensions/drm-copilot/resources/codex-and-agents-customizations/` |
-| Portable resolver | `.claude/lib/codex-routing/CodexDeployment.psm1`; `extensions/drm-copilot/resources/lib/codex-routing/CodexDeployment.psm1` |
+| Routing policy | `config/orchestration-routing.json`; `extensions/drm-harness/resources/config/orchestration-routing.json`; `extensions/drm-harness/resources/claude-customizations/config/orchestration-routing.json` |
+| Generated agents | `.codex/agents/`; same relative paths under `extensions/drm-harness/resources/codex-and-agents-customizations/` |
+| Portable resolver | `.claude/lib/codex-routing/CodexDeployment.psm1`; `extensions/drm-harness/resources/lib/codex-routing/CodexDeployment.psm1` |
 | Codex hook | `.codex/hooks/record-subagent-routing-attestation.ps1`; same relative path under the Codex customization bundle |
 | Current Codex skills | Five `.agents/skills/` files named above; matching files under the Codex customization bundle |
 
@@ -115,7 +115,7 @@ Rejected alternatives: editing generated TOML files independently is viable but 
 Validation inventory, to be incorporated into the plan:
 
 1. Python: `test_resolve_codex_deployment.py`, `test_generate_codex_agent_variants.py`, `test_validate_orchestrator_state_codex_model_routing.py`, `test_validate_orchestrator_state_codex_topology.py`, `test_validate_epic_planner_state.py`, `test_codex_full_migration_inventory.py`, Codex wrapper/handoff contracts, both Claude and Codex push-down resource/manifest contracts. Run through `poetry run pytest`; use module-form generator `--check`. Apply Black, Ruff, Pyright, then tests in the required order, restarting after repairs.
-2. TypeScript: `test/lib/validate/codex-deployment.test.ts`, orchestrator/epic model-routing and topology tests, epic planner launch-evidence/readiness/core/feature-receipt/launch-binding suites and their support module, plus `test/lib/push-down/codex-bundle-publish.integration.test.ts`. These currently include former-model expectations or consume the shared routing resolver. In `extensions/drm-copilot/`, use `npm run format`, `npm run lint`, `npm run typecheck`, then `node run-jest.cjs` with the selected suites; run the required full suite/coverage gate for final QA.
+2. TypeScript: `test/lib/validate/codex-deployment.test.ts`, orchestrator/epic model-routing and topology tests, epic planner launch-evidence/readiness/core/feature-receipt/launch-binding suites and their support module, plus `test/lib/push-down/codex-bundle-publish.integration.test.ts`. These currently include former-model expectations or consume the shared routing resolver. In `extensions/drm-harness/`, use `npm run format`, `npm run lint`, `npm run typecheck`, then `node run-jest.cjs` with the selected suites; run the required full suite/coverage gate for final QA.
 3. PowerShell: `tests/scripts/claude-lib/codex-routing/CodexDeployment.Parity.Tests.ps1`, `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateCodexModelReceipts.Tests.ps1`, and touched suites under `tests/scripts/codex-hooks/`. Current-model literals occur in profile-attestation, legacy hook-contract, epic wave/provenance/child-launch, worktree-binding, pretooluse transport/integration, and bundle-probe suites. Use the self-hosted PoshQC formatter, analyzer, and tests; read actual JUnit/coverage output because MCP invocation success does not prove test success.
 4. Regression controls: reversed changed-Python module order, seeded shuffled Jest, at least three Pester file-order seeds, and the fresh single-process `tests/scripts` run. Per changed production file maintain 85% line coverage and Python/TypeScript 75% branch coverage; do not create temporary files in unit tests.
 5. Scope and mirror controls: search current surfaces for both old slugs and stale Terra/Sol role prose; inspect results individually. Run resource parity, pack-manifest completeness, generator freshness, and frozen-surface tests. CI full-run checks remain necessary because configuration/code/customization paths are outside the docs-only allowlist.

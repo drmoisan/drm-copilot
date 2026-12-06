@@ -322,7 +322,7 @@ Describe 'Verification-integrity regression (issue #489)' {
 
         # The one genuine conflict of the recorded run: 486 and 487 both edit the
         # MCP tool surface.
-        $script:SurvivingOverlap = 'extensions/drm-copilot/src/mcp-tools.ts'
+        $script:SurvivingOverlap = 'extensions/drm-harness/src/mcp-tools.ts'
 
         # Evaluate the frozen relation over each canonical ascending pair and
         # return the contending pairs as 'a-b' strings.

@@ -132,7 +132,7 @@ Describe 'hook-dependency-guard.ps1 helper (Claude)' {
 
     It 'H11: is byte-identical across all four copies' {
         $root = (Resolve-Path "$PSScriptRoot/../../..").Path
-        $paths = @('.claude/hooks/hook-dependency-guard.ps1', '.codex/hooks/hook-dependency-guard.ps1', 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/hook-dependency-guard.ps1', 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/hook-dependency-guard.ps1')
+        $paths = @('.claude/hooks/hook-dependency-guard.ps1', '.codex/hooks/hook-dependency-guard.ps1', 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/hook-dependency-guard.ps1', 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/hook-dependency-guard.ps1')
         $hashes = @($paths | ForEach-Object { (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $root $_)).Hash })
         @($hashes | Sort-Object -Unique).Count | Should -Be 1 -Because "all four copies must be byte-identical ($($hashes -join ', '))"
     }

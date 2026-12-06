@@ -4,7 +4,7 @@
     tests (issues #786 and #792).
 
 .DESCRIPTION
-    Test support only: not mirrored under extensions/drm-copilot/resources/, not listed in a pack
+    Test support only: not mirrored under extensions/drm-harness/resources/, not listed in a pack
     manifest, and not a coverage target (operator decision D5). Consumed by the structural
     completeness test, the #792 stdout guard, the behaviour suites, and the exemption guard.
 

@@ -711,10 +711,10 @@ index 0000000000000000000000000000000000000000..0ccfc28911556e22d6c5402882f87ea0
 +    $usable = @('worktree_created', 'pr_open', 'ci_green', 'merge_conflict')
 +    return ($null -ne $status -and $status.Value -is [string] -and $usable -ccontains $status.Value)
 +}
-diff --git a/extensions/drm-copilot/jest.config.cjs b/extensions/drm-copilot/jest.config.cjs
+diff --git a/extensions/drm-harness/jest.config.cjs b/extensions/drm-harness/jest.config.cjs
 index 3d8b784de6f9c6e36893c1a3ba715a170a24f10b..1e42901c63e114b5c692dc2fbed534b9e3ad7697 100644
---- a/extensions/drm-copilot/jest.config.cjs
-+++ b/extensions/drm-copilot/jest.config.cjs
+--- a/extensions/drm-harness/jest.config.cjs
++++ b/extensions/drm-harness/jest.config.cjs
 @@ -144,6 +144,12 @@ module.exports = {
        lines: 85,
        branches: 75,
@@ -728,10 +728,10 @@ index 3d8b784de6f9c6e36893c1a3ba715a170a24f10b..1e42901c63e114b5c692dc2fbed534b9
      // Issue #484: gate the remediation-loop validator (R5-R11 accounting).
      "./src/lib/validate/orchestrator-state-remediation.ts": {
        lines: 85,
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/epic-orchestrator.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/epic-orchestrator.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/epic-orchestrator.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/epic-orchestrator.md
 index 3856737ae2f801701d5ed18f12ff7754d4b17022..7036d9312678b82b63edcab6f026436d09b302fa 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/epic-orchestrator.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/epic-orchestrator.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/epic-orchestrator.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/epic-orchestrator.md
 @@ -16,7 +16,8 @@ tools:
    - "Bash(gh *)"
    - "Bash(pwsh -NoProfile -File .claude/lib/ci-gate/Invoke-CiGateParser.ps1*)"
@@ -756,10 +756,10 @@ index 3856737ae2f801701d5ed18f12ff7754d4b17022..7036d9312678b82b63edcab6f026436d
  Cross-epic dependencies (issue #1162): when a feature's manifest entry carries
  `cross_epic_depends_on`, validate the manifest at kickoff with
  `pwsh -NoProfile -File .claude/lib/epic-wave/Invoke-EpicCrossReadiness.ps1 -Mode validate`, and
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1 b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1 b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
 index 3638b309b698230e20f553469a100b993313283a..64705b3e3bae9381379304a0a0749b7bc82b35dc 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-wave-barrier.ps1
 @@ -25,6 +25,9 @@
        5. Deny with reason EPIC_WAVE_BARRIER_BLOCKED unless every dependency's merge_status
           is merged or worktree_removed. A missing/unreadable checkpoint, an unresolved
@@ -797,11 +797,11 @@ index 3638b309b698230e20f553469a100b993313283a..64705b3e3bae9381379304a0a0749b7b
          $dependencyProps = @($dependencyRecord.PSObject.Properties.Name)
          if ($dependencyProps -notcontains 'merge_status') {
              return $false
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1 b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1 b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1
 new file mode 100644
 index 0000000000000000000000000000000000000000..0ccfc28911556e22d6c5402882f87ea02e1a29e0
 --- /dev/null
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/hooks/epic-wave-barrier-early-start.ps1
 @@ -0,0 +1,117 @@
 +<#
 +.SYNOPSIS
@@ -920,10 +920,10 @@ index 0000000000000000000000000000000000000000..0ccfc28911556e22d6c5402882f87ea0
 +    $usable = @('worktree_created', 'pr_open', 'ci_green', 'merge_conflict')
 +    return ($null -ne $status -and $status.Value -is [string] -and $usable -ccontains $status.Value)
 +}
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1 b/extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1 b/extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
 index 13bb8990573317f3ffb01f58bdad91028d3bb175..5f06dfa91233a6b22f7da147208687332adc07c0 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.psm1
 @@ -15,6 +15,16 @@
      an ordinal, last-definition-wins enumeration, which matches Python json semantics for a
      duplicate key.
@@ -1032,10 +1032,10 @@ index 13bb8990573317f3ffb01f58bdad91028d3bb175..5f06dfa91233a6b22f7da14720868733
              if (-not (Test-EpicWaveBarrierMerged -Status (Get-EpicWaveBarrierString -Element $target -Name 'merge_status'))) {
                  $script:StatusViolationFormat -f $folder, $reference
                  continue
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
 index 4966a6fbb59c4c8693735208d9ce5c60e8d35072..327b341c06b784bfa5ebdd3921b750d79a572d34 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md
 @@ -318,7 +318,94 @@ N+1 until every wave-N feature's dependency edges are durably confirmed merged,
  `git worktree list --porcelain`, `git branch`, and `gh pr view --json state,mergedAt,headRefOid`
  on resume, not from in-memory completion notifications alone.
@@ -1131,10 +1131,10 @@ index 4966a6fbb59c4c8693735208d9ce5c60e8d35072..327b341c06b784bfa5ebdd3921b750d7
  ## Cross-Epic Dependencies (cross_epic_depends_on)
  
  This section applies only when a feature of the manifest carries `cross_epic_depends_on` (issue
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
 index 1c8101f9e98967f99c18fb43225764e3ad33c589..8968e6e97cdccfaf5643e8204438f51025aae62b 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md
 @@ -57,7 +57,9 @@ the final integration-to-`main` PR are governed entirely by the `epic-orchestrat
  merge into the integration branch requires a green `CI` run on the child head SHA; see
  `Epic-child CI verification (issue #1130)` under `## Merge-on-Green Kickoff Parameter` in that skill.
@@ -1146,10 +1146,10 @@ index 1c8101f9e98967f99c18fb43225764e3ad33c589..8968e6e97cdccfaf5643e8204438f510
  is governed by `## Cross-Epic Dependencies (cross_epic_depends_on)` of the same skill, and a run
  halted with `blocked_reason: "external_dependency"` resumes by running this skill again on the
  same epic slug.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json b/extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+diff --git a/extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json b/extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
 index dcec79fbe7fcac3624c78729057c3726c95f5823..2be2c323b6c43215f8a621ff7e9757b89127fc4b 100644
---- a/extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
-+++ b/extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+--- a/extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
++++ b/extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
 @@ -51,6 +51,7 @@
      ".claude/hooks/enforce-epic-merge-gate-review.ps1",
      ".claude/hooks/enforce-epic-merge-gate-child-ci.ps1",
@@ -1158,10 +1158,10 @@ index dcec79fbe7fcac3624c78729057c3726c95f5823..2be2c323b6c43215f8a621ff7e9757b8
      ".claude/hooks/enforce-epic-worktree-removal-gate.ps1",
      ".claude/hooks/enforce-epic-worktree-removal-gate-resolution.ps1",
      ".claude/hooks/enforce-evidence-locations.ps1",
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
 index 6558f34164546b38b86d72c70ab0d63a259fa2b0..f9ae6791d54ff747d2c19cb6986d5d89665a1c6a 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md
 @@ -129,6 +129,101 @@ Reconcile this state using Git worktrees, branches, and live PR state on resume.
  mutation hook is a per-child deterrent; the epic-state validator is the retrospective,
  authoritative backstop.
@@ -1264,10 +1264,10 @@ index 6558f34164546b38b86d72c70ab0d63a259fa2b0..f9ae6791d54ff747d2c19cb6986d5d89
  ## Cross-Epic Dependencies (cross_epic_depends_on)
  
  This section applies only when a feature of the manifest carries `cross_epic_depends_on` (issue
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
 index 32deb7d78f2bb831d35cfa80f09d2e7d1259079b..53be1dd3366eb7381ecb5d797bcb2bdd559a1eda 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md
 @@ -41,7 +41,9 @@ and completion are governed entirely by `epic-orchestrate`. A child merge into t
  branch requires a green `CI` run on the child head SHA; see `Epic-child CI verification (issue
  #1130)` under `## Fan-In and Conflict Handling` in that skill.
@@ -1279,10 +1279,10 @@ index 32deb7d78f2bb831d35cfa80f09d2e7d1259079b..53be1dd3366eb7381ecb5d797bcb2bdd
  is governed by `## Cross-Epic Dependencies (cross_epic_depends_on)` of the same skill, and a run
  halted with `blocked_reason: "external_dependency"` resumes by running this skill again on the
  same epic slug.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
 index 8ea781dba66bc2f98c8411978b52d454ad4482f7..fc3a31e0873f6141d460c110ebbefafafa697570 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/epic-orchestrator.toml
 @@ -63,6 +63,9 @@ begin the normal epic lifecycle without requiring planner output.
  - Include the exact `Epic mode: true` context line and explicit integration PR base.
  - Do not start a dependent feature until every dependency is durably merged or its worktree is
@@ -1293,10 +1293,10 @@ index 8ea781dba66bc2f98c8411978b52d454ad4482f7..fc3a31e0873f6141d460c110ebbefafa
  - Cross-epic dependencies (issue #1162): when a feature carries `cross_epic_depends_on`, validate
    the manifest at kickoff with `.codex/lib/epic-wave/Invoke-EpicCrossReadiness.ps1 -Mode validate`
    and run the same CLI with `-Mode feature -Issue <issue_num>` before launch; a held feature never
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1 b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1 b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
 index a0ade041312a3b4e51911ffa9b93e67f5278e28b..ee550b2e3cc7529af2cb93ccf71ba52a4e9ebedf 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-wave-barrier.ps1
 @@ -7,12 +7,16 @@
      epic checkpoint from the active session receipt before any local checkpoint exists. Native
      compatibility paths use the local epic context. Mutation remains blocked until every
@@ -1330,11 +1330,11 @@ index a0ade041312a3b4e51911ffa9b93e67f5278e28b..ee550b2e3cc7529af2cb93ccf71ba52a
          if ($null -eq $record -or
              @($record.PSObject.Properties.Name) -notcontains 'merge_status' -or
              $script:AllowedDependencyStatuses -notcontains [string]$record.merge_status) {
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1 b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1 b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1
 new file mode 100644
 index 0000000000000000000000000000000000000000..0ccfc28911556e22d6c5402882f87ea02e1a29e0
 --- /dev/null
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/epic-wave-barrier-early-start.ps1
 @@ -0,0 +1,117 @@
 +<#
 +.SYNOPSIS
@@ -1453,10 +1453,10 @@ index 0000000000000000000000000000000000000000..0ccfc28911556e22d6c5402882f87ea0
 +    $usable = @('worktree_created', 'pr_open', 'ci_green', 'merge_conflict')
 +    return ($null -ne $status -and $status.Value -is [string] -and $usable -ccontains $status.Value)
 +}
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json b/extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json b/extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json
 index 8c9bfe27937ec6a6df5147ed37ea27fe75634214..8a764d6c4f12cddec3d85e6fd0e77c94ae386cf8 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json
 @@ -76,6 +76,7 @@
      ".codex/hooks/enforce-epic-planning-only.ps1",
      ".codex/hooks/enforce-epic-root-invocation.ps1",
@@ -1465,10 +1465,10 @@ index 8c9bfe27937ec6a6df5147ed37ea27fe75634214..8a764d6c4f12cddec3d85e6fd0e77c94
      ".codex/hooks/enforce-epic-worktree-removal-gate.ps1",
      ".codex/hooks/enforce-orchestration-preimplementation-gate-cleanup.ps1",
      ".codex/hooks/hook-cleanup-context.ps1",
-diff --git a/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-core.ts b/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-core.ts
+diff --git a/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-core.ts b/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-core.ts
 index 9db2f4d41023ba0d43bf27565b76039904d1b00f..742f6a4d6e2e35541eba3bcc528374069ef37e6d 100644
---- a/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-core.ts
-+++ b/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-core.ts
+--- a/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-core.ts
++++ b/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-core.ts
 @@ -33,6 +33,10 @@ import {
    validateIntentBlock,
  } from "./epic-orchestrator-state-resolution";
@@ -1595,11 +1595,11 @@ index 9db2f4d41023ba0d43bf27565b76039904d1b00f..742f6a4d6e2e35541eba3bcc52837406
  /**
   * Validate consistency between waves[].feature_folders and wave_number.
   *
-diff --git a/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-wave-barrier.ts b/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-wave-barrier.ts
+diff --git a/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-wave-barrier.ts b/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-wave-barrier.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..3eec222ae835b877a2079bb973ab7da2320baf79
 --- /dev/null
-+++ b/extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-wave-barrier.ts
++++ b/extensions/drm-harness/src/lib/validate/epic-orchestrator-state-wave-barrier.ts
 @@ -0,0 +1,327 @@
 +/**
 + * Epic wave-barrier ordering check (TypeScript port).
@@ -1928,11 +1928,11 @@ index 0000000000000000000000000000000000000000..3eec222ae835b877a2079bb973ab7da2
 +  }
 +  return errors;
 +}
-diff --git a/extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-early-start.test.ts b/extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-early-start.test.ts
+diff --git a/extensions/drm-harness/test/lib/validate/epic-orchestrator-state-early-start.test.ts b/extensions/drm-harness/test/lib/validate/epic-orchestrator-state-early-start.test.ts
 new file mode 100644
 index 0000000000000000000000000000000000000000..d223e77cd11387118b1e3a03965094c6d737cba4
 --- /dev/null
-+++ b/extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-early-start.test.ts
++++ b/extensions/drm-harness/test/lib/validate/epic-orchestrator-state-early-start.test.ts
 @@ -0,0 +1,249 @@
 +import { describe, expect, it } from "@jest/globals";
 +import * as fs from "node:fs";
@@ -1961,7 +1961,7 @@ index 0000000000000000000000000000000000000000..d223e77cd11387118b1e3a03965094c6
 +
 +/**
 + * Committed fixture path, five levels up from this directory: `validate` ->
-+ * `lib` -> `test` -> `drm-copilot` -> `extensions` -> repository root.
++ * `lib` -> `test` -> `drm-harness` -> `extensions` -> repository root.
 + */
 +const FIXTURE_PATH = path.resolve(
 +  __dirname,
@@ -2214,8 +2214,8 @@ index 07db0fd7fe9f6e692fc90f0d1f0089a7c44a928a..672aa819a4aefaf5664a32c5067b0049
  
  Invariants / Constraints:
      - Error strings are identical to the TypeScript port in
--      ``extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-core.ts``.
-+      ``extensions/drm-copilot/src/lib/validate/epic-orchestrator-state-wave-barrier.ts``
+-      ``extensions/drm-harness/src/lib/validate/epic-orchestrator-state-core.ts``.
++      ``extensions/drm-harness/src/lib/validate/epic-orchestrator-state-wave-barrier.ts``
 +      and the PowerShell port ``OrchestratorStateEpicWaveBarrier.psm1``.
 +    - A feature without a valid ``early_start`` record takes exactly the
 +      pre-#1097 path, so older checkpoints validate byte-identically.
@@ -3010,8 +3010,8 @@ index 0000000000000000000000000000000000000000..423478dd21f20a7178f37417da272228
 +#>
 +
 +BeforeDiscovery {
-+    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations'
-+    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations'
++    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations'
++    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
 +    $script:ClaudeSkill = @(
 +        @{ Path = '.claude/skills/epic-orchestrate/SKILL.md' }
 +        @{ Path = "$claudeBundle/.claude/skills/epic-orchestrate/SKILL.md" }
@@ -3425,7 +3425,7 @@ index 0000000000000000000000000000000000000000..133a244892e979924e7382c2b993a3a2
 +the case's ``expected_barrier_errors``.
 +
 +The TypeScript lane
-+``extensions/drm-copilot/test/lib/validate/epic-orchestrator-state-early-start.test.ts``
++``extensions/drm-harness/test/lib/validate/epic-orchestrator-state-early-start.test.ts``
 +and the PowerShell lane
 +``tests/scripts/claude-lib/orchestrator-state/OrchestratorStateEpicWaveBarrier.Parity.Tests.ps1``
 +run the same corpus, so the three runtimes are pinned to one set of strings.

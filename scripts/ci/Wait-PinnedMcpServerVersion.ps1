@@ -40,7 +40,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml',
+    [string]$ConfigPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml',
     [string]$PackageName = '@danmoisan/drm-copilot-mcp',
     [int]$IntervalSeconds = 60,
     [int]$MaxAttempts = 245
@@ -237,7 +237,7 @@ function Invoke-PinnedMcpServerVersionGate {
     [CmdletBinding()]
     [OutputType([int])]
     param(
-        [string]$ConfigPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml',
+        [string]$ConfigPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml',
         [string]$PackageName = '@danmoisan/drm-copilot-mcp',
         [int]$IntervalSeconds = 60,
         [int]$MaxAttempts = 245

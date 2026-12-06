@@ -3,7 +3,7 @@ module.exports = {
   testEnvironment: "node",
   testMatch: [
     "**/tests/unit/**/*.test.ts",
-    "**/extensions/drm-copilot/test/**/*.test.ts",
+    "**/extensions/drm-harness/test/**/*.test.ts",
   ],
   testPathIgnorePatterns: ["/node_modules/", "/out/"],
   moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],

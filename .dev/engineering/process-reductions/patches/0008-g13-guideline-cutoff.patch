@@ -39,7 +39,7 @@ index 993331aab..2e3a1ba39 100644
 +++ b/.claude/rules/plan-acceptance-gates.md
 @@ -16,12 +16,14 @@ This rule governs the acceptance-gate rules the plan validator applies to an ato
  
- The rules are enforced by `scripts/dev_tools/plan_gate_discrimination.py` and by the TypeScript parity port at `extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts` with its shared-predicate module `plan-gate-rules.ts`. G1 through G9 are fed by the command extractor (`scripts/dev_tools/plan_gate_commands.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-commands.ts`); G10 reads the whole document through `scripts/dev_tools/plan_gate_scratch.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts`, and G11 through G13 read it through `scripts/dev_tools/plan_gate_document.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts`. Enforcement is validator logic plus this prose file. No JSON Schema is authored, imported, or read.
+ The rules are enforced by `scripts/dev_tools/plan_gate_discrimination.py` and by the TypeScript parity port at `extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts` with its shared-predicate module `plan-gate-rules.ts`. G1 through G9 are fed by the command extractor (`scripts/dev_tools/plan_gate_commands.py` and `extensions/drm-harness/src/lib/validate/plan-gate-commands.ts`); G10 reads the whole document through `scripts/dev_tools/plan_gate_scratch.py` and `extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts`, and G11 through G13 read it through `scripts/dev_tools/plan_gate_document.py` and `extensions/drm-harness/src/lib/validate/plan-gate-document.ts`. Enforcement is validator logic plus this prose file. No JSON Schema is authored, imported, or read.
  
 -## Scope of Invocation — no grandfathering or exemption mechanism
 +## Scope of Invocation — no exemption marker
@@ -87,10 +87,10 @@ index 993331aab..2e3a1ba39 100644
  
 @@ -328,5 +332,5 @@ The prohibition is enforced by tests, not only by prose: a parity test asserts t
  - `scripts/dev_tools/validate_orchestration_artifacts.py` routes the existing `plan` artifact type through the two-channel entry point, prints each Warning to stderr prefixed with `PLAN GATE WARNING: `, and derives its exit code from the error channel alone. No new flag, option, or artifact type is added.
- - The TypeScript parity port is dispatched from `extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts` for the existing `plan` artifact type. The MCP `validate_orchestration_artifacts` input-schema property-key set is unchanged; Warnings surface on an optional `warnings` field that is absent when there are none.
- - `scripts/dev_tools/plan_gate_scratch.py` evaluates G10, the document-level SCRATCH definition rule, and `evaluate_plan_gates` in `scripts/dev_tools/plan_gate_discrimination.py` calls it on every invocation, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts` is called the same way from `evaluatePlanGates`. Through the Python CLI a G10 finding is printed as an error and the process exits 1; through the MCP service call it causes the call to throw with the message included.
--- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`.
-+- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`. The same lag applies to the lowered G13 guideline and its cutoff: the installed MCP validator applies 40 tasks and 400 lines until a release carrying the change is installed, so a planner holds a new plan to 20 tasks and 250 lines itself, and preflight applies the new pair through the Python CLI.
+ - The TypeScript parity port is dispatched from `extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts` for the existing `plan` artifact type. The MCP `validate_orchestration_artifacts` input-schema property-key set is unchanged; Warnings surface on an optional `warnings` field that is absent when there are none.
+ - `scripts/dev_tools/plan_gate_scratch.py` evaluates G10, the document-level SCRATCH definition rule, and `evaluate_plan_gates` in `scripts/dev_tools/plan_gate_discrimination.py` calls it on every invocation, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts` is called the same way from `evaluatePlanGates`. Through the Python CLI a G10 finding is printed as an error and the process exits 1; through the MCP service call it causes the call to throw with the message included.
+-- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`.
++- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`. The same lag applies to the lowered G13 guideline and its cutoff: the installed MCP validator applies 40 tasks and 400 lines until a release carrying the change is installed, so a planner holds a new plan to 20 tasks and 250 lines itself, and preflight applies the new pair through the Python CLI.
  - `.claude/hooks/validate-planner-output.ps1` carries no part of G1 through G13 enforcement. It separately rejects a line-reference locator in a `CITATION:` entry of the planner internal-review record, which is consistent with G11 but is a hook rule, not a validator rule.
 diff --git a/.claude/skills/atomic-plan-contract/SKILL.md b/.claude/skills/atomic-plan-contract/SKILL.md
 index d11135dbd..a768a7b17 100644
@@ -127,10 +127,10 @@ index c6dfdf1f8..2ecc627aa 100644
  
  If the `atomic_executor` delegation cannot be started, resumed, or completed, you MUST stop and report blocked state. You MUST NOT self-approve or finalize the plan.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 index 3d5961104..8b14a1cda 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 @@ -49,7 +49,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Phase 0: baseline capture (language-specific static tool baselines and one parallel test-suite baseline run per gate, the `Phase 0 baseline`)
  - Final phase: full QA loop for each applicable language, ending with the self-review task that writes `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`
@@ -140,13 +140,13 @@ index 3d5961104..8b14a1cda 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md b/extensions/drm-harness/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
 index 993331aab..2e3a1ba39 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md
 @@ -16,12 +16,14 @@ This rule governs the acceptance-gate rules the plan validator applies to an ato
  
- The rules are enforced by `scripts/dev_tools/plan_gate_discrimination.py` and by the TypeScript parity port at `extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts` with its shared-predicate module `plan-gate-rules.ts`. G1 through G9 are fed by the command extractor (`scripts/dev_tools/plan_gate_commands.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-commands.ts`); G10 reads the whole document through `scripts/dev_tools/plan_gate_scratch.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts`, and G11 through G13 read it through `scripts/dev_tools/plan_gate_document.py` and `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts`. Enforcement is validator logic plus this prose file. No JSON Schema is authored, imported, or read.
+ The rules are enforced by `scripts/dev_tools/plan_gate_discrimination.py` and by the TypeScript parity port at `extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts` with its shared-predicate module `plan-gate-rules.ts`. G1 through G9 are fed by the command extractor (`scripts/dev_tools/plan_gate_commands.py` and `extensions/drm-harness/src/lib/validate/plan-gate-commands.ts`); G10 reads the whole document through `scripts/dev_tools/plan_gate_scratch.py` and `extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts`, and G11 through G13 read it through `scripts/dev_tools/plan_gate_document.py` and `extensions/drm-harness/src/lib/validate/plan-gate-document.ts`. Enforcement is validator logic plus this prose file. No JSON Schema is authored, imported, or read.
  
 -## Scope of Invocation — no grandfathering or exemption mechanism
 +## Scope of Invocation — no exemption marker
@@ -194,15 +194,15 @@ index 993331aab..2e3a1ba39 100644
  
 @@ -328,5 +332,5 @@ The prohibition is enforced by tests, not only by prose: a parity test asserts t
  - `scripts/dev_tools/validate_orchestration_artifacts.py` routes the existing `plan` artifact type through the two-channel entry point, prints each Warning to stderr prefixed with `PLAN GATE WARNING: `, and derives its exit code from the error channel alone. No new flag, option, or artifact type is added.
- - The TypeScript parity port is dispatched from `extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts` for the existing `plan` artifact type. The MCP `validate_orchestration_artifacts` input-schema property-key set is unchanged; Warnings surface on an optional `warnings` field that is absent when there are none.
- - `scripts/dev_tools/plan_gate_scratch.py` evaluates G10, the document-level SCRATCH definition rule, and `evaluate_plan_gates` in `scripts/dev_tools/plan_gate_discrimination.py` calls it on every invocation, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts` is called the same way from `evaluatePlanGates`. Through the Python CLI a G10 finding is printed as an error and the process exits 1; through the MCP service call it causes the call to throw with the message included.
--- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`.
-+- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`. The same lag applies to the lowered G13 guideline and its cutoff: the installed MCP validator applies 40 tasks and 400 lines until a release carrying the change is installed, so a planner holds a new plan to 20 tasks and 250 lines itself, and preflight applies the new pair through the Python CLI.
+ - The TypeScript parity port is dispatched from `extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts` for the existing `plan` artifact type. The MCP `validate_orchestration_artifacts` input-schema property-key set is unchanged; Warnings surface on an optional `warnings` field that is absent when there are none.
+ - `scripts/dev_tools/plan_gate_scratch.py` evaluates G10, the document-level SCRATCH definition rule, and `evaluate_plan_gates` in `scripts/dev_tools/plan_gate_discrimination.py` calls it on every invocation, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts` is called the same way from `evaluatePlanGates`. Through the Python CLI a G10 finding is printed as an error and the process exits 1; through the MCP service call it causes the call to throw with the message included.
+-- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`.
++- `scripts/dev_tools/plan_gate_document.py` evaluates G11, G12, and G13, and `evaluate_plan_gates` calls it on every invocation immediately after G10, with or without a context. The TypeScript twin `extensions/drm-harness/src/lib/validate/plan-gate-document.ts` is called the same way from `evaluatePlanGates`. The MCP validator applies these rules only after the extension release that carries them is installed; until then, branch-current validation runs through `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>`. The same lag applies to the lowered G13 guideline and its cutoff: the installed MCP validator applies 40 tasks and 400 lines until a release carrying the change is installed, so a planner holds a new plan to 20 tasks and 250 lines itself, and preflight applies the new pair through the Python CLI.
  - `.claude/hooks/validate-planner-output.ps1` carries no part of G1 through G13 enforcement. It separately rejects a line-reference locator in a `CITATION:` entry of the planner internal-review record, which is consistent with G11 but is a hook rule, not a validator rule.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 index d11135dbd..a768a7b17 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 @@ -31,7 +31,7 @@ Rules:
  - **Literals only where they are the asserted value.** A plan quotes a literal when an acceptance condition asserts that exact value. It does not quote file contents, command output, or prose for context.
  - **Tool routes are not restated.** Tool routes, launchers, wrapper scripts, command-text restrictions, the batch budget, hook context, and CI shape are owned by the `execution-environment` skill. A plan references that skill instead of restating its content.
@@ -221,10 +221,10 @@ index d11135dbd..a768a7b17 100644
  
  ## Wrap-Tolerant Assertion Authoring (Mandatory)
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 index f53d6e1cd..a9d77c2e3 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 @@ -31,7 +31,7 @@ Rules:
  - **Literals only where they are the asserted value.** A plan quotes a literal when an acceptance condition asserts that exact value. It does not quote file contents, command output, or prose for context.
  - **Tool routes are not restated.** Tool routes, launchers, wrapper scripts, command-text restrictions, the batch budget, hook context, and CI shape are owned by the `execution-environment` skill. A plan references that skill instead of restating its content.
@@ -243,10 +243,10 @@ index f53d6e1cd..a9d77c2e3 100644
  
  ## Plan-Path Continuity Contract (Mandatory)
  
-diff --git a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+diff --git a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 index c6dfdf1f8..2ecc627aa 100644
---- a/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
-+++ b/extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md
+--- a/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
++++ b/extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md
 @@ -109,7 +109,7 @@ For `minor-audit`, preflight-required plan gates MUST include baseline evidence
  
  Follow `### Single-Pass Preflight` in the `atomic-plan-contract` skill. The preflight directive belongs in the delegation prompt, never in the plan file. The preflight executor fixes trivial defects in place and returns only substantive defects as `PREFLIGHT-DEFECT:` lines. A plan returns to the planner at most once: apply every listed change in one revision of the same file; if the confirming preflight still reports a substantive defect, the orchestrator halts with `blocked_reason: "validator_failed"`.
@@ -256,10 +256,10 @@ index c6dfdf1f8..2ecc627aa 100644
  
  If the `atomic_executor` delegation cannot be started, resumed, or completed, you MUST stop and report blocked state. You MUST NOT self-approve or finalize the plan.
  
-diff --git a/extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts b/extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts
+diff --git a/extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts b/extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts
 index 460a2c2e6..8a1c7a608 100644
---- a/extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts
-+++ b/extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts
+--- a/extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts
++++ b/extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts
 @@ -231,9 +231,15 @@ export function validateArtifactWithWarnings(input: ValidateArtifactInput): {
  } {
    // The plan route is handled ahead of the type switch because it is the only
@@ -278,10 +278,10 @@ index 460a2c2e6..8a1c7a608 100644
      return {
        errors: [...validatePlanText(input.text), ...report.blocking],
        warnings: report.warnings,
-diff --git a/extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts b/extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts
+diff --git a/extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts b/extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts
 index 61c7444be..b8efa052b 100644
---- a/extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts
-+++ b/extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts
+--- a/extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts
++++ b/extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts
 @@ -3,7 +3,6 @@ import { extractPlanCommands, type PlanCommand } from "./plan-gate-commands";
  import { evaluateDocumentGates } from "./plan-gate-document";
  import { evaluateObservabilityGates } from "./plan-gate-observability";
@@ -325,10 +325,10 @@ index 61c7444be..b8efa052b 100644
 +  evaluateDocumentGates(report, text, planPath);
    return report;
  }
-diff --git a/extensions/drm-copilot/src/lib/validate/plan-gate-document.ts b/extensions/drm-copilot/src/lib/validate/plan-gate-document.ts
+diff --git a/extensions/drm-harness/src/lib/validate/plan-gate-document.ts b/extensions/drm-harness/src/lib/validate/plan-gate-document.ts
 index 27bdb0e91..1c7fd5957 100644
---- a/extensions/drm-copilot/src/lib/validate/plan-gate-document.ts
-+++ b/extensions/drm-copilot/src/lib/validate/plan-gate-document.ts
+--- a/extensions/drm-harness/src/lib/validate/plan-gate-document.ts
++++ b/extensions/drm-harness/src/lib/validate/plan-gate-document.ts
 @@ -43,9 +43,43 @@ export const G12_SEVERITY: string = "blocking";
  export const G13_SEVERITY: string = "blocking";
  
@@ -524,10 +524,10 @@ index 27bdb0e91..1c7fd5957 100644
 +    );
    }
  }
-diff --git a/extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts b/extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts
+diff --git a/extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts b/extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts
 index f58c3a780..99e9449e1 100644
---- a/extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts
-+++ b/extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts
+--- a/extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts
++++ b/extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts
 @@ -66,7 +66,7 @@ const ROWS: ReadonlyArray<[string, string, readonly string[]]> = [
      "g13",
      taskPlan(41),
@@ -537,11 +537,11 @@ index f58c3a780..99e9449e1 100644
      ],
    ],
  ];
-diff --git a/extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts b/extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts
+diff --git a/extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts b/extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts
 new file mode 100644
 index 000000000..deefd62ea
 --- /dev/null
-+++ b/extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts
++++ b/extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts
 @@ -0,0 +1,382 @@
 +import { describe, expect, it } from "@jest/globals";
 +
@@ -1306,7 +1306,7 @@ index 8ea4adc41..b06337608 100644
 +from scripts.dev_tools.plan_gate_document import PLAN_GUIDELINE_CUTOFF
  
  _REPO_ROOT = Path(__file__).resolve().parents[3]
- _RESOURCES = _REPO_ROOT / "extensions" / "drm-copilot" / "resources"
+ _RESOURCES = _REPO_ROOT / "extensions" / "drm-harness" / "resources"
 @@ -62,8 +67,29 @@ _RULE_TOKENS = (
      "| **G13** |",
      "G1 through G13 are the complete shipped set.",
@@ -1324,7 +1324,7 @@ index 8ea4adc41..b06337608 100644
 +_TS_DOCUMENT_MODULE = (
 +    _REPO_ROOT
 +    / "extensions"
-+    / "drm-copilot"
++    / "drm-harness"
 +    / "src"
 +    / "lib"
 +    / "validate"
@@ -1408,7 +1408,7 @@ index 000000000..d386879c0
 +names one instant in both zones, and reads no clock and no committed cutoff
 +value. The boundary, shape, zone, and message rows are duplicated as
 +double-quoted literals in
-+`extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts`,
++`extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts`,
 +and `test_typescript_suite_carries_identical_rows` fails when they diverge.
 +"""
 +
@@ -1439,7 +1439,7 @@ index 000000000..d386879c0
 +_TS_MODULE = (
 +    _REPO_ROOT
 +    / "extensions"
-+    / "drm-copilot"
++    / "drm-harness"
 +    / "src"
 +    / "lib"
 +    / "validate"
@@ -1448,7 +1448,7 @@ index 000000000..d386879c0
 +_TS_SUITE = (
 +    _REPO_ROOT
 +    / "extensions"
-+    / "drm-copilot"
++    / "drm-harness"
 +    / "test"
 +    / "lib"
 +    / "validate"

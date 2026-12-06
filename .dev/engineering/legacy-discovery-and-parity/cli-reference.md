@@ -1,9 +1,9 @@
 # Command Reference
 
 All entries below are declared in `packages/discovery-runtime/pyproject.toml` (console
-scripts), `packages/discovery-runtime/src/drm_copilot_discovery/cli_commands.py` (syntax),
-`extensions/drm-copilot/src/repo-automation-tool-names.ts` (MCP tools) and
-`extensions/drm-copilot/package.json` (VS Code commands). Common CLI options:
+scripts), `packages/discovery-runtime/src/drm_harness_discovery/cli_commands.py` (syntax),
+`extensions/drm-harness/src/repo-automation-tool-names.ts` (MCP tools) and
+`extensions/drm-harness/package.json` (VS Code commands). Common CLI options:
 `--workspace-root`, `--profile`, `--repository-id`; `--dry-run` on every writing command;
 `--write` on optional-write commands; `--mode` and `--format` on validation and reports.
 
@@ -62,11 +62,11 @@ are reachable only through the gateway because they require a host principal.
 
 ## VS Code commands
 
-`drmCopilotExtension.validateDiscoveryArtifacts`, `runDiscoveryInit`,
+`drmHarnessExtension.validateDiscoveryArtifacts`, `runDiscoveryInit`,
 `runDiscoveryRepoInventory`, `runDiscoveryDotnetAnalyzer`, `runDiscoveryVstoAnalyzer`,
 `runDiscoveryScenarioGeneration`, `runDiscoveryReport`, `createDiscoveryArtifact`,
 `linkDiscoveryEvidence`, `configureDiscoveryWorkspace`, `transferDiscoverySnapshot`,
-`migrateDiscoveryArtifacts` and `runDiscoveryDoctor` (all under the `drmCopilotExtension.`
+`migrateDiscoveryArtifacts` and `runDiscoveryDoctor` (all under the `drmHarnessExtension.`
 prefix) wrap the corresponding MCP tools.
 
 ## Gateway operations
@@ -82,7 +82,7 @@ Modes: `structural`, `agent-output`, `discovery-complete`, `parity-complete`, `p
 
 ### Gateway module options
 
-`python -I -m drm_copilot_discovery.gateway` reads one `service-request` document on stdin
+`python -I -m drm_harness_discovery.gateway` reads one `service-request` document on stdin
 and writes one `service-result` on stdout. Each option is accepted once; no module,
 interpreter, shell or program option exists.
 

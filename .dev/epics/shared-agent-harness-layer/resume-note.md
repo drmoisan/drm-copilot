@@ -36,7 +36,7 @@ Promoted records: docs/features/potential/promoted/2026-10-31-pushed-down-vendor
 - Child 1 plan B: an owner override to `native` takes precedence over the E3 result and drops
   `target_paths` and `generated_from`.
 - Child 3: option (a) — [P1-T22] may add append-only `coverageThreshold` entries to
-  `extensions/drm-copilot/jest.config.cjs` after the parallel run merges (PQ-2; attribution
+  `extensions/drm-harness/jest.config.cjs` after the parallel run merges (PQ-2; attribution
   "decided by coordinator under owner standing instruction" awaits owner ratification).
 - Child 6: [P6-T10] uses no regression on changed lines plus at least 85% line and 75% branch
   coverage per remaining changed file.

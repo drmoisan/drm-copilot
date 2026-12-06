@@ -17,7 +17,7 @@ $script:ListingFiles = @(
 )
 $script:ExcludedPrefixes = @(
     '.claude/agent-memory/', '.claude/state/', '.claude/worktrees/', '.codex/state/', 'artifacts/', '.claude/lib/',
-    '.codex/scripts/', 'extensions/drm-copilot/resources/'
+    '.codex/scripts/', 'extensions/drm-harness/resources/'
 )
 $script:ExcludedFiles = @(
     '.claude/settings.local.json', '.vscode/settings.json', '.agents/README.md', '.agents/skills/README.md', '.github/skills/README.md'

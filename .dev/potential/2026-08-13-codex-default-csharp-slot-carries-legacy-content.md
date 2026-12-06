@@ -15,7 +15,7 @@ On the Codex/Agents customization surface, the default (modern) C# slot carries 
 - OS/version: any
 - Python version: n/a (defect is in Markdown resource payloads)
 - Command/flags used: `push_down_codex_and_agents_customizations` with the default pack set (no `csharp-legacy` selection)
-- Data source or fixture: `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md` and `.agents/skills/csharp-qa-gate/SKILL.md`
+- Data source or fixture: `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp/SKILL.md` and `.agents/skills/csharp-qa-gate/SKILL.md`
 
 ## Steps to Reproduce
 

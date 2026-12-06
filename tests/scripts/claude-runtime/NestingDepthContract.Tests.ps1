@@ -14,7 +14,7 @@
 Describe 'Nesting-depth wording contract (issue #1138)' {
     BeforeAll {
         $script:RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
-        $script:BundlePrefix = 'extensions/drm-copilot/resources/claude-customizations/'
+        $script:BundlePrefix = 'extensions/drm-harness/resources/claude-customizations/'
         $script:AgentFiles = @('orchestrator', 'epic-planner', 'epic-orchestrator', 'parallel-planner', 'parallel-orchestrator' | ForEach-Object { ".claude/agents/$_.md" })
         $script:CoordinatorAgentFiles = @('epic-planner', 'epic-orchestrator', 'parallel-planner', 'parallel-orchestrator' | ForEach-Object { ".claude/agents/$_.md" })
         $script:CoordinatorSkillFiles = @('epic-plan', 'epic-run', 'epic-orchestrate', 'parallel-plan', 'parallel-run', 'parallel-orchestrate' | ForEach-Object { ".claude/skills/$_/SKILL.md" })
@@ -23,8 +23,8 @@ Describe 'Nesting-depth wording contract (issue #1138)' {
         $script:BriefFiles = @(
             '.claude/skills/execution-environment/SKILL.md'
             '.agents/skills/execution-environment/SKILL.md'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
+            'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
         )
         $script:SkillLiterals = @(
             'depth 1', 'depth 2', 'depth 3', '2.1.219', 'CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH', 'at least 3',

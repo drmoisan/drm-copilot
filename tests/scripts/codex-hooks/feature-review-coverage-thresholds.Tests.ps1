@@ -28,8 +28,8 @@ Describe 'Codex feature-review-coverage-thresholds copy (issue #896)' {
         $copies = @(
             '.claude/hooks/feature-review-coverage-thresholds.ps1'
             '.codex/hooks/feature-review-coverage-thresholds.ps1'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/feature-review-coverage-thresholds.ps1'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/feature-review-coverage-thresholds.ps1'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks/feature-review-coverage-thresholds.ps1'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/feature-review-coverage-thresholds.ps1'
         )
 
         # Act

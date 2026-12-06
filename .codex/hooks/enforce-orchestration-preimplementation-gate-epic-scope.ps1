@@ -40,7 +40,7 @@
     loaded by the gate's dot-source of hook-command-invocation.ps1. Resolve-HookTargetWorktree
     and ConvertFrom-HookTargetWorktreePorcelain come from the guarded dot-source of the
     resolver twin hook-target-worktree.ps1 (issue #1009).
-    Mirrored byte-identically under extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    Mirrored byte-identically under extensions/drm-harness/resources/codex-and-agents-customizations/.
     AUTHORITY: PowerShell-authoritative. The epic readiness predicate has no reference implementation in another language, and this hook starts no interpreter process (issue #707, D15).
 #>
 

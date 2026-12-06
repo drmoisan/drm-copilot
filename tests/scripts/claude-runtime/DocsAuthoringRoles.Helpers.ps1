@@ -65,7 +65,7 @@ function Get-DocsAuthoringNamedSet {
 function Get-DocsAuthoringAgentPath {
     # Returns the six agent locations of one role, keyed by host and bundle.
     param([Parameter(Mandatory)] [string] $Role)
-    $bundle = 'extensions/drm-copilot/resources'
+    $bundle = 'extensions/drm-harness/resources'
     return [ordered]@{
         Copilot       = ".github/agents/$Role.agent.md"
         CopilotBundle = "$bundle/customizations/.github/agents/$Role.agent.md"
@@ -78,7 +78,7 @@ function Get-DocsAuthoringAgentPath {
 
 function Get-DocsAuthoringSkillRoot {
     # Returns the four skill roots, keyed by host and bundle; issue #1032 retired the Copilot skill copies.
-    $bundle = 'extensions/drm-copilot/resources'
+    $bundle = 'extensions/drm-harness/resources'
     return [ordered]@{
         Claude       = '.claude/skills'
         ClaudeBundle = "$bundle/claude-customizations/.claude/skills"
@@ -130,12 +130,12 @@ function Get-DocsCommandRowOption {
 
 function Get-DocsMcpToolNameDefinition {
     # Returns every quoted docs tool name defined in repo-automation-tool-names.ts.
-    $text = Read-DocsAuthoringText -RelativePath 'extensions/drm-copilot/src/repo-automation-tool-names.ts'
+    $text = Read-DocsAuthoringText -RelativePath 'extensions/drm-harness/src/repo-automation-tool-names.ts'
     return @([regex]::Matches($text, '"(?<name>[a-z_]+_docs_[a-z_]+)"') | ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique)
 }
 
 function Get-DocsPackManifestPath {
-    # Returns the paths array of one pack manifest under extensions/drm-copilot/resources.
+    # Returns the paths array of one pack manifest under extensions/drm-harness/resources.
     param([Parameter(Mandatory)] [string] $RelativeManifest)
-    return @((Read-DocsAuthoringText -RelativePath "extensions/drm-copilot/resources/$RelativeManifest" | ConvertFrom-Json).paths)
+    return @((Read-DocsAuthoringText -RelativePath "extensions/drm-harness/resources/$RelativeManifest" | ConvertFrom-Json).paths)
 }

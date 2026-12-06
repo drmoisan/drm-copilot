@@ -22,7 +22,7 @@
 
 BeforeDiscovery {
     $codexRoot = '.codex/hooks'
-    $mirrorRoot = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+    $mirrorRoot = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
     $hooks = @(
         @{ Hook = 'enforce-python-batch-budget.ps1'; Variable = 'PythonBatchBudgetRouteImportFailure'; InScope = 'src/app.py'; OutOfScope = 'src/app.ts'; Code = 'PYTHON_LARGE_PATH_REQUIRED:'; HookFunction = 'Invoke-PythonBatchBudgetHook'; DecisionFunction = 'Invoke-PythonBatchBudgetDecision'; StateFunction = 'Get-PythonBatchBudgetState' }
         @{ Hook = 'enforce-powershell-batch-budget.ps1'; Variable = 'PowerShellBatchBudgetRouteImportFailure'; InScope = 'scripts/app.ps1'; OutOfScope = 'src/app.py'; Code = 'POWERSHELL_LARGE_PATH_REQUIRED:'; HookFunction = 'Invoke-PowerShellBatchBudgetHook'; DecisionFunction = 'Invoke-PowerShellBatchBudgetDecision'; StateFunction = 'Get-PowerShellBatchBudgetState' }

@@ -41,7 +41,7 @@
     ],
     "python.testing.autoTestDiscoverOnSaveEnabled": false,
     "terminal.integrated.profiles.windows": {
-        "PowerShell 7 (drm-copilot)": {
+        "PowerShell 7 (drm-harness)": {
             "source": "PowerShell",
             "args": [
                 "-NoExit",
@@ -50,7 +50,7 @@
             ]
         }
     },
-    "terminal.integrated.defaultProfile.windows": "PowerShell 7 (drm-copilot)",
+    "terminal.integrated.defaultProfile.windows": "PowerShell 7 (drm-harness)",
     "ruff.importStrategy": "useBundled",
     "pester.runTestsInNewProcess": true,
     "pester.testFilePath": [

@@ -17,7 +17,7 @@
 #>
 
 BeforeDiscovery {
-    $bundle = 'extensions/drm-copilot/resources/claude-customizations'
+    $bundle = 'extensions/drm-harness/resources/claude-customizations'
     $pairs = @(
         @{ Id = 'ORCHESTRATE'; Path = '.claude/skills/orchestrate/SKILL.md'; Heading = '## Model Selection'; Coordinator = $false },
         @{ Id = 'EPIC-ORCHESTRATE'; Path = '.claude/skills/epic-orchestrate/SKILL.md'; Heading = '## Model Selection'; Coordinator = $true },

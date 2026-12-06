@@ -11,7 +11,7 @@
 Describe 'Bundled Codex PreToolUse hooks run from the bundle location (issue #697)' {
     BeforeAll {
         $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/codex-and-agents-customizations'
         $script:BundleHookRoot = Join-Path $script:BundleRoot '.codex/hooks'
         $script:BundleConfigPath = Join-Path $script:BundleRoot '.codex/config.toml'
         $script:PwshPath = (Get-Command pwsh -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source

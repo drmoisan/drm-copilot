@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "description": "Native tool/input digest vectors and one-use authorization records. Digests are sha256(canonical_json({inputs, operation, tool})) from the Python runtime; records are schema-checked at generation. Replayed by tests/discovery_runtime/test_tool_authorization_fixture.py and extensions/drm-copilot/test/discovery-authorization.test.ts.",
+  "description": "Native tool/input digest vectors and one-use authorization records. Digests are sha256(canonical_json({inputs, operation, tool})) from the Python runtime; records are schema-checked at generation. Replayed by tests/discovery_runtime/test_tool_authorization_fixture.py and extensions/drm-harness/test/discovery-authorization.test.ts.",
   "tool_operations": {
     "read_discovery_source": [
       "read-source"

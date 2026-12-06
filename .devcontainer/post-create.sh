@@ -167,7 +167,7 @@ poetry run pytest --version
 # node_modules, which also removes trees copied from a Windows host.
 echo ""
 echo "Installing Node.js dependencies..."
-for npm_project in . extensions/drm-copilot packages/mcp-server; do
+for npm_project in . extensions/drm-harness packages/mcp-server; do
 	if [ -f "$npm_project/package-lock.json" ]; then
 		echo "npm ci in $npm_project"
 		(cd "$npm_project" && npm ci --no-audit --no-fund)

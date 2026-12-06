@@ -238,7 +238,7 @@ Describe "publish-extension.yml workflow invariants" {
             '  workflow_dispatch:'
             '  pull_request:'
             '    paths:'
-            '      - "extensions/drm-copilot/**"'
+            '      - "extensions/drm-harness/**"'
             '      - ".github/workflows/publish-extension.yml"'
         )
         $script:triggerLines.Count | Should -Be $expected.Count

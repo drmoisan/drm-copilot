@@ -60,7 +60,7 @@ The divergence does not permit an unsafe PR: the hook is the enforcement point a
 
 ## Suspected Cause / Notes
 
-`PR_CREATION_READY_STEP_KEYS` in `scripts/dev_tools/_orchestrator_state_pr_creation_readiness.py` covers `step5_status` through `step8_status`, and `PR_CREATION_BLOCKING_STEP_STATUS` is `{pending, blocked, blocked_remediation_loop_limit}`. The TypeScript core dispatched by `extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts` appears not to reproduce the `step8_status` arm of that check, or not to run the readiness gate at all under this flag.
+`PR_CREATION_READY_STEP_KEYS` in `scripts/dev_tools/_orchestrator_state_pr_creation_readiness.py` covers `step5_status` through `step8_status`, and `PR_CREATION_BLOCKING_STEP_STATUS` is `{pending, blocked, blocked_remediation_loop_limit}`. The TypeScript core dispatched by `extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts` appears not to reproduce the `step8_status` arm of that check, or not to run the readiness gate at all under this flag.
 
 This is the same class of gap already documented for the model-routing flag, where `.claude/rules/orchestrator-state.md` records that "the MCP TypeScript surface performs the existence check only ... the Python validator remains authoritative for per-receipt correctness." If a comparable subset relationship holds for `require_pr_creation_ready`, it is currently undocumented, and the rule file does not warn a caller that an MCP pass is weaker than a Python pass for this flag.
 

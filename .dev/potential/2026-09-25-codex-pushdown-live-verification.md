@@ -24,7 +24,7 @@ bump.
 After the next `@danmoisan/drm-copilot-mcp` release:
 
 1. Bump the MCP version pin in `.codex/config.toml` and in
-   `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml` to the
+   `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml` to the
    released version.
 2. Re-run `push_down_codex_and_agents_customizations` into a destination workspace that has no
    Python toolchain and no prior `.codex` tree.

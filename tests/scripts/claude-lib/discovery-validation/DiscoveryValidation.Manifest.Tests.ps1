@@ -5,10 +5,10 @@
 .DESCRIPTION
     Asserts that .claude/lib/discovery-validation/DiscoveryValidation.psm1 is listed in the
     paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json),
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json),
     so push-down delivers the module under --packs core, and that it is mirrored
     byte-identically into
-    extensions/drm-copilot/resources/claude-customizations/.claude/lib/discovery-validation/.
+    extensions/drm-harness/resources/claude-customizations/.claude/lib/discovery-validation/.
     Mirrors tests/scripts/claude-lib/orchestrator-state/OrchestratorState.Manifest.Tests.ps1.
     This is a file-read-only assertion; it creates no temporary files and invokes no
     external process.
@@ -23,7 +23,7 @@ BeforeAll {
     # scripts -> tests -> repo root.
     $repoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
     $script:RepoRoot = $repoRoot
-    $manifestPath = Join-Path $repoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path $repoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:Manifest = Get-Content -Path $manifestPath -Raw | ConvertFrom-Json
     $script:ExpectedPaths = @(
         '.claude/lib/discovery-validation/DiscoveryValidation.psm1',
@@ -60,7 +60,7 @@ BeforeAll {
         'DiscoveryPlanning.psm1',
         'DiscoveryCapability.psm1'
     )
-    $codexManifestPath = Join-Path $repoRoot 'extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json'
+    $codexManifestPath = Join-Path $repoRoot 'extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json'
     $script:CodexManifest = Get-Content -Path $codexManifestPath -Raw | ConvertFrom-Json
 }
 
@@ -95,7 +95,7 @@ Describe 'DiscoveryValidation bundle mirror byte identity' {
         # Arrange / Act / Assert: compare repo and bundle SHA-256 hashes.
         foreach ($relative in $script:ExpectedPaths) {
             $repoFile = Join-Path $script:RepoRoot $relative
-            $bundleFile = Join-Path $script:RepoRoot "extensions/drm-copilot/resources/claude-customizations/$relative"
+            $bundleFile = Join-Path $script:RepoRoot "extensions/drm-harness/resources/claude-customizations/$relative"
 
             Test-Path -LiteralPath $bundleFile | Should -BeTrue -Because "$relative must exist in the bundle mirror"
 
@@ -113,7 +113,7 @@ Describe 'Codex bundle helper publication' {
         $codexPaths = @($script:CodexManifest.paths)
         foreach ($name in $script:CodexPublishedNames) {
             $repoFile = Join-Path $script:RepoRoot ".claude/lib/discovery-validation/$name"
-            $resourceFile = Join-Path $script:RepoRoot "extensions/drm-copilot/resources/lib/discovery-validation/$name"
+            $resourceFile = Join-Path $script:RepoRoot "extensions/drm-harness/resources/lib/discovery-validation/$name"
 
             # Act / Assert
             Test-Path -LiteralPath $resourceFile | Should -BeTrue -Because "$name must be stored as a Codex helper resource"

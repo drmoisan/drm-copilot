@@ -27,7 +27,7 @@ BeforeAll {
 
     Import-Module -Name $resolvedModulePath -Force
     $script:RepoRunSettingsPath = (Resolve-Path (Join-Path $PSScriptRoot '../../../../scripts/powershell/PoshQC/settings/pester.runsettings.psd1')).Path
-    $script:BundledRunSettingsPath = (Resolve-Path (Join-Path $PSScriptRoot '../../../../extensions/drm-copilot/resources/powershell/PoshQC/settings/pester.runsettings.psd1')).Path
+    $script:BundledRunSettingsPath = (Resolve-Path (Join-Path $PSScriptRoot '../../../../extensions/drm-harness/resources/powershell/PoshQC/settings/pester.runsettings.psd1')).Path
     $script:WorkflowPath = (Resolve-Path (Join-Path $PSScriptRoot '../../../../.github/workflows/_poshqc.yml')).Path
 }
 

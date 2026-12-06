@@ -13,7 +13,7 @@
 
 - `.github/agents/orchestrator.agent.md` (lines 117 and 283)
 - `.github/prompts/orchestrate-work.prompt.md` (line 37)
-- The bundle copies of both files under `extensions/drm-copilot/resources/customizations/.github/`
+- The bundle copies of both files under `extensions/drm-harness/resources/customizations/.github/`
 
 Related surfaces that carry the same clause: `.github/agents/csharp-orchestrator.agent.md` lines 102 and 248, `.github/prompts/orchestrate-csharp-work.prompt.md` line 37, and `.github/skills/csharp-change-budget-router/SKILL.md` line 22.
 

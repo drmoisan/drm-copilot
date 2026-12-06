@@ -10,7 +10,7 @@
     and asserts that Get-OrchestratorStateRoutingContractError reproduces the
     fixture's ordered expected_errors list exactly. The same corpus is asserted
     by tests/scripts/dev_tools/test_orchestrator_state_issue_adoption_parity.py
-    and by extensions/drm-copilot/test/lib/validate/orchestrator-state-issue-adoption-parity.test.ts,
+    and by extensions/drm-harness/test/lib/validate/orchestrator-state-issue-adoption-parity.test.ts,
     so the fixtures are the single artifact that pins the three runtimes
     together. PowerShell reads the pinned routing matrix in
     OrchestratorStateRoutingMatrix.psm1, whose equality with

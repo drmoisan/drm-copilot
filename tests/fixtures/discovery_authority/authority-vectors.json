@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "description": "Shared activation-authority parity vectors. Generated from the Python discovery runtime (RegistryLocation.for_host, ActivationRecord); replayed by tests/discovery_runtime/test_activation_authority_fixture.py and extensions/drm-copilot/test/discovery-authority*.test.ts.",
+  "description": "Shared activation-authority parity vectors. Generated from the Python discovery runtime (RegistryLocation.for_host, ActivationRecord); replayed by tests/discovery_runtime/test_activation_authority_fixture.py and extensions/drm-harness/test/discovery-authority*.test.ts.",
   "record_file": "activation.json",
   "lock_file": "mutation.lock",
   "locations": [

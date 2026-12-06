@@ -62,7 +62,7 @@ Describe 'bundled Codex enforce-completion-consistency.ps1' {
     }
 
     It 'keeps the bundled-mirror enforce-completion-consistency.ps1 byte-identical to the canonical hook' {
-        $bundledPath = (Resolve-Path "$PSScriptRoot/../../../extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1").Path
+        $bundledPath = (Resolve-Path "$PSScriptRoot/../../../extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1").Path
 
         $canonicalHash = (Get-FileHash -Path $script:UnderTest -Algorithm SHA256).Hash
         $bundledHash = (Get-FileHash -Path $bundledPath -Algorithm SHA256).Hash
@@ -72,7 +72,7 @@ Describe 'bundled Codex enforce-completion-consistency.ps1' {
 
     It 'keeps the bundled-mirror enforce-completion-helpers.ps1 byte-identical to the canonical helper' {
         $canonicalHelpersPath = (Resolve-Path "$PSScriptRoot/../../../.codex/hooks/enforce-completion-helpers.ps1").Path
-        $bundledHelpersPath = (Resolve-Path "$PSScriptRoot/../../../extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1").Path
+        $bundledHelpersPath = (Resolve-Path "$PSScriptRoot/../../../extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1").Path
 
         $canonicalHash = (Get-FileHash -Path $canonicalHelpersPath -Algorithm SHA256).Hash
         $bundledHash = (Get-FileHash -Path $bundledHelpersPath -Algorithm SHA256).Hash
