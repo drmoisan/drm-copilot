@@ -32,9 +32,9 @@ Owner decision D3: the owner renames the GitHub repository from `drmoisan/drm-co
 
 ## Acceptance Criteria
 
-- [ ] The runbook covers preflight, session cutover, the GitHub repository rename with remote updates, the local folder rename with worktree repair, the Claude Code project directory move, and the Codex trust entries, each with a verification step and a rollback step.
-- [ ] The runbook contains no absolute host path and no host user name.
-- [ ] The runbook contains a fact table for the Claude Code memory path encoding and the Codex equivalent, labeling each fact as verified locally, documented, or unknown, with how each verified fact was verified.
+- [x] The runbook covers preflight, session cutover, the GitHub repository rename with remote updates, the local folder rename with worktree repair, the Claude Code project directory move, and the Codex trust entries, each with a verification step and a rollback step.
+- [x] The runbook contains no absolute host path and no host user name.
+- [x] The runbook contains a fact table for the Claude Code memory path encoding and the Codex equivalent, labeling each fact as verified locally, documented, or unknown, with how each verified fact was verified.
 - [ ] Cross-child dependency, pending integration: the runbook path `docs/drm-harness-rename-runbook.md` is listed in the rename tool's permanent exclusion list, added by the tool child or the residual child.
 - [ ] Pending integration CI: `docs-validation / Documentation Validation` is green on the integration PR. This job does not read files under `docs/`; the meaningful local checks are the tone policy and the host-path search.
 
