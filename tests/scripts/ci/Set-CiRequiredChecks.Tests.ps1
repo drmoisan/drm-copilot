@@ -35,6 +35,18 @@ Describe 'Set-CiRequiredChecks.ps1 script shape' {
         $calls | Should -Be @('Invoke-SetCiRequiredChecks')
         $binding[0].Extent.Text | Should -Match 'SupportsShouldProcess'
     }
+
+    It 'defaults RulesetName to the renamed name in the script param block' {
+        $tokens = $null
+        $parseErrors = $null
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:ScriptPath, [ref] $tokens, [ref] $parseErrors)
+
+        $parameter = @($ast.ParamBlock.Parameters | Where-Object { $_.Name.VariablePath.UserPath -eq 'RulesetName' })
+
+        @($parseErrors).Count | Should -Be 0
+        $parameter.Count | Should -Be 1
+        $parameter[0].DefaultValue.SafeGetValue() | Should -BeExactly 'drm-harness CI Required Gate'
+    }
 }
 
 Describe 'Set-CiRequiredChecks.ps1 direct run' {
@@ -200,6 +212,23 @@ Describe 'Invoke-SetCiRequiredChecks' {
 
         ($output -join "`n") | Should -Match 'already exists'
         Should -Invoke Invoke-GhExe -Times 0 -Exactly -ParameterFilter { $GhArgs -contains 'POST' }
+    }
+
+    It 'reports an existing ruleset with the legacy name and issues no write' {
+        $script:ExistingRulesets = '[[{"id":5,"name":"drm-copilot CI Required Gate"}]]' # Legacy ruleset name (issue #1253).
+
+        $output = @(Invoke-SetCiRequiredChecks -Apply -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo')
+
+        ($output -join "`n") | Should -Match 'already exists in owner/repo \(id 5\)'
+        Should -Invoke Invoke-GhExe -Times 0 -Exactly -ParameterFilter { $GhArgs -contains 'POST' }
+    }
+
+    It 'names the renamed default ruleset in the POST body under -Apply' {
+        $null = Invoke-SetCiRequiredChecks -Apply -DataFilePath 'ci-required-checks.json' -Repository 'owner/repo'
+
+        Should -Invoke Invoke-GhExe -Times 1 -Exactly -ParameterFilter {
+            $GhArgs -contains 'POST' -and ($InputText | ConvertFrom-Json).name -ceq 'drm-harness CI Required Gate'
+        }
     }
 
     It 'issues no PUT, PATCH or DELETE in any case' {

@@ -56,7 +56,7 @@ Without legacy recognition, an old destination also loses its CI refresh (the CI
 - [ ] An old destination keeps its CI refresh: the CI mode is inferred from legacy manifest entries, the legacy caller does not withhold the new caller, and the legacy caller and copies raise `legacy-path` items rather than collision, job-overlap, or version items.
 - [ ] After a legacy CI file is removed, the next push-down drops its orphaned manifest entry, and the push-down deletes no file; orphaned entries whose file is present, or whose path is not a legacy path, are kept.
 - [ ] The `.gitignore` legacy managed block is replaced in place with no second block, idempotently, and no logic is added to the Python gitignore twin.
-- [ ] `Set-CiRequiredChecks.ps1` recognizes an existing ruleset with the legacy name, so `-Apply` creates no second ruleset.
+- [x] `Set-CiRequiredChecks.ps1` recognizes an existing ruleset with the legacy name, so `-Apply` creates no second ruleset.
 - [ ] A dry run and an apply run produce the same item list, and detect reports the same items with `source: detect`.
 - [ ] No new validate rule is added, `schema_version` stays `1.0.0`, and the V4 check accepts both `drmoisan/drm-copilot` and `drmoisan/drm-harness` reference forms.
 - [ ] The `push-down-integration` skill lists `legacy-name` and `legacy-path` with their resolution options, through its source and `Invoke-HarnessGeneration.ps1` only.
