@@ -96,7 +96,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             $result | Should -Be 0
             Should -Invoke -CommandName Invoke-NpmExe -Times 2 -Exactly
             $npmFlat = @($script:capturedNpmArgsList | ForEach-Object { $_ -join " " })
-            ($npmFlat -join "`n") | Should -Match "extensions[\\/]drm-copilot"
+            ($npmFlat -join "`n") | Should -Match "extensions[\\/]drm-harness"
             ($npmFlat -join "`n") | Should -Match "packages[\\/]mcp-server"
             ($npmFlat -join "`n") | Should -Match "--no-git-tag-version"
             Should -Invoke -CommandName Invoke-GhExe -Times 1 -Exactly
@@ -115,9 +115,9 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             $addCall = $script:capturedGitArgsList | Where-Object { @($_)[0] -eq 'add' } | Select-Object -First 1
             $addCall | Should -Not -BeNullOrEmpty
             $addFlat = (@($addCall) -join " ")
-            $addFlat | Should -Match "extensions[\\/]drm-copilot[\\/]package\.json"
+            $addFlat | Should -Match "extensions[\\/]drm-harness[\\/]package\.json"
             $addFlat | Should -Match "packages[\\/]mcp-server[\\/]package\.json"
-            $addFlat | Should -Match "extensions[\\/]drm-copilot[\\/]package-lock\.json"
+            $addFlat | Should -Match "extensions[\\/]drm-harness[\\/]package-lock\.json"
             $addFlat | Should -Match "packages[\\/]mcp-server[\\/]package-lock\.json"
             $addFlat | Should -Match "[\\/]\.codex[\\/]config\.toml"
             $addFlat | Should -Match "codex-and-agents-customizations[\\/]\.codex[\\/]config\.toml"
@@ -374,7 +374,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
                 param($LiteralPath, [switch]$Raw)
                 $null = $LiteralPath
                 $null = $Raw
-                return "[mcp_servers.drm-copilot]`ncommand = `"npx`"`nargs = [`"-y`", `"@danmoisan/drm-copilot-mcp@1.0.14`"]`nrequired = true`n"
+                return "[mcp_servers.drm-harness]`ncommand = `"npx`"`nargs = [`"-y`", `"@danmoisan/drm-harness-mcp@1.0.14`"]`nrequired = true`n"
             }
             Mock -CommandName Set-Content -MockWith {
                 param($LiteralPath, $Value, $Encoding, [switch]$NoNewline)
@@ -388,8 +388,8 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             Should -Invoke -CommandName Set-Content -Times 2 -Exactly
             $writtenContent.Count | Should -Be 2
             foreach ($content in $writtenContent.Values) {
-                $content | Should -Match 'args = \["-y", "@danmoisan/drm-copilot-mcp@1\.0\.15"\]'
-                $content | Should -Not -Match '@danmoisan/drm-copilot-mcp@1\.0\.14'
+                $content | Should -Match 'args = \["-y", "@danmoisan/drm-harness-mcp@1\.0\.15"\]'
+                $content | Should -Not -Match '@danmoisan/drm-harness-mcp@1\.0\.14'
             }
         }
 
@@ -399,7 +399,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
                 param($LiteralPath, [switch]$Raw)
                 $null = $Raw
                 if ($LiteralPath -match 'bundle') { return '[mcp_servers.other]' }
-                return 'args = ["-y", "@danmoisan/drm-copilot-mcp@1.0.14"]'
+                return 'args = ["-y", "@danmoisan/drm-harness-mcp@1.0.14"]'
             }
             Mock -CommandName Set-Content -MockWith {
                 param($LiteralPath, $Value, $Encoding, [switch]$NoNewline)
@@ -411,7 +411,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             }
 
             { Set-CodexMcpVersionPin -ConfigPaths @('/repo/.codex/config.toml', '/repo/bundle/.codex/config.toml') -Version '1.0.15' -Confirm:$false } |
-                Should -Throw "*must contain exactly one drm-copilot MCP args entry; found 0*"
+                Should -Throw "*must contain exactly one drm-harness MCP args entry; found 0*"
             Should -Invoke -CommandName Set-Content -Times 0 -Exactly
         }
     }

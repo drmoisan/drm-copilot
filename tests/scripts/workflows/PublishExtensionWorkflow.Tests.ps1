@@ -44,6 +44,7 @@ Describe "publish-extension.yml workflow invariants" {
             $id = ([regex]::Match($script:workflowLines[$start], $jobPattern)).Groups['JobId'].Value
             $jobs[$id] = @($script:workflowLines[$start..$end])
         }
+        $script:jobIds = @($jobs.Keys)
         $script:publishJobLines = @($jobs['publish'])
         $script:publishJobText = ($script:publishJobLines -join "`n")
 
@@ -161,6 +162,16 @@ Describe "publish-extension.yml workflow invariants" {
     It "publish step keeps the tag guard" {
         $script:publishStepText | Should -Not -BeNullOrEmpty
         $script:publishStepText | Should -Match "(?m)^\s+if:\s*startsWith\(github\.ref,\s*'refs/tags/v'\)\s*$"
+    }
+
+    # Issue #1254: the sweep renames the test job id, so the publish job's needs value must
+    # keep naming a job that exists in the same workflow.
+    It "publish job needs names an existing job" {
+        $needsLines = @($script:publishJobLines | Where-Object { $_ -match '^\s{4}needs:\s*\S' })
+        $needsLines.Count | Should -Be 1 -Because 'the publish job must declare one needs key'
+        $needsValue = ([regex]::Match($needsLines[0], '^\s{4}needs:\s*(?<Job>[A-Za-z0-9_-]+)\s*$')).Groups['Job'].Value
+        $needsValue | Should -Not -BeNullOrEmpty
+        $script:jobIds | Should -Contain $needsValue
     }
 
     It "publish job declares no environment key" {

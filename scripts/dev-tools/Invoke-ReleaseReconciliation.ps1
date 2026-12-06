@@ -27,6 +27,11 @@
 .PARAMETER PublishedVersionList
     Version strings the registry reports as published for the package.
 
+.PARAMETER VersionFloor
+    Optional exclusive version floor. Only tag versions strictly greater than the
+    floor are compared with the published versions. Omitting it compares every tag
+    version. A blank or unparseable value fails with INVALID_VERSION_FLOOR:.
+
 .EXAMPLE
     pwsh ./scripts/dev-tools/Invoke-ReleaseReconciliation.ps1 -TagVersionList 1.1.0,1.1.1 -PublishedVersionList 1.1.0
 #>
@@ -34,7 +39,8 @@
 [CmdletBinding()]
 param(
     [string[]]$TagVersionList = @(),
-    [string[]]$PublishedVersionList = @()
+    [string[]]$PublishedVersionList = @(),
+    [string]$VersionFloor
 )
 
 Set-StrictMode -Version Latest
@@ -110,6 +116,64 @@ function Get-UnpublishedTagVersion {
     return ([string[]]$unpublished.ToArray())
 }
 
+function Select-TagVersionAboveFloor {
+    <#
+    .SYNOPSIS
+        Keep only the tag versions strictly greater than an exclusive version floor.
+
+    .DESCRIPTION
+        Pure and offline. Versions compare as [System.Version] values, never as
+        strings. The floor is exclusive: a tag equal to the floor is dropped. A tag
+        that does not parse as a version is kept, so an unusual tag is surfaced
+        rather than silently ignored. A floor that is blank or not a parseable
+        version throws a message that starts with INVALID_VERSION_FLOOR:, so a bad
+        floor can never silently disable the filter. The tag set's ordering is
+        preserved.
+
+    .PARAMETER TagVersion
+        Version strings taken from the pushed release tags.
+
+    .PARAMETER VersionFloor
+        The exclusive floor, for example '2.0.4'.
+
+    .OUTPUTS
+        [string[]]. Empty when no tag version is above the floor.
+    #>
+    [CmdletBinding()]
+    [OutputType([string[]])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [AllowNull()]
+        [AllowEmptyCollection()]
+        [AllowEmptyString()]
+        [string[]]$TagVersion,
+
+        [Parameter(Mandatory = $true)]
+        [AllowNull()]
+        [AllowEmptyString()]
+        [string]$VersionFloor
+    )
+
+    $floor = $null
+    if ([string]::IsNullOrWhiteSpace($VersionFloor) -or -not [System.Version]::TryParse($VersionFloor.Trim(), [ref]$floor)) {
+        throw "INVALID_VERSION_FLOOR: '$VersionFloor' is not a parseable version."
+    }
+
+    $kept = [System.Collections.Generic.List[string]]::new()
+    if ($null -ne $TagVersion) {
+        foreach ($candidate in $TagVersion) {
+            $parsed = $null
+            if (-not [string]::IsNullOrWhiteSpace($candidate) -and [System.Version]::TryParse($candidate.Trim(), [ref]$parsed) -and $parsed -le $floor) {
+                continue
+            }
+
+            $kept.Add($candidate)
+        }
+    }
+
+    return ([string[]]$kept.ToArray())
+}
+
 function Get-ReconciliationReport {
     <#
     .SYNOPSIS
@@ -121,11 +185,19 @@ function Get-ReconciliationReport {
         requires all logic to live in host-neutral testable code with only the
         thinnest possible wiring left in the host-bound entry point.
 
+        When VersionFloor is supplied, only tag versions strictly greater than the
+        floor are compared with the published versions. When it is omitted the
+        comparison covers every tag version, as before.
+
     .PARAMETER TagVersion
         Version strings taken from the pushed release tags.
 
     .PARAMETER PublishedVersion
         Version strings the registry reports as published.
+
+    .PARAMETER VersionFloor
+        Optional exclusive version floor. A supplied blank or unparseable value
+        throws INVALID_VERSION_FLOOR:.
 
     .OUTPUTS
         [pscustomobject] with UnpublishedVersion, Message, and ExitCode.
@@ -143,8 +215,17 @@ function Get-ReconciliationReport {
         [AllowNull()]
         [AllowEmptyCollection()]
         [AllowEmptyString()]
-        [string[]]$PublishedVersion
+        [string[]]$PublishedVersion,
+
+        [Parameter()]
+        [AllowNull()]
+        [AllowEmptyString()]
+        [string]$VersionFloor
     )
+
+    if ($PSBoundParameters.ContainsKey('VersionFloor')) {
+        $TagVersion = @(Select-TagVersionAboveFloor -TagVersion $TagVersion -VersionFloor $VersionFloor)
+    }
 
     $divergence = @(Get-UnpublishedTagVersion -TagVersion $TagVersion -PublishedVersion $PublishedVersion)
     $isDivergent = $divergence.Count -gt 0
@@ -160,7 +241,8 @@ function Get-ReconciliationReport {
 # Entry point: skipped when the script is dot-sourced for testing or for reuse by a
 # sibling release script. Wiring only; every decision above is a pure function.
 if ($MyInvocation.InvocationName -ne '.') {
-    $report = Get-ReconciliationReport -TagVersion $TagVersionList -PublishedVersion $PublishedVersionList
+    $floorArgument = if ($PSBoundParameters.ContainsKey('VersionFloor')) { @{ VersionFloor = $VersionFloor } } else { @{} }
+    $report = Get-ReconciliationReport -TagVersion $TagVersionList -PublishedVersion $PublishedVersionList @floorArgument
     Write-Output $report.Message
     exit $report.ExitCode
 }

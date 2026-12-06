@@ -145,7 +145,7 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $script:publishStep | Should -Not -BeNullOrEmpty
 
         $script:pollStep.Index | Should -BeGreaterThan $script:publishStep.Index
-        $script:pollStep.Text | Should -Match '@danmoisan/drm-copilot-mcp@\$version'
+        $script:pollStep.Text | Should -Match '@danmoisan/drm-harness-mcp@\$version'
 
         # Issue #723: a resolved version that differs from the tag version is the only poll
         # outcome that fails the job; it stops the poll with one error annotation and exit 1.
@@ -254,7 +254,7 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $text = $script:pollStep.Text
 
         $text | Should -Match '\$LASTEXITCODE\s*=\s*0'
-        $text | Should -Match '@danmoisan/drm-copilot-mcp@\$version'
+        $text | Should -Match '@danmoisan/drm-harness-mcp@\$version'
         $text | Should -Match '(?m)^\s*exit 0\s*$'
         # The failing-exit count and block check live only in the budget-expiry row above (issue #903, #846 CR-3).
         $text | Should -Match $script:refGuardPattern
@@ -299,7 +299,7 @@ Describe "publish-mcp-npm.yml workflow invariants" {
         $script:checkPublishedStep | Should -Not -BeNullOrEmpty
         $text = $script:checkPublishedStep.Text
 
-        $text | Should -Match 'npm view "?@danmoisan/drm-copilot-mcp@\$version"? version'
+        $text | Should -Match 'npm view "?@danmoisan/drm-harness-mcp@\$version"? version'
         $text | Should -Match '\$LASTEXITCODE\s*=\s*0'
         $text | Should -Match 'alreadyPublished=true'
         $text | Should -Match 'alreadyPublished=false'

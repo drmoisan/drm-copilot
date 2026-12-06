@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Build, validate, and locally package the drm-copilot VS Code extension.
+    Build, validate, and locally package the drm-harness VS Code extension.
 
 .DESCRIPTION
     Provides the local-only modes for the extensions/drm-harness/ extension.
@@ -28,12 +28,12 @@
     is already built and you only want to repackage.
 
 .EXAMPLE
-    pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -DryRun
+    pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -DryRun
 
     Validates the manifest and lists files that would ship.
 
 .EXAMPLE
-    pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -Package
+    pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -Package
 
     Produces a timestamped .vsix in artifacts/vsix/ for local testing.
 
@@ -243,7 +243,7 @@ function Invoke-ExtensionPackage {
         [switch]$SkipBuild
     )
 
-    Write-Information "drm-copilot package script - mode: $Mode"
+    Write-Information "drm-harness package script - mode: $Mode"
     Write-Information "Extension directory: $ExtensionDir"
     Write-Information ""
 
@@ -302,7 +302,7 @@ function Invoke-ExtensionPackage {
     }
 
     $timestamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $vsixName = "drm-copilot-$($manifest.version)-$timestamp.vsix"
+    $vsixName = "drm-harness-$($manifest.version)-$timestamp.vsix"
     $vsixPath = Join-Path $VsixOutDir $vsixName
 
     Write-Information "[4/5] Packaging to $vsixPath..."

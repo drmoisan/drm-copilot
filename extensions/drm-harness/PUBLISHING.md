@@ -1,9 +1,9 @@
-# Publishing the drm-copilot Extension
+# Publishing the drm-harness Extension
 
 This runbook covers building, validating, and publishing the
 `extensions/drm-harness/` extension to the VS Code Marketplace.
 
-All operations are wrapped by `scripts/powershell/Publish-DrmCopilotExtension.ps1`.
+All operations are wrapped by `scripts/powershell/Publish-DrmHarnessExtension.ps1`.
 Run the script from the repository root.
 
 ## One-Time Setup
@@ -54,7 +54,7 @@ Validate the manifest and list files that would ship. No build, no package,
 no publish.
 
 ```powershell
-pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -DryRun
+pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -DryRun
 ```
 
 Use this to confirm:
@@ -70,17 +70,17 @@ Validate, build, and produce a timestamped `.vsix` under `artifacts/vsix/`.
 No publish.
 
 ```powershell
-pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -Package
+pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -Package
 ```
 
-Output is at `artifacts/vsix/drm-copilot-<version>-<timestamp>.vsix`.
+Output is at `artifacts/vsix/drm-harness-<version>-<timestamp>.vsix`.
 
 Install locally for testing:
 
 ```powershell
-code --install-extension "artifacts/vsix/drm-copilot-0.0.1-20260502-101530.vsix"
+code --install-extension "artifacts/vsix/drm-harness-0.0.1-20260502-101530.vsix"
 # Or for VS Code Insiders:
-code-insiders --install-extension "artifacts/vsix/drm-copilot-0.0.1-20260502-101530.vsix"
+code-insiders --install-extension "artifacts/vsix/drm-harness-0.0.1-20260502-101530.vsix"
 ```
 
 Verify the extension loads, commands appear, and the MCP provider registers
@@ -92,7 +92,7 @@ Validate, build, package, and publish. Requires confirmation by typing the
 version number when prompted.
 
 ```powershell
-pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -Publish
+pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -Publish
 ```
 
 Optional flags:
@@ -106,7 +106,7 @@ Optional flags:
 Example: bump patch version, publish, and tag:
 
 ```powershell
-pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -Publish -VersionBump patch -Tag
+pwsh ./scripts/powershell/Publish-DrmHarnessExtension.ps1 -Publish -VersionBump patch -Tag
 ```
 
 ## Important Notes
@@ -118,7 +118,7 @@ pwsh ./scripts/powershell/Publish-DrmCopilotExtension.ps1 -Publish -VersionBump 
   publishing, commit the bumped `package.json` and push the tag manually:
   ```powershell
   git add extensions/drm-harness/package.json extensions/drm-harness/CHANGELOG.md
-  git commit -m "chore(drm-copilot): release v0.0.2"
+  git commit -m "chore(drm-harness): release v0.0.2"
   git push origin main
   git push origin v0.0.2
   ```
@@ -159,6 +159,16 @@ Newer `vsce` versions reject both. Use only `.vscodeignore`. Remove any
 PAT may have expired. Mint a new one (see One-Time Setup step 2) and run
 `vsce login DanMoisan` again.
 
+## First Release of the Renamed Listings
+
+The first release of the `DanMoisan.drm-harness` extension and the
+`@danmoisan/drm-harness-mcp` package follows a one-time procedure that differs
+from the routine release flow above: it includes an owner bootstrap of the new
+npm package, the creation of the npm trusted-publisher record and the
+Marketplace Trusted Publishing policy, and a verification step before any
+follow-up action. The procedure is recorded in issue #1254. Follow it for the
+first release, then use the routine flow for later releases.
+
 ## CI/CD
 
 The GitHub Actions workflow `.github/workflows/publish-extension.yml` publishes
@@ -187,6 +197,13 @@ warning, not a failure.
 waiting for npm, then confirms that each publish workflow started and prints
 the run URL of each. When an earlier run pushed only the `mcp-server-v<version>`
 tag at the current commit, the script resumes and pushes the remaining tag.
+
+The scheduled workflow `.github/workflows/verify-published-releases.yml` runs
+daily and on demand. It compares every pushed `mcp-server-v*` tag whose version
+is above the exclusive floor in `config/release-reconciliation-floor.json` with
+the versions published to npm, and fails when a tag has no published version.
+A failure of this workflow after a green publish run is not a failed release:
+query the registry and do not re-publish.
 
 Publishing uses Marketplace Trusted Publishing: the `publish` job requests a
 GitHub OIDC token (`id-token: write`) and `vsce` exchanges it for a short-lived

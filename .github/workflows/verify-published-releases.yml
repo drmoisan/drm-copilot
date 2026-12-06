@@ -17,6 +17,7 @@ on:
     paths:
       - ".github/workflows/verify-published-releases.yml"
       - "scripts/dev-tools/Invoke-ReleaseReconciliation.ps1"
+      - "config/release-reconciliation-floor.json"
 
 permissions:
   contents: read
@@ -69,7 +70,7 @@ jobs:
           # .claude/rules/ci-workflows.md.
           $LASTEXITCODE = 0
 
-          $publishedJson = (npm view '@danmoisan/drm-copilot-mcp' versions --json 2>$null | Out-String)
+          $publishedJson = (npm view '@danmoisan/drm-harness-mcp' versions --json 2>$null | Out-String)
           # An unpublished or renamed package makes this query exit non-zero. The sweep
           # must still report the divergence rather than abort on it, so the residual
           # exit code is reset here too.
@@ -80,10 +81,19 @@ jobs:
             $publishedVersions = @($publishedJson | ConvertFrom-Json)
           }
 
+          # The exclusive version floor excludes the tags of the pre-rename package. It is
+          # read from the data file at run time, never written into this workflow.
+          $versionFloor = [string](Get-Content -Raw -LiteralPath ./config/release-reconciliation-floor.json | ConvertFrom-Json).version_floor
+          if ([string]::IsNullOrWhiteSpace($versionFloor)) {
+            Write-Host "::error::config/release-reconciliation-floor.json has no version_floor value."
+            exit 1
+          }
+
           Write-Output "Release tag versions found: $($tagVersions.Count)"
           Write-Output "Published versions found:   $($publishedVersions.Count)"
+          Write-Output "Version floor (exclusive):  $versionFloor"
 
-          & ./scripts/dev-tools/Invoke-ReleaseReconciliation.ps1 -TagVersionList $tagVersions -PublishedVersionList $publishedVersions
+          & ./scripts/dev-tools/Invoke-ReleaseReconciliation.ps1 -TagVersionList $tagVersions -PublishedVersionList $publishedVersions -VersionFloor $versionFloor
           $reconciliationExitCode = $LASTEXITCODE
 
           if ($reconciliationExitCode -ne 0) {

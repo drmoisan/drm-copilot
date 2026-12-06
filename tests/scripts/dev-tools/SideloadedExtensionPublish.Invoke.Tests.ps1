@@ -115,7 +115,7 @@ Describe 'Invoke-SideloadedExtensionPublish' {
             }
 
             # Act / Assert
-            { Invoke-SideloadedExtensionPublish @script:publishArgs } | Should -Throw -ExpectedMessage 'VSIX was not created as expected: *drm-copilot-20260102-030405.vsix'
+            { Invoke-SideloadedExtensionPublish @script:publishArgs } | Should -Throw -ExpectedMessage 'VSIX was not created as expected: *drm-harness-20260102-030405.vsix'
             Should -Invoke -CommandName Resolve-VSCodeCliCommand -ModuleName SideloadedExtensionPublish -Times 0 -Exactly
         }
 
@@ -123,9 +123,9 @@ Describe 'Invoke-SideloadedExtensionPublish' {
             $result = @(Invoke-SideloadedExtensionPublish @script:publishArgs)
 
             $result.Count | Should -Be 1
-            ($result[-1] -replace '\\', '/') | Should -BeLike ((Join-Path $script:VsixDir 'drm-copilot-20260102-030405.vsix') -replace '\\', '/')
+            ($result[-1] -replace '\\', '/') | Should -BeLike ((Join-Path $script:VsixDir 'drm-harness-20260102-030405.vsix') -replace '\\', '/')
             Should -Invoke -CommandName Write-Information -ModuleName SideloadedExtensionPublish -Times 1 -Exactly -ParameterFilter {
-                $MessageData -like 'VSIX created: *drm-copilot-20260102-030405.vsix'
+                $MessageData -like 'VSIX created: *drm-harness-20260102-030405.vsix'
             }
         }
 
