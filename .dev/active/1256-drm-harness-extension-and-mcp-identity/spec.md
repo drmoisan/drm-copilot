@@ -143,7 +143,7 @@ The lists are representative; the tool's dry-run report and the committed `renam
 
 Criteria marked "pending integration CI" are verified on the integration PR under `child_ci: integration_only`.
 
-- [ ] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
+- [x] AC-1: The tool's `-Surface extension` dry-run report is recorded under the feature evidence folder before apply mode runs.
 - [ ] AC-2: Execution evidence records that a `-Surface extension` dry run taken after the legacy-identity files and the README note exist lists no file under `extensions/drm-harness/src/legacy-identity/` or `extensions/drm-harness/test/legacy-identity/` and no README occurrence for rewrite, and that the guard passes with those files present (CC-a: the X-4 permanent exclusions and the X-5(b) protected span; the marker carries no `exclude` key).
 - [ ] AC-3: Execution evidence records that the full-mapping `-Surface extension` dry-run report lists the cross-surface rewrites of the old extension folder path in its `## Cross-Surface References` section, in the same run as the planned directory rename (CC-b, X-3).
 - [ ] AC-4: Execution evidence records that the dry-run report assigns root `package.json` `name` and `displayName` to the extension surface (CC-e).
@@ -186,7 +186,7 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [ ] AC-41: `npm pack` in `packages/mcp-server` produces `@danmoisan/drm-harness-mcp` (pending integration CI).
 - [ ] AC-42: The extension test job passes on Windows and Ubuntu (pending integration CI).
 - [ ] AC-43: The NPM Audit Gate passes for the moved extension manifest (pending integration CI).
-- [ ] AC-44: Before the dry run, the committed `rename-surfaces.json` and `rename-mapping.json` hold the X-10 to X-13 rows of CC-g, and the #1250 collision and data-validation tests (the rule R1, R3, R7, R8, and R10 cases named in `### Guard marker`) pass on the edited data with no #1250 test edited.
+- [x] AC-44: Before the dry run, the committed `rename-surfaces.json` and `rename-mapping.json` hold the X-10 to X-13 rows of CC-g, and the #1250 collision and data-validation tests (the rule R1, R3, R7, R8, and R10 cases named in `### Guard marker`) pass on the edited data with no #1250 test edited.
 - [ ] AC-45: Every process-reduction ledger record whose recorded region the apply changes is regenerated in the commit that holds the apply output, with each affected entry's `reduction:` token in the commit subject, and `ProcessReductionChain.Ledger.Tests.ps1` tests `PRC-LEDGER-CHAIN-HOLDS` and `PRC-LEDGER-SUBCHAIN-HOLDS` pass after the apply.
 
 ## Non-Goals
