@@ -156,7 +156,9 @@ export function plannedWriteSet(
   writes.set(
     joinPosix(input.destinationRoot, DESTINATION_MANIFEST_RELATIVE_PATH),
     renderDestinationManifest(
-      buildNextManifest(input.planned, input.payloadVersion),
+      buildNextManifest(input.planned, input.payloadVersion, (relativePath) =>
+        input.fs.isFile(joinPosix(input.destinationRoot, relativePath)),
+      ),
     ),
   );
   return writes;

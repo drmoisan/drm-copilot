@@ -12,7 +12,8 @@
  *     - No file the plan did not mark for writing is written.
  *     - Manifest entries of layers not in the run, and selection entries of
  *       ecosystems not selected, are copied unchanged.
- *     - Nothing is deleted.
+ *     - Nothing is deleted. An orphaned legacy CI manifest record whose file is
+ *       absent is dropped from the manifest (issue #1253); no file is removed.
  */
 
 import {
@@ -21,6 +22,7 @@ import {
   writeSummaryArtifact,
 } from "./copilot-customizations-engine";
 import { appendExclusionsToArtifact } from "./claude-exclusion-filter";
+import { isLegacyCiPath } from "./push-down-ci-workflows";
 import {
   DESTINATION_MANIFEST_RELATIVE_PATH,
   DESTINATION_MANIFEST_SCHEMA_VERSION,
@@ -109,11 +111,16 @@ function applyEntry(entry: PlannedEntry, base: WriteIfChangedFileSystem): void {
  *
  * @param result Pipeline result.
  * @param payloadVersion Extension version.
+ * @param isPresent Destination-presence predicate over a destination-relative
+ *   path (issue #1253). When given, an orphaned entry whose path is a legacy
+ *   CI path and whose file is absent is dropped; every other orphaned entry is
+ *   kept. When omitted, every orphaned entry is kept.
  * @returns The manifest to write.
  */
 export function buildNextManifest(
   result: PushDownPipelineResult,
   payloadVersion: string,
+  isPresent?: (relativePath: string) => boolean,
 ): DestinationManifest {
   const previous = result.plan.previousManifest;
   const inRun = new Set<string>(result.plan.layers.map((layer) => layer.name));
@@ -125,7 +132,11 @@ export function buildNextManifest(
   }
   for (const file of result.report.files) {
     const kept = previous?.files[file.path];
-    if (file.action === "orphaned" && kept !== undefined) {
+    const droppable =
+      isPresent !== undefined &&
+      isLegacyCiPath(file.path) &&
+      !isPresent(file.path);
+    if (file.action === "orphaned" && kept !== undefined && !droppable) {
       files[file.path] = kept;
     }
   }
@@ -190,7 +201,9 @@ export function applyPushDownPlan(
     applyEntry(entry, base);
   }
   const manifestText = renderDestinationManifest(
-    buildNextManifest(result, options.payloadVersion),
+    buildNextManifest(result, options.payloadVersion, (relativePath) =>
+      plan.fs.isFile(joinPosix(plan.destinationRoot, relativePath)),
+    ),
   );
   base.writeTextFile(
     joinPosix(plan.destinationRoot, DESTINATION_MANIFEST_RELATIVE_PATH),

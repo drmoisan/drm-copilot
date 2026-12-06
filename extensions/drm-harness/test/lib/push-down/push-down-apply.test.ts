@@ -5,7 +5,12 @@
  * in-memory layers built on a fresh adapter.
  */
 
-import { applyPushDownPlan } from "../../../src/lib/push-down/push-down-apply";
+import { toLegacyName } from "../../../src/lib/push-down/legacy-name-mapping";
+import {
+  applyPushDownPlan,
+  buildNextManifest,
+} from "../../../src/lib/push-down/push-down-apply";
+import { CI_CALLER_RELATIVE_PATH } from "../../../src/lib/push-down/push-down-ci-workflows";
 import {
   type DestinationManifest,
   hashPayloadText,
@@ -449,5 +454,100 @@ describe("applyPushDownPlan privacy guard (issue #1270)", () => {
 
     // Assert
     expect(fs.readTextFile("/dest/.gitignore")).toBe(merged);
+  });
+});
+
+describe("buildNextManifest orphaned legacy CI entries (issue #1253)", () => {
+  const legacyCaller = toLegacyName(CI_CALLER_RELATIVE_PATH);
+  const legacyEntry = {
+    layer: "codex",
+    pack: "core",
+    sha256: hashPayloadText("name: CI\n"),
+  };
+
+  /** Seed one payload, a previous manifest, and optional destination files. */
+  function legacyFs(
+    destinationFiles: Readonly<Record<string, string>>,
+  ): InMemoryPushDownFileSystem {
+    return buildInMemoryFileSystem({
+      "/src/codex/.x/a.md": "a\n",
+      [MANIFEST_PATH]: previous({
+        [legacyCaller]: legacyEntry,
+        ".x/orphan.md": {
+          layer: "codex",
+          pack: "core",
+          sha256: hashPayloadText("o\n"),
+        },
+      }),
+      ...destinationFiles,
+    });
+  }
+
+  /** Snapshot every destination file except the run's own outputs. */
+  function destinationSnapshot(
+    fs: InMemoryPushDownFileSystem,
+  ): Record<string, string> {
+    return Object.fromEntries(
+      fs
+        .listFiles("/dest")
+        .filter(
+          (path) =>
+            path !== MANIFEST_PATH &&
+            !path.startsWith("/dest/artifacts/") &&
+            path !== "/dest/.x/a.md",
+        )
+        .map((path) => [path, fs.readTextFile(path)]),
+    );
+  }
+
+  it("drops a legacy orphan whose file is absent", () => {
+    const { manifest, applied } = run(legacyFs({}), codexOnly);
+
+    expect(
+      applied.report.files.find((file) => file.path === legacyCaller)?.action,
+    ).toBe("orphaned");
+    expect(manifest.files[legacyCaller]).toBeUndefined();
+  });
+
+  it("keeps a legacy orphan whose file is present", () => {
+    const fs = legacyFs({ [`/dest/${legacyCaller}`]: "name: CI\n" });
+
+    const { manifest } = run(fs, codexOnly);
+
+    expect(manifest.files[legacyCaller]).toEqual(legacyEntry);
+  });
+
+  it("keeps a non-legacy orphan whose file is absent", () => {
+    const { manifest } = run(legacyFs({}), codexOnly);
+
+    expect(manifest.files[".x/orphan.md"]?.sha256).toBe(hashPayloadText("o\n"));
+  });
+
+  it("deletes no destination file", () => {
+    const fs = legacyFs({
+      [`/dest/${legacyCaller}`]: "name: CI\n",
+      "/dest/.x/orphan.md": "o\n",
+      "/dest/kept.txt": "kept\n",
+    });
+    const before = destinationSnapshot(fs);
+
+    run(fs, codexOnly);
+
+    expect(destinationSnapshot(fs)).toEqual(before);
+  });
+
+  it("keeps every orphan when no presence predicate is given", () => {
+    const fs = legacyFs({});
+    const planned = runPushDownPipeline({
+      repoRoot: "/src",
+      destinationRoot: "/dest",
+      fs,
+      buildLayers: () => codexOnly(fs),
+      clock: CLOCK,
+    });
+
+    const manifest = buildNextManifest(planned, "1.2.3");
+
+    expect(manifest.files[legacyCaller]).toEqual(legacyEntry);
   });
 });
