@@ -71,7 +71,7 @@
   - Acceptance: zero failures in S; no per-file line or branch coverage below the P0-T4 value for any matched file; every new failure outside S is listed with its token in the pending list and any other new failure stops the run with `BLOCKED at P2-T3` (the executor never chooses the set); the two CI acceptance criteria stay unchecked and are listed as pending integration CI.
 - [x] [P2-T4] Check scope and size: derive `git merge-base origin/epic/drm-harness-rename-integration HEAD` in a `sh` script under `SCRATCH` and use it as the ref of `git diff --name-status -M` and `git diff --numstat -M`, paired with `git status --porcelain`; write `<FEATURE>/evidence/qa-gates/scope-check.<timestamp>.md`.
   - Acceptance: every old and new path lies under `packages/discovery-runtime/`, `tests/discovery_runtime/`, `scripts/dev_tools/`, `tests/scripts/dev_tools/`, `<FEATURE>/`, or is `pyproject.toml`, `poetry.lock`, or the marker of P1-T9; the marker is the only added file outside `<FEATURE>/`; every changed `.py` file has equal added and deleted counts (no size tier is crossed).
-- [ ] [P2-T5] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the branch diff from the merge base and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
+- [x] [P2-T5] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the branch diff from the merge base and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
   - Acceptance: no FAIL row; a FAIL row is fixed, the QA loop re-run, and the self-review rewritten as a new file.
 
 ## Pre-Mortem
