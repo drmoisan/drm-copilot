@@ -55,8 +55,8 @@ Criteria marked "pending integration CI" are verified on the integration PR unde
 - [x] US-AC-5: A second activation after a successful migration performs no settings `update`.
 - [x] US-AC-6: After an `update` rejection, the next activation retries that scope.
 - [x] US-AC-7: No activation writes or clears an old `drmCopilotExtension.` settings key.
-- [ ] US-AC-8: Invoking any old command id runs the matching `drmHarnessExtension.` command with the same arguments and returns its result.
-- [ ] US-AC-9: Invoking an old command id shows a non-modal warning naming the old and new id.
+- [x] US-AC-8: Invoking any old command id runs the matching `drmHarnessExtension.` command with the same arguments and returns its result.
+- [x] US-AC-9: Invoking an old command id shows a non-modal warning naming the old and new id.
 - [x] US-AC-10: No old command id appears in the Command Palette contributions.
 - [ ] US-AC-11: With `DanMoisan.drm-copilot` installed, activation registers no old command id and completes without error.
 - [ ] US-AC-12: The extension README states that the old command ids are deprecated and removed in the next release.
