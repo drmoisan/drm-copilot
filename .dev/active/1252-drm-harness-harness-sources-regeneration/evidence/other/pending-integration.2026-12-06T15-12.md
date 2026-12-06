@@ -373,3 +373,37 @@ Coverage note: the 291 group C cadence failures stop the TestCadenceTier and Inv
 ## Correction 2026-12-06T16-41
 
 The heading "Addendum 2026-12-06T16-42" above carries a time that was not read from the clock. The addendum was appended at 2026-12-06T16-41 UTC (file write time read from the clock with `date -u -r`). The addendum content is unchanged.
+
+## Addendum 2026-12-06T17-17: remediation cycle 1 (finding F1 and the code-review Jest Warning)
+
+Classification rule and handling as above. Ownership of every file below was resolved with Get-ProductRenameSurfaceMap over the delivered `scripts/product-rename/rename-surfaces.json`. These nodes ran for the first time in this cycle (evidence/qa-gates/bats-codex-web.2026-12-06T17-16.md and evidence/qa-gates/jest-resources.2026-12-06T17-16.md); no gate of this child had selected them before.
+
+### Group F: bats, test files owned by surface residual (child #1257)
+
+`tests/shell/**` is claimed by no surface include pattern, so it resolves to `residual`, the only surface with `fallback: true` and an empty include list. The scripts the cases read, `.github/codex/codex-web-setup.sh` and `.github/codex/codex-web-maintenance.sh`, resolve to `harness`; the harness sweep renamed their banners.
+
+| Node id | Owning surface | Token |
+| --- | --- | --- |
+| tests/shell/test_codex_web_setup_source_safety.bats :: codex-web-setup.sh naming banner uses drm-copilot | residual | `drm-copilot setup:` versus the renamed harness-owned banner `drm-harness setup:` |
+| tests/shell/test_codex_web_setup_pypi_connectivity.bats :: codex-web-maintenance.sh naming banner uses drm-copilot | residual | `drm-copilot [maintenance]` versus the renamed harness-owned banner `drm-harness [maintenance]` |
+
+### Group G: Jest, test files owned by surface push-down (child drm-harness-push-down-compatibility)
+
+The test files match the push-down include patterns `extensions/*/test/lib/push-down/**` and `extensions/*/test/**/*push-down*`.
+
+| Node id | Owning surface | Token |
+| --- | --- | --- |
+| extensions/drm-harness/test/lib/push-down/push-down-ci-contract.test.ts :: destination CI contract › every brief copy names the CI data file after the refresh rule | push-down | `.github/drm-copilot/ci-required-checks.json` versus `.github/drm-harness/ci-required-checks.json` in the four harness-owned execution-environment brief copies |
+| extensions/drm-harness/test/packaging/push-down-integration-exposure.test.ts :: push-down integration host exposure › S55 positive: the bundled Codex config enables both tools after validate_orchestration_artifacts with no approval table | push-down | `[mcp_servers.drm-copilot]` versus `[mcp_servers.drm-harness]` in the harness-owned bundled `.codex/config.toml` |
+| extensions/drm-harness/test/extension.push-down-claude-customizations.test.ts :: drm-copilot pushDownClaudeCustomizations command › maps pack and memory selections through to the in-process port | push-down (test); cause in surface extension | `drmCopilotExtension.pushDownClaudeCustomizations`, now a forwarding alias of `drmHarnessExtension.pushDownClaudeCustomizations` registered by the extension surface; not caused by this child (the test mocks `node:fs` and reads no file this child changed) |
+| extensions/drm-harness/test/extension.push-down-claude-customizations.test.ts :: drm-copilot pushDownClaudeCustomizations command › skips the C# variant prompt when C# is not selected | push-down (test); cause in surface extension | same |
+| extensions/drm-harness/test/extension.push-down-claude-customizations.test.ts :: drm-copilot pushDownClaudeCustomizations command › prompts for the C# variant when C# is selected | push-down (test); cause in surface extension | same |
+| extensions/drm-harness/test/extension.push-down-claude-customizations.test.ts :: drm-copilot pushDownClaudeCustomizations command › aborts without publishing when the pack selection is cancelled | push-down (test); cause in surface extension | same |
+
+### Count correction
+
+The coverage note of the 2026-12-06T16-42 addendum states "the 291 group C cadence failures". The group C cadence nodes are 290: 244 TestCadenceTier.Tests.ps1 cases plus 46 Invoke-TestCadence.Tests.ps1 cases, as the group C table states. Group C as a whole holds 294 nodes (290 cadence cases plus the three DocsSchemaContract cases and the one runtime-tier-ledger case). The coverage statement is otherwise unchanged.
+
+### Totals after this addendum
+
+322 nodes recorded before this addendum (20 pytest, 302 Pester), plus 2 bats nodes (group F) and 6 Jest nodes (group G): 330 nodes. Local runs listed in this addendum are evidence only; the integration pull request CI run is the gate for `shell-coverage / Shell Coverage (Bats + kcov)` and the extension Jest jobs.
