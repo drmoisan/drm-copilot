@@ -33,13 +33,13 @@ Owner decision D2 requires new Marketplace and npm listings and deprecation of t
 
 ## Acceptance Criteria
 
-- [ ] The release workflows, release scripts, `PUBLISHING.md`, and `CHANGELOG.md` were rewritten by the rename tool (dry-run then apply) and reference the new extension folder and package; actionlint passes locally.
-- [ ] `publish-extension.yml` uses Marketplace Trusted Publishing (`--oidc`, `id-token: write`) with no `VSCE_PAT` reference, pinned by a new Pester suite.
-- [ ] The daily reconciliation ignores tags at or below the last pre-rename version, with the floor read from `packages/mcp-server/package.json` at execution time and boundary cases covered by tests.
-- [ ] The runbook in this feature folder gives the ordered publish, verify, and deprecate procedure with a verification check per step, the recovery path for a red verify step, the token-scope findings with an owner action each, and the exact npm and Marketplace deprecation texts.
-- [ ] `PUBLISHING.md` points to issue #1254 for the one-time procedure using new names only, and `CHANGELOG.md` describes the rename, the migration, the deprecated aliases, and the planned deprecation of the old listings.
-- [ ] No old-name token remains in the release surface outside the tool's exclusion mechanism, the release surface marker exists, and the guard passes for it.
-- [ ] No publish, tag push, deprecation, or token change was performed by this child.
+- [x] The release workflows, release scripts, `PUBLISHING.md`, and `CHANGELOG.md` were rewritten by the rename tool (dry-run then apply) and reference the new extension folder and package; actionlint passes locally.
+- [x] `publish-extension.yml` uses Marketplace Trusted Publishing (`--oidc`, `id-token: write`) with no `VSCE_PAT` reference, pinned by a new Pester suite.
+- [x] The daily reconciliation ignores tags at or below the last pre-rename version, with the floor read from `packages/mcp-server/package.json` at execution time and boundary cases covered by tests.
+- [x] The runbook in this feature folder gives the ordered publish, verify, and deprecate procedure with a verification check per step, the recovery path for a red verify step, the token-scope findings with an owner action each, and the exact npm and Marketplace deprecation texts.
+- [x] `PUBLISHING.md` points to issue #1254 for the one-time procedure using new names only, and `CHANGELOG.md` describes the rename, the migration, the deprecated aliases, and the planned deprecation of the old listings.
+- [x] No old-name token remains in the release surface outside the tool's exclusion mechanism, the release surface marker exists, and the guard passes for it.
+- [x] No publish, tag push, deprecation, or token change was performed by this child.
 - [ ] Workflow behavior on the integration PR is green — pending integration CI.
 
 ## Non-Goals

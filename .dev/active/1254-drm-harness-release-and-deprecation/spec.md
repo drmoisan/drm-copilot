@@ -121,25 +121,25 @@ No runtime data model changes. The floor is a script input read from a manifest 
 
 ## Acceptance Criteria
 
-- [ ] The release surface was rewritten by running the rename tool in dry-run and then apply mode with the release surface selected; the dry-run report and the applied report are recorded as evidence, and no swept file contains a hand edit.
-- [ ] `publish-extension.yml`, `publish-mcp-npm.yml`, and `verify-published-releases.yml` reference `extensions/drm-harness` and `@danmoisan/drm-harness-mcp` where they reference the extension folder or package, and `scripts/dev-tools/run-actionlint.ps1` passes for each of them (local gate; output recorded as evidence).
-- [ ] `publish-extension.yml` publishes with `vsce publish --oidc`, the publish job grants `id-token: write`, and the file contains no `VSCE_PAT` reference; the new `PublishExtensionWorkflow.Tests.ps1` passes and asserts each of these.
-- [ ] `test_workflow_npm_token_guard.py` passes, and no workflow references `NPM_TOKEN` or `NODE_AUTH_TOKEN`.
-- [ ] The reconciliation floor excludes tags with a version less than or equal to the floor, reads the floor from `packages/mcp-server/package.json` at execution time, and is not hard-coded in the script, workflow, or tests; `Invoke-ReleaseReconciliation.Tests.ps1` covers floor equal to a tag, floor above all tags, empty tag list, invalid version string, and mixed tags, and passes.
-- [ ] `VerifyPublishedReleasesWorkflow.Tests.ps1` asserts that the registry sweep passes the floor to the reconciliation script, and passes.
-- [ ] Every test listed in section B7 has its recorded disposition applied, and each targeted Pester selection for the changed files passes; PowerShell line coverage of changed files is at least 85%, read from the coverage output.
-- [ ] The runbook in this feature folder lists the ordered publish, verify, and deprecate steps with a verification check per step, the recovery path for a red verify step, the first-publish window, the token-scope findings with an owner action per finding, the #723 context note, the #724 decision, and the handoff after the repository rename.
-- [ ] The runbook contains the npm deprecation command and message and the Marketplace deprecation request text specified in B5, and neither text appears in any file of the release surface.
-- [ ] `PUBLISHING.md` contains a new-name-only pointer section that refers to issue #1254, and its CI/CD section describes the existing workflows.
-- [ ] `CHANGELOG.md` has Keep a Changelog entries for the rename, the migration, the deprecated aliases, and the planned deprecation of the old listings, consistent with the merged extension child; the released `[0.0.1]` section is unchanged from its pre-sweep content.
-- [ ] No match of the old-name token set remains in the release surface outside the tool's exclusion mechanism; the release surface marker exists as the merged tool child specifies, and the guard passes for the release surface (guard output recorded as evidence).
-- [ ] No publish, tag push, `npm deprecate`, Marketplace deprecation request, or token change was performed by this child; no evidence artifact contains an absolute path or a secret value.
-- [ ] The mirror check is recorded: either a routed change request to the harness child or the evidence entry "no mirror update".
+- [x] The release surface was rewritten by running the rename tool in dry-run and then apply mode with the release surface selected; the dry-run report and the applied report are recorded as evidence, and no swept file contains a hand edit.
+- [x] `publish-extension.yml`, `publish-mcp-npm.yml`, and `verify-published-releases.yml` reference `extensions/drm-harness` and `@danmoisan/drm-harness-mcp` where they reference the extension folder or package, and `scripts/dev-tools/run-actionlint.ps1` passes for each of them (local gate; output recorded as evidence).
+- [x] `publish-extension.yml` publishes with `vsce publish --oidc`, the publish job grants `id-token: write`, and the file contains no `VSCE_PAT` reference; the new `PublishExtensionWorkflow.Tests.ps1` passes and asserts each of these.
+- [x] `test_workflow_npm_token_guard.py` passes, and no workflow references `NPM_TOKEN` or `NODE_AUTH_TOKEN`.
+- [x] The reconciliation floor excludes tags with a version less than or equal to the floor, reads the floor from `packages/mcp-server/package.json` at execution time, and is not hard-coded in the script, workflow, or tests; `Invoke-ReleaseReconciliation.Tests.ps1` covers floor equal to a tag, floor above all tags, empty tag list, invalid version string, and mixed tags, and passes.
+- [x] `VerifyPublishedReleasesWorkflow.Tests.ps1` asserts that the registry sweep passes the floor to the reconciliation script, and passes.
+- [x] Every test listed in section B7 has its recorded disposition applied, and each targeted Pester selection for the changed files passes; PowerShell line coverage of changed files is at least 85%, read from the coverage output.
+- [x] The runbook in this feature folder lists the ordered publish, verify, and deprecate steps with a verification check per step, the recovery path for a red verify step, the first-publish window, the token-scope findings with an owner action per finding, the #723 context note, the #724 decision, and the handoff after the repository rename.
+- [x] The runbook contains the npm deprecation command and message and the Marketplace deprecation request text specified in B5, and neither text appears in any file of the release surface.
+- [x] `PUBLISHING.md` contains a new-name-only pointer section that refers to issue #1254, and its CI/CD section describes the existing workflows.
+- [x] `CHANGELOG.md` has Keep a Changelog entries for the rename, the migration, the deprecated aliases, and the planned deprecation of the old listings, consistent with the merged extension child; the released `[0.0.1]` section is unchanged from its pre-sweep content.
+- [x] No match of the old-name token set remains in the release surface outside the tool's exclusion mechanism; the release surface marker exists as the merged tool child specifies, and the guard passes for the release surface (guard output recorded as evidence).
+- [x] No publish, tag push, `npm deprecate`, Marketplace deprecation request, or token change was performed by this child; no evidence artifact contains an absolute path or a secret value.
+- [x] The mirror check is recorded: either a routed change request to the harness child or the evidence entry "no mirror update".
 - [ ] Workflow behavior of the modified publish and verify workflows on the integration PR (`pull_request` runs, packaging and tests) is green — pending integration CI.
 
 ## Definition of Done
 
-- [ ] Acceptance criteria are mapped to tests or recorded evidence
-- [ ] Toolchain loop completed for PowerShell in scope (format, lint, tests) with one clean pass
-- [ ] Evidence recorded append-only under this feature folder
+- [x] Acceptance criteria are mapped to tests or recorded evidence
+- [x] Toolchain loop completed for PowerShell in scope (format, lint, tests) with one clean pass
+- [x] Evidence recorded append-only under this feature folder
 - [ ] CI-dependent criteria checked off at the integration PR green gate

@@ -80,9 +80,9 @@
 
 ### Phase 4 — Final QA
 
-- [ ] [P4-T1] Run the final QA loop and record `<FEATURE>/evidence/qa-gates/final-static-powershell.<timestamp>.md` (format, analyzer, and actionlint over the three workflows, each with command, exit code, finding count; analyzer counts from a direct `Invoke-ScriptAnalyzer` run, not MCP output), `final-pester.<timestamp>.md` (one full `Invoke-PoshQCParallelTest` with coverage compared with the `Phase 0 baseline`), and `final-pytest-guard.<timestamp>.md` (one `pytest -n auto` of `test_workflow_npm_token_guard.py`).
+- [x] [P4-T1] Run the final QA loop and record `<FEATURE>/evidence/qa-gates/final-static-powershell.<timestamp>.md` (format, analyzer, and actionlint over the three workflows, each with command, exit code, finding count; analyzer counts from a direct `Invoke-ScriptAnalyzer` run, not MCP output), `final-pester.<timestamp>.md` (one full `Invoke-PoshQCParallelTest` with coverage compared with the `Phase 0 baseline`), and `final-pytest-guard.<timestamp>.md` (one `pytest -n auto` of `test_workflow_npm_token_guard.py`).
   - Acceptance: zero failing tests, no new failure against the baseline, line coverage of changed PowerShell files at least 85% with no drop; a failing step or an auto-fix restarts the loop; `<FEATURE>/evidence/` holds no absolute path or secret value.
-- [ ] [P4-T2] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the branch diff from the merge base of `origin/main` and `HEAD` and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
+- [x] [P4-T2] Walk the policy-audit, code-review, and feature-audit templates under `.dev/templates/policy_audit/` against the branch diff from the merge base of `origin/main` and `HEAD` and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md` with one PASS, FAIL, or N/A row per checklist item.
   - Acceptance: no FAIL row; a FAIL row is fixed and the QA loop re-run before the file is rewritten.
 
 ## Test Dispositions
