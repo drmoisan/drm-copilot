@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.catalog import CatalogError
-from drm_copilot_discovery.domain_profile import parse_domain_profile_text
-from drm_copilot_discovery.domain_profile_models import DomainProfileError
-from drm_copilot_discovery.profile_v2 import parse_profile_v2
+from drm_harness_discovery.catalog import CatalogError
+from drm_harness_discovery.domain_profile import parse_domain_profile_text
+from drm_harness_discovery.domain_profile_models import DomainProfileError
+from drm_harness_discovery.profile_v2 import parse_profile_v2
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def validate_profile_text(

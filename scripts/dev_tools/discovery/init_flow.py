@@ -1,6 +1,6 @@
 """Preserve legacy imports while the installed runtime owns initialization."""
 
-from drm_copilot_discovery.init_flow import (
+from drm_harness_discovery.init_flow import (
     create_discovery_workspace,
     substitute_placeholders,
     validate_target_path,

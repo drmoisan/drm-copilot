@@ -7,22 +7,22 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.init_flow import plan_initialization
-from drm_copilot_discovery.init_io import InitializationIO
-from drm_copilot_discovery.init_projection import (
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.init_flow import plan_initialization
+from drm_harness_discovery.init_io import InitializationIO
+from drm_harness_discovery.init_projection import (
     InitializationCapture,
     InitializationRequest,
     InitializationTemplates,
 )
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
 
 from tests.discovery_runtime.mutation_test_support import MemoryDisk
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_flow import InitializationPlan
-    from drm_copilot_discovery.profile_models import SystemRole
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_flow import InitializationPlan
+    from drm_harness_discovery.profile_models import SystemRole
 
 ROOT = Path(__file__).resolve().parents[2]
 # Package template keys keep the docs/discovery/templates prefix while the

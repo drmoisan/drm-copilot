@@ -6,9 +6,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.acceptance_rules import validate_acceptance
-from drm_copilot_discovery.decision_rules import validate_decisions
-from drm_copilot_discovery.models import to_plain_value
+from drm_harness_discovery.acceptance_rules import validate_acceptance
+from drm_harness_discovery.decision_rules import validate_decisions
+from drm_harness_discovery.models import to_plain_value
 
 from tests.discovery_runtime.test_acceptance_rules import acceptance_graph, criterion
 from tests.discovery_runtime.test_coverage_rules import coverage_snapshot
@@ -28,8 +28,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize(

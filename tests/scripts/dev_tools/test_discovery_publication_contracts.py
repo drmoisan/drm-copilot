@@ -111,12 +111,12 @@ UNREGISTERED_HOOK_FILES: frozenset[str] = frozenset(
 )
 SOURCE_ECOSYSTEM_MARKERS: tuple[str, ...] = (
     ".github/",
-    "drmcopilotextension",
+    "drmharnessextension",
     ".agent.md",
 )
 CONSUMER_NAMES: tuple[str, ...] = ("TaskMaster", "No-COM")
-COPILOT_TOOL = re.compile(r"^  - drmcopilotextension/([A-Za-z0-9_]+)$", re.MULTILINE)
-CLAUDE_TOOL = re.compile(r'^  - "mcp__drm-copilot__([A-Za-z0-9_]+)"$', re.MULTILINE)
+COPILOT_TOOL = re.compile(r"^  - drmharnessextension/([A-Za-z0-9_]+)$", re.MULTILINE)
+CLAUDE_TOOL = re.compile(r'^  - "mcp__drm-harness__([A-Za-z0-9_]+)"$', re.MULTILINE)
 QUOTED_NAME = re.compile(r'"([a-z][a-z0-9_]+)"')
 
 
@@ -210,11 +210,11 @@ def test_role_tools_resolve_to_registered_mcp_tools(role: str) -> None:
         claude_ops == copilot_ops
     ), f"{role} Claude tools differ from the canonical list"
     registered = _registered_tool_names()
-    # Every operation a role may call is a registered drm-copilot MCP tool.
+    # Every operation a role may call is a registered drm-harness MCP tool.
     for operation in copilot_ops:
         assert operation in registered, f"{operation} is not a registered MCP tool"
         assert (
-            f"mcp__drm-copilot__{operation}" in codex_text
+            f"mcp__drm-harness__{operation}" in codex_text
         ), f"{operation} absent from Codex"
     frontmatter = claude_text.split("---", 2)[1]
     # No role keeps a Write grant; artifact writes flow through the MCP tools only.

@@ -7,16 +7,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.coverage_rules import validate_coverage
-from drm_copilot_discovery.coverage_scope_rules import (
+from drm_harness_discovery.coverage_rules import validate_coverage
+from drm_harness_discovery.coverage_scope_rules import (
     inventory_configuration_digest,
     object_rows,
     strings,
 )
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_coverage_rules import (
     codes,
@@ -33,8 +33,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
 
 def profile_with(

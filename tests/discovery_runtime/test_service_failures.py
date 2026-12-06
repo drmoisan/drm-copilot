@@ -7,13 +7,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import service_serialization
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.report_models import ReportLimitError, bounded_object
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery import service_serialization
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.report_models import ReportLimitError, bounded_object
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.service_contracts import (
     DiscoveryResult,
     Operation,
     RuntimeIdentity,
@@ -24,7 +24,7 @@ from drm_copilot_discovery.service_contracts import (
     parse_service_request,
     validate_service_result,
 )
-from drm_copilot_discovery.snapshot import InputManifest, SnapshotFile
+from drm_harness_discovery.snapshot import InputManifest, SnapshotFile
 
 from tests.discovery_runtime.test_service_request_rules import request_document
 from tests.discovery_runtime.test_snapshot_io import (
@@ -34,7 +34,7 @@ from tests.discovery_runtime.test_snapshot_io import (
 if TYPE_CHECKING:
     from typing import Literal
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
     from pytest import MonkeyPatch
 
 

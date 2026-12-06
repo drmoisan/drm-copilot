@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery.models import ParseLimits
 
 from scripts.dev_tools import build_discovery_runtime as build
 from tests.scripts.dev_tools.test_build_discovery_runtime import MemoryFileSystem
@@ -147,7 +147,7 @@ def test_wheel_build_uses_validated_interpreter_and_offline_flags(
 ) -> None:
     """Mock the process boundary and keep all output bytes in memory."""
     output = mem_fs_path / "dist"
-    wheel = output / f"drm_copilot_discovery-{build.__version__}-py3-none-any.whl"
+    wheel = output / f"drm_harness_discovery-{build.__version__}-py3-none-any.whl"
     calls: list[list[str]] = []
 
     def run(

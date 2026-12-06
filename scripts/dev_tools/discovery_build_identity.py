@@ -9,7 +9,7 @@ from __future__ import annotations
 import tomllib
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.build_identity import (
+from drm_harness_discovery.build_identity import (
     BUILD_MANIFEST,
     DEFAULT_LIMITS,
     build_file_paths,
@@ -18,9 +18,9 @@ from drm_copilot_discovery.build_identity import (
     project_build_manifest,
     verify_build_identity,
 )
-from drm_copilot_discovery.models import JsonObject, JsonValue, ParseLimits
-from drm_copilot_discovery.report_models import ReportBudget
-from drm_copilot_discovery.resources import ResourceError
+from drm_harness_discovery.models import JsonObject, JsonValue, ParseLimits
+from drm_harness_discovery.report_models import ReportBudget
+from drm_harness_discovery.resources import ResourceError
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from scripts.dev_tools.build_discovery_runtime import BuildFileSystem
 
 PACKAGE_ROOT = "packages/discovery-runtime"
-SOURCE_ROOT = f"{PACKAGE_ROOT}/src/drm_copilot_discovery"
+SOURCE_ROOT = f"{PACKAGE_ROOT}/src/drm_harness_discovery"
 BUILD_MANIFEST_PATH = f"{SOURCE_ROOT}/{BUILD_MANIFEST}"
 PROJECT_PATH = f"{PACKAGE_ROOT}/pyproject.toml"
 

@@ -7,15 +7,15 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.draft_scenarios import (
+from drm_harness_discovery.draft_scenarios import (
     ScenarioDraft,
     create_scenario,
     plan_scenario,
     scenario_changes,
 )
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.draft_test_support import add_feature, draft_case
 from tests.discovery_runtime.mutation_test_support import capture, grants_for
@@ -27,8 +27,8 @@ from tests.discovery_runtime.test_references import immutable
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
 
     from tests.discovery_runtime.test_snapshot_io import MemoryStore
 

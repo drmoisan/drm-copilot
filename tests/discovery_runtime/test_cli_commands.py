@@ -6,23 +6,23 @@ from dataclasses import FrozenInstanceError
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.cli_arguments import (
+from drm_harness_discovery.cli_arguments import (
     CliHelp,
     CliInvocation,
     build_cli_request,
     parse_cli_arguments,
 )
-from drm_copilot_discovery.cli_commands import COMMANDS
-from drm_copilot_discovery.models import JsonObject, ParseLimits, canonical_json
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service_contracts import parse_service_request
+from drm_harness_discovery.cli_commands import COMMANDS
+from drm_harness_discovery.models import JsonObject, ParseLimits, canonical_json
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service_contracts import parse_service_request
 
 from tests.discovery_runtime.initialization_test_support import (
     initialization_catalog as initialization_catalog,
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 LIMITS = ParseLimits()
 INIT = (

@@ -7,17 +7,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import completion_report
-from drm_copilot_discovery.completion_report import (
+from drm_harness_discovery import completion_report
+from drm_harness_discovery.completion_report import (
     build_completion_report,
     build_completion_summary,
     completion_preflight,
     completion_summary,
     render_completion_report,
 )
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
 
 from tests.discovery_runtime.test_coverage_scope import profile_with
 from tests.discovery_runtime.test_snapshot_io import (
@@ -27,11 +27,11 @@ from tests.discovery_runtime.validation_test_support import captured, mode_profi
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.findings import Severity
-    from drm_copilot_discovery.models import JsonObject, ParseLimits
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
-    from drm_copilot_discovery.validation import ValidationMode
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.findings import Severity
+    from drm_harness_discovery.models import JsonObject, ParseLimits
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.validation import ValidationMode
     from pytest import MonkeyPatch
 
 
@@ -146,7 +146,7 @@ def test_exact_actions_preserve_every_original_diagnostic_index(
     completion_snapshot (DiscoverySnapshot) supplies limits; monkeypatch
     (MonkeyPatch) locally forbids projection to prove no validation reentry.
     """
-    from drm_copilot_discovery import validation
+    from drm_harness_discovery import validation
 
     def forbidden(*args: object, **kwargs: object) -> None:
         """Reject any projection attempt (object arguments) with AssertionError."""

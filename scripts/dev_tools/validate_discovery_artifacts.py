@@ -13,9 +13,9 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.cli import run_installed_cli
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.report_models import ReportBudget
+from drm_harness_discovery.cli import run_installed_cli
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.report_models import ReportBudget
 
 from scripts.dev_tools.validate_discovery_profile import validate_profile_text
 from scripts.dev_tools.validate_discovery_schema_artifacts import (

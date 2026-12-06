@@ -6,12 +6,12 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.init_flow import (
+from drm_harness_discovery.init_flow import (
     commit_initialization,
     initialize_workspace,
 )
-from drm_copilot_discovery.init_io import BootstrapResult
-from drm_copilot_discovery.init_projection import (
+from drm_harness_discovery.init_io import BootstrapResult
+from drm_harness_discovery.init_projection import (
     InitializationConflict,
     ProposalInputs,
 )
@@ -34,13 +34,13 @@ from tests.discovery_runtime.initialization_test_support import (
 from tests.discovery_runtime.mutation_test_support import constant
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_flow import InitializationPlan
-    from drm_copilot_discovery.init_projection import (
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_flow import InitializationPlan
+    from drm_harness_discovery.init_projection import (
         InitializationCapture,
         InitializationTemplates,
     )
-    from drm_copilot_discovery.profile_models import ArtifactKey
+    from drm_harness_discovery.profile_models import ArtifactKey
 
 
 @pytest.mark.parametrize(
@@ -404,7 +404,7 @@ def test_bootstrap_handoff_rejects_same_bytes_with_changed_parent_identity(
     metadata["docs"] = replace(metadata["docs"], identity="different-parent")
     changed = replace(accepted, metadata=tuple(metadata.items()))
     monkeypatch.setattr(
-        "drm_copilot_discovery.init_flow.plan_initialization", constant(plan)
+        "drm_harness_discovery.init_flow.plan_initialization", constant(plan)
     )
     monkeypatch.setattr(
         case.io,
@@ -425,7 +425,7 @@ def test_bootstrap_handoff_rejects_same_bytes_with_changed_parent_identity(
         """Fail if unsafe freshness reaches the ordinary planner."""
         raise AssertionError("Changed parent reached artifact planning")
 
-    monkeypatch.setattr("drm_copilot_discovery.init_flow.plan_mutation", prohibit)
+    monkeypatch.setattr("drm_harness_discovery.init_flow.plan_mutation", prohibit)
     result = commit_initialization(plan, io=case.io)
     assert not result.ok and result.authority_invalidated
     assert "Physical bootstrap inputs differ" in str(result.error)

@@ -7,26 +7,26 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, Literal, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import test_references as implementation
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import (
+from drm_harness_discovery.analyzer import test_references as implementation
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import (
     Analysis,
     InventoryCapture,
     InventoryInput,
 )
-from drm_copilot_discovery.analyzer.test_references import (
+from drm_harness_discovery.analyzer.test_references import (
     TestReferenceAnalyzer as ReferenceAnalyzer,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def inputs(
@@ -448,7 +448,7 @@ def test_type_index_budget_is_reserved_before_name_insertion(
         limits={"document_bytes": 20000},
     )
     monkeypatch.setattr(
-        "drm_copilot_discovery.analyzer.test_references._Output.site", forbidden
+        "drm_harness_discovery.analyzer.test_references._Output.site", forbidden
     )
     result = ReferenceAnalyzer().analyze(value)
     assert (

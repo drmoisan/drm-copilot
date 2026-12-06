@@ -7,8 +7,8 @@ from types import SimpleNamespace
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.analyzer import xml_input
-from drm_copilot_discovery.analyzer.xml_input import XmlInputError, XmlNode, parse_xml
+from drm_harness_discovery.analyzer import xml_input
+from drm_harness_discovery.analyzer.xml_input import XmlInputError, XmlNode, parse_xml
 
 
 def parse(content: bytes, **limits: int) -> tuple[XmlNode, ...]:

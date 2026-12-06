@@ -9,23 +9,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.inventory import AnalyzerError
-from drm_copilot_discovery.analyzer.models import InventoryCapture
-from drm_copilot_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.inventory import AnalyzerError
+from drm_harness_discovery.analyzer.models import InventoryCapture
+from drm_harness_discovery.profile_v2 import ProfileV2
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-    from drm_copilot_discovery.analyzer.models import (
+    from drm_harness_discovery.analyzer.models import (
         Analysis,
         AnalyzerContext,
         ClassifyResult,
         EvidenceRecord,
         ParseResult,
     )
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
-    from drm_copilot_discovery.analyzer.source_text import Detection
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.analyzer.source_text import Detection
 
 _MIGRATION_ERROR = (
     "Legacy vsto-office execution requires a v2 InventoryCapture and a configured "
@@ -74,7 +74,7 @@ def classify_csharp(
     drafts. Imports only the fixed optional implementation after consent; no I/O.
     """
     configured = _require_consent(profile)
-    from drm_copilot_discovery.analyzer.optional.vsto_office import (
+    from drm_harness_discovery.analyzer.optional.vsto_office import (
         classify_csharp as classify,
     )
 
@@ -108,7 +108,7 @@ def classify_xml(
     for drafts, or XmlInputError for invalid XML. Imports lazily; performs no I/O.
     """
     configured = _require_consent(profile)
-    from drm_copilot_discovery.analyzer.optional.vsto_office import (
+    from drm_harness_discovery.analyzer.optional.vsto_office import (
         classify_xml as classify,
     )
 
@@ -144,7 +144,7 @@ def classify_project(
     XmlInputError for invalid XML. Imports lazily; no I/O or build evaluation.
     """
     configured = _require_consent(profile)
-    from drm_copilot_discovery.analyzer.optional.vsto_office import (
+    from drm_harness_discovery.analyzer.optional.vsto_office import (
         classify_project as classify,
     )
 
@@ -198,7 +198,7 @@ class VstoOfficeAnalyzer:
         if self._profile is not None:
             _require_consent(self._profile)
         _require_consent(capture.profile)
-        from drm_copilot_discovery.analyzer.optional.vsto_office import (
+        from drm_harness_discovery.analyzer.optional.vsto_office import (
             VstoOfficeAnalyzer as CanonicalAnalyzer,
         )
 

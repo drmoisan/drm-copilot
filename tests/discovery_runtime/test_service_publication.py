@@ -7,11 +7,11 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.draft_contracts import ContractDraft, contract_changes
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.path_models import WriteGrant
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.draft_contracts import ContractDraft, contract_changes
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.path_models import WriteGrant
 
 from tests.discovery_runtime.evidence_test_support import request_for
 from tests.discovery_runtime.test_draft_scenarios import scenario_fields
@@ -35,7 +35,7 @@ from tests.discovery_runtime.test_service import (
 from tests.discovery_runtime.test_service_migration import migration_inputs
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def seed_contract(io: MemoryService) -> str:

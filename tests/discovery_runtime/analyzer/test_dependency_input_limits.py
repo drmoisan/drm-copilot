@@ -6,8 +6,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, SupportsIndex, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import dependency_values
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer import dependency_values
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyBudget,
     DependencyInputError,
     DependencyLimits,

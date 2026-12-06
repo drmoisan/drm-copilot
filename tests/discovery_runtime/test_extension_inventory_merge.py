@@ -6,28 +6,28 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.findings import diagnostic, row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.analyzer.models import InventoryInput
-from drm_copilot_discovery.analyzer.pipeline import run_inventory
-from drm_copilot_discovery.extension_inputs import extension_input_digest
-from drm_copilot_discovery.extension_results import (
+from drm_harness_discovery.analyzer.findings import diagnostic, row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.analyzer.models import InventoryInput
+from drm_harness_discovery.analyzer.pipeline import run_inventory
+from drm_harness_discovery.extension_inputs import extension_input_digest
+from drm_harness_discovery.extension_results import (
     ExtensionResultError,
     merge_extension_inventory,
     validate_extension_results,
 )
-from drm_copilot_discovery.extension_validation import (
+from drm_harness_discovery.extension_validation import (
     ExtensionValidation,
     object_rows,
 )
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import (
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import (
     JsonObject,
     canonical_json,
     to_plain_value,
 )
-from drm_copilot_discovery.profile_models import ProfileLimits
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.profile_models import ProfileLimits
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -47,8 +47,8 @@ from tests.discovery_runtime.test_extension_results import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.extension_validation import ValidatedExtension
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.extension_validation import ValidatedExtension
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
 
 def test_merge_reconstructs_complete_core_and_external_rows(
@@ -257,7 +257,7 @@ def test_merge_does_not_trust_public_validation_carriers(
     monkeypatch (pytest.MonkeyPatch) temporarily replaces one public seam. Expects
     EXTENSION_DIGEST from raw reconstruction; assertions detect bypass. No I/O.
     """
-    import drm_copilot_discovery.extension_results as module
+    import drm_harness_discovery.extension_results as module
 
     proof = validate_extension_results(bundle)
 
@@ -426,7 +426,7 @@ def test_metadata_budget_precedes_builtin_emission(
     Expects EXTENSION_LIMIT before core calls; assertions detect ordering failure.
     Only local state changes; no I/O occurs.
     """
-    import drm_copilot_discovery.extension_results as module
+    import drm_harness_discovery.extension_results as module
 
     context = ExtensionValidation(bundle)
     context.limits = ProfileLimits(document_bytes=64)

@@ -6,16 +6,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.activation_store import ActivationStore
-from drm_copilot_discovery.configuration import (
+from drm_harness_discovery.activation_store import ActivationStore
+from drm_harness_discovery.configuration import (
     DEFAULT_PROFILE,
     LOCATOR_PATH,
     ConfigurationRequest,
 )
-from drm_copilot_discovery.doctor import inspect_doctor
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery.doctor import inspect_doctor
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.service_contracts import (
     RuntimeIdentity,
     ServiceRequest,
     validate_service_result,
@@ -26,9 +26,9 @@ from tests.discovery_runtime.test_configuration import config_catalog as config_
 from tests.discovery_runtime.test_configuration import profile_bytes
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.configuration import ConfigurationSelection
-    from drm_copilot_discovery.service_contracts import DiscoveryResult
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.configuration import ConfigurationSelection
+    from drm_harness_discovery.service_contracts import DiscoveryResult
 
 IDENTITY = RuntimeIdentity(
     package_version="2.0.0",
@@ -232,7 +232,7 @@ def test_read_failure_is_safe_and_has_no_side_effect(
 
     monkeypatch.setattr(case.service, "read_bytes", fail)
     monkeypatch.setattr(
-        "drm_copilot_discovery.doctor.ParseLimits",
+        "drm_harness_discovery.doctor.ParseLimits",
         lambda: ParseLimits(document_bytes=512),
     )
     result = diagnose(case)
@@ -327,7 +327,7 @@ def test_aggregate_capacity_rejects_next_file_before_reading(
     for path in case.service.candidate_paths:
         case.disk.store.put(path, b"x" * 256)
     monkeypatch.setattr(
-        "drm_copilot_discovery.doctor.ParseLimits",
+        "drm_harness_discovery.doctor.ParseLimits",
         lambda: ParseLimits(document_bytes=512),
     )
 
@@ -374,7 +374,7 @@ def test_protected_profile_selection_shares_remaining_byte_capacity(
 
     monkeypatch.setattr(case.service, "read_bytes", bounded)
     monkeypatch.setattr(
-        "drm_copilot_discovery.doctor.ParseLimits",
+        "drm_harness_discovery.doctor.ParseLimits",
         lambda: ParseLimits(document_bytes=len(locator) + len(content) - 1),
     )
 

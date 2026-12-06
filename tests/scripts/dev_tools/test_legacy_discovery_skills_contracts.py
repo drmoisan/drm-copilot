@@ -80,7 +80,7 @@ RETIRED_FRAGMENTS: tuple[str, ...] = (
 SOURCE_ECOSYSTEM_FRAGMENTS: tuple[str, ...] = (
     ".github/",
     ".agent.md",
-    "drmcopilotextension",
+    "drmharnessextension",
 )
 BANNED_SUBSTRINGS: frozenset[str] = frozenset(
     {

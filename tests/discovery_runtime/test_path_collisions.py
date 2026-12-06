@@ -7,9 +7,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.path_models import PathPolicyError, WriteGrant
-from drm_copilot_discovery.path_policy import PathPolicy
-from drm_copilot_discovery.profile_v2 import parse_profile_v2
+from drm_harness_discovery.path_models import PathPolicyError, WriteGrant
+from drm_harness_discovery.path_policy import PathPolicy
+from drm_harness_discovery.profile_v2 import parse_profile_v2
 
 from tests.discovery_runtime.test_path_resolution import MemoryPaths, configured_policy
 from tests.discovery_runtime.test_path_resolution import path_catalog as path_catalog
@@ -21,8 +21,8 @@ from tests.discovery_runtime.test_profile_v2 import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 def relocated_profile(root: str, catalog: SchemaCatalog) -> ProfileV2:

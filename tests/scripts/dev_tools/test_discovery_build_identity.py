@@ -9,10 +9,10 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import build_identity as runtime_identity
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.resources import ResourceError
-from drm_copilot_discovery.service_contracts import ServiceRuntimeError
+from drm_harness_discovery import build_identity as runtime_identity
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.resources import ResourceError
+from drm_harness_discovery.service_contracts import ServiceRuntimeError
 
 if TYPE_CHECKING:
     from collections.abc import Generator, Iterator
@@ -257,7 +257,7 @@ def test_metadata_limits_and_exact_declared_requirements() -> None:
     """
     content = MemoryFileSystem().content[identity.PROJECT_PATH]
     result = identity.package_metadata(content)
-    assert result["name"] == "drm-copilot-discovery"
+    assert result["name"] == "drm-harness-discovery"
     assert result["python"] == ">=3.11,<4.0"
     with pytest.raises(ResourceError):
         identity.package_metadata(content, limits=ParseLimits(document_bytes=20))
@@ -275,7 +275,7 @@ def test_stage_rejects_unapproved_package_identity(kind: str) -> None:
     content = filesystem.content[identity.PROJECT_PATH]
     # TOML is syntactically valid; pure identity rules reject unsupported values.
     if kind == "foreign-package":
-        content = content.replace(b"drm-copilot-discovery", b"unapproved")
+        content = content.replace(b"drm-harness-discovery", b"unapproved")
     elif kind == "unknown-dependency":
         content += b'other="1"\n'
     else:

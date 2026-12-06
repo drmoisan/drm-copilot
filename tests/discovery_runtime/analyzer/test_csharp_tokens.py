@@ -6,7 +6,7 @@ import codecs
 from dataclasses import FrozenInstanceError
 
 import pytest
-from drm_copilot_discovery.analyzer.csharp_tokens import (
+from drm_harness_discovery.analyzer.csharp_tokens import (
     SourceScanError,
     Token,
     decode_source,

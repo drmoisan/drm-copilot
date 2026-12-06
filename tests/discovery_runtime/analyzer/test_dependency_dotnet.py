@@ -7,11 +7,11 @@ from dataclasses import replace
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.analyzer.dependency_dotnet import (
+from drm_harness_discovery.analyzer.dependency_dotnet import (
     DotnetDependencyFormat,
     parse_dotnet_dependencies,
 )
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyInputError,
     DependencyLimits,
 )

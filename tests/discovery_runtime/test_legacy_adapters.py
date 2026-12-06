@@ -8,9 +8,9 @@ import sys
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import cli
-from drm_copilot_discovery.cli import CliPorts
-from drm_copilot_discovery.models import ParseLimits
+from drm_harness_discovery import cli
+from drm_harness_discovery.cli import CliPorts
+from drm_harness_discovery.models import ParseLimits
 
 from scripts.dev_tools import (
     generate_acceptance_scenarios,

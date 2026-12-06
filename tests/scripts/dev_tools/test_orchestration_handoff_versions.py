@@ -80,7 +80,7 @@ def _envelope() -> HandoffEnvelope:
         ),
         WorkspaceBinding(
             "github.com/drmoisan/drm-copilot",
-            "C:/Users/operator/drm-copilot",
+            "C:/Users/operator/drm-harness",
             "feature/portable-handoff-614",
             "0" * 40,
             "equal_or_descendant",

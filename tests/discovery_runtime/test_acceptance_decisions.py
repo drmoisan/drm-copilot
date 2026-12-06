@@ -6,13 +6,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import acceptance_generation as generation_module
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.acceptance_generation_context import (
+from drm_harness_discovery import acceptance_generation as generation_module
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.acceptance_generation_context import (
     GenerationContext,
     generation_preflight,
 )
-from drm_copilot_discovery.models import to_plain_value
+from drm_harness_discovery.models import to_plain_value
 
 from tests.discovery_runtime.test_acceptance_generation import (
     amended,
@@ -29,9 +29,9 @@ from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixtu
 if TYPE_CHECKING:
     from typing import Protocol
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.references import ArtifactRecord
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.references import ArtifactRecord
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
     class ScenarioSelection(Protocol):
         """Describe the actual selection stage used by defensive branch controls."""

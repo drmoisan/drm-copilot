@@ -5,7 +5,7 @@ from __future__ import annotations
 from hashlib import sha256
 
 import pytest
-from drm_copilot_discovery.models import JsonObject
+from drm_harness_discovery.models import JsonObject
 
 from tests.discovery_runtime.test_service import MemoryService, invoke
 from tests.discovery_runtime.test_service import (

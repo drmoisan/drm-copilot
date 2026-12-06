@@ -9,24 +9,24 @@ from html import escape
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import InventoryInput
-from drm_copilot_discovery.analyzer.ui_callbacks import (
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import InventoryInput
+from drm_harness_discovery.analyzer.ui_callbacks import (
     UiCallbackAnalyzer,
     callback_candidates,
 )
-from drm_copilot_discovery.analyzer.xml_input import XmlInputError
-from drm_copilot_discovery.models import canonical_json
+from drm_harness_discovery.analyzer.xml_input import XmlInputError
+from drm_harness_discovery.models import canonical_json
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import Analysis
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.analyzer.models import Analysis
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
     from pytest import MonkeyPatch
 
 WPF = "http://schemas.microsoft.com/winfx/2006/xaml/presentation"

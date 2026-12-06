@@ -12,14 +12,14 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.cli import run_installed_cli
-from drm_copilot_discovery.report_models import (
+from drm_harness_discovery.cli import run_installed_cli
+from drm_harness_discovery.report_models import (
     build_coverage_rows as build_coverage_rows,
 )
-from drm_copilot_discovery.report_models import (
+from drm_harness_discovery.report_models import (
     parse_coverage_ledger as parse_coverage_ledger,
 )
-from drm_copilot_discovery.report_models import (
+from drm_harness_discovery.report_models import (
     render_coverage_report as render_coverage_report,
 )
 

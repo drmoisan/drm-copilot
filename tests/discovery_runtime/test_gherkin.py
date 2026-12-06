@@ -8,17 +8,17 @@ from dataclasses import FrozenInstanceError, replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import gherkin
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.gherkin import (
+from drm_harness_discovery import gherkin
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.gherkin import (
     AcceptanceRenderBundle,
     AcceptanceRenderedFile,
     render_acceptance,
 )
-from drm_copilot_discovery.models import ParseLimits, to_plain_value
-from drm_copilot_discovery.report_models import ReportLimitError, bounded_object
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.models import ParseLimits, to_plain_value
+from drm_harness_discovery.report_models import ReportLimitError, bounded_object
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.test_acceptance_generation import (
     generation_snapshot,
@@ -37,11 +37,11 @@ from tests.schemas.discovery.v2_schema_test_support import as_object
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.acceptance_models import (
+    from drm_harness_discovery.acceptance_models import (
         AcceptanceGeneration,
         AcceptanceSpecification,
     )
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def changed(item: AcceptanceSpecification, **fields: object) -> AcceptanceSpecification:

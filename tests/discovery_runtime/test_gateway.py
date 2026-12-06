@@ -8,13 +8,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.catalog import CatalogError
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.resources import ResourceError
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery import gateway
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.catalog import CatalogError
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.resources import ResourceError
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.service_contracts import (
     DiscoveryResult,
     ServiceRuntimeError,
 )
@@ -34,8 +34,8 @@ from tests.discovery_runtime.test_doctor import IDENTITY
 
 if TYPE_CHECKING:
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.service_contracts import ServiceIO
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.service_contracts import ServiceIO
 
 
 @pytest.mark.parametrize("exit_code", [0, 1, 2, 3])
@@ -229,7 +229,7 @@ def test_catalog_unavailable_uses_only_fixed_preexecution_shape(
         raise CatalogError("private-install-path")
 
     monkeypatch.setattr(
-        "drm_copilot_discovery.service_serialization.load_catalog", broken_catalog
+        "drm_harness_discovery.service_serialization.load_catalog", broken_catalog
     )
     code, raw, errors, _ = invoke(config_catalog, result=failed)
     assert code == (3 if known else 2)

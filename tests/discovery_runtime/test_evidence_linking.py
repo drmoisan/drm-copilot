@@ -7,17 +7,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import evidence_linking
-from drm_copilot_discovery.evidence_linking import (
+from drm_harness_discovery import evidence_linking
+from drm_harness_discovery.evidence_linking import (
     EvidenceLink,
     evidence_changes,
     link_evidence,
     plan_evidence_link,
 )
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import JsonObject, canonical_json, to_plain_value
-from drm_copilot_discovery.mutation_io import MutationArtifact, MutationResult
-from drm_copilot_discovery.mutation_plan import MutationError
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import JsonObject, canonical_json, to_plain_value
+from drm_harness_discovery.mutation_io import MutationArtifact, MutationResult
+from drm_harness_discovery.mutation_plan import MutationError
 
 from tests.discovery_runtime.evidence_test_support import (
     CONTENT,
@@ -33,8 +33,8 @@ from tests.discovery_runtime.mutation_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.agent_output import InvocationContext
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace, MutationPlan
+    from drm_harness_discovery.agent_output import InvocationContext
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace, MutationPlan
 
 
 @pytest.mark.parametrize(

@@ -22,7 +22,7 @@ ROLES = (
     "requirements-reconciler",
     "migration-coverage-reviewer",
 )
-PREFIX = "drmcopilotextension/"
+PREFIX = "drmharnessextension/"
 TOOLS = {
     ROLES[0]: (
         "read_discovery_source",

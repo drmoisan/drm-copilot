@@ -1,6 +1,6 @@
 """Compatibility imports for the authoritative installed discovery runtime."""
 
-from drm_copilot_discovery.io import (
+from drm_harness_discovery.io import (
     ArtifactValidationError,
     ArtifactValidator,
     read_artifact_text,

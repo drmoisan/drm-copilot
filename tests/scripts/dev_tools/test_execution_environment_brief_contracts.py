@@ -49,7 +49,7 @@ _REQUIRED_HEADINGS = (
 # The 20 contexts of ruleset 15241672 read on 2026-11-04, plus the issue #1074 gate.
 _OS = ("ubuntu-latest", "windows-latest")
 _REQUIRED_CONTEXTS = (
-    *(f"drm-copilot-extension-tests / drm-copilot Extension Tests ({o})" for o in _OS),
+    *(f"drm-harness-extension-tests / drm-harness Extension Tests ({o})" for o in _OS),
     *(f"root-typescript-tests / Root TypeScript Tests ({o})" for o in _OS),
     *(f"quality-checks7 / Code Quality & Tests (3.{v})" for v in (11, 12, 13)),
     *(f"NPM Audit Gate / npm audit ({m})" for m in (".", "packages/mcp-server")),

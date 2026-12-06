@@ -6,8 +6,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
 
 from tests.discovery_runtime.parity_test_support import classification
 from tests.discovery_runtime.test_parity_metrics import (
@@ -28,8 +28,8 @@ from tests.discovery_runtime.validation_test_support import replace_document
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
     from pytest import MonkeyPatch
 
 COUNTERS = ("passed", "failed", "blocked", "not_run")

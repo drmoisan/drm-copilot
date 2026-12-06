@@ -10,10 +10,10 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.test_acceptance_decisions import (
     observation,
@@ -30,9 +30,9 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.acceptance_models import AcceptanceKind
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.acceptance_models import AcceptanceKind
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
 
 
 @pytest.mark.parametrize("basis", ["source", "approved-decision"])

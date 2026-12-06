@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import cli as runtime_cli
+from drm_harness_discovery import cli as runtime_cli
 
 from scripts.dev_tools.discovery import domain_profile, init_flow, init_models
 from scripts.dev_tools.discovery import init_cli as mod
@@ -232,7 +232,7 @@ def test_console_script_registered_in_pyproject() -> None:
     workspace_root = Path(__file__).resolve().parents[4]
     pyproject_text = (workspace_root / "pyproject.toml").read_text(encoding="utf-8")
     assert (
-        '"dev.discovery.init" = "drm_copilot_discovery.cli:main_init"' in pyproject_text
+        '"dev.discovery.init" = "drm_harness_discovery.cli:main_init"' in pyproject_text
     )
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
-from drm_copilot_discovery.references import ArtifactRecord, ReferenceIndex
+from drm_harness_discovery.references import ArtifactRecord, ReferenceIndex
 
 from tests.discovery_runtime.test_references import (
     artifact,

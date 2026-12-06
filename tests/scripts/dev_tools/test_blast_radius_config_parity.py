@@ -259,7 +259,7 @@ def test_class_two_bundled_shared_surfaces_are_the_portable_set() -> None:
     bundled sets were authored narrow when the copy was created and were never a
     copy of the self-hosted set that fell behind. Equality against a declared
     constant fails on drift in either direction: a silently dropped entry and a
-    silently added drm-copilot-specific entry both break it.
+    silently added drm-harness-specific entry both break it.
     """
     assert "shared_surfaces" in CLASS_TWO_KEYS
 

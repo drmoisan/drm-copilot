@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.agent_output import InvocationContext
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.mutation_plan import MutationChange
-from drm_copilot_discovery.operation_grants import attribution, derive_grants
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.service_contracts import ServiceAuthority, ServiceRequest
+from drm_harness_discovery.agent_output import InvocationContext
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.mutation_plan import MutationChange
+from drm_harness_discovery.operation_grants import attribution, derive_grants
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.service_contracts import ServiceAuthority, ServiceRequest
 
 from tests.discovery_runtime.test_service import (
     initialization_catalog as initialization_catalog,
@@ -23,7 +23,7 @@ from tests.discovery_runtime.test_service import service_io as service_io
 from tests.discovery_runtime.test_service import service_plan as service_plan
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
     from tests.discovery_runtime.test_service import MemoryService
 
@@ -109,8 +109,8 @@ def host(
 @pytest.fixture
 def snapshot(service_io: MemoryService) -> DiscoverySnapshot:
     """Capture the configured memory workspace once for the host contexts."""
-    from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-    from drm_copilot_discovery.mutation_io import capture_workspace
+    from drm_harness_discovery.configuration import DEFAULT_PROFILE
+    from drm_harness_discovery.mutation_io import capture_workspace
 
     return capture_workspace(
         workspace_root=service_io.disk.root,

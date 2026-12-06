@@ -8,16 +8,16 @@ from dataclasses import FrozenInstanceError, replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.mutation_plan import (
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.mutation_plan import (
     MutationChange,
     MutationError,
     plan_mutation,
     project_snapshot,
 )
-from drm_copilot_discovery.path_models import PathMetadata, PathPolicyError
-from drm_copilot_discovery.validation import report_projection
+from drm_harness_discovery.path_models import PathMetadata, PathPolicyError
+from drm_harness_discovery.validation import report_projection
 
 from tests.discovery_runtime.test_references import immutable
 from tests.discovery_runtime.test_snapshot_io import PROFILE_PATH, memory_workspace
@@ -25,7 +25,7 @@ from tests.discovery_runtime.test_snapshot_loading import MemoryRepository
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 from tests.discovery_runtime.mutation_test_support import (

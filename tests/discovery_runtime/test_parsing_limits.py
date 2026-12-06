@@ -6,8 +6,8 @@ import json
 from typing import Literal
 
 import pytest
-from drm_copilot_discovery.models import EXPANDED_NODE_MULTIPLIER, ParseLimits
-from drm_copilot_discovery.parsing import parse_document
+from drm_harness_discovery.models import EXPANDED_NODE_MULTIPLIER, ParseLimits
+from drm_harness_discovery.parsing import parse_document
 
 
 @pytest.mark.parametrize("format", ("json", "yaml"))

@@ -17,14 +17,14 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.draft_contracts import ContractDraft, contract_changes
-from drm_copilot_discovery.gateway_host import HostServiceIO
-from drm_copilot_discovery.models import JsonObject, ParseLimits, canonical_json
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service import execute
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.draft_contracts import ContractDraft, contract_changes
+from drm_harness_discovery.gateway_host import HostServiceIO
+from drm_harness_discovery.models import JsonObject, ParseLimits, canonical_json
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service import execute
 
 from tests.discovery_runtime.gateway_host_test_support import (
     INVOCATION,
@@ -46,7 +46,7 @@ from tests.discovery_runtime.test_service import service_plan as service_plan
 from tests.schemas.discovery.v2_control_test_support import control_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.service_contracts import DiscoveryResult
+    from drm_harness_discovery.service_contracts import DiscoveryResult
 
     from tests.discovery_runtime.test_service import MemoryService
 

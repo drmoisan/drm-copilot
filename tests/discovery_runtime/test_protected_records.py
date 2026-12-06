@@ -8,9 +8,9 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.protected_records import (
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.protected_records import (
     TrustedIdentity,
     WorkspaceBinding,
     decode_authorization,
@@ -19,7 +19,7 @@ from drm_copilot_discovery.protected_records import (
     decode_invocation,
     decode_start_attestation,
 )
-from drm_copilot_discovery.service_contracts import RuntimeIdentity
+from drm_harness_discovery.service_contracts import RuntimeIdentity
 
 from tests.discovery_runtime.test_service import (
     initialization_catalog as initialization_catalog,
@@ -35,7 +35,7 @@ from tests.schemas.discovery.v2_schema_test_support import HASH
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 LIMITS = ParseLimits()
 # Inside the control grant's window (issued 00:00:00Z, expires 00:01:00Z).

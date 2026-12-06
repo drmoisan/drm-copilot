@@ -8,25 +8,25 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.analyzer.inventory import RepositoryAnalyzer
-from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-from drm_copilot_discovery.analyzer.pipeline import run_inventory
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.coverage_scope_rules import inventory_configuration_digest
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.analyzer.inventory import RepositoryAnalyzer
+from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+from drm_harness_discovery.analyzer.pipeline import run_inventory
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.coverage_scope_rules import inventory_configuration_digest
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_profile_v2 import profile_document
 from tests.discovery_runtime.validation_test_support import captured
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.fixture(scope="module")

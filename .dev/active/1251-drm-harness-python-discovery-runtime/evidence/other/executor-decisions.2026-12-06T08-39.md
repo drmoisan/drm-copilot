@@ -1,0 +1,16 @@
+# Executor Decisions (plan-to-tool reconciliation)
+
+Timestamp: 2026-12-06T08-39
+Plan: .dev/active/1251-drm-harness-python-discovery-runtime/plan.2026-11-28T21-23.md
+Output Summary: deviations between the plan (written before #1250 merged) and the delivered #1250 tool, recorded as deviations rather than defects, per the delegation directive.
+
+## Decisions
+
+- ED-1 (tool identity): the tool is `scripts/product-rename/Invoke-ProductRename.ps1` (`-Surface`, `-DryRun`, `-Apply`, `-ReferenceScope`, `-ReportPath`, `-Repository`); the guard is `scripts/product-rename/Invoke-ProductRenameGuard.ps1`, which has no surface switch and selects enforcement only through marker files. P1-T9 "run the guard for the python surface" is therefore: add `scripts/product-rename/enforced/python.json` and run the guard with no arguments.
+- ED-2 (documentation contract file ownership): `rename-surfaces.json` assigns `tests/scripts/dev_tools/test_discovery_documentation_contracts.py` to the extension surface and lists it in the python surface `exclude`. P1-T3 (d) and P1-T5 (b) expectations of rewrites or occurrence-scoped pins inside that file do not apply. They are restated as: the file is not in the apply report and is unchanged by this child. The D-A identifiers are preserved by the literal protected spans of `rename-mapping.json` (`urn:drm-copilot:`, `drm-copilot/discovery`, `drm-copilot.generation`, `drm-copilot.migration-v1`); the D-C literals in that file are preserved because the file is outside the python surface.
+- ED-3 (selection S): the whole file `tests/scripts/dev_tools/test_discovery_documentation_contracts.py` is deselected from S, because its nodes assert python-surface literals and paths (for example `test_gateway_operations_and_modes_match_the_service_contract` reads the package path) while the file itself stays unswept until the extension child. In P2-T3 its new failures are classified by the plan's token rule as pending integration CI owned by the extension child.
+- ED-4 (poetry.lock): `poetry.lock` is matched by the top-level `lock_files` list (exclusion X6), so the tool never text-rewrites it; P1-T6 regenerates it with `poetry lock`. P1-T3 (c) verifies it is absent from the dry-run report.
+- ED-5 (P1-T3 (b) path list): the python surface include list also holds `tests/schemas/discovery/**`; P1-T3 (b) accepts that prefix in addition to the plan's five, because it is part of the delivered python surface.
+- ED-7 (selection S additions): the delivered python surface also owns `tests/schemas/discovery/**`, whose six test files import the renamed package and are swept with it. That folder is added to S (task checks and the phase gate), since its tests read only the python surface and residual-owned schema inputs.
+- ED-8 (extension TypeScript references): `extensions/drm-copilot/src/discovery-runtime.ts`, `discovery-authority-record.ts`, and five extension test files name `drm_copilot_discovery`; they belong to the extension surface and are not changed here. No Jest suite runs in this child; their alignment is pending integration CI and the extension child.
+- ED-6 (task-check evidence): tasks that write only evidence or the plan file have no test selection; a task-check file is written for tasks that change tracked non-evidence files (P1-T4, P1-T6, P1-T8, P1-T9).

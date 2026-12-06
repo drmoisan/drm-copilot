@@ -5,7 +5,7 @@ Purpose:
     ``extensions/drm-harness/src/lib/push-down/claude-blast-radius-derive-core.ts``.
     Turn a deterministic list of destination directory observations plus the
     bundled source document into the serialized ``config/blast-radius.json`` a
-    destination workspace receives. The bundled map describes drm-copilot's own
+    destination workspace receives. The bundled map describes drm-harness's own
     layout, so the destination map is derived from the destination's layout.
 
 Responsibilities:

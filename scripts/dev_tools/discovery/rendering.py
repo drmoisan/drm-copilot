@@ -1,6 +1,6 @@
 """Compatibility imports for the authoritative installed discovery runtime."""
 
-from drm_copilot_discovery.rendering import (
+from drm_harness_discovery.rendering import (
     render_pretty_json,
     sort_rows,
 )

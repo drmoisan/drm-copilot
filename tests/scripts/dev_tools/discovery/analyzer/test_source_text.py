@@ -12,7 +12,7 @@ import dataclasses
 import re
 
 import pytest
-from drm_copilot_discovery.analyzer import source_text as canonical
+from drm_harness_discovery.analyzer import source_text as canonical
 
 from scripts.dev_tools.discovery.analyzer import source_text as compatibility
 from scripts.dev_tools.discovery.analyzer.models import ClassifyResult, ParseResult

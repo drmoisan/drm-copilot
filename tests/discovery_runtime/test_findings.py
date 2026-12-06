@@ -7,7 +7,7 @@ from itertools import permutations
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.findings import (
+from drm_harness_discovery.findings import (
     Finding,
     FindingCollector,
     Severity,

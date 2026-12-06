@@ -39,10 +39,10 @@ HANDOFF_RUNTIME_PATHS = (
     Path("config/orchestration-handoff.schema.json"),
 )
 HANDOFF_SEMANTIC_TOOLS = {
-    "drm-copilot.validate_orchestration_artifacts",
-    "drm-copilot.resolve_orchestration_topology",
-    "drm-copilot.resolve_provider_routing",
-    "drm-copilot.transition_prepared_orchestration",
+    "drm-harness.validate_orchestration_artifacts",
+    "drm-harness.resolve_orchestration_topology",
+    "drm-harness.resolve_provider_routing",
+    "drm-harness.transition_prepared_orchestration",
 }
 
 

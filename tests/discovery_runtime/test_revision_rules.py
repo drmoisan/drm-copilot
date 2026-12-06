@@ -7,16 +7,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.evidence_rules import validate_evidence
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.revision_rules import (
+from drm_harness_discovery.evidence_rules import validate_evidence
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.revision_rules import (
     RevisionInputs,
     is_full_revision,
     validate_revisions,
 )
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_evidence_rules import (
     CONTENT,
@@ -32,9 +32,9 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonValue
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonValue
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize(

@@ -9,26 +9,26 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.evidence_linking import evidence_changes
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import ParseLimits, canonical_json, to_plain_value
-from drm_copilot_discovery.mutation_plan import (
+from drm_harness_discovery.evidence_linking import evidence_changes
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import ParseLimits, canonical_json, to_plain_value
+from drm_harness_discovery.mutation_plan import (
     MutationChange,
     MutationPlan,
     PlannedWrite,
 )
-from drm_copilot_discovery.path_policy import PathPolicy
-from drm_copilot_discovery.profile_v2 import parse_profile_v2
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
-from drm_copilot_discovery.source_snapshots import (
+from drm_harness_discovery.path_policy import PathPolicy
+from drm_harness_discovery.profile_v2 import parse_profile_v2
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.source_snapshots import (
     SnapshotExport,
     SnapshotImport,
     prepare_snapshot_export,
     prepare_snapshot_import,
 )
-from drm_copilot_discovery.transport_manifest import bind_transport, transport_digest
-from drm_copilot_discovery.validation import SnapshotValidation
+from drm_harness_discovery.transport_manifest import bind_transport, transport_digest
+from drm_harness_discovery.validation import SnapshotValidation
 
 from tests.discovery_runtime.draft_test_support import add_feature, draft_case
 from tests.discovery_runtime.evidence_test_support import add_record, request_for
@@ -45,11 +45,11 @@ from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixtu
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.path_models import ResolvedPath
-    from drm_copilot_discovery.source_snapshots import SnapshotProposal
-    from drm_copilot_discovery.transport_manifest import TransportRoute
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.path_models import ResolvedPath
+    from drm_harness_discovery.source_snapshots import SnapshotProposal
+    from drm_harness_discovery.transport_manifest import TransportRoute
 
 
 def transport_case(

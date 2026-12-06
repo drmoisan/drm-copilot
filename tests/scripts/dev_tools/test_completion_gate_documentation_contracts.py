@@ -342,7 +342,7 @@ def test_feature_review_agent_grants_mcp_artifact_validator() -> None:
         "Bash(git log *)",
         "Write(/docs/features/active/**)",
         "Write(/.dev/active/**)",
-        "mcp__drm-copilot__validate_orchestration_artifacts",
+        "mcp__drm-harness__validate_orchestration_artifacts",
     )
 
     # Act
@@ -360,7 +360,7 @@ def test_feature_review_agent_body_validates_each_review_artifact_type() -> None
         for kind in ("policy-audit", "code-review", "feature-audit")
     )
     fragments = (
-        "`mcp__drm-copilot__validate_orchestration_artifacts`",
+        "`mcp__drm-harness__validate_orchestration_artifacts`",
         *typed_fragments,
         "fix the artifact in the same review and validate it again",
         "Report an artifact path only after its validation passes",

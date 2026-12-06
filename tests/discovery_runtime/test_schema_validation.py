@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import schema_validation
-from drm_copilot_discovery.catalog import (
+from drm_harness_discovery import schema_validation
+from drm_harness_discovery.catalog import (
     DIALECT,
     V1_KINDS,
     V2_KINDS,
@@ -21,8 +21,8 @@ from drm_copilot_discovery.catalog import (
     load_catalog,
     schema_path,
 )
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.schema_validation import validate_document
 from jsonschema import FormatChecker
 
 from tests.schemas.discovery.v2_control_test_support import (

@@ -7,7 +7,7 @@ from dataclasses import FrozenInstanceError
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.repository_reader import (
+from drm_harness_discovery.repository_reader import (
     LocalGitReader,
     RepositoryFile,
     RepositoryIdentity,

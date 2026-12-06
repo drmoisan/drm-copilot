@@ -9,21 +9,21 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.com_interop import ComInteropAnalyzer
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import pinned_matches, row
-from drm_copilot_discovery.analyzer.models import InventoryInput
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryFile
+from drm_harness_discovery.analyzer.com_interop import ComInteropAnalyzer
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import pinned_matches, row
+from drm_harness_discovery.analyzer.models import InventoryInput
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.repository_reader import RepositoryFile
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import Analysis, InventoryCapture
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.analyzer.models import Analysis, InventoryCapture
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
 
 
 def serialized(analysis: Analysis) -> str:
@@ -328,7 +328,7 @@ def test_indexed_pin_candidates_preserve_exact_identity_and_duplicate_semantics(
         return pinned_matches(captured, item)
 
     monkeypatch.setattr(
-        "drm_copilot_discovery.analyzer.com_interop.pinned_matches", observe
+        "drm_harness_discovery.analyzer.com_interop.pinned_matches", observe
     )
     result = ComInteropAnalyzer().analyze(inputs)
     assert observed == [2, 2, 1, 1]

@@ -6,12 +6,12 @@ import json
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.agent_output import InvocationContext, required_output_digest
-from drm_copilot_discovery.coverage_scope_rules import inventory_configuration_digest
-from drm_copilot_discovery.models import canonical_json, to_plain_value
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.snapshot import (
+from drm_harness_discovery.agent_output import InvocationContext, required_output_digest
+from drm_harness_discovery.coverage_scope_rules import inventory_configuration_digest
+from drm_harness_discovery.models import canonical_json, to_plain_value
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.snapshot import (
     ArtifactSnapshot,
     DiscoverySnapshot,
     InputManifest,
@@ -25,7 +25,7 @@ from tests.schemas.discovery.v2_control_test_support import control_fixture
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 ROOT = "docs/migration/discovery/"
 

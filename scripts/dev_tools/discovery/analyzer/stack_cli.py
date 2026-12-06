@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
     from pathlib import Path
 
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
 
 
 def main_dotnet(

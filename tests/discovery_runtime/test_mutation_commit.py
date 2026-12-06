@@ -8,8 +8,8 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.mutation_io import GuardedMutationWriter, commit_mutation
-from drm_copilot_discovery.mutation_plan import MutationError, plan_mutation
+from drm_harness_discovery.mutation_io import GuardedMutationWriter, commit_mutation
+from drm_harness_discovery.mutation_plan import MutationError, plan_mutation
 
 from tests.discovery_runtime.mutation_test_support import (
     capture,
@@ -25,9 +25,9 @@ from tests.discovery_runtime.mutation_test_support import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace, PlannedWrite
-    from drm_copilot_discovery.path_models import ResolvedPath
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace, PlannedWrite
+    from drm_harness_discovery.path_models import ResolvedPath
 
     from tests.discovery_runtime.test_snapshot_io import MemoryStore
 

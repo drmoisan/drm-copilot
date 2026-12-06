@@ -9,12 +9,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import cli
+from drm_harness_discovery import cli
 
 from scripts.dev_tools import build_discovery_runtime as build
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.models import ParseLimits
+    from drm_harness_discovery.models import ParseLimits
 
 ROOT = "schemas/discovery/v1"
 SCHEMA_PATH = f"{ROOT}/example.schema.json"
@@ -47,7 +47,7 @@ class MemoryFileSystem:
             f"{build.SOURCE_ROOT}/nested/__init__.py": b"import hashlib\n",
             f"{build.SOURCE_ROOT}/py.typed": b"",
             f"{build.PACKAGE_ROOT}/pyproject.toml": (
-                b'[tool.poetry]\nname="drm-copilot-discovery"\nversion="2.0.0"\n'
+                b'[tool.poetry]\nname="drm-harness-discovery"\nversion="2.0.0"\n'
                 b'[tool.poetry.dependencies]\npython=">=3.11,<4.0"\n'
                 b'PyYAML=">=6.0"\njsonschema="^4.25.1"\n'
                 b'referencing=">=0.37,<0.38"\nlxml=">=5.3.0"\n'
@@ -115,7 +115,7 @@ def test_project_metadata_matches_runtime_contract() -> None:
     scripts: dict[str, str] = poetry["scripts"]
 
     assert project["build-system"]["build-backend"] == "poetry.core.masonry.api"
-    assert poetry["name"] == "drm-copilot-discovery"
+    assert poetry["name"] == "drm-harness-discovery"
     assert poetry["version"] == build.__version__
     # Every console entry targets an existing CLI function, and every CLI entry
     # function is exposed exactly once under the dev.discovery.* namespace.
@@ -124,10 +124,10 @@ def test_project_metadata_matches_runtime_contract() -> None:
     for name, target in scripts.items():
         module, attribute = target.split(":")
         assert name.startswith("dev.discovery.")
-        assert module == "drm_copilot_discovery.cli"
+        assert module == "drm_harness_discovery.cli"
         assert callable(getattr(cli, attribute))
     main_functions = sorted(
-        f"drm_copilot_discovery.cli:{name}"
+        f"drm_harness_discovery.cli:{name}"
         for name in dir(cli)
         if name.startswith("main_") and callable(getattr(cli, name))
     )
@@ -140,8 +140,8 @@ def test_project_metadata_matches_runtime_contract() -> None:
         for entry in poetry["include"]
     ]
     assert includes == [
-        "src/drm_copilot_discovery/py.typed",
-        f"src/drm_copilot_discovery/{build.BUILD_MANIFEST_PATH.rsplit('/', 1)[1]}",
+        "src/drm_harness_discovery/py.typed",
+        f"src/drm_harness_discovery/{build.BUILD_MANIFEST_PATH.rsplit('/', 1)[1]}",
     ]
 
 
@@ -167,8 +167,8 @@ def test_stage_then_check_is_idempotent_and_reports_closure() -> None:
         "referencing",
     ]
     assert first["checked_runtime_modules"] == [
-        "drm_copilot_discovery",
-        "drm_copilot_discovery.nested",
+        "drm_harness_discovery",
+        "drm_harness_discovery.nested",
     ]
     assert filesystem.content[f"{build.STAGE_ROOT}/{SCHEMA_PATH}"] == SCHEMA
 
@@ -280,11 +280,11 @@ def test_schema_closure_rejects_duplicate_ids() -> None:
 def test_import_closure_distinguishes_stdlib_declared_and_local_modules() -> None:
     """Closure reports only approved dependencies and verifies local module names."""
     modules = {
-        "drm_copilot_discovery": (
+        "drm_harness_discovery": (
             "import json\nimport yaml\n"
-            "from drm_copilot_discovery.helpers import value\n"
+            "from drm_harness_discovery.helpers import value\n"
         ),
-        "drm_copilot_discovery.helpers": (
+        "drm_harness_discovery.helpers": (
             "value = 1\nfrom referencing import Registry\n"
         ),
     }
@@ -295,14 +295,14 @@ def test_import_closure_distinguishes_stdlib_declared_and_local_modules() -> Non
     "source",
     (
         "import unexpected_library",
-        "import drm_copilot_discovery.missing",
+        "import drm_harness_discovery.missing",
         "from .relative import value",
     ),
 )
 def test_import_closure_rejects_unclosed_imports(source: str) -> None:
     """Missing local modules and undeclared dependencies block the build."""
     with pytest.raises(build.ResourceError):
-        build.verify_import_closure({"drm_copilot_discovery": source})
+        build.verify_import_closure({"drm_harness_discovery": source})
 
 
 def test_check_fails_without_writing_missing_or_stale_resources() -> None:

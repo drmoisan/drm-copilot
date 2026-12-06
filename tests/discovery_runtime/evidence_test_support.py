@@ -7,9 +7,9 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.evidence_linking import EvidenceLink, EvidencePayload
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.snapshot import ArtifactSnapshot, SnapshotFile
+from drm_harness_discovery.evidence_linking import EvidenceLink, EvidencePayload
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.snapshot import ArtifactSnapshot, SnapshotFile
 
 from tests.discovery_runtime.draft_test_support import add_feature, draft_case
 from tests.discovery_runtime.test_mutation_commit import MemoryWriter
@@ -18,8 +18,8 @@ from tests.discovery_runtime.test_snapshot_io import MemoryStore
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
 
 CONTENT = b"captured observation\r\nsecond line\n"
 

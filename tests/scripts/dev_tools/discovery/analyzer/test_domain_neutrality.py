@@ -101,7 +101,7 @@ def _registry_without_routing_metadata(text: str) -> str:
     assert len(branches) == 1
     branch = branches[0]
     expected = ast.parse("""if identifier == "office-vsto":
-    from drm_copilot_discovery.analyzer.optional.vsto_office import VstoOfficeAnalyzer
+    from drm_harness_discovery.analyzer.optional.vsto_office import VstoOfficeAnalyzer
     selected.append(VstoOfficeAnalyzer())
 else:
     selected.append(_generic_analyzer(identifier))
@@ -142,7 +142,7 @@ def _production_modules() -> list[Path]:
     """
     runtime = (
         Path(__file__).resolve().parents[5]
-        / "packages/discovery-runtime/src/drm_copilot_discovery/analyzer"
+        / "packages/discovery-runtime/src/drm_harness_discovery/analyzer"
     )
     # Include both runtime implementations and compatibility adapters in core checks.
     return sorted(
@@ -181,7 +181,7 @@ def test_module_contains_no_banned_identifier(module_path: Path) -> None:
     # Arrange
     text = module_path.read_text(encoding="utf-8")
     # Only the canonical registry receives the exact audited AST metadata allowance.
-    if module_path.as_posix().endswith("drm_copilot_discovery/analyzer/registry.py"):
+    if module_path.as_posix().endswith("drm_harness_discovery/analyzer/registry.py"):
         text = _registry_without_routing_metadata(text)
     text = text.lower()
 
@@ -205,7 +205,7 @@ def test_registry_allowance_preserves_unrelated_source(suffix: str) -> None:
     registry = next(
         path
         for path in _production_modules()
-        if path.as_posix().endswith("drm_copilot_discovery/analyzer/registry.py")
+        if path.as_posix().endswith("drm_harness_discovery/analyzer/registry.py")
     )
     remaining = _registry_without_routing_metadata(
         registry.read_text(encoding="utf-8") + suffix
@@ -223,7 +223,7 @@ def test_registry_allowance_rejects_business_logic_inside_optional_branch() -> N
     registry = next(
         path
         for path in _production_modules()
-        if path.as_posix().endswith("drm_copilot_discovery/analyzer/registry.py")
+        if path.as_posix().endswith("drm_harness_discovery/analyzer/registry.py")
     )
     text = registry.read_text(encoding="utf-8").replace(
         "selected.append(VstoOfficeAnalyzer())",

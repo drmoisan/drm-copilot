@@ -7,10 +7,10 @@ import math
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import parity_report
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.rendering import render_pretty_json
-from drm_copilot_discovery.report_models import ReportLimitError
+from drm_harness_discovery import parity_report
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.rendering import render_pretty_json
+from drm_harness_discovery.report_models import ReportLimitError
 
 from tests.discovery_runtime.test_snapshot import snapshot_profile as snapshot_profile
 from tests.discovery_runtime.test_snapshot_io import (
@@ -18,11 +18,11 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.parity_metrics import ParityProjection
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.references import ArtifactRecord
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.parity_metrics import ParityProjection
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.references import ArtifactRecord
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
     from pytest import MonkeyPatch
 
 
@@ -184,7 +184,7 @@ def test_graph_preflight_reserves_input_before_projection(
     Returns None; an over-budget profile must fail before invoking the lazy
     validator, without filesystem access or source mutation.
     """
-    from drm_copilot_discovery import validation
+    from drm_harness_discovery import validation
 
     from tests.discovery_runtime.test_coverage_scope import profile_with
     from tests.discovery_runtime.test_references import graph
@@ -230,13 +230,13 @@ def assessed_projection(profile: ProfileV2, catalog: SchemaCatalog) -> ParityPro
     This fixture exercises bounded local aggregation only, never publication.
     Propagates rule errors; inputs stay immutable and no external effects occur.
     """
-    from drm_copilot_discovery.claim_rules import validate_claims
-    from drm_copilot_discovery.decision_rules import validate_decisions
-    from drm_copilot_discovery.dimension_rules import validate_dimensions
-    from drm_copilot_discovery.evidence_rules import validate_evidence
-    from drm_copilot_discovery.parity_metrics import ParityProjection
-    from drm_copilot_discovery.parity_rules import validate_parity
-    from drm_copilot_discovery.references import index_references
+    from drm_harness_discovery.claim_rules import validate_claims
+    from drm_harness_discovery.decision_rules import validate_decisions
+    from drm_harness_discovery.dimension_rules import validate_dimensions
+    from drm_harness_discovery.evidence_rules import validate_evidence
+    from drm_harness_discovery.parity_metrics import ParityProjection
+    from drm_harness_discovery.parity_rules import validate_parity
+    from drm_harness_discovery.references import index_references
 
     from tests.discovery_runtime.test_evidence_rules import configured
     from tests.discovery_runtime.test_parity_metrics import report_graph
@@ -272,8 +272,8 @@ def test_graph_work_rejects_before_retaining_entry_locations(
     Returns None. A one-unit shortage must reject before any location projection;
     sufficient capacity uses the real projection. Only local counters mutate.
     """
-    from drm_copilot_discovery import parity_metrics
-    from drm_copilot_discovery.coverage_population import record_identity
+    from drm_harness_discovery import parity_metrics
+    from drm_harness_discovery.coverage_population import record_identity
 
     projection = assessed_projection(snapshot_profile, snapshot_catalog)
     original = record_identity
@@ -314,7 +314,7 @@ def test_axis_output_budget_rejects_before_processing_remaining_rows(
     less than the first row requires fails before visiting subsequent axis rows.
     Only local output counters and the restored observation seam change.
     """
-    from drm_copilot_discovery.report_models import ReportBudget
+    from drm_harness_discovery.report_models import ReportBudget
 
     projection = assessed_projection(snapshot_profile, snapshot_catalog)
     obligation = projection.dimensions.obligations[0]

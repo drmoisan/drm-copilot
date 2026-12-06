@@ -7,9 +7,9 @@ import json
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import cli as installed
-from drm_copilot_discovery.cli_arguments import CliInvocation, parse_cli_arguments
-from drm_copilot_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery import cli as installed
+from drm_harness_discovery.cli_arguments import CliInvocation, parse_cli_arguments
+from drm_harness_discovery.models import JsonObject, ParseLimits
 
 from scripts.dev_tools.discovery.analyzer import stack_cli
 
@@ -19,7 +19,7 @@ if TYPE_CHECKING:
     from types import ModuleType
     from typing import NoReturn
 
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
 
     EntryPoint = Callable[..., int]
 

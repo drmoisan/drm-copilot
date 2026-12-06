@@ -13,13 +13,13 @@ import dataclasses
 import json
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery import cli as runtime_cli
-from drm_copilot_discovery.domain_profile import DEFAULT_PROFILE_FILENAME
+from drm_harness_discovery import cli as runtime_cli
+from drm_harness_discovery.domain_profile import DEFAULT_PROFILE_FILENAME
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from drm_copilot_discovery.domain_profile_models import DomainProfile
+    from drm_harness_discovery.domain_profile_models import DomainProfile
 
 _NONE_DISPLAY = "(none)"
 
