@@ -10,7 +10,10 @@ import * as path from "node:path";
 
 import {
   EXTERNAL_REFERENCE_EXEMPTIONS,
+  FROZEN_IDENTIFIER_EXEMPTIONS,
   LEGACY_NAME_TOKENS,
+  LEGACY_RULESET_NAME,
+  LEGACY_SCAN_EXEMPTIONS,
   legacyTokenPattern,
   matchesRenameMapping,
   MCP_SERVER_KEY_ALIASES,
@@ -101,6 +104,49 @@ describe("toLegacyName", () => {
 
   it("leaves a case variant that is not in the table unchanged", () => {
     expect(toLegacyName("Drm-Harness")).toBe("Drm-Harness");
+  });
+});
+
+interface ProtectedSpan {
+  readonly kind: string;
+  readonly value: string;
+  readonly paths?: ReadonlyArray<string>;
+}
+
+/** Read the tracked protected spans of the mapping table, read-only. */
+function readProtectedSpans(): ProtectedSpan[] {
+  const loaded = JSON.parse(fs.readFileSync(TABLE_PATH, "utf8")) as {
+    protected_spans: ProtectedSpan[];
+  };
+  return loaded.protected_spans;
+}
+
+describe("scan exemptions parity with the rename tool (issue #1253)", () => {
+  it("lists every unqualified protected span in table order", () => {
+    const unqualified = readProtectedSpans()
+      .filter((span) => span.paths === undefined)
+      .map((span) => span.value);
+
+    expect(FROZEN_IDENTIFIER_EXEMPTIONS).toEqual(unqualified);
+  });
+
+  it("names the protected ruleset span of Set-CiRequiredChecks.ps1", () => {
+    const ruleset = readProtectedSpans().find((span) =>
+      (span.paths ?? []).includes("scripts/ci/Set-CiRequiredChecks.ps1"),
+    );
+
+    expect(ruleset?.value).toBe(LEGACY_RULESET_NAME);
+    expect(LEGACY_RULESET_NAME).toBe(
+      toLegacyName("drm-harness CI Required Gate"),
+    );
+  });
+
+  it("combines the external, frozen, and ruleset exemptions", () => {
+    expect(LEGACY_SCAN_EXEMPTIONS).toEqual([
+      ...EXTERNAL_REFERENCE_EXEMPTIONS,
+      ...FROZEN_IDENTIFIER_EXEMPTIONS,
+      LEGACY_RULESET_NAME,
+    ]);
   });
 });
 

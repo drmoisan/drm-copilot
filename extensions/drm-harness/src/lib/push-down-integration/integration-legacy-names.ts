@@ -20,8 +20,8 @@ import { compareCodePoint } from "../string-ordering";
 import { toPosixPath } from "../push-down/filesystem-adapter";
 import { EXCLUSION_MANIFEST_RELATIVE_PATH } from "../push-down/claude-exclusion-manifest";
 import {
-  EXTERNAL_REFERENCE_EXEMPTIONS,
   LEGACY_NAME_TOKENS,
+  LEGACY_SCAN_EXEMPTIONS,
   legacyTokenPattern,
   MCP_SERVER_KEY_ALIASES,
 } from "../push-down/legacy-name-mapping";
@@ -84,7 +84,7 @@ export function countLegacyTokens(text: string): Map<string, number> {
   const counts = new Map<string, number>();
   for (const match of text.matchAll(legacyTokenPattern())) {
     const token = match[0];
-    if (!EXTERNAL_REFERENCE_EXEMPTIONS.includes(token)) {
+    if (!LEGACY_SCAN_EXEMPTIONS.includes(token)) {
       counts.set(token, (counts.get(token) ?? 0) + 1);
     }
   }

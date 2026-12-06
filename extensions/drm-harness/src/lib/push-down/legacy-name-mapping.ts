@@ -54,6 +54,42 @@ export const EXTERNAL_REFERENCE_EXEMPTIONS: ReadonlyArray<string> = [
   "drmoisan/drm-copilot",
 ];
 
+/**
+ * Frozen persisted identifiers that keep the old name on purpose (epic row
+ * X-1): the unqualified literal protected spans of the rename tool's mapping
+ * table, in table order, so the scanner never reports them.
+ */
+export const FROZEN_IDENTIFIER_EXEMPTIONS: ReadonlyArray<string> = [
+  "urn:drm-copilot:",
+  "https://drm-copilot.dev/schemas/",
+  "drm-copilot.dev/schemas/",
+  "semantic-tool:drm-copilot.",
+  "drm-copilot/discovery",
+  "drm-copilot\\discovery",
+  "'drm-copilot', 'discovery'",
+  '"drm-copilot", "discovery"',
+  "drm-copilot/test-execution",
+  "drm-copilot\\test-execution",
+  "'drm-copilot', 'test-execution'",
+  '"drm-copilot", "test-execution"',
+  "drm-copilot.generation",
+  "drm-copilot.migration-v1",
+  "drmoisan/drm-copilot",
+];
+
+/**
+ * Legacy CI ruleset name that `Set-CiRequiredChecks.ps1` recognizes (decision
+ * PD5a, epic row X-5a); a pushed copy of that script holds it on purpose.
+ */
+export const LEGACY_RULESET_NAME = "drm-copilot CI Required Gate";
+
+/** Every literal the scanner consumes without reporting it. */
+export const LEGACY_SCAN_EXEMPTIONS: ReadonlyArray<string> = [
+  ...EXTERNAL_REFERENCE_EXEMPTIONS,
+  ...FROZEN_IDENTIFIER_EXEMPTIONS,
+  LEGACY_RULESET_NAME,
+];
+
 /** Escape a literal for use inside a regular expression. */
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -93,15 +129,16 @@ export function toLegacyName(text: string): string {
 }
 
 /**
- * Return the token pattern of the scanner: the exemptions and the old tokens,
- * longest first across the combined list, case-sensitive and global.
+ * Return the token pattern of the scanner: the exemptions of
+ * {@link LEGACY_SCAN_EXEMPTIONS} and the old tokens, longest first across the
+ * combined list, case-sensitive and global.
  *
  * @returns A new global regular expression.
  */
 export function legacyTokenPattern(): RegExp {
   return new RegExp(
     longestFirst([
-      ...EXTERNAL_REFERENCE_EXEMPTIONS,
+      ...LEGACY_SCAN_EXEMPTIONS,
       ...LEGACY_NAME_TOKENS.map((pair) => pair.old),
     ])
       .map(escapeRegExp)

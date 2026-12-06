@@ -17,6 +17,8 @@ import {
 import { type IntegrationReadFileSystem } from "../../../src/lib/push-down-integration/integration-ecosystems";
 import {
   EXTERNAL_REFERENCE_EXEMPTIONS,
+  FROZEN_IDENTIFIER_EXEMPTIONS,
+  LEGACY_RULESET_NAME,
   LEGACY_NAME_TOKENS,
   toLegacyName,
 } from "../../../src/lib/push-down/legacy-name-mapping";
@@ -113,6 +115,14 @@ describe("countLegacyTokens", () => {
 
   it("consumes an external reference exemption without reporting it", () => {
     const text = `uses: ${EXTERNAL_REFERENCE_EXEMPTIONS[0] ?? ""}/x.yml`;
+
+    expect(countLegacyTokens(text).size).toBe(0);
+  });
+
+  it("consumes every frozen identifier and the legacy ruleset name without reporting them", () => {
+    const text = [...FROZEN_IDENTIFIER_EXEMPTIONS, LEGACY_RULESET_NAME].join(
+      "\n",
+    );
 
     expect(countLegacyTokens(text).size).toBe(0);
   });

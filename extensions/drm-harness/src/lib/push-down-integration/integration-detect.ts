@@ -15,6 +15,7 @@
 
 import { compareCodePoint } from "../string-ordering";
 import { toPosixPath } from "../push-down/filesystem-adapter";
+import { toLegacyName } from "../push-down/legacy-name-mapping";
 import {
   CI_CALLER_RELATIVE_PATH,
   CI_DATA_FILE_RELATIVE_PATH,
@@ -31,6 +32,7 @@ import {
   type IntegrationReadFileSystem,
   readManifestOrUndefined,
 } from "./integration-ecosystems";
+import { scanLegacyNames } from "./integration-legacy-names";
 import {
   createIntegrationItem,
   INTEGRATION_NEEDED_RELATIVE_PATH,
@@ -125,10 +127,23 @@ export interface ConflictCoreInput extends IntegrationReadInput {
   readonly kinds?: ReadonlyArray<IntegrationItemKind>;
 }
 
-/** Paths of pushed workflows that S27 and S29 never compare against. */
-const PUSHED_WORKFLOW_PATHS: ReadonlySet<string> = new Set([
+/**
+ * Paths of pushed workflows that S27 and S29 never compare against, with their
+ * legacy forms (issue #1253), which raise `legacy-path` items instead.
+ */
+const RENAMED_PUSHED_WORKFLOW_PATHS: ReadonlyArray<string> = [
   CI_CALLER_RELATIVE_PATH,
   ...CI_STEMS.map(ciCopyRelativePath),
+];
+
+/** Legacy caller and copy paths, skipped by the S25 collision loop. */
+const LEGACY_PUSHED_WORKFLOW_PATHS: ReadonlySet<string> = new Set(
+  RENAMED_PUSHED_WORKFLOW_PATHS.map(toLegacyName),
+);
+
+const PUSHED_WORKFLOW_PATHS: ReadonlySet<string> = new Set([
+  ...RENAMED_PUSHED_WORKFLOW_PATHS,
+  ...LEGACY_PUSHED_WORKFLOW_PATHS,
 ]);
 
 /**
@@ -300,7 +315,10 @@ function dataFileItems(
   const pushed = workflows.find((entry) => entry.path === data.workflow_file);
   const pushedJobs = okJobs(pushed);
   for (const workflow of workflows) {
-    if (workflow.path === data.workflow_file) {
+    if (
+      workflow.path === data.workflow_file ||
+      LEGACY_PUSHED_WORKFLOW_PATHS.has(workflow.path)
+    ) {
       continue;
     }
     if (
@@ -461,6 +479,20 @@ export function evaluateDestinationConflicts(
     }
   }
   const kinds = input.kinds;
+  if (
+    kinds === undefined ||
+    kinds.includes("legacy-name") ||
+    kinds.includes("legacy-path")
+  ) {
+    items.push(
+      ...scanLegacyNames({
+        fs: input.fs,
+        destinationRoot: input.destinationRoot,
+        manifest: readManifestOrUndefined(input.fs, input.destinationRoot),
+        source: input.source,
+      }),
+    );
+  }
   return mergeIntegrationItems(
     kinds === undefined
       ? items
