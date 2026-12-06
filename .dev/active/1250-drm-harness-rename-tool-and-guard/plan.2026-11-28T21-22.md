@@ -95,7 +95,7 @@
   - Existing tests: no existing test reads the new files (unchanged). #1256 decisions D-14 and D-17 (expected-row edits to this child's tests) become unnecessary: disposition "unchanged"; #1256 files are not edited here.
   - Discrimination cases (in-memory, so they stay true across children): the marker-set rule fed the tracked list plus `scripts/product-rename/enforced/tool.json` or `scripts/product-rename/enforced/notes.txt` rejects it; the row rule fed a row whose path and mapped form are both present in an in-memory list rejects it.
   - Acceptance: the file passes with zero failures with the new files staged.
-- [ ] [P2-T4] [phase-gate] Run the Phase 2 gate per `## Test Cadence (Mandatory)` with the unit stage over the union of the P2 selections (every test file under `tests/scripts/product-rename/`, including any split siblings) and record `<FEATURE>/evidence/qa-gates/phase-gate.P2.<timestamp>.md`.
+- [x] [P2-T4] [phase-gate] Run the Phase 2 gate per `## Test Cadence (Mandatory)` with the unit stage over the union of the P2 selections (every test file under `tests/scripts/product-rename/`, including any split siblings) and record `<FEATURE>/evidence/qa-gates/phase-gate.P2.<timestamp>.md`.
 
 ### Phase 3 — CI Wiring and Brief
 
