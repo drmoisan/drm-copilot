@@ -1,0 +1,10 @@
+{
+  "issue-num": "1250",
+  "stage_timing": [
+    { "stage": "S5_atomic_execution", "attempt": 1, "started_at": "2026-12-06T05:20:56Z", "ended_at": "2026-12-06T07:46:18Z" },
+    { "stage": "S7_feature_review", "attempt": 1, "started_at": "2026-12-06T07:46:18Z", "ended_at": "2026-12-06T07:55:39Z" },
+    { "stage": "S9_ci_green", "attempt": 1, "started_at": "2026-12-06T07:55:39Z", "ended_at": "2026-12-06T08:17:33Z" },
+    { "stage": "S7_feature_review", "attempt": 2, "started_at": "2026-12-06T08:17:33Z", "ended_at": "2026-12-06T08:25:40Z" },
+    { "stage": "S9_ci_green", "attempt": 2, "started_at": "2026-12-06T08:25:40Z", "ended_at": null }
+  ]
+}
