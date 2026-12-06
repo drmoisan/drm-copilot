@@ -84,7 +84,7 @@ Phase 1 changes no tracked file (evidence only), so it carries no `[phase-gate]`
   - Acceptance: zero failures, no coverage drop against `gate-jest.*.md`, every per-file threshold in the `extensions/` Jest configuration met.
 - [x] [P4-T5] Verify acceptance criteria and update `spec.md` (16 criteria) and `user-story.md` (9 criteria) per the `acceptance-criteria-tracking` skill, writing `<FEATURE>/evidence/qa-gates/ac-verification.<timestamp>.md`.
   - Acceptance: each criterion is checked off only against a cited evidence file from this plan. Criteria that depend on CI (guard CI job, full CI on the integration PR, Linux-only and case-sensitive path checks) stay unchecked and are marked pending integration CI (`child_ci: integration_only`).
-- [ ] [P4-T6] Run the self-review against the three templates under `.dev/templates/policy_audit/` over the branch diff from the merge base and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`.
+- [x] [P4-T6] Run the self-review against the three templates under `.dev/templates/policy_audit/` over the branch diff from the merge base and write `<FEATURE>/evidence/qa-gates/self-review.<timestamp>.md`.
   - Acceptance: one PASS, FAIL, or N/A row per checklist item. A FAIL row is fixed and the Phase 4 loop re-run before the file is rewritten as a new file; the plan does not complete with a FAIL row.
 
 ## Pre-Mortem
