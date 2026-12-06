@@ -96,19 +96,19 @@ Recorded by the orchestrator in autonomous mode. Each decision states its ration
 
 ## Acceptance Criteria
 
-- [ ] Before apply, the tool's dry-run report for `-Surface harness` assigns every coupled-set path named in AD3 to surface `harness`; the recorded report is saved as evidence.
-- [ ] `scripts/harness-generation/Invoke-HarnessGeneration.ps1 -Check` prints `harness-generation: no drift` and exits 0 after regeneration.
-- [ ] `scripts/dev_tools/generate_codex_agent_variants.py --check` exits 0 after regeneration.
-- [ ] After apply, the tool's dry run for `-Surface harness` reports zero remaining rewrites and zero remaining path renames.
+- [x] Before apply, the tool's dry-run report for `-Surface harness` assigns every coupled-set path named in AD3 to surface `harness`; the recorded report is saved as evidence.
+- [x] `scripts/harness-generation/Invoke-HarnessGeneration.ps1 -Check` prints `harness-generation: no drift` and exits 0 after regeneration.
+- [x] `scripts/dev_tools/generate_codex_agent_variants.py --check` exits 0 after regeneration.
+- [x] After apply, the tool's dry run for `-Surface harness` reports zero remaining rewrites and zero remaining path renames.
 - [ ] The harness guard marker exists at the path the tool-and-guard child's guard defines for surface `harness`, and the guard passes for that surface.
-- [ ] The MCP server key is `drm-harness` and the package is `@danmoisan/drm-harness-mcp` in `.mcp.json`, the `[mcp_servers.*]` region of `.codex/config.toml`, and `scripts/harness-generation/sources/mcp-servers.json`; the `config/harness-parity-matrix.json` MCP server entries use the `drm-harness` name.
-- [ ] `Get-HarnessBundlePath` and `Get-HarnessInstructionPathSet` resolve bundle paths under `extensions/drm-harness/resources/`, and the generator tests under `tests/scripts/harness-generation/` pass.
+- [x] The MCP server key is `drm-harness` and the package is `@danmoisan/drm-harness-mcp` in `.mcp.json`, the `[mcp_servers.*]` region of `.codex/config.toml`, and `scripts/harness-generation/sources/mcp-servers.json`; the `config/harness-parity-matrix.json` MCP server entries use the `drm-harness` name.
+- [x] `Get-HarnessBundlePath` and `Get-HarnessInstructionPathSet` resolve bundle paths under `extensions/drm-harness/resources/`, and the generator tests under `tests/scripts/harness-generation/` pass.
 - [ ] `tests/scripts/claude-hooks/mcp-tool-name-matchers.Tests.ps1` exists and, for each matcher research §4 marks as needing a test, contains a positive case that matches an `mcp__drm-harness__` name, a negative case showing the `mcp__drm-copilot__` name does not match, and a negative case showing a foreign-server name does not match.
 - [ ] Every `mcp__*` entry in `.claude/settings.json` `permissions.allow` and in the tool lists of `.claude/agents/*.md` and `.codex/agents/*.toml` starts with `mcp__drm-harness__`, and zero entries start with `mcp__drm-copilot__`, as asserted by the new test file.
 - [ ] Bundle copies under `extensions/drm-harness/resources/` are byte-identical to their sources wherever `config/harness-parity-matrix.json` and the push-down resource contract tests (`test_push_down_claude_resource_contracts.py`, `test_push_down_codex_and_agents_resource_contracts.py`) require it, and those tests pass.
-- [ ] Every tracked copy of `execution-environment/SKILL.md` under `.agents/`, `.claude/`, and `extensions/drm-harness/resources/` is byte-identical to `.agents/skills/execution-environment/SKILL.md`.
-- [ ] `urn:drm-copilot:` identifiers, `https://drm-copilot.dev/schemas/` identifiers, the `drm-copilot/test-execution` lock directory, the `drm-copilot`/`discovery` authority-root segments, and `drmoisan/drm-copilot` repository references remain unchanged in the harness surface.
-- [ ] `PINNED_FROZEN_SURFACE_HASHES` carries the re-baselined digests with a `RE-BASELINED by issue #1252` note, and `test_parallel_orchestrator_surface_contracts.py` passes.
+- [x] Every tracked copy of `execution-environment/SKILL.md` under `.agents/`, `.claude/`, and `extensions/drm-harness/resources/` is byte-identical to `.agents/skills/execution-environment/SKILL.md`.
+- [x] `urn:drm-copilot:` identifiers, `https://drm-copilot.dev/schemas/` identifiers, the `drm-copilot/test-execution` lock directory, the `drm-copilot`/`discovery` authority-root segments, and `drmoisan/drm-copilot` repository references remain unchanged in the harness surface.
+- [x] `PINNED_FROZEN_SURFACE_HASHES` carries the re-baselined digests with a `RE-BASELINED by issue #1252` note, and `test_parallel_orchestrator_surface_contracts.py` passes.
 - [ ] No generated file is edited outside the generators; the only hand-edited files are the new test file, the hash constants, and the guard marker.
 - [ ] No new Python file is added, and no production PowerShell logic is added beyond the tool's token rewrite.
 - [ ] Line coverage of changed PowerShell files is not reduced versus the `Phase 0 baseline`.
