@@ -253,7 +253,7 @@ Risks:
 
 ## Acceptance Criteria
 
-- [ ] Phase 0 evidence under `evidence/other/` records the resolved `<ext>` folder, the merged state of `drm-harness-harness-sources-regeneration`, the rename tool's mapping-table path and JSON format, the tool's surface table containing every PD1 path under `push-down` with no double claim, and the P4 value used for `MCP_SERVER_KEY_ALIASES` (with the hard-cutover assumption recorded when no decision exists).
+- [x] Phase 0 evidence under `evidence/other/` records the resolved `<ext>` folder, the merged state of `drm-harness-harness-sources-regeneration`, the rename tool's mapping-table path and JSON format, the tool's surface table containing every PD1 path under `push-down` with no double claim, and the P4 value used for `MCP_SERVER_KEY_ALIASES` (with the hard-cutover assumption recorded when no decision exists).
 - [ ] The rename tool runs with `-Surface push-down` as a dry run (report recorded under `evidence/other/`) and then as apply; no swept content is edited by hand, and a final dry run reports zero changes.
 - [ ] No old-name token remains in the push-down surface outside the exclusion list and compatibility mapping data; the push-down surface's guard marker file exists and the guard passes for the push-down surface (pending integration CI).
 - [ ] `legacy-name-mapping.ts` exports `LEGACY_NAME_TOKENS`, `toLegacyName`, `MCP_SERVER_KEY_ALIASES`, and `EXTERNAL_REFERENCE_EXEMPTIONS`, and a Jest parity test fails when `LEGACY_NAME_TOKENS` differs from the tool's mapping table in any pair or in order.
