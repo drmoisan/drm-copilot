@@ -345,3 +345,31 @@ Token involved: the test files assert pre-rename literals (`mcp__drm-copilot__*`
 - tests/scripts/claude-skills/test-execution-policy/Invoke-TestCadence.Tests.ps1 :: Invoke-TestCadence command results and exit codes.ITC-RESOLVE-DOWNLOAD-FAILURE gives DIAGNOSTIC_NOT_RUN and CURRENT
 - tests/scripts/claude-skills/test-execution-policy/Invoke-TestCadence.Tests.ps1 :: Invoke-TestCadence evidence, paths, and dot-sourcing.ITC-EVIDENCE-RESOLVE renders the FR-2 fields
 
+
+## Addendum 2026-12-06T16-42: nodes first seen in the P3-T2 full Pester gate
+
+Classification rule and handling as above. These files lie outside the Phase 1 and Phase 2 unions, so they first ran in the full final gate. The four group D nodes also failed at the Phase 0 baseline, before any change by this child.
+
+### Group D: Pester, test files owned by surfaces extension and release (pre-existing at the Phase 0 baseline)
+
+| Node id | Owning surface | Token |
+| --- | --- | --- |
+| tests/scripts/dev-tools/publish-sideloaded-extension.Tests.ps1 :: publish-sideloaded-extension.ps1 entry point - real orchestrator.AC05-PUBLISH-WHATIF-NOSEAMS makes no state-changing seam call under -WhatIf | extension test; reads the release-owned `scripts/dev-tools/publish-sideloaded-extension.ps1` | VSIX name `drm-harness-*.vsix` expected; release-owned script still emits `drm-copilot-<stamp>.vsix` |
+| tests/scripts/dev-tools/publish-sideloaded-extension.Tests.ps1 :: publish-sideloaded-extension.ps1 entry point - real orchestrator.AC15-PUBLISH-INHERITED-WHATIF-NOSEAMS makes no state-changing seam call under an inherited WhatIfPreference | extension test, release script | same |
+| tests/scripts/dev-tools/Invoke-MarketplacePublish.Tests.ps1 :: Invoke-MarketplacePublish.ps1 - Invoke-MarketplacePublishGuarded.confirmed run opens a PR.bumps only the extension manifest and opens a PR against main | release | test asserts `extensions[\\/]drm-copilot`; the script already names `extensions/drm-harness` (extension child reference rewrite) |
+| tests/scripts/dev-tools/Invoke-FullRelease.Tests.ps1 :: Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded.confirmed run opens a PR.bumps both manifests and opens a PR against main | release | same `extensions[\\/]drm-copilot` assertion |
+
+### Group E: Pester, test files owned by surface residual (child #1257)
+
+| Node id | Owning surface | Token |
+| --- | --- | --- |
+| tests/scripts/ci/Wait-PinnedMcpServerVersion.Tests.ps1 :: Wait-PinnedMcpServerVersion gate.config read seam.returns the text of the repository's bundled config | residual | test expects `@danmoisan/drm-copilot-mcp@` in the harness-owned bundled Codex config, which now holds `@danmoisan/drm-harness-mcp@` |
+| tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1 :: Committed process-reduction ledger chain.PRC-LEDGER-CHAIN-HOLDS reverts every entry newest-first with no error | residual (reads `.dev/engineering/process-reductions/0017-epic-fast-mode.md`, residual) | ledger 0017 revert blocks quote pre-rename text of the harness-owned epic-orchestrate and execution-environment skills |
+| tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1 :: Committed process-reduction ledger chain.PRC-LEDGER-SUBCHAIN-HOLDS reverts the newer entries and later landings before each stored patch with no error | residual | same |
+| tests/scripts/dev-tools/ProcessReductionChain.Ledger.Tests.ps1 :: Committed process-reduction ledger chain.PRC-LEDGER-NO-EXCEPTIONS holds for the brief and carries no skip or allowed-error list | residual | same, for the execution-environment brief |
+
+Coverage note: the 291 group C cadence failures stop the TestCadenceTier and Invoke-TestCadence table cases before their later branches, so `.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1` (233/281 lines) and `Invoke-TestCadence.ps1` (168/195 lines) are under-covered in the final local run. Neither file is changed by this child; the coverage returns when the residual child renames `config/test-cadence.json`.
+
+## Correction 2026-12-06T16-41
+
+The heading "Addendum 2026-12-06T16-42" above carries a time that was not read from the clock. The addendum was appended at 2026-12-06T16-41 UTC (file write time read from the clock with `date -u -r`). The addendum content is unchanged.

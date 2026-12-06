@@ -39,7 +39,7 @@ The harness surfaces and their bundle copies reference `drm-copilot` and `mcp__d
 - [x] `tests/scripts/claude-hooks/mcp-tool-name-matchers.Tests.ps1` shows, for each matcher that needs a test, a match on an `mcp__drm-harness__` name and no match on the `mcp__drm-copilot__` prefix or a foreign server; the hook suites pass locally, and the Linux hook suites are pending integration CI.
 - [x] Every `mcp__*` entry in `.claude/settings.json` permission rules and in the Claude and Codex agent tool lists uses `mcp__drm-harness__`.
 - [x] The MCP server key is `drm-harness` (package `@danmoisan/drm-harness-mcp`) in `.mcp.json`, `.codex/config.toml`, and `scripts/harness-generation/sources/mcp-servers.json`, and in their bundle copies under `extensions/drm-harness/resources/`.
-- [ ] Bundle copies under `extensions/drm-harness/resources/` are byte-identical to their sources where the parity matrix and the push-down resource contract tests require it.
+- [x] Bundle copies under `extensions/drm-harness/resources/` are byte-identical to their sources where the parity matrix and the push-down resource contract tests require it.
 - [x] The data-format identifiers and machine-state paths kept by decisions AD1 and AD2 in `spec.md` remain unchanged.
 
 ## Non-Goals

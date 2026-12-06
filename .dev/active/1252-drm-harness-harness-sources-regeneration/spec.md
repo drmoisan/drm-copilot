@@ -105,14 +105,14 @@ Recorded by the orchestrator in autonomous mode. Each decision states its ration
 - [x] `Get-HarnessBundlePath` and `Get-HarnessInstructionPathSet` resolve bundle paths under `extensions/drm-harness/resources/`, and the generator tests under `tests/scripts/harness-generation/` pass.
 - [x] `tests/scripts/claude-hooks/mcp-tool-name-matchers.Tests.ps1` exists and, for each matcher research §4 marks as needing a test, contains a positive case that matches an `mcp__drm-harness__` name, a negative case showing the `mcp__drm-copilot__` name does not match, and a negative case showing a foreign-server name does not match.
 - [x] Every `mcp__*` entry in `.claude/settings.json` `permissions.allow` and in the tool lists of `.claude/agents/*.md` and `.codex/agents/*.toml` starts with `mcp__drm-harness__`, and zero entries start with `mcp__drm-copilot__`, as asserted by the new test file.
-- [ ] Bundle copies under `extensions/drm-harness/resources/` are byte-identical to their sources wherever `config/harness-parity-matrix.json` and the push-down resource contract tests (`test_push_down_claude_resource_contracts.py`, `test_push_down_codex_and_agents_resource_contracts.py`) require it, and those tests pass.
+- [x] Bundle copies under `extensions/drm-harness/resources/` are byte-identical to their sources wherever `config/harness-parity-matrix.json` and the push-down resource contract tests (`test_push_down_claude_resource_contracts.py`, `test_push_down_codex_and_agents_resource_contracts.py`) require it, and those tests pass.
 - [x] Every tracked copy of `execution-environment/SKILL.md` under `.agents/`, `.claude/`, and `extensions/drm-harness/resources/` is byte-identical to `.agents/skills/execution-environment/SKILL.md`.
 - [x] `urn:drm-copilot:` identifiers, `https://drm-copilot.dev/schemas/` identifiers, the `drm-copilot/test-execution` lock directory, the `drm-copilot`/`discovery` authority-root segments, and `drmoisan/drm-copilot` repository references remain unchanged in the harness surface.
 - [x] `PINNED_FROZEN_SURFACE_HASHES` carries the re-baselined digests with a `RE-BASELINED by issue #1252` note, and `test_parallel_orchestrator_surface_contracts.py` passes.
-- [ ] No generated file is edited outside the generators; the only hand-edited files are the new test file, the hash constants, and the guard marker.
-- [ ] No new Python file is added, and no production PowerShell logic is added beyond the tool's token rewrite.
-- [ ] Line coverage of changed PowerShell files is not reduced versus the `Phase 0 baseline`.
-- [ ] The Pester selections `tests/scripts/harness-generation`, `tests/scripts/claude-hooks`, `tests/scripts/codex-hooks`, `tests/scripts/claude-lib/discovery-validation`, `tests/scripts/claude-runtime`, `tests/scripts/harness`, and `tests/scripts/copilot-hooks` pass locally; the Linux hook suites are pending integration CI.
+- [x] No generated file is edited outside the generators; the only hand-edited files are the new test file, the hash constants, and the guard marker.
+- [x] No new Python file is added, and no production PowerShell logic is added beyond the tool's token rewrite.
+- [x] Line coverage of changed PowerShell files is not reduced versus the `Phase 0 baseline`.
+- [x] The Pester selections `tests/scripts/harness-generation`, `tests/scripts/claude-hooks`, `tests/scripts/codex-hooks`, `tests/scripts/claude-lib/discovery-validation`, `tests/scripts/claude-runtime`, `tests/scripts/harness`, and `tests/scripts/copilot-hooks` pass locally; the Linux hook suites are pending integration CI.
 
 ## Non-Goals
 
