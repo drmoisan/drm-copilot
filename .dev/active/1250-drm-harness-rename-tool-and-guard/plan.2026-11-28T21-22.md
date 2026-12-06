@@ -110,7 +110,7 @@
 
 ### Phase 4 — Final QA
 
-- [ ] [P4-T1] Run the final PowerShell static loop (format comparison, analyzer, and `Invoke-PoshQCLeakScan -Root` from the branch-current PoshQC module) plus actionlint, recorded in `<FEATURE>/evidence/qa-gates/final-qc-powershell-static.<timestamp>.md`.
+- [x] [P4-T1] Run the final PowerShell static loop (format comparison, analyzer, and `Invoke-PoshQCLeakScan -Root` from the branch-current PoshQC module) plus actionlint, recorded in `<FEATURE>/evidence/qa-gates/final-qc-powershell-static.<timestamp>.md`.
   - Acceptance: zero differing files and zero analyzer findings among changed files with no increase over [P0-T1]; the leak scan exits 0 with no new `config/poshqc-leak-allowlist.json` entry; each step records command, exit code, and finding count. A failure or rewrite restarts the loop from formatting.
 - [ ] [P4-T2] Run the final Pester gate: one `Invoke-PoshQCParallelTest` run with coverage through the launcher `pester` suite, recorded in `<FEATURE>/evidence/qa-gates/pester-final.<timestamp>.md`.
   - Acceptance: zero failures and no test failing that passed in [P0-T2]; pass and fail counts and repo-wide line coverage recorded.
