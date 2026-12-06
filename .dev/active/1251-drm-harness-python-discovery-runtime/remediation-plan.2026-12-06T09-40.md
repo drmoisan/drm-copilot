@@ -35,7 +35,7 @@
 
 ### Phase 1 — Regenerate poetry.lock with the Base Poetry Version
 
-- [ ] [P1-T1] Restore `poetry.lock` to its merge-base content with `git checkout <merge base> -- poetry.lock`, the merge base derived in a `SCRATCH` script; the swept `pyproject.toml` stays unchanged.
+- [x] [P1-T1] Restore `poetry.lock` to its merge-base content with `git checkout <merge base> -- poetry.lock`, the merge base derived in a `SCRATCH` script; the swept `pyproject.toml` stays unchanged.
   - Acceptance: `git diff --quiet <merge base> -- poetry.lock` (same derivation) exits 0; `git diff --quiet <merge base> -- pyproject.toml` still exits 1 (the sweep is intact).
 - [ ] [P1-T2] Run `poetry lock` without `--regenerate` using Poetry 2.3.2, the version in the header of the base lock, in an isolated ephemeral tool environment with `VIRTUAL_ENV` unset, from the worktree root against the worktree-local in-project `.venv` and the worktree's `pyproject.toml`. The executor picks whichever of `pipx run --spec poetry==2.3.2 poetry lock` or `uvx --from poetry==2.3.2 poetry lock` is available (through a `sh` launcher under `SCRATCH`) and records which, plus `poetry --version` of the tool environment, in `<FEATURE>/evidence/other/poetry-lock.remediation.<timestamp>.md` (four required fields). The main checkout's Python environment is never touched.
   - Acceptance: the tool environment reports version 2.3.2 and the command exits 0. If neither route yields 2.3.2 or the command fails, stop per the stop rule.
