@@ -37,7 +37,7 @@
 
 ### Phase 0 — Baseline Capture
 
-- [ ] [P0-T1] Capture the PowerShell static baseline in `<FEATURE>/evidence/baseline/powershell-static.<timestamp>.md`.
+- [x] [P0-T1] Capture the PowerShell static baseline in `<FEATURE>/evidence/baseline/powershell-static.<timestamp>.md`.
   - Format: for every `.ps1`/`.psm1` under `scripts/` and `tests/`, compare `Invoke-Formatter` output (PoshQC settings) with the file text in memory, writing nothing; record the count of differing files and their repository-relative paths. Analyzer: one direct `Invoke-ScriptAnalyzer` run with `scripts/powershell/PoshQC/settings/pssa.settings.psd1` over the same roots; record the finding count.
   - Acceptance: the artifact carries `Timestamp:`, `Command:`, `EXIT_CODE:`, and `Output Summary:` with both counts.
 - [ ] [P0-T2] Run the Pester `Phase 0 baseline`: one `Invoke-PoshQCParallelTest` run through the test-execution launcher `pester` suite, recorded in `<FEATURE>/evidence/baseline/pester.<timestamp>.md`.
