@@ -1,3 +1,9 @@
+import {
+  TEST_CONFIGURATION_TARGET,
+  createContextMementos,
+  createGetExtension,
+  createInspectableConfiguration,
+} from "./legacy-identity/activation-test-doubles";
 import { EventEmitter } from "node:events";
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 
@@ -25,7 +31,10 @@ let quickPickResultLabel: string | undefined = "origin/main";
 jest.mock(
   "vscode",
   () => ({
+    ConfigurationTarget: TEST_CONFIGURATION_TARGET,
+    extensions: { getExtension: createGetExtension() },
     commands: {
+      executeCommand: jest.fn(),
       registerCommand: (command: string, handler: CommandHandler) => {
         handlers.set(command, handler);
         return { dispose: jest.fn() };
@@ -40,6 +49,8 @@ jest.mock(
       showQuickPick: showQuickPickMock,
     },
     workspace: {
+      getConfiguration: () => createInspectableConfiguration(),
+      workspaceFile: undefined,
       get workspaceFolders() {
         return workspaceFoldersState;
       },
@@ -269,6 +280,7 @@ describe("drm-harness integration behavior", () => {
     const context = {
       extensionUri: { fsPath: "C:/extension" },
       subscriptions: [] as Array<{ dispose(): void }>,
+      ...createContextMementos(),
     };
     activate(context as never);
   });

@@ -1,4 +1,10 @@
 import {
+  TEST_CONFIGURATION_TARGET,
+  createContextMementos,
+  createGetExtension,
+  createInspectableConfiguration,
+} from "./legacy-identity/activation-test-doubles";
+import {
   afterEach,
   beforeEach,
   describe,
@@ -28,7 +34,10 @@ const registerCommandMock = jest.fn(
 jest.mock(
   "vscode",
   () => ({
+    ConfigurationTarget: TEST_CONFIGURATION_TARGET,
+    extensions: { getExtension: createGetExtension() },
     commands: {
+      executeCommand: jest.fn(),
       registerCommand: registerCommandMock,
     },
     window: {
@@ -39,6 +48,8 @@ jest.mock(
       showQuickPick: jest.fn(),
     },
     workspace: {
+      getConfiguration: () => createInspectableConfiguration(),
+      workspaceFile: undefined,
       workspaceFolders: [{ uri: { fsPath: "/workspace" } }],
     },
     Uri: {
@@ -151,6 +162,7 @@ function activateAndGetHandler(): CommandHandler {
   const context = {
     extensionUri: { fsPath: "/extension" },
     subscriptions: [] as Array<{ dispose(): void }>,
+    ...createContextMementos(),
   };
   activate(context as never);
   const handler = commandHandlers.get(COMMAND_ID);
