@@ -147,6 +147,24 @@ describe("validate rule V4 (coverage artifact path)", () => {
     expect(rule(files(CALLER_TEXT, []), V4).status).toBe("not-applicable");
   });
 
+  it("passes for a reference-mode job naming the renamed harness repository (issue #1253)", () => {
+    const caller = CALLER_TEXT.replace(
+      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
+    );
+
+    expect(rule(files(caller, ["python"]), V4).status).toBe("pass");
+  });
+
+  it("fails for a reference-mode job naming an unrelated repository (issue #1253)", () => {
+    const caller = CALLER_TEXT.replace(
+      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "someone/other-repo/.github/workflows/harness-python.yml@v9.8.7",
+    );
+
+    expect(rule(files(caller, ["python"]), V4).status).toBe("fail");
+  });
+
   it("maps a bare csharp selection to its variant pack", () => {
     const manifest = {
       schemaVersion: "1.0.0",

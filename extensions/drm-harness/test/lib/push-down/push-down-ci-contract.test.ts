@@ -9,7 +9,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import { toLegacyName } from "../../../src/lib/push-down/legacy-name-mapping";
 import {
+  CI_DATA_FILE_RELATIVE_PATH,
   CI_STEMS,
   ciFragmentSource,
   renderCiCaller,
@@ -283,7 +285,12 @@ describe("destination CI contract", () => {
       ".agents/skills/execution-environment/SKILL.md",
       "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
     ];
-    const token = ".github/drm-harness/ci-required-checks.json";
+    // Issue #1253: the token derives from the constant and its legacy form is
+    // accepted, so the assertion holds whichever side of the rename lands first.
+    const tokens = [
+      CI_DATA_FILE_RELATIVE_PATH,
+      toLegacyName(CI_DATA_FILE_RELATIVE_PATH),
+    ];
 
     for (const copy of copies) {
       const text = readRepo(copy).replace(/\r\n?/g, "\n");
@@ -292,7 +299,9 @@ describe("destination CI contract", () => {
       const section = text.slice(start, end < 0 ? undefined : end);
       const refresh = section.indexOf("- Refresh rule:");
       const skipped = section.indexOf("- Skipped-check semantics:");
-      const position = section.indexOf(token);
+      const position = Math.max(
+        ...tokens.map((token) => section.indexOf(token)),
+      );
 
       expect(start).toBeGreaterThanOrEqual(0);
       expect(refresh).toBeGreaterThanOrEqual(0);

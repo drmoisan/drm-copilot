@@ -19,6 +19,7 @@ import {
   matchesExclusionEntry,
   parseExclusionManifest,
 } from "../push-down/claude-exclusion-manifest";
+import { CI_HARNESS_REPOSITORY } from "../push-down/push-down-ci-workflows";
 import {
   DESTINATION_MANIFEST_RELATIVE_PATH,
   type DestinationManifest,
@@ -38,6 +39,16 @@ export const COVERAGE_ARTIFACT_PATHS: Readonly<Record<string, string>> = {
   python: "artifacts/python/lcov.info",
   typescript: "coverage/lcov.info",
 };
+
+/**
+ * Repository forms a reference-mode job may name (issue #1253, spec B12): the
+ * current harness repository and its form after the repository rename (D3),
+ * so V4 passes before and after the rename.
+ */
+const HARNESS_REPOSITORY_FORMS: ReadonlyArray<string> = [
+  CI_HARNESS_REPOSITORY,
+  "drmoisan/drm-harness",
+];
 
 /** Workflow stem per language pack (#1050 D4). */
 const PACK_STEMS: Readonly<Record<string, string>> = {
@@ -157,7 +168,7 @@ export function evaluateCoverageArtifactRule(
     const stem = PACK_STEMS[pack] ?? "";
     const artifact = COVERAGE_ARTIFACT_PATHS[pack] ?? "";
     const reference = new RegExp(
-      `^drmoisan/drm-copilot/\\.github/workflows/harness-${stem}\\.yml@.+$`,
+      `^(?:${HARNESS_REPOSITORY_FORMS.join("|")})/\\.github/workflows/harness-${stem}\\.yml@.+$`,
     );
     const viaJob = uses.some(
       (value) =>
