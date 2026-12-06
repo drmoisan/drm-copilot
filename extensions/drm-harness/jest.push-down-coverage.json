@@ -74,5 +74,9 @@
   "./src/tools/generate-privacy-lowercase-data.ts": {
     "lines": 85,
     "branches": 75
+  },
+  "./src/lib/push-down/legacy-name-mapping.ts": {
+    "lines": 85,
+    "branches": 75
   }
 }
