@@ -42,7 +42,8 @@ The previous extension contributed its commands under the deprecated prefix `drm
 - Each deprecated `drmCopilotExtension.<command>` id runs the matching `drmHarnessExtension.<command>` command with the same arguments, shows a warning that names both ids, and writes a line to the `drm-harness` output channel.
 - The aliases are not listed in the Command Palette; keybindings, tasks, and scripts that use the old ids keep working.
 - The aliases are removed in the next release. Update keybindings, tasks, and scripts to the `drmHarnessExtension.` ids.
-- When the previous extension is still installed after the new extension activates, the aliases are not registered, because the previous extension owns those ids; uninstall it to use the aliases.
+- When the previous extension is already installed when the new extension activates, the aliases are not registered, because the previous extension owns those ids; uninstall it to use the aliases.
+- When the previous extension is installed after the new extension activates, its activation fails on its own command ids in that session, because the aliases already hold them; reload the window or uninstall the previous extension.
 
 Settings stored under the old prefix are copied once to the matching `drmHarnessExtension.` settings at the user and workspace level. Folder-level values in a multi-root workspace are reported in the output channel and are not copied.
 

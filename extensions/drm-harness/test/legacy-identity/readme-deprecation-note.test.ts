@@ -127,8 +127,17 @@ describe("README deprecation note", () => {
   });
 
   it("readme states the previous-extension conflict case", () => {
-    expect(sectionText(readReadmeLines())).toContain(
-      "installed after the new extension activates",
+    // The conflict line must also state the consequence that the spec's
+    // Constraints & Risks section requires: the previous extension's
+    // activation fails on its own command ids in that session.
+    const conflictLines = sectionText(readReadmeLines())
+      .split("\n")
+      .filter((line) =>
+        line.includes("installed after the new extension activates"),
+      );
+    expect(conflictLines).toHaveLength(1);
+    expect(conflictLines[0]).toContain(
+      "activation fails on its own command ids",
     );
   });
 
