@@ -28,7 +28,7 @@
 ## Implementation Plan (Atomic Tasks)
 
 ### Phase 0 — Preconditions and Baselines
-- [ ] [P0-T1] Verify and record execution preconditions in `<FEATURE>/evidence/baseline/preconditions.<timestamp>.md`.
+- [x] [P0-T1] Verify and record execution preconditions in `<FEATURE>/evidence/baseline/preconditions.<timestamp>.md`.
   - Checks: the branch is the integration branch, `git status --porcelain` is empty, the other seven children's `.dev/active` folders are present, `scripts/product-rename/Invoke-ProductRename.ps1`, `Invoke-ProductRenameGuard.ps1`, `rename-mapping.json`, and `rename-surfaces.json` exist, and the marker directory `scripts/product-rename/enforced/` holds the `extension`, `harness`, `python`, `push-down`, and `release` markers.
   - Record: the tool parameters (`-Surface`, `-DryRun`, `-Apply`, `-ReferenceScope`, `-ReportPath`), the guard's lack of a mode switch, the report section titles, the runbook path from `runbook_path`, the discovery build script path and its stage and check modes, and the guard and marker suites (`tests/scripts/product-rename/` and `tests/scripts/workflows/ProductRenameGuardWorkflow.Tests.ps1`).
   - Acceptance: the artifact contains every recorded item. A missing tool, guard, marker, or fan-in child ends the run as BLOCKED with the finding reported to the tool child; nothing proceeds.
