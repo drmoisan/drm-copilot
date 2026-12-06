@@ -6,6 +6,7 @@ import {
   CLAUDE_MANAGED_IGNORE_ENTRIES,
   mergeClaudeGitignore,
 } from "../../../src/lib/push-down/claude-gitignore-merge";
+import { toLegacyName } from "../../../src/lib/push-down/legacy-name-mapping";
 
 /**
  * Unit tests for the pure destination-`.gitignore` merge introduced by issue
@@ -173,5 +174,83 @@ describe("mergeClaudeGitignore", () => {
     expect(countOccurrences(merged, CLAUDE_GITIGNORE_BEGIN_SENTINEL)).toBe(1);
     expect(countOccurrences(merged, CLAUDE_GITIGNORE_END_SENTINEL)).toBe(1);
     expect(mergeClaudeGitignore(merged)).toBe(merged);
+  });
+});
+
+/**
+ * Issue #1253: a block delivered under the old product name. The legacy
+ * sentinels are derived from the renamed ones through `toLegacyName`.
+ */
+describe("mergeClaudeGitignore with a legacy managed block", () => {
+  const legacyBegin = toLegacyName(CLAUDE_GITIGNORE_BEGIN_SENTINEL);
+  const legacyEnd = toLegacyName(CLAUDE_GITIGNORE_END_SENTINEL);
+  const renamedBlock = [
+    CLAUDE_GITIGNORE_BEGIN_SENTINEL,
+    ...CLAUDE_MANAGED_IGNORE_ENTRIES,
+    CLAUDE_GITIGNORE_END_SENTINEL,
+  ];
+
+  /** Counts non-overlapping occurrences of a literal within a text. */
+  function countOccurrences(text: string, literal: string): number {
+    return text.split(literal).length - 1;
+  }
+
+  it("derives legacy sentinels that differ from the renamed sentinels", () => {
+    expect(legacyBegin).not.toBe(CLAUDE_GITIGNORE_BEGIN_SENTINEL);
+    expect(legacyEnd).not.toBe(CLAUDE_GITIGNORE_END_SENTINEL);
+  });
+
+  it("replaces a legacy block in place and preserves the surrounding lines", () => {
+    // Arrange
+    const legacy = ["a/", legacyBegin, ".old/", legacyEnd, "b/", ""].join("\n");
+
+    // Act
+    const merged = mergeClaudeGitignore(legacy);
+
+    // Assert
+    expect(merged).toBe(["a/", ...renamedBlock, "b/", ""].join("\n"));
+    expect(countOccurrences(merged, CLAUDE_GITIGNORE_BEGIN_SENTINEL)).toBe(1);
+    expect(merged).not.toContain(legacyBegin);
+  });
+
+  it("returns its own output unchanged on a second merge", () => {
+    const merged = mergeClaudeGitignore(
+      ["a/", legacyBegin, ".old/", legacyEnd, ""].join("\n"),
+    );
+
+    expect(mergeClaudeGitignore(merged)).toBe(merged);
+  });
+
+  it("handles a legacy opener without its end sentinel as an unterminated block", () => {
+    // Arrange
+    const unterminated = ["a/", legacyBegin, ".old/", "b/", ""].join("\n");
+
+    // Act
+    const merged = mergeClaudeGitignore(unterminated);
+
+    // Assert
+    expect(merged).toBe(["a/", ...renamedBlock, ".old/", "b/", ""].join("\n"));
+    expect(mergeClaudeGitignore(merged)).toBe(merged);
+  });
+
+  it("keeps the renamed-block result when a renamed block is present", () => {
+    // Arrange
+    const both = [
+      legacyBegin,
+      ".old/",
+      legacyEnd,
+      CLAUDE_GITIGNORE_BEGIN_SENTINEL,
+      ".stale/",
+      CLAUDE_GITIGNORE_END_SENTINEL,
+      "",
+    ].join("\n");
+
+    // Act
+    const merged = mergeClaudeGitignore(both);
+
+    // Assert
+    expect(merged).toBe(
+      [legacyBegin, ".old/", legacyEnd, ...renamedBlock, ""].join("\n"),
+    );
   });
 });

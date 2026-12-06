@@ -35,6 +35,8 @@
  *     None. Every export is a constant or a pure function.
  */
 
+import { toLegacyName } from "./legacy-name-mapping";
+
 /** Destination-relative path of the file this module merges. */
 export const CLAUDE_GITIGNORE_RELATIVE_PATH = ".gitignore";
 
@@ -45,6 +47,16 @@ export const CLAUDE_GITIGNORE_BEGIN_SENTINEL =
 /** Line that closes the drm-harness managed ignore block. */
 export const CLAUDE_GITIGNORE_END_SENTINEL =
   "# END drm-harness managed ignores";
+
+/** Legacy opening sentinel of a block delivered under the old product name. */
+const LEGACY_GITIGNORE_BEGIN_SENTINEL = toLegacyName(
+  CLAUDE_GITIGNORE_BEGIN_SENTINEL,
+);
+
+/** Legacy closing sentinel of a block delivered under the old product name. */
+const LEGACY_GITIGNORE_END_SENTINEL = toLegacyName(
+  CLAUDE_GITIGNORE_END_SENTINEL,
+);
 
 /**
  * Ignore entries the push-down manages, in the order they are emitted.
@@ -113,7 +125,21 @@ export function mergeClaudeGitignore(currentText: string): string {
   const lines = toLines(normalizeLineEndings(currentText));
   const managedBlock = renderManagedBlock();
 
-  const beginIndex = lines.indexOf(CLAUDE_GITIGNORE_BEGIN_SENTINEL);
+  // Issue #1253: a destination that received the block under the old product
+  // name carries the legacy sentinels. When the renamed opener is absent, the
+  // legacy block is replaced in place by the renamed block, so no second block
+  // is appended; the legacy sentinels are derived from the renamed ones.
+  const legacy =
+    !lines.includes(CLAUDE_GITIGNORE_BEGIN_SENTINEL) &&
+    lines.includes(LEGACY_GITIGNORE_BEGIN_SENTINEL);
+  const opener = legacy
+    ? LEGACY_GITIGNORE_BEGIN_SENTINEL
+    : CLAUDE_GITIGNORE_BEGIN_SENTINEL;
+  const closer = legacy
+    ? LEGACY_GITIGNORE_END_SENTINEL
+    : CLAUDE_GITIGNORE_END_SENTINEL;
+
+  const beginIndex = lines.indexOf(opener);
   if (beginIndex === -1) {
     return appendManagedBlock(lines, managedBlock);
   }
@@ -122,9 +148,7 @@ export function mergeClaudeGitignore(currentText: string): string {
   // malformed block; only a closer at or after the opener delimits this one.
   // When no closer follows the opener the block is the opening line alone, so
   // every line after it is preserved as ordinary unmanaged content.
-  const endOffset = lines
-    .slice(beginIndex)
-    .indexOf(CLAUDE_GITIGNORE_END_SENTINEL);
+  const endOffset = lines.slice(beginIndex).indexOf(closer);
   const endIndex = endOffset === -1 ? beginIndex : beginIndex + endOffset;
 
   const merged = [
