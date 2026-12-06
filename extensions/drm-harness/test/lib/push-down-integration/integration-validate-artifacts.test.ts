@@ -165,6 +165,21 @@ describe("validate rule V4 (coverage artifact path)", () => {
     expect(rule(files(caller, ["python"]), V4).status).toBe("fail");
   });
 
+  it("follows no job of a reached local workflow outside the reader subset", () => {
+    const caller = CALLER_TEXT.replace(
+      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "./.github/workflows/a.yml",
+    );
+    const extra = {
+      ".github/workflows/a.yml":
+        "name: A\non: workflow_call\njobs: &shared\n  b:\n    uses: ./.github/workflows/b.yml\n",
+      ".github/workflows/b.yml":
+        "name: B\non: workflow_call\njobs:\n  t:\n    steps:\n      - run: echo artifacts/python/lcov.info\n",
+    };
+
+    expect(rule(files(caller, ["python"], extra), V4).status).toBe("fail");
+  });
+
   it("maps a bare csharp selection to its variant pack", () => {
     const manifest = {
       schemaVersion: "1.0.0",
