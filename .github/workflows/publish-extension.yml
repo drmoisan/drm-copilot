@@ -15,7 +15,7 @@ on:
       - ".github/workflows/publish-extension.yml"
 
 jobs:
-  drm-copilot-extension-tests:
+  drm-harness-extension-tests:
     name: Extension Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
@@ -38,7 +38,7 @@ jobs:
 
   publish:
     name: Publish to Marketplace
-    needs: drm-copilot-extension-tests
+    needs: drm-harness-extension-tests
     runs-on: ubuntu-latest
     # Issue #723: the gate step below may wait up to 244 minutes for npm; the job limit
     # sits above the step limit and below the 360-minute ceiling of GitHub-hosted runners.
@@ -66,7 +66,7 @@ jobs:
         run: npx --yes @vscode/vsce@^4.1.1 package
 
       # Issue #723: the extension ships a Codex MCP configuration that pins an exact
-      # @danmoisan/drm-copilot-mcp version, so the Marketplace publish runs only after npm
+      # @danmoisan/drm-harness-mcp version, so the Marketplace publish runs only after npm
       # lists that version. The script reads the pin from the bundled configuration that
       # 'vsce package' packed, polls npm once a minute for 244 minutes, and fails with a
       # recovery message when the pin is unreadable or the version is not listed in time.

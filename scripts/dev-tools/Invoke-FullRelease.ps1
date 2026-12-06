@@ -145,12 +145,12 @@ function Get-NpmVersion {
 function Set-CodexMcpVersionPin {
     <#
     .SYNOPSIS
-        Rewrites each Codex configuration to use one exact drm-copilot MCP
+        Rewrites each Codex configuration to use one exact drm-harness MCP
         package version.
     .DESCRIPTION
         Validates every supplied configuration before writing any of them. A
         configuration must contain exactly one npx argument entry for the
-        drm-copilot MCP package. Unpinned and previously pinned entries are
+        drm-harness MCP package. Unpinned and previously pinned entries are
         both accepted so the initial migration and later releases use the same
         deterministic update path.
     #>
@@ -164,8 +164,8 @@ function Set-CodexMcpVersionPin {
         [string]$Version
     )
 
-    $pinPattern = '(?m)^(?<prefix>\s*args\s*=\s*\[\s*"-y"\s*,\s*")@danmoisan/drm-copilot-mcp(?:@[^"\r\n]+)?(?<suffix>"\s*\]\s*)$'
-    $replacement = '${prefix}@danmoisan/drm-copilot-mcp@' + $Version + '${suffix}'
+    $pinPattern = '(?m)^(?<prefix>\s*args\s*=\s*\[\s*"-y"\s*,\s*")@danmoisan/drm-harness-mcp(?:@[^"\r\n]+)?(?<suffix>"\s*\]\s*)$'
+    $replacement = '${prefix}@danmoisan/drm-harness-mcp@' + $Version + '${suffix}'
     $pendingUpdates = @()
 
     foreach ($configPath in $ConfigPaths) {
@@ -176,7 +176,7 @@ function Set-CodexMcpVersionPin {
         $rawConfig = Get-Content -LiteralPath $configPath -Raw
         $pinMatches = [regex]::Matches($rawConfig, $pinPattern)
         if ($pinMatches.Count -ne 1) {
-            throw "Codex configuration '$configPath' must contain exactly one drm-copilot MCP args entry; found $($pinMatches.Count)."
+            throw "Codex configuration '$configPath' must contain exactly one drm-harness MCP args entry; found $($pinMatches.Count)."
         }
 
         $pendingUpdates += [pscustomobject]@{
@@ -186,7 +186,7 @@ function Set-CodexMcpVersionPin {
     }
 
     foreach ($update in $pendingUpdates) {
-        if ($PSCmdlet.ShouldProcess($update.Path, "Pin drm-copilot MCP package to $Version")) {
+        if ($PSCmdlet.ShouldProcess($update.Path, "Pin drm-harness MCP package to $Version")) {
             Set-Content -LiteralPath $update.Path -Value $update.Content -Encoding utf8NoBOM -NoNewline
         }
     }

@@ -38,9 +38,9 @@
 
 - [x] [P1-T1] Run the rename tool for the release surface in dry-run mode and record `<FEATURE>/evidence/other/rename-dryrun.<timestamp>.md`; compare the report with the release inventory (three workflows `publish-extension.yml`, `publish-mcp-npm.yml`, `verify-published-releases.yml`, the extension `PUBLISHING.md` and `CHANGELOG.md`, the `scripts/dev-tools` release scripts, and the packaging script).
   - Acceptance: the artifact lists every inventory path as claimed or `residual`; each `residual` release script is recorded as a gap for the residual child.
-- [ ] [P1-T2] Run the rename tool for the release surface in apply mode and record `<FEATURE>/evidence/other/rename-apply.<timestamp>.md`.
+- [x] [P1-T2] Run the rename tool for the release surface in apply mode and record `<FEATURE>/evidence/other/rename-apply.<timestamp>.md`.
   - Acceptance: `git status --porcelain` shows only paths named in the dry-run report, and the artifact records that no file was hand-edited; the released `[0.0.1]` section of `extensions/drm-harness/CHANGELOG.md` is byte-identical to its pre-sweep text via the tool's exclusion mechanism; the sweep leaves no `Publish-DrmCopilotExtension` path.
-- [ ] [P1-T3] [phase-gate] Run the phase gate per `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill and record `<FEATURE>/evidence/qa-gates/phase-gate.P1.<timestamp>.md`.
+- [x] [P1-T3] [phase-gate] Run the phase gate per `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill and record `<FEATURE>/evidence/qa-gates/phase-gate.P1.<timestamp>.md`.
   - Union: the mechanically updated suites in `## Test Dispositions` plus `tests/scripts/workflows/PublishMcpNpmWorkflow.Tests.ps1`; the evidence also records `scripts/dev-tools/run-actionlint.ps1` for `publish-mcp-npm.yml`.
 
 ### Phase 2 — Hand Design: OIDC Publish and Reconciliation Floor

@@ -46,7 +46,7 @@ Describe 'Resolve-ExtensionProjectRoot' {
             $null = $Raw
             switch ($LiteralPath) {
                 '/repo/package.json' { '{"name":"repo-package"}' }
-                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-copilot","engines":{"vscode":"^1.108.0"}}' }
+                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-harness","engines":{"vscode":"^1.108.0"}}' }
                 default { throw "Unexpected path: $LiteralPath" }
             }
         }
@@ -68,7 +68,7 @@ Describe 'Resolve-ExtensionProjectRoot' {
             $null = $Raw
             switch ($LiteralPath) {
                 '/repo/package.json' { '{"name":"repo-extension","engines":{"vscode":"^1.108.0"}}' }
-                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-copilot","engines":{"vscode":"^1.108.0"}}' }
+                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-harness","engines":{"vscode":"^1.108.0"}}' }
                 default { throw "Unexpected path: $LiteralPath" }
             }
         }
@@ -124,7 +124,7 @@ Describe 'Test-IsVsCodeExtensionManifest' {
     }
 
     It 'accepts a manifest with a vscode engine' {
-        $manifest = [pscustomobject]@{ name = 'drm-copilot'; engines = [pscustomobject]@{ vscode = '^1.108.0' } }
+        $manifest = [pscustomobject]@{ name = 'drm-harness'; engines = [pscustomobject]@{ vscode = '^1.108.0' } }
 
         Test-IsVsCodeExtensionManifest -Manifest $manifest | Should -BeTrue
     }

@@ -1,8 +1,8 @@
 Set-StrictMode -Version Latest
 
-Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
+Describe "Publish-DrmHarnessExtension.ps1 - local package/dry-run modes" {
     BeforeAll {
-        $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/powershell/Publish-DrmCopilotExtension.ps1")).Path
+        $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath "../../../scripts/powershell/Publish-DrmHarnessExtension.ps1")).Path
         # Dot-source the production script so its on-disk lines execute under Pester
         # coverage instrumentation. The script has no mandatory parameters (default
         # parameter set DryRun); the entry-point block is skipped because
@@ -31,7 +31,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Get-Content -MockWith {
                 param($LiteralPath, [switch]$Raw)
                 $null = $LiteralPath; $null = $Raw
-                return '{ "name": "drm-copilot", "version": "", "publisher": "", "engines": { "vscode": "" }, "main": "", "displayName": "", "description": "" }'
+                return '{ "name": "drm-harness", "version": "", "publisher": "", "engines": { "vscode": "" }, "main": "", "displayName": "", "description": "" }'
             }
 
             {
@@ -62,7 +62,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-ExtensionManifest -MockWith {
                 param($ManifestPath, $ExtensionDir)
                 $null = $ManifestPath; $null = $ExtensionDir
-                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-copilot'; version = '0.0.2' }
+                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-harness'; version = '0.0.2' }
             }
             Mock -CommandName Get-VsceListing -MockWith { return @('extension.js') }
             Mock -CommandName Invoke-VsceExe -MockWith {
@@ -90,7 +90,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-ExtensionManifest -MockWith {
                 param($ManifestPath, $ExtensionDir)
                 $null = $ManifestPath; $null = $ExtensionDir
-                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-copilot'; version = '0.0.2' }
+                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-harness'; version = '0.0.2' }
             }
             Mock -CommandName Get-VsceListing -MockWith { return @('extension.js') }
             Mock -CommandName Invoke-VsceExe -MockWith {
@@ -103,7 +103,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
 
             $result = Invoke-ExtensionPackage -Mode 'Package' -ExtensionDir '/repo/ext' -ManifestPath '/repo/ext/package.json' -VsixOutDir '/repo/artifacts/vsix' -SkipBuild
 
-            $result | Should -Match 'drm-copilot-0\.0\.2-.*\.vsix$'
+            $result | Should -Match 'drm-harness-0\.0\.2-.*\.vsix$'
             Should -Invoke -CommandName Invoke-VsceExe -Times 1 -Exactly
             $flattened = @($script:capturedVsceArgsList | ForEach-Object { $_ }) -join " "
             $flattened | Should -Match 'package'
@@ -126,7 +126,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
                 param($LiteralPath, [switch]$Raw)
                 $null = $LiteralPath; $null = $Raw
                 # Recommended keys present but null/empty so the validator reports them.
-                return '{ "name": "drm-copilot", "version": "0.0.2", "publisher": "DanMoisan", "engines": { "vscode": "^1.80.0" }, "main": "./out/extension.js", "displayName": "DRM Copilot", "description": "desc", "license": null, "repository": null, "categories": null }'
+                return '{ "name": "drm-harness", "version": "0.0.2", "publisher": "DanMoisan", "engines": { "vscode": "^1.80.0" }, "main": "./out/extension.js", "displayName": "DRM Harness", "description": "desc", "license": null, "repository": null, "categories": null }'
             }
             # Manifest exists; recommended files (LICENSE/CHANGELOG) absent, README present.
             Mock -CommandName Test-Path -MockWith {
@@ -140,7 +140,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
 
             $manifest = Test-ExtensionManifest -ManifestPath "/repo/ext/package.json" -ExtensionDir "/repo/ext"
 
-            $manifest.name | Should -Be 'drm-copilot'
+            $manifest.name | Should -Be 'drm-harness'
             $manifest.version | Should -Be '0.0.2'
             # Recommended fields and LICENSE/CHANGELOG absences are reported via warnings.
             Should -Invoke -CommandName Write-Warning -Times 1 -Exactly -ParameterFilter { $Message -match 'recommended fields' }
@@ -150,7 +150,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Get-Content -MockWith {
                 param($LiteralPath, [switch]$Raw)
                 $null = $LiteralPath; $null = $Raw
-                return '{ "name": "drm-copilot", "version": "0.0.2", "publisher": "DanMoisan", "engines": { "vscode": "^1.80.0" }, "main": "./out/extension.js", "displayName": "DRM Copilot", "description": "desc", "license": "MIT", "repository": "x", "categories": ["Other"] }'
+                return '{ "name": "drm-harness", "version": "0.0.2", "publisher": "DanMoisan", "engines": { "vscode": "^1.80.0" }, "main": "./out/extension.js", "displayName": "DRM Harness", "description": "desc", "license": "MIT", "repository": "x", "categories": ["Other"] }'
             }
             # Manifest exists; README absent.
             Mock -CommandName Test-Path -MockWith {
@@ -172,7 +172,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-ExtensionManifest -MockWith {
                 param($ManifestPath, $ExtensionDir)
                 $null = $ManifestPath; $null = $ExtensionDir
-                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-copilot'; version = '0.0.2' }
+                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-harness'; version = '0.0.2' }
             }
             Mock -CommandName Get-VsceListing -MockWith { return @('extension.js') }
             Mock -CommandName Push-Location -MockWith { param($Path) $null = $Path }
@@ -242,7 +242,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-ExtensionManifest -MockWith {
                 param($ManifestPath, $ExtensionDir)
                 $null = $ManifestPath; $null = $ExtensionDir
-                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-copilot'; version = '0.0.2' }
+                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-harness'; version = '0.0.2' }
             }
             Mock -CommandName Push-Location -MockWith { param($Path) $null = $Path }
             Mock -CommandName Pop-Location -MockWith { }
@@ -274,7 +274,7 @@ Describe "Publish-DrmCopilotExtension.ps1 - local package/dry-run modes" {
             Mock -CommandName Test-ExtensionManifest -MockWith {
                 param($ManifestPath, $ExtensionDir)
                 $null = $ManifestPath; $null = $ExtensionDir
-                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-copilot'; version = '0.0.2' }
+                return [pscustomobject]@{ publisher = 'DanMoisan'; name = 'drm-harness'; version = '0.0.2' }
             }
             Mock -CommandName Get-VsceListing -MockWith { return @('extension.js') }
             Mock -CommandName Invoke-NpmExe -MockWith { param([string[]]$NpmArgs) $null = $NpmArgs; return 0 }

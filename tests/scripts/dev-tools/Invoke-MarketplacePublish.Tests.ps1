@@ -76,7 +76,7 @@ Describe "Invoke-MarketplacePublish.ps1 - Invoke-MarketplacePublishGuarded" {
             $result | Should -Be 0
             Should -Invoke -CommandName Invoke-NpmExe -Times 1 -Exactly
             $npmFlat = @($script:capturedNpmArgsList | ForEach-Object { $_ }) -join " "
-            $npmFlat | Should -Match "extensions[\\/]drm-copilot"
+            $npmFlat | Should -Match "extensions[\\/]drm-harness"
             $npmFlat | Should -Not -Match "packages[\\/]mcp-server"
             $npmFlat | Should -Match "--no-git-tag-version"
             Should -Invoke -CommandName Invoke-GhExe -Times 1 -Exactly
