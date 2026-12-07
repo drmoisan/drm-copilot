@@ -325,7 +325,8 @@ function Invoke-ProductRenameRewrite {
         The loaded protected spans.
     .OUTPUTS
         PSCustomObject with Text, Changed, Total, and Counts (ordered: `from` to count, in the
-        token set's input order, occurrences only).
+        token set's input order, occurrences only; keys compare ordinally, so case variants are
+        counted separately).
     #>
     [CmdletBinding()]
     [OutputType([pscustomobject])]
@@ -349,7 +350,7 @@ function Invoke-ProductRenameRewrite {
         $tally[$occurrence.From] = $current + 1
     }
     [void]$builder.Append($Text, $position, $Text.Length - $position)
-    $counts = [ordered]@{}
+    $counts = [System.Collections.Specialized.OrderedDictionary]::new([System.StringComparer]::Ordinal)
     foreach ($from in $TokenSet.Order) {
         if ($tally.ContainsKey($from)) { $counts[$from] = $tally[$from] }
     }
