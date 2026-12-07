@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 BeforeDiscovery {
     $script:SurfaceRows = @('tool', 'runbook', 'extension', 'harness', 'python', 'push-down', 'release', 'residual' | ForEach-Object { @{ Name = $_; Expected = ($_ -ceq 'extension') } })
     $script:FolderForms = @('extensions/drm-copilot', 'extensions\drm-copilot', 'extensions\\drm-copilot', '"extensions","drm-copilot"', '"extensions", "drm-copilot"', "'extensions','drm-copilot'", "'extensions', 'drm-copilot'" | ForEach-Object { @{ Form = $_ } })
-    $script:ExclusionGlobs = @('.dev/completed/**', '.dev/archive/**', '.dev/potential/promoted/**', '.dev/epics/drm-harness-rename/**', '.dev/active/*/evidence/**', 'extensions/*/src/legacy-identity/**', 'extensions/*/test/legacy-identity/**', 'extensions/*/src/lib/push-down/legacy-name-mapping.ts', 'extensions/*/test/lib/push-down/legacy-name-mapping.test.ts', 'docs/drm-harness-rename-runbook.md' | ForEach-Object { @{ Glob = $_ } })
+    $script:ExclusionGlobs = @('.dev/completed/**', '.dev/archive/**', '.dev/potential/promoted/**', '.dev/epics/drm-harness-rename/**', '.dev/active/*/evidence/**', 'extensions/*/src/legacy-identity/**', 'extensions/*/test/legacy-identity/**', 'extensions/*/src/lib/push-down/legacy-name-mapping.ts', 'extensions/*/test/lib/push-down/legacy-name-mapping.test.ts', 'docs/drm-harness-rename-runbook.md', 'extensions/*/CHANGELOG.md' | ForEach-Object { @{ Glob = $_ } })
     $script:X6Rows = @(
         @{ Path = 'tests/scripts/workflows/CiWorkflow.Tests.ps1'; Surface = 'residual' }
         @{ Path = '.github/workflows/ci.yml'; Surface = 'residual' }

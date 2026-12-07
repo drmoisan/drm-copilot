@@ -242,7 +242,8 @@
     "extensions/*/test/legacy-identity/**",
     "extensions/*/src/lib/push-down/legacy-name-mapping.ts",
     "extensions/*/test/lib/push-down/legacy-name-mapping.test.ts",
-    "docs/drm-harness-rename-runbook.md"
+    "docs/drm-harness-rename-runbook.md",
+    "extensions/*/CHANGELOG.md"
   ],
   "epic_child_slugs": [
     "drm-harness-rename-tool-and-guard",
