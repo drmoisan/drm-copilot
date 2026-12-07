@@ -190,7 +190,7 @@ Add to devcontainer.json:
 
 **Keep workspace on a fast path**
 - Local Docker mounts the host checkout directly, while Linux volumes hold `.venv` and all three `node_modules` directories. Host edits are visible without rebuilding. Prefer the WSL2 backend and a checkout in the WSL filesystem for faster source I/O.
-- The old `drm-harness-workspace` volume is no longer used. Recover container-only changes from it before removing it.
+- The old `${localWorkspaceFolderBasename}-workspace` volume is no longer used. Recover container-only changes from it before removing it.
 
 **Rebuild after config changes**
 - `F1 → Dev Containers: Rebuild Container` to ensure extension set and mounts are applied.
