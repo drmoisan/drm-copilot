@@ -169,6 +169,27 @@ def test_containers_share_setup_and_verify_before_reporting_success(
     )
 
 
+def test_post_create_profile_uses_resolved_workspace_directory() -> None:
+    """The PowerShell profile gets the resolved workspace path, not a fixed one.
+
+    Codespaces mounts the checkout under the repository name and the local container
+    under the product name, so a literal path is wrong in one of the two.
+    """
+    source = _text(".devcontainer/post-create.sh")
+    assert "$env:WORKSPACE_DIR = '/workspaces/" not in source
+
+    # Collect each line that writes the profile; the first one sets the directory.
+    profile_writes = [
+        line
+        for line in source.splitlines()
+        if ">~/.config/powershell/Microsoft.PowerShell_profile.ps1" in line
+    ]
+    assert len(profile_writes) == 2
+    assert "env:WORKSPACE_DIR = '%s'" in profile_writes[0]
+    assert '"$WORKSPACE_DIR" >~/' in profile_writes[0]
+    assert "cat >>~/" in profile_writes[1]
+
+
 def test_codespaces_resources_and_image_managed_clis_are_preserved() -> None:
     """Codespaces keeps resources without floating features replacing image pins."""
     config = cast(
