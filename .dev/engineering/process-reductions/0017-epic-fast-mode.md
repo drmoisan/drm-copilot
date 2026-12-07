@@ -2069,6 +2069,107 @@ PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
         "6fa8f3d30ede95af7431741d434212d66beeefb83ab70185a8e31c3ff29b44ce",
 ````
 
+### Later Landing: #1252
+
+### Revert Block: tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py
+
+````Current
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1233. That change added the child CI opt-out
+# (`child_ci: integration_only`) paragraphs to the epic skill: a list item of
+# `## Epic Dependency Manifest`, a paragraph after item 6 of
+# `## Epic Integration Branch Lifecycle`, a kickoff paragraph and a paragraph
+# after `Epic-child CI verification (issue #1130)` in
+# `## Merge-on-Green Kickoff Parameter`, and a paragraph of
+# `## Epic-Level Checkpoint`. Only the skill digest moved; the agent digest is
+# unchanged and the pin stays live for both entries.
+#
+# RE-BASELINED by issue #1246. That change added one `Fast mode (issue #1246):`
+# paragraph to each of `## Epic Dependency Manifest`,
+# `## Merge-on-Green Kickoff Parameter`, `## Merge-Conflict Handling (Fan-In)`,
+# `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
+# epic skill. Only the skill digest moved; the agent digest is unchanged and the
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1252. The harness surface sweep of the drm-harness rename
+# (epic #1249) replaced the old product's MCP tool-name prefix with
+# `mcp__drm-harness__` in both files. Only that token rename moved both digests;
+# no other byte changed, and the pin stays live for both entries.
+PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
+    (
+        ".claude/agents/epic-orchestrator.md",
+        "af67b4070bdfed9065e98c3a85c904e4eb5e385b7ba4f1aae1eeff3ccf0f3350",
+    ),
+    (
+        ".claude/skills/epic-orchestrate/SKILL.md",
+        "2a6d56329fc8c8a30f4d5399cec2f899afc1d75b8fa76ecbf8c19ae9c895875d",
+````
+
+````Prior
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1233. That change added the child CI opt-out
+# (`child_ci: integration_only`) paragraphs to the epic skill: a list item of
+# `## Epic Dependency Manifest`, a paragraph after item 6 of
+# `## Epic Integration Branch Lifecycle`, a kickoff paragraph and a paragraph
+# after `Epic-child CI verification (issue #1130)` in
+# `## Merge-on-Green Kickoff Parameter`, and a paragraph of
+# `## Epic-Level Checkpoint`. Only the skill digest moved; the agent digest is
+# unchanged and the pin stays live for both entries.
+#
+# RE-BASELINED by issue #1246. That change added one `Fast mode (issue #1246):`
+# paragraph to each of `## Epic Dependency Manifest`,
+# `## Merge-on-Green Kickoff Parameter`, `## Merge-Conflict Handling (Fan-In)`,
+# `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
+# epic skill. Only the skill digest moved; the agent digest is unchanged and the
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
+PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
+    (
+        ".claude/agents/epic-orchestrator.md",
+        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
+    ),
+    (
+        ".claude/skills/epic-orchestrate/SKILL.md",
+        "465003ac0867c3d7681065d84c9d31ae849a37bbac75b8697e78d0b32bba709e",
+````
+
 ## Revert Steps
 
 1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file. Then delete each file marked `created` in `## Files Changed` together with its pack-manifest entry, and remove the 0017 row from `README.md`.
