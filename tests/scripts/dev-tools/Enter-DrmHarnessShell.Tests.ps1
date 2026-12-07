@@ -178,3 +178,56 @@ Describe "DrmHarnessPromptSupport.ps1" {
         }
     }
 }
+
+Describe "Enter-DrmHarnessShell.ps1" {
+    BeforeAll {
+        $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $PSCommandPath }
+        $script:DefaultRepoRoot = [System.IO.Path]::GetFullPath((Join-Path -Path $scriptRoot -ChildPath "../../.."))
+        $script:EntryScriptPath = Join-Path -Path $script:DefaultRepoRoot -ChildPath 'scripts' -AdditionalChildPath 'dev-tools', 'Enter-DrmHarnessShell.ps1'
+        . (Join-Path -Path $scriptRoot -ChildPath "../../../scripts/dev-tools/DrmHarnessPromptSupport.ps1")
+
+        # The support script defines these functions in the global scope; AfterAll removes them.
+        $script:SupportGlobalFunctions = @(
+            'Get-DrmHarnessNormalizedPath', 'Test-DrmHarnessPathWithinRepo', 'Get-DrmHarnessPromptPath',
+            'Get-DrmHarnessPromptText', 'Set-DrmHarnessPrompt', 'Resolve-DrmHarnessActivationScriptPath',
+            'Start-DrmHarnessPromptSession'
+        )
+
+        # The entry script dot-sources the support script again; the mock still takes precedence,
+        # so no environment is activated and no prompt is replaced.
+        Mock Start-DrmHarnessPromptSession { }
+    }
+
+    AfterAll {
+        foreach ($functionName in $script:SupportGlobalFunctions) {
+            Remove-Item -Path ("Function:\{0}" -f $functionName) -Force -ErrorAction SilentlyContinue
+        }
+    }
+
+    It "forwards explicit repository root, virtual environment, and prompt name values" {
+        # Arrange: fixture paths that are never created or read.
+        $repoRoot = Join-Path ([System.IO.Path]::GetPathRoot($script:DefaultRepoRoot)) 'enter-drmharnessshell-entry'
+        $venvPath = Join-Path $repoRoot 'custom-venv'
+
+        # Act
+        & $script:EntryScriptPath -RepoRootPath $repoRoot -VirtualEnvironmentPath $venvPath -PromptName 'fixture-prompt'
+
+        # Assert
+        Should -Invoke Start-DrmHarnessPromptSession -Times 1 -Exactly -ParameterFilter {
+            $RepoRootPath -ceq $repoRoot -and $VirtualEnvironmentPath -ceq $venvPath -and $PromptName -ceq 'fixture-prompt'
+        }
+    }
+
+    It "forwards the repository root, its .venv, and drm-harness when no argument is given" {
+        # Arrange
+        $expectedVenvPath = Join-Path $script:DefaultRepoRoot '.venv'
+
+        # Act
+        & $script:EntryScriptPath
+
+        # Assert
+        Should -Invoke Start-DrmHarnessPromptSession -Times 1 -Exactly -ParameterFilter {
+            $RepoRootPath -ceq $script:DefaultRepoRoot -and $VirtualEnvironmentPath -ceq $expectedVenvPath -and $PromptName -ceq 'drm-harness'
+        }
+    }
+}
