@@ -6,7 +6,7 @@ Generated projection of `artifacts/orchestration/epic-orchestrator-state.json`. 
 - Integration branch: `epic/drm-harness-rename-integration`
 - Fast mode: true (source: argument); child CI: integration_only
 - Current wave: 4
-- Last updated: 2026-12-09T03:10:21Z
+- Last updated: 2026-12-09T14:54:41Z
 
 | feature_folder | issue_num | wave | merge_status | PR | merge_commit_sha | worktree_created_at | pr_opened_at | merge_confirmed_at | worktree_removed_at |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,4 +19,4 @@ Generated projection of `artifacts/orchestration/epic-orchestrator-state.json`. 
 | 1253-drm-harness-push-down-compatibility | 1253 | 3 | worktree_removed | none (fast mode direct merge) | 06332e613e1d90897fd2a067253747cfbc2a1348 | 2026-12-06T17:32:23Z | none | 2026-12-06T20:08:39Z | 2026-12-06T20:09:34Z |
 | 1257-drm-harness-residual-sweep-and-guard-enforcement | 1257 | 4 | worktree_removed | none (fast mode direct merge) | 075e380c457a4733dce23cf988125a829092ef25 | 2026-12-06T20:10:48Z | none | 2026-12-09T03:08:20Z | 2026-12-09T03:10:21Z |
 
-Integration pull request into `main`: not opened.
+Integration pull request into `main`: [#1282](https://github.com/drmoisan/drm-copilot/pull/1282), merged as 18eda70ab04f04b1ec36211e0009ce387048980d.
