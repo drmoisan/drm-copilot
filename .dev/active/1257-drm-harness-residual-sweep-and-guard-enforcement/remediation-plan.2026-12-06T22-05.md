@@ -64,7 +64,7 @@ Ordering decision: the whole-tree zero-change dry run and the guard run come aft
   - The two CI-only bats nodes already listed in `pending-integration.2026-12-06T21-17.md`.
   - Any shell-tool absence from P0-T4.
   The record states that no CI was dispatched. The existing evidence file is not edited. Acceptance: the file exists, names CR-6 and CR-7, and every other evidence file is byte-unchanged against `HEAD`.
-- [ ] [P1-T8] [phase-gate] Remediation gate, in phase-gate form, on the committed Phase 1 tree, recorded in `<FEATURE>/evidence/qa-gates/remediation-gate.<timestamp>.md`. Run stages 1 to 6 across the repository:
+- [x] [P1-T8] [phase-gate] Remediation gate, in phase-gate form, on the committed Phase 1 tree, recorded in `<FEATURE>/evidence/qa-gates/remediation-gate.<timestamp>.md`. Run stages 1 to 6 across the repository:
   - Format: PoshQC format check, Black check, the Prettier checks, and `shfmt -d` on `.devcontainer/post-create.sh`.
   - Lint: PoshQC analyzer, `Invoke-PoshQCLeakScan`, Ruff, ESLint, and shellcheck.
   - Type check: Pyright and tsc.
