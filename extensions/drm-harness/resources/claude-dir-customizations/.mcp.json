@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "drm-harness": {
+      "command": "npx",
+      "args": ["-y", "@danmoisan/drm-harness-mcp"]
+    }
+  }
+}

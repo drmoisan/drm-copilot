@@ -24,7 +24,7 @@ from scripts.dev_tools.skill_bundle_contract_cli import load_repository_inputs
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 _CI_GATE_PARSER = ".claude/lib/ci-gate/Invoke-CiGateParser.ps1"
 _TYPESCRIPT_ROOT_FOLDERS_FILE = (
-    _REPO_ROOT / "extensions/drm-copilot/src/lib/push-down/claude-customizations.ts"
+    _REPO_ROOT / "extensions/drm-harness/src/lib/push-down/claude-customizations.ts"
 )
 _MUTATION_SCRIPT = ".claude/lib/bash/mutate-parallel-run.sh"
 

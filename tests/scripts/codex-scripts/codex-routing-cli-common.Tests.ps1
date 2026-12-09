@@ -27,7 +27,7 @@ Describe 'codex-routing-cli-common.ps1 (issue #697)' {
     Context 'module candidates' {
         It 'selects the first candidate when both candidates exist' {
             $first = Join-Path $script:RepoRoot '.claude/lib/codex-routing/CodexTopology.psm1'
-            $second = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/lib/codex-routing/CodexTopology.psm1'
+            $second = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/lib/codex-routing/CodexTopology.psm1'
 
             Resolve-CodexRoutingModulePath -Candidate @($first, $second) | Should -Be $first
         }

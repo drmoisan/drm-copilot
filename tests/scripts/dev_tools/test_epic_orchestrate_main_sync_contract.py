@@ -31,12 +31,12 @@ CODEX_HEADING = "## Integration Branch and Child Worktrees"
 
 CLAUDE_SKILL_PATH = ".claude/skills/epic-orchestrate/SKILL.md"
 CLAUDE_BUNDLE_PATH = (
-    "extensions/drm-copilot/resources/claude-customizations/"
+    "extensions/drm-harness/resources/claude-customizations/"
     ".claude/skills/epic-orchestrate/SKILL.md"
 )
 CODEX_SKILL_PATH = ".agents/skills/epic-orchestrate/SKILL.md"
 CODEX_BUNDLE_PATH = (
-    "extensions/drm-copilot/resources/codex-and-agents-customizations/"
+    "extensions/drm-harness/resources/codex-and-agents-customizations/"
     ".agents/skills/epic-orchestrate/SKILL.md"
 )
 

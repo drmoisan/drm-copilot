@@ -8,22 +8,22 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.catalog import SchemaCatalog, load_catalog
-from drm_copilot_discovery.profile_v2 import ProfileV2, parse_profile_v2
-from drm_copilot_discovery.source_read_models import (
+from drm_harness_discovery.catalog import SchemaCatalog, load_catalog
+from drm_harness_discovery.profile_v2 import ProfileV2, parse_profile_v2
+from drm_harness_discovery.source_read_models import (
     ReadGrant,
     ReadSelection,
     SourceReadLimits,
     SourceReadRequest,
 )
-from drm_copilot_discovery.source_reads import SourceReader
+from drm_harness_discovery.source_reads import SourceReader
 
 from tests.discovery_runtime.test_profile_v2 import profile_document
 from tests.discovery_runtime.test_snapshot_io import MemoryStore
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.snapshot_io import WorkspaceBytes
-    from drm_copilot_discovery.source_read_models import ReadOperation
+    from drm_harness_discovery.snapshot_io import WorkspaceBytes
+    from drm_harness_discovery.source_read_models import ReadOperation
 
 
 @pytest.fixture(scope="module")

@@ -6,7 +6,7 @@ import re
 from itertools import product
 
 import pytest
-from drm_copilot_discovery.analyzer.source_text import (
+from drm_harness_discovery.analyzer.source_text import (
     Detection,
     build_evidence_id,
     build_evidence_record,

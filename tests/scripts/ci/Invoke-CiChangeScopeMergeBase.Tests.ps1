@@ -248,7 +248,7 @@ Describe 'Invoke-CiChangeScope.ps1 merge-base fallback (issue #973)' {
             @{ Case = 'push'; EventName = 'push'; HeadRepository = 'drmoisan/drm-copilot'; Reason = 'EVENT_NOT_PULL_REQUEST' }
             @{ Case = 'merge_group'; EventName = 'merge_group'; HeadRepository = 'drmoisan/drm-copilot'; Reason = 'EVENT_NOT_PULL_REQUEST' }
             @{ Case = 'workflow_dispatch'; EventName = 'workflow_dispatch'; HeadRepository = 'drmoisan/drm-copilot'; Reason = 'EVENT_NOT_PULL_REQUEST' }
-            @{ Case = 'a fork pull request'; EventName = 'pull_request'; HeadRepository = 'someone/drm-copilot'; Reason = 'FORK_PULL_REQUEST' }
+            @{ Case = 'a fork pull request'; EventName = 'pull_request'; HeadRepository = 'someone/drm-harness'; Reason = 'FORK_PULL_REQUEST' }
         ) {
             $state = Get-TestScenario
             $state.Context.EventName = $EventName

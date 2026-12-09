@@ -11,8 +11,8 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot 'DocsAuthoringRoles.Helpers.ps1')
     $script:Set = Get-DocsAuthoringNamedSet
-    $script:SettingsCopies = @('.claude/settings.json', 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json')
-    $script:RoutingCopies = @('config/orchestration-routing.json', 'extensions/drm-copilot/resources/config/orchestration-routing.json', 'extensions/drm-copilot/resources/claude-customizations/config/orchestration-routing.json')
+    $script:SettingsCopies = @('.claude/settings.json', 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json')
+    $script:RoutingCopies = @('config/orchestration-routing.json', 'extensions/drm-harness/resources/config/orchestration-routing.json', 'extensions/drm-harness/resources/claude-customizations/config/orchestration-routing.json')
     $script:StopMatcher = 'docs-architect|docs-author|docs-reconciler|docs-coverage-reviewer'
     $script:StopCommand = 'pwsh -NoProfile -File .claude/hooks/validate-docs-role-output.ps1'
     $script:WriteMatcher = 'Write|Edit|MultiEdit|NotebookEdit|Bash'
@@ -34,7 +34,7 @@ AfterAll {
 Describe 'documentation role hook registration' {
     It 'registers exactly one SubagentStop group for the docs roles in <Path>' -ForEach @(
         @{ Path = '.claude/settings.json' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json' }
     ) {
         # Act
         $settings = Read-DocsAuthoringText -RelativePath $Path | ConvertFrom-Json
@@ -46,7 +46,7 @@ Describe 'documentation role hook registration' {
     It 'registers exactly one PreToolUse write-scope group in <Path>' -ForEach @(
         # Issue #1159: PreToolUse groups are registered in the dispatcher registry, not in settings.json.
         @{ Path = '.claude/hooks/pretooluse-dispatch.json' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json' }
     ) {
         # Act
         $settings = Read-DocsAuthoringText -RelativePath $Path | ConvertFrom-Json
@@ -96,7 +96,7 @@ Describe 'docs_operations routing block' {
             if ($agent -eq 'root') { if (@($script:Operations[$skill]['mcp_tools']).Count -gt 0) { "$skill is root but lists tools" }; continue }
             $text = Read-DocsAuthoringText -RelativePath (Get-DocsAuthoringAgentPath -Role $agent).Claude
             $held = @(Get-DocsFrontMatterList -Text $text -Key 'tools')
-            foreach ($tool in @($script:Operations[$skill]['mcp_tools'])) { if ($held -notcontains "mcp__drm-copilot__$tool") { "$skill lists $tool, which $agent does not hold" } }
+            foreach ($tool in @($script:Operations[$skill]['mcp_tools'])) { if ($held -notcontains "mcp__drm-harness__$tool") { "$skill lists $tool, which $agent does not hold" } }
         }
 
         # Assert
@@ -113,8 +113,8 @@ Describe 'docs_operations routing block' {
 
     It 'carries the docs_operations block in <Path>' -ForEach @(
         @{ Path = 'config/orchestration-routing.json' }
-        @{ Path = 'extensions/drm-copilot/resources/config/orchestration-routing.json' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/config/orchestration-routing.json' }
+        @{ Path = 'extensions/drm-harness/resources/config/orchestration-routing.json' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/config/orchestration-routing.json' }
     ) {
         # Act
         $document = Read-DocsAuthoringText -RelativePath $Path | ConvertFrom-Json -AsHashtable

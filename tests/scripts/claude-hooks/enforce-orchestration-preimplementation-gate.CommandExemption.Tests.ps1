@@ -176,7 +176,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 command exemption (is
         It 'denies an exempt operand paired with a <Extension> production operand' -ForEach @(
             @{ Extension = '.ps1'; Command = 'git add .dev/epics/2026-08-24-sample-epic/epic.md scripts/powershell/Sample.ps1' }
             @{ Extension = '.py'; Command = 'git add .dev/epics/2026-08-24-sample-epic/epic.md scripts/dev_tools/sample_module.py' }
-            @{ Extension = '.ts'; Command = 'git add .dev/epics/2026-08-24-sample-epic/epic.md extensions/drm-copilot/src/lib/sample.ts' }
+            @{ Extension = '.ts'; Command = 'git add .dev/epics/2026-08-24-sample-epic/epic.md extensions/drm-harness/src/lib/sample.ts' }
             @{ Extension = '.cs'; Command = 'git add .dev/epics/2026-08-24-sample-epic/epic.md src/TaskMaster.Domain/Sample.cs' }
         ) {
             # Act

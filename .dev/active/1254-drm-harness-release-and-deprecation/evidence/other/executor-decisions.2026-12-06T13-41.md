@@ -1,0 +1,14 @@
+# Executor Decisions (plan-to-delivery deviations)
+
+Timestamp: 2026-12-06T13-41
+
+Autonomous mode applies; each decision uses the recommended option and continues.
+
+1. Tool interface names. The plan names no parameter spellings; the delivered tool provides `-Surface release`, `-DryRun`, `-Apply`, `-ReportPath`, a guard script, and `scripts/product-rename/enforced/release.json` as the marker (see tool-interface evidence). No stop-and-report condition applies.
+2. Surface-claim check before apply. The dry-run report's Cross-Surface References table is `None`, release has `reference_follow_through: false`, and all 16 changed files are release-surface paths; no file owned by another surface is rewritten.
+3. Clean tree before apply. The tool refuses `-Apply` on a dirty tree (`PRODUCT_RENAME_TREE_DIRTY`), so the Phase 0 and dry-run evidence and the plan check-offs are committed before apply. This adds a commit, not a task.
+4. Exclusion mechanism for the released CHANGELOG section (H3). The apply path has no per-file or per-segment exclusion for the release surface (the extension surface excludes `extensions/*/CHANGELOG.md`, the release surface does not, and protected spans live in the tool's tables, which this child must not edit). The dry-run shows the sweep rewrites old-name text inside the released `[0.0.1]` section. Decision: after apply, restore the `[0.0.1]` section byte-for-byte from the pre-sweep commit (a restoration, not new content), and use the marker `exclude` glob mechanism (`extensions/drm-harness/CHANGELOG.md`) for the guard so the intentional old-name text in the CHANGELOG is tolerated. The restoration is recorded in the rename-apply evidence.
+5. P2-T1 and P2-T2 already satisfied. On this base `publish-extension.yml` already publishes with `vsce publish --oidc`, grants `contents: read` and `id-token: write` at the publish job, has no `VSCE_PAT`, and keeps the `v*` tag guard; `tests/scripts/workflows/PublishExtensionWorkflow.Tests.ps1` already exists with the planned cases except `needs` naming an existing job. P2-T1 therefore needs no workflow edit beyond the sweep and its acceptance (actionlint) is verified; P2-T2 extends the existing suite with the one missing case rather than creating the file.
+6. Baseline failures. The Phase 0 Pester baseline has 4 failing tests, all in release-surface-owned test files and all caused by the extension move leaving pre-rename tokens in release files; they are expected to pass after the sweep. They are not pending-integration items (owned by this surface).
+7. Unclaimed release script. `scripts/ci/Wait-PinnedMcpServerVersion.ps1` and its test carry old-name tokens and fall to the residual surface; recorded as a gap for the residual child.
+8. Evidence stamps. Reports written through `-ReportPath` carry no `Timestamp:` fields, so each is accompanied by a wrapper artifact with the required fields.

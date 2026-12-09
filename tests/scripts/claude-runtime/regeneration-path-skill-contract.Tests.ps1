@@ -8,7 +8,7 @@
 .DESCRIPTION
     The regenerate path, its default-off boundary, and its attempt accounting live in prose, and
     prose can be deleted or moved without any other test noticing. Each row reads one .claude file
-    and its bundle copy under extensions/drm-copilot/resources/claude-customizations/, extracts the
+    and its bundle copy under extensions/drm-harness/resources/claude-customizations/, extracts the
     owning scope from the raw text (a level-two section ends at the next level-two heading, a
     level-three subsection at the next heading of any level, a numbered item at the next column-0
     numbered start), collapses whitespace, and compares ordinally with String.Contains, because a
@@ -18,7 +18,7 @@
 #>
 
 BeforeDiscovery {
-    $bundle = 'extensions/drm-copilot/resources/claude-customizations/'
+    $bundle = 'extensions/drm-harness/resources/claude-customizations/'
     $script:Surface = @(@{ Prefix = '' }, @{ Prefix = $bundle })
 
     $orchestrate = '.claude/skills/orchestrate/SKILL.md'
@@ -298,7 +298,7 @@ Describe 'regenerate-path skill contract (issue #1156)' {
 
         It 'does not ship <Path>' -ForEach @(
             @{ Path = 'config/orchestration-regeneration.json' }
-            @{ Path = 'extensions/drm-copilot/resources/config/orchestration-regeneration.json' }
+            @{ Path = 'extensions/drm-harness/resources/config/orchestration-regeneration.json' }
         ) {
             # Assert
             Test-Path -LiteralPath (Join-Path $script:RepoRoot $Path) | Should -BeFalse

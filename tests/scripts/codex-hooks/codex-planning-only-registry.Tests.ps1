@@ -117,8 +117,8 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
 
     It 'allows any tool with a missing registry when no checkpoint or attestation is present' {
         $payloads = @(
-            (ConvertTo-PlanningPayload -ToolName 'mcp__drm-copilot__validate_orchestration_artifacts' -ToolInput @{ artifact_type = 'plan' })
-            (ConvertTo-PlanningPayload -ToolName 'mcp__drm-copilot__unregistered_tool' -ToolInput @{})
+            (ConvertTo-PlanningPayload -ToolName 'mcp__drm-harness__validate_orchestration_artifacts' -ToolInput @{ artifact_type = 'plan' })
+            (ConvertTo-PlanningPayload -ToolName 'mcp__drm-harness__unregistered_tool' -ToolInput @{})
             (ConvertTo-PlanningPayload -ToolName 'Bash' -ToolInput @{ command = 'git reset --hard' })
             (ConvertTo-PlanningPayload -ToolName 'Edit' -ToolInput @{ file_path = 'src/service.py' })
         )
@@ -130,7 +130,7 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
     }
 
     It 'allows an mcp__ tool with a missing registry on a non-preparation route' {
-        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-copilot__validate_orchestration_artifacts' -ToolInput @{ artifact_type = 'plan' }
+        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-harness__validate_orchestration_artifacts' -ToolInput @{ artifact_type = 'plan' }
 
         Invoke-EpicPlanningOnlyDecision `
             -PayloadRaw $payload `
@@ -167,12 +167,12 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
     }
 
     It 'allows lifecycle tool <Tool> with a missing registry in preparation mode' -ForEach @(
-        @{ Tool = 'mcp__drm-copilot__new_potential_entry' }
-        @{ Tool = 'mcp__drm-copilot__new_potential_bug_entry' }
-        @{ Tool = 'mcp__drm-copilot__potential_to_issue' }
-        @{ Tool = 'mcp__drm-copilot__new_active_feature_folder' }
-        @{ Tool = 'mcp__drm-copilot__resolve_atomic_plan_prompt' }
-        @{ Tool = 'mcp__drm-copilot__resolve_execute_hard_lock_prompt' }
+        @{ Tool = 'mcp__drm-harness__new_potential_entry' }
+        @{ Tool = 'mcp__drm-harness__new_potential_bug_entry' }
+        @{ Tool = 'mcp__drm-harness__potential_to_issue' }
+        @{ Tool = 'mcp__drm-harness__new_active_feature_folder' }
+        @{ Tool = 'mcp__drm-harness__resolve_atomic_plan_prompt' }
+        @{ Tool = 'mcp__drm-harness__resolve_execute_hard_lock_prompt' }
     ) {
         $payload = ConvertTo-PlanningPayload -ToolName $Tool -ToolInput @{ workspace_root = $script:RepoRoot } -Cwd $script:RepoRoot
 
@@ -186,7 +186,7 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
 
     It 'denies a lifecycle tool whose workspace_root differs from the attested cwd with a missing registry' {
         $otherRoot = Join-Path $script:RepoRoot 'tests'
-        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-copilot__new_potential_entry' -ToolInput @{ workspace_root = $otherRoot } -Cwd $script:RepoRoot
+        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-harness__new_potential_entry' -ToolInput @{ workspace_root = $otherRoot } -Cwd $script:RepoRoot
 
         $decision = Invoke-EpicPlanningOnlyDecision `
             -PayloadRaw $payload `
@@ -199,15 +199,15 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
     }
 
     It 'denies <Tool> with a reason naming the missing registry in preparation mode' -ForEach @(
-        @{ Tool = 'mcp__drm-copilot__validate_orchestration_artifacts' }
-        @{ Tool = 'mcp__drm_copilot__validate_orchestration_artifacts' }
-        @{ Tool = 'mcp__drm-copilot__resolve_orchestration_topology' }
-        @{ Tool = 'mcp__drm_copilot__resolve_orchestration_topology' }
-        @{ Tool = 'mcp__drm-copilot__resolve_provider_routing' }
-        @{ Tool = 'mcp__drm_copilot__resolve_provider_routing' }
-        @{ Tool = 'mcp__drm-copilot__transition_prepared_orchestration' }
-        @{ Tool = 'mcp__drm_copilot__transition_prepared_orchestration' }
-        @{ Tool = 'mcp__drm-copilot__unregistered_tool' }
+        @{ Tool = 'mcp__drm-harness__validate_orchestration_artifacts' }
+        @{ Tool = 'mcp__drm_harness__validate_orchestration_artifacts' }
+        @{ Tool = 'mcp__drm-harness__resolve_orchestration_topology' }
+        @{ Tool = 'mcp__drm_harness__resolve_orchestration_topology' }
+        @{ Tool = 'mcp__drm-harness__resolve_provider_routing' }
+        @{ Tool = 'mcp__drm_harness__resolve_provider_routing' }
+        @{ Tool = 'mcp__drm-harness__transition_prepared_orchestration' }
+        @{ Tool = 'mcp__drm_harness__transition_prepared_orchestration' }
+        @{ Tool = 'mcp__drm-harness__unregistered_tool' }
     ) {
         $payload = ConvertTo-PlanningPayload -ToolName $Tool -ToolInput @{ workspace_root = $script:RepoRoot }
 
@@ -223,14 +223,14 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
     }
 
     It 'allows semantic tool <Tool> with the committed registry in preparation mode' -ForEach @(
-        @{ Tool = 'mcp__drm-copilot__validate_orchestration_artifacts' }
-        @{ Tool = 'mcp__drm_copilot__validate_orchestration_artifacts' }
-        @{ Tool = 'mcp__drm-copilot__resolve_orchestration_topology' }
-        @{ Tool = 'mcp__drm_copilot__resolve_orchestration_topology' }
-        @{ Tool = 'mcp__drm-copilot__resolve_provider_routing' }
-        @{ Tool = 'mcp__drm_copilot__resolve_provider_routing' }
-        @{ Tool = 'mcp__drm-copilot__transition_prepared_orchestration' }
-        @{ Tool = 'mcp__drm_copilot__transition_prepared_orchestration' }
+        @{ Tool = 'mcp__drm-harness__validate_orchestration_artifacts' }
+        @{ Tool = 'mcp__drm_harness__validate_orchestration_artifacts' }
+        @{ Tool = 'mcp__drm-harness__resolve_orchestration_topology' }
+        @{ Tool = 'mcp__drm_harness__resolve_orchestration_topology' }
+        @{ Tool = 'mcp__drm-harness__resolve_provider_routing' }
+        @{ Tool = 'mcp__drm_harness__resolve_provider_routing' }
+        @{ Tool = 'mcp__drm-harness__transition_prepared_orchestration' }
+        @{ Tool = 'mcp__drm_harness__transition_prepared_orchestration' }
     ) {
         $payload = ConvertTo-PlanningPayload -ToolName $Tool -ToolInput @{ workspace_root = $script:RepoRoot }
 
@@ -242,7 +242,7 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
     }
 
     It 'throws for a semantic tool when the registry fixture is invalid' {
-        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-copilot__validate_orchestration_artifacts' -ToolInput @{ workspace_root = $script:RepoRoot }
+        $payload = ConvertTo-PlanningPayload -ToolName 'mcp__drm-harness__validate_orchestration_artifacts' -ToolInput @{ workspace_root = $script:RepoRoot }
 
         {
             Invoke-EpicPlanningOnlyDecision `
@@ -280,7 +280,7 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
 
             # Act
             try {
-                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:MissingRegistryPath -SemanticIds @('drm-copilot.validate_orchestration_artifacts')
+                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:MissingRegistryPath -SemanticIds @('drm-harness.validate_orchestration_artifacts')
             } catch {
                 $caught = $_
             }
@@ -296,14 +296,14 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
 
             # Act
             try {
-                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:InvalidOperationRegistryPath -SemanticIds @('drm-copilot.validate_orchestration_artifacts')
+                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:InvalidOperationRegistryPath -SemanticIds @('drm-harness.validate_orchestration_artifacts')
             } catch {
                 $caught = $_
             }
 
             # Assert
             $caught | Should -Not -BeNullOrEmpty -Because 'a registry entry with a mismatched operation must throw'
-            $caught.Exception.Message | Should -BeExactly "EPIC_PLANNING_ONLY_BLOCKED: semantic MCP id 'drm-copilot.validate_orchestration_artifacts' has an invalid operation."
+            $caught.Exception.Message | Should -BeExactly "EPIC_PLANNING_ONLY_BLOCKED: semantic MCP id 'drm-harness.validate_orchestration_artifacts' has an invalid operation."
         }
 
         It 'throws the exact invalid-transport-alias message' {
@@ -312,14 +312,14 @@ Describe 'enforce-epic-planning-only.ps1 loads the semantic MCP registry lazily 
 
             # Act
             try {
-                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:InvalidAliasRegistryPath -SemanticIds @('drm-copilot.validate_orchestration_artifacts')
+                Get-EpicPlanningRegisteredMcpTool -RegistryPath $script:InvalidAliasRegistryPath -SemanticIds @('drm-harness.validate_orchestration_artifacts')
             } catch {
                 $caught = $_
             }
 
             # Assert
             $caught | Should -Not -BeNullOrEmpty -Because 'a registry entry with a foreign transport alias must throw'
-            $caught.Exception.Message | Should -BeExactly "EPIC_PLANNING_ONLY_BLOCKED: semantic MCP id 'drm-copilot.validate_orchestration_artifacts' has an invalid transport alias."
+            $caught.Exception.Message | Should -BeExactly "EPIC_PLANNING_ONLY_BLOCKED: semantic MCP id 'drm-harness.validate_orchestration_artifacts' has an invalid transport alias."
         }
     }
 }

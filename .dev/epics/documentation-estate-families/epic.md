@@ -7,7 +7,7 @@ created_at: 2026-11-23T05:33:36Z
 # this folder.
 intent:
   epic_type: enabler
-  business_outcome_hypothesis: A consumer repository can plan, author, lint, review on a cadence, and prove completeness of a full production documentation estate (families such as onboarding, administration, security, operations, service management, architecture and ADRs, in addition to surface reference) through the drm-copilot documentation workflow, without bespoke per-repository tooling.
+  business_outcome_hypothesis: A consumer repository can plan, author, lint, review on a cadence, and prove completeness of a full production documentation estate (families such as onboarding, administration, security, operations, service management, architecture and ADRs, in addition to surface reference) through the drm-harness documentation workflow, without bespoke per-repository tooling.
   leading_indicators:
     - A fixture repository with a required family that has no page and no recorded exclusion fails docs-complete naming the family, and passes after a page or an exclusion is recorded.
     - The init-written _docs-quality.yml runs markdown lint and a pinned, hash-verified Vale binary, and a page containing a hyperbole term fails the tonality rule.
@@ -16,7 +16,7 @@ intent:
     - No new Python; the docs library stays PowerShell 7.4 (or bash), and TypeScript is used only for MCP and extension command surfaces.
     - Framework code is domain-neutral; repository specificity is runtime configuration in the docs profile.
     - Tested code reads no wall clock; calendar checks take an injected clock.
-    - Bundle copies under extensions/drm-copilot/resources/ and the Codex, Claude, and Copilot surfaces stay in parity per config/harness-parity-matrix.json and the harness generator.
+    - Bundle copies under extensions/drm-harness/resources/ and the Codex, Claude, and Copilot surfaces stay in parity per config/harness-parity-matrix.json and the harness generator.
     - Line coverage >= 85% on new PowerShell (no branch gate) and line >= 85% / branch >= 75% on new TypeScript; files stay within the 500/700/800 line tiers.
 features:
   - issue_num: 1218
@@ -47,7 +47,7 @@ features:
 
 ## Goal
 
-Extend the drm-copilot documentation workflow from a surface-driven reference generator into a
+Extend the drm-harness documentation workflow from a surface-driven reference generator into a
 workflow that can plan and prove a full production documentation estate: documentation
 families, review cadence, prose and Markdown lint in CI, and an epic-scale route for large
 estates. The reference estate in the `rgf-forecast` repository

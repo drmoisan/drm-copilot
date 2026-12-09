@@ -7,11 +7,11 @@
 ### File Analysis
 
 - `.github/agents/atomic_planning.agent.md`
-  - Compared against `extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md`; root and bundle diverge in allowed tool surface.
+  - Compared against `extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md`; root and bundle diverge in allowed tool surface.
 - `.github/agents/csharp-typed-engineer.agent.md`
   - Compared against bundled mirror; bundle retains `execute/awaitTerminal` while root does not.
 - `.github/agents/mentor.agent.md`
-  - Compared against bundled mirror; root adds `'drmcopilotextension/*'` while the bundle remains read-only.
+  - Compared against bundled mirror; root adds `'drmharnessextension/*'` while the bundle remains read-only.
 - `.github/agents/staged-review.agent.md`
   - Compared against bundled mirror; root references MCP-based policy-audit template resolution while bundle references a repo-local template path.
 - `.github/codex/execute-hard-lock.prompt.md`
@@ -33,7 +33,7 @@
 
 ### Code Search Results
 
-- `.github/**` vs `extensions/drm-copilot/resources/customizations/.github/**`
+- `.github/**` vs `extensions/drm-harness/resources/customizations/.github/**`
   - Scoped inventory found `9` content divergences, `3` root-only files, `96` line-ending-only differences, `0` mirror-only files, and `1` exact byte-for-byte match in the current checkout.
 - `collect_pr_context|scripts.dev_tools.pr_context.collector|resolve_policy_audit_template_asset`
   - The divergent files cluster around three contract themes: PR-context collection surface, policy-audit template resolution surface, and direct command/tool exposure in agent metadata.
@@ -89,8 +89,8 @@ The substantive divergences are not random. They fall into these groups:
 ### Complete Examples
 
 ```diff
-diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-copilot/resources/customizations/.github/agents/staged-review.agent.md
--   - MCP server `drmCopilotExtension` tool `resolve_policy_audit_template_asset` with the selector appropriate to the needed artifact:
+diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/staged-review.agent.md
+-   - MCP server `drmHarnessExtension` tool `resolve_policy_audit_template_asset` with the selector appropriate to the needed artifact:
 -      - `asset: template` for `policy-audit.yyyy-MM-ddTHH-mm.md`
 -      - `asset: code-review-template` for `code-review.yyyy-MM-ddTHH-mm.md`
 -      - `asset: feature-audit-template` for `feature-audit.yyyy-MM-ddTHH-mm.md`
@@ -99,9 +99,9 @@ diff --git a/.github/agents/staged-review.agent.md b/extensions/drm-copilot/reso
 ```
 
 ```diff
-diff --git a/.github/skills/pr-base-branch-merge-base/SKILL.md b/extensions/drm-copilot/resources/customizations/.github/skills/pr-base-branch-merge-base/SKILL.md
+diff --git a/.github/skills/pr-base-branch-merge-base/SKILL.md b/extensions/drm-harness/resources/customizations/.github/skills/pr-base-branch-merge-base/SKILL.md
 - Use this skill when:
-- - running via MCP server `drmCopilotExtension` tool `collect_pr_context`,
+- - running via MCP server `drmHarnessExtension` tool `collect_pr_context`,
 + Use this skill when:
 + - running `scripts.dev_tools.pr_context.collector`,
 ```
@@ -127,7 +127,7 @@ root-only: 3
 
 ### Technical Requirements
 
-- Any assessment in this note is limited to evidence visible inside `.github/**` and `extensions/drm-copilot/resources/customizations/.github/**`.
+- Any assessment in this note is limited to evidence visible inside `.github/**` and `extensions/drm-harness/resources/customizations/.github/**`.
 - Root-only files can only be judged from their absence in the bundled tree and their own in-tree git history.
 - Line-ending-only differences should not be treated as semantic contract drift.
 
@@ -147,7 +147,7 @@ Use the root `.github` copy as the preferred source for most substantive diverge
 |---|---|---|---|
 | `agents/atomic_planning.agent.md` | Root has a revised, more granular tool list; bundle still has an older broader tool list. | **Root is likely correct.** | Recent in-scope history shows a newer synchronization commit touching this file. The root copy reads like an updated contract, while the bundle still carries a superset from an older state. |
 | `agents/csharp-typed-engineer.agent.md` | Bundle still includes `execute/awaitTerminal`; root does not. | **Root is likely correct.** | The root contract is narrower and appears to be the current edited state from the latest synchronization commit in this file’s history. |
-| `agents/mentor.agent.md` | Root adds `'drmcopilotextension/*'`; bundle remains read-only. | **Bundle is likely correct.** | Inside this file alone, the role is mentorship/guidance, not automation. The narrower bundled tool contract is more aligned with the described role. |
+| `agents/mentor.agent.md` | Root adds `'drmharnessextension/*'`; bundle remains read-only. | **Bundle is likely correct.** | Inside this file alone, the role is mentorship/guidance, not automation. The narrower bundled tool contract is more aligned with the described role. |
 | `agents/staged-review.agent.md` | Root uses MCP policy-audit template resolution; bundle regresses to a repo-local path. | **Root is correct.** | Root is the newer wording in the in-scope history, and the MCP-based phrasing is more structured and explicit than the single bundled local-path reference. |
 | `codex/execute-hard-lock.prompt.md` | Trailing newline only. | **Neither side is materially more correct.** | No semantic content difference exists. |
 | `copilot-instructions.md` | Trailing blank line only. | **Neither side is materially more correct.** | No semantic content difference exists. |
@@ -285,7 +285,7 @@ Use the root `.github` copy as the preferred source for most substantive diverge
 
 ## Implementation Guidance
 
-- **Objectives**: keep the research strictly limited to `.github/**` and `extensions/drm-copilot/resources/customizations/.github/**`; identify only in-scope divergences; judge each substantive divergence using only in-scope content and in-scope git history.
+- **Objectives**: keep the research strictly limited to `.github/**` and `extensions/drm-harness/resources/customizations/.github/**`; identify only in-scope divergences; judge each substantive divergence using only in-scope content and in-scope git history.
 - **Key Tasks**: reconcile the 9 substantive divergences; decide whether to preserve `agents/mentor.agent.md` on the bundled side; repair the internal inconsistency in `skills/feature-promotion-lifecycle/SKILL.md`; optionally normalize line endings if byte-for-byte parity is needed locally.
 - **Dependencies**: only the two in-scope trees and their git history.
 - **Success Criteria**: the research note contains no out-of-scope evidence, every substantive divergence has a judgment, and the full in-scope divergence inventory is preserved.

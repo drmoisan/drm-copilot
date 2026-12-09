@@ -3,7 +3,7 @@
 Purpose:
     Centralize the approved runtime-reference rewrites that convert supported
     host-specific automation references into the repository's semantic MCP usage
-    model on server ``drmCopilotExtension``.
+    model on server ``drmHarnessExtension``.
 
 Usage:
     The converter engine applies ``rewrite_supported_automation_reference`` to
@@ -254,16 +254,16 @@ _BASE_REWRITE_RULES: tuple[RewriteRule, ...] = (
         ),
     ),
     RewriteRule(
-        pattern=re.compile(r"\bdrmCopilotExtension\.collectPrContext\b"),
-        replacement="mcp__drmCopilotExtension__collect_pr_context",
+        pattern=re.compile(r"\bdrmHarnessExtension\.collectPrContext\b"),
+        replacement="mcp__drmHarnessExtension__collect_pr_context",
         description=(
             "Rewrite VS Code collectPrContext command IDs to semantic MCP "
             "tool usage."
         ),
     ),
     RewriteRule(
-        pattern=re.compile(r"\bdrmCopilotExtension\.validateOrchestrationArtifacts\b"),
-        replacement="mcp__drmCopilotExtension__validate_orchestration_artifacts",
+        pattern=re.compile(r"\bdrmHarnessExtension\.validateOrchestrationArtifacts\b"),
+        replacement="mcp__drmHarnessExtension__validate_orchestration_artifacts",
         description=(
             "Rewrite orchestration validator command IDs to semantic MCP tool " "usage."
         ),
@@ -306,16 +306,16 @@ _BASE_REWRITE_RULES: tuple[RewriteRule, ...] = (
         ),
     ),
     RewriteRule(
-        pattern=re.compile(r"\bdrmCopilotExtension\.runPoshQcSuite\b"),
-        replacement="mcp__drmCopilotExtension__run_poshqc_analyze",
+        pattern=re.compile(r"\bdrmHarnessExtension\.runPoshQcSuite\b"),
+        replacement="mcp__drmHarnessExtension__run_poshqc_analyze",
         description=(
             "Rewrite PoshQC suite command IDs to the semantic MCP analyzer " "surface."
         ),
     ),
     RewriteRule(
-        pattern=re.compile(r"\bdrmCopilotExtension\.([A-Za-z0-9_]+)\b"),
+        pattern=re.compile(r"\bdrmHarnessExtension\.([A-Za-z0-9_]+)\b"),
         replacement=lambda match: (
-            "mcp__drmCopilotExtension__" + _camel_or_pascal_to_snake(match.group(1))
+            "mcp__drmHarnessExtension__" + _camel_or_pascal_to_snake(match.group(1))
         ),
         description="Rewrite remaining VS Code command IDs to semantic MCP tool usage.",
     ),

@@ -7,26 +7,26 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import api_syntax
-from drm_copilot_discovery.analyzer.api_syntax import access_sites
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.filesystem_access import (
+from drm_harness_discovery.analyzer import api_syntax
+from drm_harness_discovery.analyzer.api_syntax import access_sites
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.filesystem_access import (
     FILESYSTEM_SURFACE,
     FilesystemAccessAnalyzer,
 )
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import Analysis, InventoryInput
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import Analysis, InventoryInput
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture, properties
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
 
 
 def serialized(analysis: Analysis) -> str:

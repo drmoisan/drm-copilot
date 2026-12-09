@@ -6,12 +6,12 @@ from dataclasses import replace
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.analyzer import dependency_node as implementation
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer import dependency_node as implementation
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyInputError,
     DependencyLimits,
 )
-from drm_copilot_discovery.analyzer.dependency_node import parse_node_dependencies
+from drm_harness_discovery.analyzer.dependency_node import parse_node_dependencies
 
 from tests.discovery_runtime.analyzer.test_dependency_node import (
     FORMATS,

@@ -14,7 +14,7 @@ Three lines cite `.agents/skills/quality-tiers.md`, which does not exist:
 - `.agents/skills/general-code-change/SKILL.md` line 32
 - `.agents/skills/general-unit-test/SKILL.md` lines 29 and 92
 
-The bundled copies under `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/` carry the same lines. The correct target is `.agents/skills/quality-tiers/SKILL.md`. #734 left these lines unchanged because the operator limited the #511 scope to the `docs/ci.research.md` citation. Correct the repository copies and the bundled copies in the same commit so that the bundled-payload parity tests continue to pass.
+The bundled copies under `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/` carry the same lines. The correct target is `.agents/skills/quality-tiers/SKILL.md`. #734 left these lines unchanged because the operator limited the #511 scope to the `docs/ci.research.md` citation. Correct the repository copies and the bundled copies in the same commit so that the bundled-payload parity tests continue to pass.
 
 Status (2026-10-03): Resolved by #823 for the Codex sentences that #823 rewrote. `.agents/skills/general-code-change/SKILL.md` (Module Rigor Tiers section) and `.agents/skills/general-unit-test/SKILL.md` (Coverage Requirements and Test Categories sections), together with their bundled copies, now cite `.agents/skills/quality-tiers/SKILL.md`.
 
@@ -23,7 +23,7 @@ Status (2026-10-03): Resolved by #823 for the Codex sentences that #823 rewrote.
 #734 assigned only T3 and T4. The following projects are candidates for elevation:
 
 - `.claude/lib/cleanup-manifest` and `.claude/lib/worktree-resolution` (T1 candidates). Removing a worktree can lose uncommitted work, which fits the T1 harm model.
-- The `extensions/drm-copilot` push-down (T2 candidate). It writes into consumer workspaces.
+- The `extensions/drm-harness` push-down (T2 candidate). It writes into consumer workspaces.
 
 Elevation adds property-test density and mutation-score obligations under the `.claude/rules/quality-tiers.md` gate matrix. The repository has no approved property-test or mutation tooling, so any elevation must be decided together with that tooling decision.
 

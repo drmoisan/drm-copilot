@@ -35,5 +35,5 @@
     }
   ],
   "issued_at": "2026-10-30T12:10:00Z",
-  "writer": {"tool": "drm-copilot-docs", "version": "1.0.0"}
+  "writer": {"tool": "drm-harness-docs", "version": "1.0.0"}
 }

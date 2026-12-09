@@ -144,7 +144,7 @@ function Get-HookCostScenarioPayload {
         @{ Scenario = 'bash'; ToolName = 'Bash'; ToolInput = [ordered]@{ command = 'git status --short' } },
         @{ Scenario = 'write'; ToolName = $writeName; ToolInput = $writeInput },
         @{ Scenario = 'agent'; ToolName = 'Agent'; ToolInput = [ordered]@{ subagent_type = 'task-researcher'; description = 'hook cost probe'; prompt = 'hook cost probe' } },
-        @{ Scenario = 'mcp'; ToolName = 'mcp__drm-copilot__run_discovery_repo_inventory'; ToolInput = [ordered]@{} }
+        @{ Scenario = 'mcp'; ToolName = 'mcp__drm-harness__run_discovery_repo_inventory'; ToolInput = [ordered]@{} }
     )
     foreach ($definition in $definitions) {
         $payload = [ordered]@{

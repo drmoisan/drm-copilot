@@ -7,12 +7,12 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, Literal, cast
 
 import pytest
-from drm_copilot_discovery import extension_inputs as subject
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery import extension_inputs as subject
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -22,8 +22,8 @@ from tests.discovery_runtime.test_profile_v2 import profile_document
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import InputCategory
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import InputCategory
 
 
 def capture_case(catalog: SchemaCatalog, **changes: object) -> InventoryCapture:

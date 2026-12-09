@@ -7,17 +7,17 @@ import json
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import configuration_input as input_module
-from drm_copilot_discovery.analyzer.configuration_input import (
+from drm_harness_discovery.analyzer import configuration_input as input_module
+from drm_harness_discovery.analyzer.configuration_input import (
     ConfigurationInputError,
     parse_configuration,
 )
-from drm_copilot_discovery.findings import child_pointer
+from drm_harness_discovery.findings import child_pointer
 
 if TYPE_CHECKING:
     import re
 
-    from drm_copilot_discovery.analyzer.configuration_input import ConfigurationFormat
+    from drm_harness_discovery.analyzer.configuration_input import ConfigurationFormat
 
 
 @pytest.mark.parametrize(

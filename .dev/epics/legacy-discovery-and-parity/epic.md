@@ -69,7 +69,7 @@ features:
 ## Goal
 
 Build a reusable, domain-neutral legacy-system discovery and parity-definition capability
-inside `drm-copilot`. The capability enables a repository migrating a legacy application to a
+inside `drm-harness`. The capability enables a repository migrating a legacy application to a
 modern architecture to perform agentic discovery of current behavior, feature/workflow
 inventory, legacy coverage, runtime characterization, undocumented/contradictory behavior,
 source-to-target parity, product decisions, and executable acceptance scenarios. The first

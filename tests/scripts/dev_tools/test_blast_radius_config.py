@@ -36,7 +36,7 @@ CONFIG_PATH = REPO_ROOT / "config" / "blast-radius.json"
 BUNDLED_CONFIG_PATH = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "claude-customizations"
     / "config"
@@ -361,7 +361,7 @@ def test_disjoint_items_do_not_contend_through_the_committed_map() -> None:
     )
     extension_item = derive_item_radius(
         "2026-08-15-example-extension-item",
-        "- [ ] [P1-T1] Edit `extensions/drm-copilot/src/lib/foo.ts`.",
+        "- [ ] [P1-T1] Edit `extensions/drm-harness/src/lib/foo.ts`.",
     )
 
     # Act: ask the contention relation whether the two items may run together.
@@ -472,7 +472,7 @@ LOCATION_BUCKET_GLOBS = ("docs/**", "tests/**")
 # Both committed copies, labelled by repo-relative path so a parametrized
 # failure names the offending file.
 BUNDLED_CONFIG_LABEL = (
-    "extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json"
+    "extensions/drm-harness/resources/claude-customizations/config/blast-radius.json"
 )
 COMMITTED_CONFIGS: tuple[tuple[str, Path], ...] = (
     ("config/blast-radius.json", CONFIG_PATH),

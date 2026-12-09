@@ -20,7 +20,7 @@ intent:
     - Line coverage >= 85% for every new or modified bash, PowerShell, and TypeScript module, per `.claude/rules/quality-tiers.md`. Bash and PowerShell are exempt from the branch-coverage threshold only because kcov and Pester do not measure branch coverage.
     - Every new bash library function carries bats coverage per `.claude/rules/shell.md`, driven through the `CLEANUP_WT_GIT_BIN` stub seam against checked-in fixtures under `tests/fixtures/cleanup_worktrees/`, with no temporary files.
     - No production source file exceeds the 500-line cap in `.claude/rules/general-code-change.md`. `scripts/bash/cleanup_worktrees_lib.sh` is at 479 lines and `.claude/hooks/enforce-epic-merge-gate.ps1` at 451; new behavior is added in new or clearly separated files rather than by growing these.
-    - Every edit to a `.claude/**` file is mirrored byte-identically into `extensions/drm-copilot/resources/claude-customizations/.claude/**` so the skill, scripts, and hooks push down together.
+    - Every edit to a `.claude/**` file is mirrored byte-identically into `extensions/drm-harness/resources/claude-customizations/.claude/**` so the skill, scripts, and hooks push down together.
 features:
   - issue_num: 630
     feature_folder: 2026-09-06-cleanup-worktrees-skips-detached-head-worktrees-630
@@ -59,7 +59,7 @@ source of truth and are recorded at
 `docs/features/active/2026-09-06-cleanup-worktrees-skips-detached-head-worktrees-630/research/2026-09-06-cleanup-run-observations-user-context.md`
 on this integration branch.
 
-Every fix ships in `drm-copilot` so the next push-down carries it. Consumer-repository copies are
+Every fix ships in `drm-harness` so the next push-down carries it. Consumer-repository copies are
 not patched. The skill, the bash scripts, and the PowerShell hooks push down together.
 
 ## Scope
@@ -76,7 +76,7 @@ The epic spans four surfaces:
 ## Non-goals
 
 - Patching the consumer-repository copies of the skill, scripts, or hooks directly. All fixes land
-  in `drm-copilot` and reach consumers through the existing push-down mechanism.
+  in `drm-harness` and reach consumers through the existing push-down mechanism.
 - Deleting orphan directories or stale refs automatically. Gap 7 adds reporting only; deletion
   stays manual and confirmed per item.
 - Changing default apply-mode behavior for dirty worktrees. Gap 2's clearing behavior is opt-in
@@ -313,7 +313,7 @@ pwsh -NoProfile -Command "wsl -d Ubuntu -- bash -lc 'cd /mnt/c/<path> && bash sc
 Verified on 2026-09-07 in three steps: bare `wsl` runs from a non-delegated context (Bats 1.13.0,
 ShellCheck 0.11.0, kcov 43); the wrapped form runs bats from a normal worktree; and the wrapped form
 run against the agent-isolated path
-`/mnt/c/Users/DanMoisan/repos/drm-copilot/.claude/worktrees/agent-a06652a3fd875c703` executed
+`/mnt/c/Users/DanMoisan/repos/drm-harness/.claude/worktrees/agent-a06652a3fd875c703` executed
 `tests/shell/test_cleanup_worktrees_cli.bats` to five passing tests. Pipe output through
 `tr -d '\0'` in Git Bash. Fallback when the wrapped form is refused: dispatch
 `.github/workflows/_shell-coverage.yml` with `gh workflow run --ref <branch>` and read the uploaded
@@ -388,9 +388,9 @@ could not actually capture.
 
 These apply to every child and are repeated in each child's preparation prompt.
 
-1. **Deliver in `drm-copilot`.** No consumer-repository copy is patched. Every `.claude/**` edit is
+1. **Deliver in `drm-harness`.** No consumer-repository copy is patched. Every `.claude/**` edit is
    mirrored byte-identically into
-   `extensions/drm-copilot/resources/claude-customizations/.claude/**`.
+   `extensions/drm-harness/resources/claude-customizations/.claude/**`.
 2. **File-size cap.** `scripts/bash/cleanup_worktrees_lib.sh` is at 479 lines,
    `.claude/hooks/enforce-epic-merge-gate.ps1` at 451, and
    `.claude/hooks/enforce-epic-worktree-removal-gate.ps1` at 418, against a 500-line cap. New

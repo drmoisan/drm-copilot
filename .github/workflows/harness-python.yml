@@ -1,4 +1,4 @@
-# Destination-generic Python quality workflow delivered by the drm-copilot
+# Destination-generic Python quality workflow delivered by the drm-harness
 # push-down (issue #1050). It is called from a destination's CI caller and
 # runs only steps that work in any Poetry-managed repository.
 name: Harness Python

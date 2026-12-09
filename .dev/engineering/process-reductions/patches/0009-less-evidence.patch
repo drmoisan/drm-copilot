@@ -478,10 +478,10 @@ index 80b06864d..446759f46 100644
  
  ---
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 index 76b0912b0..817826795 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md
 @@ -86,6 +86,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -491,10 +491,10 @@ index 76b0912b0..817826795 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 index 8b14a1cda..aa10d57a2 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md
 @@ -47,7 +47,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -504,10 +504,10 @@ index 8b14a1cda..aa10d57a2 100644
  
  Every plan is design-level per `## Design-Level Plan Contract (Mandatory)` in the `atomic-plan-contract` skill: tasks name files, symbols, behavior, tests, and acceptance; anchors are symbols, headings, or test names, never line numbers or commit SHAs; literals appear only where they are the asserted value; tool routes and launchers are not restated because the `execution-environment` skill owns them; and a plan above the G13 guideline of 20 tasks and 250 lines (40 and 400 for a plan file stamped before `PLAN_GUIDELINE_CUTOFF`) carries a `## Size Justification` section. Every plan carries a `## Pre-Mortem` section with one bullet for each of `Review checklists`, `Coverage`, `Mirror parity`, `File size`, `Test isolation`, `CI-only behavior`, and `Evidence`; the planner SubagentStop hook blocks a plan without it.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 index 718d478b0..2deb62069 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md
 @@ -140,9 +140,11 @@ For each language that has changed files in the feature branch:
  3. If the artifact exists:
     - Parse the repo-wide coverage percentage and report it in the policy audit.
@@ -520,10 +520,10 @@ index 718d478b0..2deb62069 100644
  
  The agent does NOT rerun coverage generation. Evidence verification from existing artifacts is the required model.
  
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 index a768a7b17..594a0b3ae 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md
 @@ -62,8 +62,8 @@ When orchestration selects short path, a minimal plan is still mandatory and mus
  3) Final QC block
  - full language-appropriate QA loop (format → lint → type-check when applicable → test),
@@ -544,10 +544,10 @@ index a768a7b17..594a0b3ae 100644
  ## No-SKIPPED Rule for Planned Command Tasks
  
  For command-bearing tasks in approved plans (especially Phase 2 final-QC tasks):
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 index ff518e052..33a4d0d8c 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md
 @@ -104,13 +104,14 @@ If the branch diff modifies any path matching `.github/workflows/**`, `scripts/b
    - Use `policy-audit-template-usage` and the MCP `template` asset to drive the artifact structure.
     - Include exact command references for the checks that were run.
@@ -594,10 +594,10 @@ index ff518e052..33a4d0d8c 100644
  - `code-review.<timestamp>.md`
    - contains `## Executive Summary`
    - contains `## Findings Table`
-diff --git a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md b/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
 index a0e0d6758..5c35dea14 100644
---- a/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md
 @@ -435,6 +435,7 @@ This section applies to a run whose checkpoint records `review_mode: "concurrent
  8. **Portable handoff.** The destination projection is a closed key set and drops `review_mode`, so a concurrent run is not handed off between pull-request creation and the join.
  9. **Validators and deny codes.** Readiness stops rejecting `step7_status: pending` only under the key, and `require_complete` then requires the last `PASS` entry with `head_sha`. The TypeScript rule reaches the MCP validator only after an extension release. Until then installed MCP accepts a checkpoint that the PowerShell stop hook and the Python CLI reject, so check a concurrent checkpoint with the repository-local Python validator CLI, in its `orchestrator-state` mode with `--require-complete`. The merge guard denies with `REVIEW_GATE_NOT_PASSED`, `REVIEW_GATE_HEAD_STALE`, or `REVIEW_GATE_HEAD_UNRESOLVED`, each after the token `EPIC_MERGE_GATE_BLOCKED`. The merge is issued as its own Bash call, and any other form is denied with `REVIEW_GATE_HEAD_UNRESOLVED`.
@@ -606,10 +606,10 @@ index a0e0d6758..5c35dea14 100644
  
  ## PR Creation Gate
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 index a9d77c2e3..5447525d0 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md
 @@ -62,8 +62,8 @@ When orchestration selects short path, a minimal plan is still mandatory and mus
  3) Final QC block
  - full language-appropriate QA loop (format → lint → type-check when applicable → test),
@@ -630,10 +630,10 @@ index a9d77c2e3..5447525d0 100644
  ## No-SKIPPED Rule for Planned Command Tasks
  
  For command-bearing tasks in approved plans (especially Phase 2 final-QC tasks):
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 index b0976a786..941ea127d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md
 @@ -104,13 +104,14 @@ If the branch diff modifies any path matching `.github/workflows/**`, `scripts/b
    - Use `policy-audit-template-usage` and the MCP `template` asset to drive the artifact structure.
     - Include exact command references for the checks that were run.
@@ -680,10 +680,10 @@ index b0976a786..941ea127d 100644
  - `code-review.<timestamp>.md`
    - contains `## Executive Summary`
    - contains `## Findings Table`
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
 index ddfc6cf0b..0ab72454b 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md
 @@ -503,6 +503,7 @@ This section applies to a run whose checkpoint records `review_mode: "concurrent
  8. **Portable handoff.** The destination projection is a closed key set and drops `review_mode`, so a concurrent run is not handed off between pull-request creation and the join.
  9. **Validators and deny codes.** Readiness stops rejecting `step7_status: pending` only under the key, and `require_complete` then requires the last `PASS` entry with `head_sha`. The TypeScript rule reaches the MCP validator only after an extension release. Until then installed MCP accepts a checkpoint that the PowerShell stop hook and the Python CLI reject, so check a concurrent checkpoint with the repository-local Python validator CLI, in its `orchestrator-state` mode with `--require-complete`. The merge guard denies with `REVIEW_GATE_NOT_PASSED`, `REVIEW_GATE_HEAD_STALE`, or `REVIEW_GATE_HEAD_UNRESOLVED`, each after the token `EPIC_MERGE_GATE_BLOCKED`. The merge is issued as its own Bash call, and any other form is denied with `REVIEW_GATE_HEAD_UNRESOLVED`.
@@ -692,10 +692,10 @@ index ddfc6cf0b..0ab72454b 100644
  
  ## PR Creation Gate
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 index aef18c2dd..6baf7928d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -705,10 +705,10 @@ index aef18c2dd..6baf7928d 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 index 3810fb4cf..d36849782 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -718,10 +718,10 @@ index 3810fb4cf..d36849782 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 index 869fb2c35..8a1123c1d 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -731,10 +731,10 @@ index 869fb2c35..8a1123c1d 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 index d3e4c01b6..fa6097fcc 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -744,10 +744,10 @@ index d3e4c01b6..fa6097fcc 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 index e3c4ff605..d78dc9139 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -757,10 +757,10 @@ index e3c4ff605..d78dc9139 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 index f275a5da6..2ba51c710 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml
 @@ -98,6 +98,8 @@ Run toolchain in order: format, lint, type-check, test. Restart from step 1 if a
  
  The Phase 0 baseline and the final gate are each one run of these gates, and the final gate is compared with the `Phase 0 baseline`: no new failing test and no per-file or repo-wide coverage drop.
@@ -770,10 +770,10 @@ index f275a5da6..2ba51c710 100644
  ## Scratch Location
  
  Concurrent child runs in one session share one session scratchpad, so every scratch file a run writes lives in a directory unique to the child.
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 index bf8625fde..ee461bda1 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -783,10 +783,10 @@ index bf8625fde..ee461bda1 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 index 7711207ff..b6d82ddb7 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -796,10 +796,10 @@ index 7711207ff..b6d82ddb7 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 index 195e87f45..827aa6840 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -809,10 +809,10 @@ index 195e87f45..827aa6840 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 index dc5d94f64..d1e91fea7 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -822,10 +822,10 @@ index dc5d94f64..d1e91fea7 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 index 7e93627ec..ecee8ceb2 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -835,10 +835,10 @@ index 7e93627ec..ecee8ceb2 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 index c161f3c4c..476c89b7c 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml
 @@ -59,7 +59,7 @@ Generate plans using the atomic plan contract defined in the `atomic-plan-contra
  - Task IDs: `- [ ] [P#-T#] <description>`
  - Sequential task numbering within each phase
@@ -848,10 +848,10 @@ index c161f3c4c..476c89b7c 100644
  
  ## Requirements
  
-diff --git a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+diff --git a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 index 6ecd09bf3..9d65b9593 100644
---- a/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
-+++ b/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
+--- a/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
++++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml
 @@ -131,9 +131,11 @@ For each language that has changed files in the feature branch:
  3. If the artifact exists:
     - Parse the repo-wide coverage percentage and report it in the policy audit.
@@ -864,10 +864,10 @@ index 6ecd09bf3..9d65b9593 100644
  
  The agent does NOT rerun coverage generation. Evidence verification from existing artifacts is the required model.
  
-diff --git a/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md b/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
+diff --git a/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md b/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
 index 205dfd3b5..3c2bb5f30 100644
---- a/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
-+++ b/extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md
+--- a/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
++++ b/extensions/drm-harness/resources/templates/policy_audit/AGENTS.md
 @@ -82,6 +82,7 @@ When asked to perform a Policy Audit for a component, branch, or PR:
       - If any required baseline artifact, QA artifact, or coverage-comparison artifact is missing, the verdict must be BLOCKED or INCOMPLETE, never PASS.
       - Do not synthesize or backfill missing audit evidence from memory or inference.
@@ -876,10 +876,10 @@ index 205dfd3b5..3c2bb5f30 100644
     - **For scenario testing:**
       - Use deterministic, input→output→assertion format for all examples.
       - **Positive flows:** Show concrete valid inputs and expected outputs.
-diff --git a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+diff --git a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 index 80b06864d..446759f46 100644
---- a/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
-+++ b/extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
+--- a/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
++++ b/extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md
 @@ -24,7 +24,7 @@
  ---
  
@@ -980,7 +980,7 @@ index 000000000..7440c6923
 +#>
 +
 +BeforeDiscovery {
-+    $resources = 'extensions/drm-copilot/resources'
++    $resources = 'extensions/drm-harness/resources'
 +    $claudeBundle = "$resources/claude-customizations"
 +    $agentsBundle = "$resources/codex-and-agents-customizations"
 +    $templateBundle = "$resources/templates/policy_audit"

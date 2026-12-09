@@ -11,7 +11,7 @@
 
 BeforeAll {
     $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
-    $script:SettingsCopies = @('.claude/settings.json', 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json')
+    $script:SettingsCopies = @('.claude/settings.json', 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json')
     $script:PassDownMatcher = 'Bash|Write|Edit|MultiEdit|NotebookEdit|Agent|Task|mcp__.*'
     $script:PassDownCommand = 'pwsh -NoProfile -File .claude/hooks/enforce-owner-directive-pass-down.ps1'
 
@@ -30,7 +30,7 @@ Describe 'owner-directive pass-down hook registration' {
     It 'registers exactly one PreToolUse pass-down group in <Path>' -ForEach @(
         # Issue #1159: PreToolUse hooks are registered in the dispatcher registry, not in settings.json.
         @{ Path = '.claude/hooks/pretooluse-dispatch.json' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/pretooluse-dispatch.json' }
     ) {
         # Arrange
         $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot $Path) -Raw
@@ -53,7 +53,7 @@ Describe 'owner-directive pass-down hook registration' {
 
 Describe 'owner-directive pass-down core.json packaging' {
     BeforeAll {
-        $manifestText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json') -Raw
+        $manifestText = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json') -Raw
         $script:CorePaths = @(($manifestText | ConvertFrom-Json).paths)
     }
 

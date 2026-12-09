@@ -14,8 +14,8 @@
 #>
 
 BeforeDiscovery {
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations'
-    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations'
+    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
     $script:CleanupCopy = @(
         @{ Path = '.claude/skills/cleanup-merged-worktrees/SKILL.md' },
         @{ Path = "$claudeBundle/.claude/skills/cleanup-merged-worktrees/SKILL.md" }
@@ -44,7 +44,7 @@ BeforeDiscovery {
 
 BeforeAll {
     $script:RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
-    $script:Resolver = 'mcp__drm-copilot__resolve_policy_audit_template_asset'
+    $script:Resolver = 'mcp__drm-harness__resolve_policy_audit_template_asset'
     $script:PlaceholderValue = @(
         '"worktree_path": "<repo-root>/.claude/worktrees/agent-0f1c2d"',
         '"worktree_path": "<repo-root>/.claude/worktrees/agent-91ee43"'

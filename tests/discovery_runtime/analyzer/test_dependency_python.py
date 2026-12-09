@@ -5,13 +5,13 @@ from dataclasses import replace
 from typing import Literal, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyBudget,
     DependencyInputError,
     DependencyLimits,
     DependencyResult,
 )
-from drm_copilot_discovery.analyzer.dependency_python import parse_python_dependencies
+from drm_harness_discovery.analyzer.dependency_python import parse_python_dependencies
 
 
 def parse(

@@ -9,7 +9,7 @@
 
 `scripts/dev_tools/_parallel_orchestrator_state_mutations.py` (F6-owned) adds three families of
 validator errors that the TypeScript parity core
-`extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts` does **not**
+`extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts` does **not**
 implement:
 
 1. mutation-entry field-set completeness — every one of F3's seven `mutations[]` fields must be
@@ -23,10 +23,10 @@ implement:
 indistinguishable there from an explicit null; the Python helper is what catches it, and the
 TypeScript core does not.
 
-**Nothing detects the divergence.** `grep -rln "parity" extensions/drm-copilot/src --include=*.test.ts`
+**Nothing detects the divergence.** `grep -rln "parity" extensions/drm-harness/src --include=*.test.ts`
 returns nothing, so no automated parity test exists.
 
-Verified at recording time: `grep -n "mutation\|BEGIN\|END" extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts`
+Verified at recording time: `grep -n "mutation\|BEGIN\|END" extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts`
 shows F3's own `validateMutations` dispatch at lines 198-200 and the F7 extension seam at lines
 307-314, and **no F6 invariant**.
 
@@ -65,11 +65,11 @@ set for every checkpoint: they diverge exactly on the three families above.
 ## Suggested Follow-Up (not performed here)
 
 - Port the three F6 invariant families into
-  `extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts`, using a seam of
+  `extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts`, using a seam of
   F6's own rather than F7's.
 - Add a parity test that constructs a checkpoint per invariant family and asserts the Python and
   TypeScript error lists match, which is the control whose absence let this gap open.
 - Amend the `§ Enforcement` parity statement to name the invariant range it actually covers.
 
-**No file under `extensions/drm-copilot/src/` is modified by the F6 branch.** Verified:
-`git status --porcelain -- extensions/drm-copilot/src/` reports no modified or untracked path.
+**No file under `extensions/drm-harness/src/` is modified by the F6 branch.** Verified:
+`git status --porcelain -- extensions/drm-harness/src/` reports no modified or untracked path.

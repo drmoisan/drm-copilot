@@ -159,125 +159,125 @@ The reduction landed in two parts. The first list covers every path the #1094 br
 - `docs/features/templates/policy_audit/AGENTS.md`: canonical
 - `docs/features/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: canonical
 - `docs/features/templates/refactor/plan.yyyy-MM-ddTHH-mm.md`: canonical
-- `extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/feature-review.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/python-typed-engineer.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-rules.ps1`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/repo-automation-adapter/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/pytest-unit-test-coding.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml`: bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/5.1-Beast-adjusted.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/atomic_executor.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/commentary-remediation.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-executor.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-atomic-planning.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-orchestrator.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/csharp-typed-engineer.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/epic-review.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/gpt-5-beast-mode.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/orchestrator.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-executor.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-atomic-planning.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-orchestrator.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/powershell-typed-engineer.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-executor.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-atomic-planning.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-execution-only-typed.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-orchestrator.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/python-typed-engineer.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/staged-review.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/tdd-green.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/tdd-red.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/tdd-refactor.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/typescript-engineer.agent.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/codex/execute-hard-lock.prompt.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/prompts/execute-hard-lock.prompt.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/prompts/remediate-comments.prompt.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/prompts/review-feature.prompt.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`: bundle copy
-- `extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
-- `extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
-- `extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
-- `extensions/drm-copilot/resources/templates/policy_audit/AGENTS.md`: bundle copy
-- `extensions/drm-copilot/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: bundle copy
-- `extensions/drm-copilot/test/lib/validate/policy-audit-artifact.test.ts`: contract test
+- `extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/agents/csharp-typed-engineer.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/csharp-typed-engineer.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/feature-review.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/powershell-typed-engineer.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/python-typed-engineer.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-feature-review-coverage-rules.ps1`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/csharp-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-powershell-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/invoke-python-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/powershell-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/python-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/remediation-handoff-atomic-planner/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/csharp-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents-variants/csharp-legacy/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-planner/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/csharp-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-csharp-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-powershell-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/invoke-python-engineer/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-workflow/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/python-qa-gate/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/repo-automation-adapter/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex-variants/csharp-legacy/agents/csharp-typed-engineer.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-executor.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-atomic-planning.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-orchestrator.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c1.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c2.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3-elevated.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c3.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer-c4.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/csharp-typed-engineer.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/feature-review.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-executor.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-atomic-planning.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-di-unit-test-engineer.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-orchestrator.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c1.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c2.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3-elevated.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c3.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer-c4.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/powershell-typed-engineer.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/pytest-unit-test-coding.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-executor.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-atomic-planning.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-execution-only-typed.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-orchestrator.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c1.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c2.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3-elevated.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c3.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer-c4.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/python-typed-engineer.toml`: bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/validate-feature-review-coverage.ps1`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/5.1-Beast-adjusted.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/atomic_executor.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/commentary-remediation.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-executor.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-atomic-planning.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-orchestrator.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/csharp-typed-engineer.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/epic-review.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/gpt-5-beast-mode.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/orchestrator.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/Powershell DI Unit Test Engineer.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-executor.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-orchestrator.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/powershell-typed-engineer.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/pytest-unit-test-coding.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/python-atomic-executor.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/python-atomic-planning.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/python-execution-only-typed.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/python-orchestrator.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/python-typed-engineer.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/staged-review.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/tdd-green.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/tdd-red.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/tdd-refactor.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/typescript-engineer.agent.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/codex/execute-hard-lock.prompt.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/prompts/execute-hard-lock.prompt.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/prompts/remediate-comments.prompt.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/prompts/review-feature.prompt.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/feature-review-workflow/SKILL.md`: bundle copy
+- `extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
+- `extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
+- `extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md`: bundle copy
+- `extensions/drm-harness/resources/templates/policy_audit/AGENTS.md`: bundle copy
+- `extensions/drm-harness/resources/templates/policy_audit/policy-audit.yyyy-MM-ddTHH-mm.md`: bundle copy
+- `extensions/drm-harness/test/lib/validate/policy-audit-artifact.test.ts`: contract test
 - `tests/scripts/claude-hooks/validate-feature-review-coverage.Tests.ps1`: contract test
 - `tests/scripts/claude-runtime/parallel-gate-wording.Tests.ps1`: contract test
 - `tests/scripts/codex-hooks/feature-review-coverage-narrowing-parity.Tests.ps1`: contract test
@@ -301,7 +301,7 @@ Paths of the #1096 landing. The six `execution-environment` copies listed above 
 - `tests/scripts/dev_tools/atomic_executor/test_qc_runner.py`: contract test, with Revert Blocks
 - `tests/scripts/dev_tools/test_fix_all_branches.py`: contract test, with a Revert Block
 - `tests/scripts/workflows/VsCodeQualityTasks.Tests.ps1`: contract test, with a Revert Block
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Stored Patch
 
@@ -337,7 +337,7 @@ The two rules that carry the reduction each have blocks. `.claude/skills/executi
 ````Prior
 - Tests create no temporary files; file and transcript reads go through injected seams with in-memory content.
 - Before review, run each isolation check and record it under `<FEATURE>/evidence/regression-testing/`:
-  - a seeded shuffled Jest run (`node run-jest.cjs --randomize --seed=<n>` in `extensions/drm-copilot/`) with the seed recorded;
+  - a seeded shuffled Jest run (`node run-jest.cjs --randomize --seed=<n>` in `extensions/drm-harness/`) with the seed recorded;
   - a reversed-order run of the new or changed Python test modules in one process;
   - a seeded shuffled file-order run of the touched Pester suites in one process, with at least three seeds and each seed and its file order recorded;
   - a fresh single-process Pester run over `tests/scripts`, which is the CI shape;
@@ -892,7 +892,7 @@ def test_python_branch_pytest_runs_xdist_workers_without_coverage() -> None:
 ## Revert Steps
 
 1. Apply the blocks: revert every later entry that names any path in `## Files Changed`, newest-first, as README `## Revert Order` states; then revert this entry's later landing under `### Later Landing: #1096` by replacing each of its `Current` texts with its `Prior`, because the patch does not hold it; then run `git apply -R` of the patch when its check passes. Otherwise replace each `Current` above that heading with its `Prior`, which restores the core rule, and restore the other paths from the patch text.
-2. Re-copy mirrors and bundles: copy `.claude/skills/execution-environment/SKILL.md` to its five copies, `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/execution-environment/SKILL.md`. Copy each `atomic-plan-contract` source to its bundle copy: `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`.
+2. Re-copy mirrors and bundles: copy `.claude/skills/execution-environment/SKILL.md` to its five copies, `.agents/skills/execution-environment/SKILL.md`, `.github/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/execution-environment/SKILL.md`. Copy each `atomic-plan-contract` source to its bundle copy: `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`, `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`, and `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`.
 3. Regenerate Codex variants: run `scripts/dev_tools/generate_codex_agent_variants.py` in module form, then run it with `--check`.
 4. Restore pinned hashes: not applicable, because `parallel_orchestrator_surface_expectations.py` is outside the reduction path set.
 5. Restore contract-test literals: restore the merge-base tests `test_brief_test_isolation_requires_seeded_pester_shuffle` and `test_contract_premortem_test_isolation_requires_seeded_pester_shuffle` in place of `test_brief_test_isolation_states_parallel_gates`, `test_brief_copies_carry_no_removed_run_tokens`, and `test_contract_premortem_test_isolation_states_parallel_gates`. Remove `tests/scripts/claude-runtime/parallel-gate-wording.Tests.ps1`, which the reduction added. For the #1096 landing, the blocks of step 1 restore `test_run_full_runs_all_tools_on_entire_codebase` in `test_qc_runner.py`, `test_build_includes_toolchain_instructions` in `test_prompt_builder.py`, and `test_build_preflight_qc_fix_prompt_includes_workspace` and the module constant `_PYTEST_STEP` in `test_cli_part3.py`, and they remove the tests that landing added: `test_full_loop_full_test_runs_xdist_workers` and `test_python_toolchain_pytest_command_runs_xdist_workers` in `test_qc_runner.py`, `test_preflight_pytest_step_runs_xdist_workers` with its class `TestPreflightParallelCommand` in `test_cli_part2_part2.py`, `test_powershell_test_step_runs_invoke_poshqc_parallel_test`, `test_python_branch_pytest_runs_xdist_workers_with_coverage`, and `test_python_branch_pytest_runs_xdist_workers_without_coverage` in `test_fix_all_branches.py`, and `VT-AGGREGATES-PARALLEL-ONLY`, `VT-DEPENDS-ON-RESOLVES`, `VT-DEFAULT-TEST-TASK`, and `VT-SERIAL-TASKS-REMAIN` in `tests/scripts/workflows/VsCodeQualityTasks.Tests.ps1`. Also remove the `## Test Runtime` entry of `test_brief_passages_state_parallel_gate_facts` in `test_execution_environment_brief_contracts.py`, which asserts the `fix_all` wording of the pytest bullet that step 1 reverts.

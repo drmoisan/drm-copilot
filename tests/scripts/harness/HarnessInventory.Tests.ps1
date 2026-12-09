@@ -46,8 +46,8 @@ BeforeAll {
         '.github/prompts/drafts/commit.prompt.md'       = 'prompt'
         '.codex/prompts/review.md'                      = 'prompt'
         '.claude/settings.json'                         = (Get-SettingsJson -HooksJson ('{ "SessionStart": [ ' + (Get-RegistrationJson -NoMatcher -Command 'pwsh -File .claude/hooks/persist-session-id.ps1') + ' ] }') -Extra ', "enabledPlugins": {}')
-        '.mcp.json'                                     = '{ "mcpServers": { "drm-copilot": { "command": "npx" } } }'
-        '.codex/config.toml'                            = "[mcp_servers.drm-copilot]`ncommand = `"npx`"`n[permissions.orchestrator-workspace]`nextends = `":workspace`"`n[features]`nhooks = true"
+        '.mcp.json'                                     = '{ "mcpServers": { "drm-harness": { "command": "npx" } } }'
+        '.codex/config.toml'                            = "[mcp_servers.drm-harness]`ncommand = `"npx`"`n[permissions.orchestrator-workspace]`nextends = `":workspace`"`n[features]`nhooks = true"
         '.github/hooks/discovery.json'                  = '{ "version": 1, "hooks": { "SubagentStart": [ { "type": "command", "powershell": "pwsh -File .github/hooks/discovery-agent-start.ps1", "bash": "pwsh -File .github/hooks/discovery-agent-start.ps1" } ] } }'
     }
 }
@@ -74,7 +74,7 @@ Describe 'Get-HarnessInventory kind rules' {
         @{ Kind = 'hook-registration'; Expected = @('claude:hook-registration:SessionStart//persist-session-id', 'claude:hook-registration:SubagentStop/atomic-planner/validate-planner-output', 'copilot:hook-registration:SubagentStart//discovery-agent-start') }
         @{ Kind = 'permission'; Expected = @('claude:permission:allow', 'claude:permission:deny', 'codex:permission:orchestrator-workspace') }
         @{ Kind = 'setting'; Expected = @('claude:setting:enabledPlugins', 'codex:setting:features') }
-        @{ Kind = 'mcp-server'; Expected = @('claude:mcp-server:drm-copilot', 'codex:mcp-server:drm-copilot') }
+        @{ Kind = 'mcp-server'; Expected = @('claude:mcp-server:drm-harness', 'codex:mcp-server:drm-harness') }
     ) {
         @($script:KindInventory | Where-Object kind -EQ $Kind | ForEach-Object id) | Should -Be $Expected
     }
@@ -88,10 +88,10 @@ Describe 'Get-HarnessInventory kind rules' {
     }
 
     It 'returns name, source_path and source_pointer fields' {
-        $entry = $script:KindInventory | Where-Object id -EQ 'codex:mcp-server:drm-copilot'
-        $entry.name | Should -Be 'drm-copilot'
+        $entry = $script:KindInventory | Where-Object id -EQ 'codex:mcp-server:drm-harness'
+        $entry.name | Should -Be 'drm-harness'
         $entry.source_path | Should -Be '.codex/config.toml'
-        $entry.source_pointer | Should -Be '[mcp_servers.drm-copilot]'
+        $entry.source_pointer | Should -Be '[mcp_servers.drm-harness]'
     }
 }
 
@@ -100,7 +100,7 @@ Describe 'Test-HarnessInventoryPathExcluded exclusion list' {
         @{ Group = 'local-scope settings'; Paths = @('.claude/settings.local.json', '.vscode/settings.json') }
         @{ Group = 'local-scope state'; Paths = @('.claude/agent-memory/x/m.md', '.claude/state/s.json', '.claude/worktrees/w/CLAUDE.md', '.codex/state/s.json', 'artifacts/a.json') }
         @{ Group = 'implementation libraries'; Paths = @('.claude/lib/docs/Invoke-DocsCommand.ps1', '.codex/scripts/helper.ps1') }
-        @{ Group = 'bundle copies'; Paths = @('extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md') }
+        @{ Group = 'bundle copies'; Paths = @('extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md') }
         @{ Group = 'readme files'; Paths = @('.agents/README.md', '.agents/skills/README.md', '.github/skills/README.md') }
         @{ Group = 'skill supporting files'; Paths = @('.claude/skills/mermaid-diagram/references/flow.md', '.agents/skills/orchestrate/references/standard.md', '.claude/skills/cleanup-merged-worktrees/scripts/run.sh') }
     ) {
@@ -198,13 +198,13 @@ Describe 'Identifier encoding' {
 
     It 'ignores nested codex config sub-tables and table-scoped keys' {
         $toml = @(
-            '[mcp_servers.drm-copilot]', 'command = "npx"', '[mcp_servers.drm-copilot.tools.run_poshqc_test]', 'approval_mode = "approve"',
+            '[mcp_servers.drm-harness]', 'command = "npx"', '[mcp_servers.drm-harness.tools.run_poshqc_test]', 'approval_mode = "approve"',
             '[permissions.orchestrator-workspace]', 'extends = ":workspace"', '[permissions.orchestrator-workspace.network]', 'enabled = true',
             '[permissions.orchestrator-workspace.filesystem.":workspace_roots"]', '"." = "write"', '[features]', 'hooks = true',
             '[[hooks.PreToolUse]]', 'matcher = "Bash"', '[[hooks.PreToolUse.hooks]]', 'command = "pwsh -File .codex/hooks/validate-bash.ps1"'
         ) -join "`n"
         $ids = @((Get-TestInventory -Files @{ '.codex/config.toml' = $toml }).id)
-        $ids | Should -Be @('codex:hook-registration:PreToolUse/Bash/validate-bash', 'codex:mcp-server:drm-copilot', 'codex:permission:orchestrator-workspace', 'codex:setting:features')
+        $ids | Should -Be @('codex:hook-registration:PreToolUse/Bash/validate-bash', 'codex:mcp-server:drm-harness', 'codex:permission:orchestrator-workspace', 'codex:setting:features')
     }
 
     It 'inventories a top-level codex bare key as a setting' {

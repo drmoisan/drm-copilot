@@ -21,7 +21,7 @@ from tests.scripts.dev_tools.parallel_orchestrator_surface_test_support import (
 
 SKILL_RELATIVE = Path(".claude/skills/parallel-plan/SKILL.md")
 AGENT_RELATIVE = Path(".claude/agents/parallel-planner.md")
-BUNDLE_ROOT = Path("extensions/drm-copilot/resources/claude-customizations")
+BUNDLE_ROOT = Path("extensions/drm-harness/resources/claude-customizations")
 BUNDLED_SKILL_RELATIVE = BUNDLE_ROOT / SKILL_RELATIVE
 BUNDLED_AGENT_RELATIVE = BUNDLE_ROOT / AGENT_RELATIVE
 

@@ -7,15 +7,15 @@ from functools import partial
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import validation, validation_operation
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.parity_report import (
+from drm_harness_discovery import validation, validation_operation
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.parity_report import (
     build_parity_report,
     unavailable_parity_summary,
 )
-from drm_copilot_discovery.report_models import ReportLimitError
-from drm_copilot_discovery.validation import (
+from drm_harness_discovery.report_models import ReportLimitError
+from drm_harness_discovery.validation import (
     report_input_digest,
     report_projection,
     validate_snapshot,
@@ -39,9 +39,9 @@ from tests.schemas.discovery.v2_schema_test_support import as_object
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
-    from drm_copilot_discovery.validation import ValidationMode
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.validation import ValidationMode
     from pytest import MonkeyPatch
 
 

@@ -7,13 +7,13 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.claim_rules import ClaimValidation, validate_claims
-from drm_copilot_discovery.coverage_rules import validate_coverage
-from drm_copilot_discovery.coverage_scope_rules import inventory_configuration_digest
-from drm_copilot_discovery.evidence_rules import validate_evidence
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.claim_rules import ClaimValidation, validate_claims
+from drm_harness_discovery.coverage_rules import validate_coverage
+from drm_harness_discovery.coverage_scope_rules import inventory_configuration_digest
+from drm_harness_discovery.evidence_rules import validate_evidence
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.test_evidence_rules import CONTENT, PIN, evidence
 from tests.discovery_runtime.test_observation_claims import claim_snapshot, contract
@@ -27,9 +27,9 @@ from tests.discovery_runtime.test_snapshot_io import (
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
 
 
 def component(**changes: object) -> dict[str, object]:

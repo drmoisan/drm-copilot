@@ -7,7 +7,7 @@ does not depend on the surface. [`cli-reference.md`](cli-reference.md) lists eve
 
 ## The gateway contract
 
-A host launches `python -I -m drm_copilot_discovery.gateway --workspace-root <absolute>
+A host launches `python -I -m drm_harness_discovery.gateway --workspace-root <absolute>
 --principal <local-user|host>` in the trusted interpreter, writes one `service-request`
 document to stdin and reads one `service-result` from stdout. The request carries the
 `operation`, the validation `mode`, `workspace_root`, `profile_path`, `dry_run`, `write`,
@@ -19,7 +19,7 @@ or policy rejection, `3` runtime unavailable or corrupt). Nothing else is exchan
 ## CLI
 
 With the wheel installed in the trusted interpreter, every operation is a console script
-`dev.discovery.<command>` (or `python -I -m drm_copilot_discovery.cli <command>`). Common
+`dev.discovery.<command>` (or `python -I -m drm_harness_discovery.cli <command>`). Common
 options are `--workspace-root`, `--profile` and `--repository-id`; writing commands accept
 `--dry-run`, and optional-write commands (`inventory`, `import-inventory`,
 `generate-acceptance`, the three reports) publish only with `--write`. Validation and report
@@ -39,7 +39,7 @@ dev.discovery.coverage-report --format markdown --write
 ## MCP tools
 
 Eighteen discovery tools are registered by both MCP hosts
-(`extensions/drm-copilot/src/mcp-discovery-tool-definitions.ts` and
+(`extensions/drm-harness/src/mcp-discovery-tool-definitions.ts` and
 `mcp-discovery-authority-tool-definitions.ts`). Root-only tools (`run_discovery_init`,
 `configure_discovery_workspace`, `transfer_discovery_snapshot`, `import_discovery_inventory`,
 `migrate_discovery_artifacts`, `prepare_discovery_agent`) are rejected for a discovery agent
@@ -50,13 +50,13 @@ principal; controlled tools (`read_discovery_source`, `run_discovery_repo_invent
 authorization written by the tool gate. `run_discovery_doctor` is available to every caller
 and grants nothing.
 
-The standalone server runs as `npx @danmoisan/drm-copilot-mcp` (or the `drm-copilot-mcp`
+The standalone server runs as `npx @danmoisan/drm-harness-mcp` (or the `drm-harness-mcp`
 bin) and ships the native customization resources; the extension registers the same server
-as the `drmCopilotMcpProvider` definition.
+as the `drmHarnessMcpProvider` definition.
 
 ## VS Code commands
 
-Thirteen command-palette entries (`drmCopilotExtension.*`) wrap the MCP service calls:
+Thirteen command-palette entries (`drmHarnessExtension.*`) wrap the MCP service calls:
 validate artifacts, run init, repo inventory, .NET analyzer, VSTO analyzer, scenario
 generation and report, create artifact, link evidence, configure workspace, transfer
 snapshot, migrate artifacts and run doctor. Each accepts a direct argument object or

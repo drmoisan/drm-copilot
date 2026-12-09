@@ -1,0 +1,6 @@
+[
+  { "stage": "S5_atomic_execution", "attempt": 1, "started_at": "2026-12-06T13:19:37Z", "ended_at": "2026-12-06T16:51:05Z" },
+  { "stage": "S7_feature_review", "attempt": 1, "started_at": "2026-12-06T16:51:05Z", "ended_at": "2026-12-06T17:05:00Z", "note": "ended_at taken from the clock-read stamp of the review artifacts (minute precision)" },
+  { "stage": "S7_remediation_cycle_1", "attempt": 1, "started_at": "2026-12-06T17:05:00Z", "ended_at": "2026-12-06T17:20:19Z", "note": "started_at taken from the remediation-inputs stamp (minute precision)" },
+  { "stage": "S7_feature_review", "attempt": 2, "started_at": "2026-12-06T17:20:19Z", "ended_at": "2026-12-06T17:28:26Z" }
+]

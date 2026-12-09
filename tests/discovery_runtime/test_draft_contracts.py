@@ -7,7 +7,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.draft_contracts import (
+from drm_harness_discovery.draft_contracts import (
     ContractDraft,
     append_questions,
     contract_changes,
@@ -17,10 +17,10 @@ from drm_copilot_discovery.draft_contracts import (
     open_question,
     plan_contract,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.profile_models import FEATURE_DIMENSIONS
-from drm_copilot_discovery.validation import validate_snapshot
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.profile_models import FEATURE_DIMENSIONS
+from drm_harness_discovery.validation import validate_snapshot
 
 from tests.discovery_runtime.draft_test_support import (
     add_feature,
@@ -36,7 +36,7 @@ from tests.discovery_runtime.test_references import immutable
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.mark.parametrize("custom", [False, True])

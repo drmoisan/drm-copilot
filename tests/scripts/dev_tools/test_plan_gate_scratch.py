@@ -4,7 +4,7 @@ G10 reports a SCRATCH definition that is not namespaced by issue number. The
 fixtures below are copied from the `spec.md` detection contract of the issue
 #932 feature folder (accepted, rejected, and non-definition examples, and the
 Error Message Contract) and are duplicated in
-`extensions/drm-copilot/test/lib/validate/plan-gate-scratch.test.ts`, so a
+`extensions/drm-harness/test/lib/validate/plan-gate-scratch.test.ts`, so a
 divergence in either runtime fails on both sides.
 """
 
@@ -42,7 +42,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 _TYPESCRIPT_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"

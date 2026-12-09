@@ -14,7 +14,7 @@
 #>
 
 BeforeDiscovery {
-    $resources = 'extensions/drm-copilot/resources'
+    $resources = 'extensions/drm-harness/resources'
     $claudeBundle = "$resources/claude-customizations"
     $agentsBundle = "$resources/codex-and-agents-customizations"
     $templateBundle = "$resources/templates/policy_audit"

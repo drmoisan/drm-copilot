@@ -6,15 +6,15 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import ui_callbacks
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.findings import pinned_matches
-from drm_copilot_discovery.analyzer.ui_callbacks import (
+from drm_harness_discovery.analyzer import ui_callbacks
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.findings import pinned_matches
+from drm_harness_discovery.analyzer.ui_callbacks import (
     UiCallbackAnalyzer,
     callback_candidates,
 )
-from drm_copilot_discovery.analyzer.xml_input import XmlInputError
-from drm_copilot_discovery.repository_reader import RepositoryFile
+from drm_harness_discovery.analyzer.xml_input import XmlInputError
+from drm_harness_discovery.repository_reader import RepositoryFile
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
@@ -22,8 +22,8 @@ from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 from tests.discovery_runtime.analyzer.test_ui_callbacks import markup
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+    from drm_harness_discovery.catalog import SchemaCatalog
     from pytest import MonkeyPatch
 
 

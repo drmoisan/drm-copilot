@@ -22,4 +22,4 @@ def test_pyright_excludes_nested_mirror_workspace_folder() -> None:
     """Pyright config should exclude nested mirror workspace roots."""
     pyproject_text = _read_pyproject_text()
     # Keep this check explicit so duplicate-root regressions are caught quickly.
-    assert '  "drm-copilot",' in pyproject_text
+    assert '  "drm-harness",' in pyproject_text

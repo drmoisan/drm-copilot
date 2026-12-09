@@ -123,7 +123,7 @@ Describe 'Invoke-CiChangeScope.ps1 change-scope entry script' {
 
         It 'writes code=true FORK_PULL_REQUEST for a fork pull request without calling either invoker (AC-2)' {
             $state = Get-TestScenario
-            $state.Context.HeadRepository = 'someone/drm-copilot'
+            $state.Context.HeadRepository = 'someone/drm-harness'
 
             $result = Invoke-TestScenario -State $state
 

@@ -88,12 +88,12 @@ Describe 'HarnessGeneration module' {
         }
 
         It 'maps each target root to its bundle copy' -ForEach @(
-            @{ Path = '.mcp.json'; Expected = 'extensions/drm-copilot/resources/claude-dir-customizations/.mcp.json' }
-            @{ Path = '.claude/skills/x/SKILL.md'; Expected = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/x/SKILL.md' }
-            @{ Path = '.agents/skills/x/SKILL.md'; Expected = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/x/SKILL.md' }
-            @{ Path = '.codex/config.toml'; Expected = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml' }
-            @{ Path = 'AGENTS.md'; Expected = 'extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md' }
-            @{ Path = '.github/instructions/a.instructions.md'; Expected = 'extensions/drm-copilot/resources/customizations/.github/instructions/a.instructions.md' }
+            @{ Path = '.mcp.json'; Expected = 'extensions/drm-harness/resources/claude-dir-customizations/.mcp.json' }
+            @{ Path = '.claude/skills/x/SKILL.md'; Expected = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/x/SKILL.md' }
+            @{ Path = '.agents/skills/x/SKILL.md'; Expected = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/x/SKILL.md' }
+            @{ Path = '.codex/config.toml'; Expected = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml' }
+            @{ Path = 'AGENTS.md'; Expected = 'extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md' }
+            @{ Path = '.github/instructions/a.instructions.md'; Expected = 'extensions/drm-harness/resources/customizations/.github/instructions/a.instructions.md' }
         ) {
             Get-HarnessBundlePath -Path $Path | Should -BeExactly $Expected
         }

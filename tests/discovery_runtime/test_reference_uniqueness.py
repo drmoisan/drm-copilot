@@ -7,7 +7,7 @@ from dataclasses import FrozenInstanceError, replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.references import index_references
+from drm_harness_discovery.references import index_references
 
 from tests.discovery_runtime.test_references import (
     artifact,
@@ -22,8 +22,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize(
@@ -452,7 +452,7 @@ def test_unparseable_and_identityless_reports_retain_loading_failures(
     snapshot_profile: ProfileV2, snapshot_catalog: SchemaCatalog
 ) -> None:
     """Index construction does not manufacture identities or clear loader findings."""
-    from drm_copilot_discovery.findings import Finding
+    from drm_harness_discovery.findings import Finding
 
     invalid = replace(artifact("scope", "bad"), document=None)
     report = replace(

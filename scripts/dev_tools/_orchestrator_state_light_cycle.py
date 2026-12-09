@@ -15,7 +15,7 @@ Usage:
 
 Invariants / Constraints:
     The message strings are byte-identical to the TypeScript port
-    `extensions/drm-copilot/src/lib/validate/orchestrator-state-light-cycle.ts`
+    `extensions/drm-harness/src/lib/validate/orchestrator-state-light-cycle.ts`
     and the PowerShell `Get-RemediationLightCycleError`, and render no
     checkpoint value. A cycle without the key reaches no rule, so every
     existing checkpoint validates exactly as before.

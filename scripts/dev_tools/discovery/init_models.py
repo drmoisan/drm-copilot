@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from drm_copilot_discovery.init_models import (
+from drm_harness_discovery.init_models import (
     ARTIFACT_RELATIVE_PATHS,
     DOMAIN_PROFILE_RELATIVE_PATH,
     EXPECTED_TEMPLATE_RELATIVE_PATHS,

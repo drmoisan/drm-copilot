@@ -1,0 +1,4 @@
+  powershell:
+    name: PowerShell
+    uses: __DRM_HARNESS_CI_USES__
+    __DRM_HARNESS_CI_WITH__

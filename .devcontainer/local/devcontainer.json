@@ -5,7 +5,7 @@
     "dockerfile": "Dockerfile"
   },
   "containerEnv": {
-    "BG_WORKTREE_PATH": "/workspaces/drm-copilot-bg",
+    "BG_WORKTREE_PATH": "/workspaces/drm-harness-bg",
     "GIT_CONFIG_COUNT": "1",
     "GIT_CONFIG_KEY_0": "core.fsmonitor",
     "GIT_CONFIG_VALUE_0": "false",
@@ -99,15 +99,15 @@
     }
   },
   "mounts": [
-    "source=${localWorkspaceFolderBasename}-local-venv,target=/workspaces/drm-copilot/.venv,type=volume,volume-nocopy",
-    "source=${localWorkspaceFolderBasename}-local-node-modules,target=/workspaces/drm-copilot/node_modules,type=volume,volume-nocopy",
-    "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-copilot/extensions/drm-copilot/node_modules,type=volume,volume-nocopy",
-    "source=${localWorkspaceFolderBasename}-local-mcp-node-modules,target=/workspaces/drm-copilot/packages/mcp-server/node_modules,type=volume,volume-nocopy",
-    "source=${localWorkspaceFolderBasename}-workspace-bg,target=/workspaces/drm-copilot-bg,type=volume"
+    "source=${localWorkspaceFolderBasename}-local-venv,target=/workspaces/drm-harness/.venv,type=volume,volume-nocopy",
+    "source=${localWorkspaceFolderBasename}-local-node-modules,target=/workspaces/drm-harness/node_modules,type=volume,volume-nocopy",
+    "source=${localWorkspaceFolderBasename}-local-extension-node-modules,target=/workspaces/drm-harness/extensions/drm-harness/node_modules,type=volume,volume-nocopy",
+    "source=${localWorkspaceFolderBasename}-local-mcp-node-modules,target=/workspaces/drm-harness/packages/mcp-server/node_modules,type=volume,volume-nocopy",
+    "source=${localWorkspaceFolderBasename}-workspace-bg,target=/workspaces/drm-harness-bg,type=volume"
   ],
-  "name": "DRM Copilot Dev Container",
+  "name": "DRM Harness Dev Container",
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "remoteUser": "vscode",
-  "workspaceFolder": "/workspaces/drm-copilot",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/drm-copilot,type=bind,consistency=cached"
+  "workspaceFolder": "/workspaces/drm-harness",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/drm-harness,type=bind,consistency=cached"
 }

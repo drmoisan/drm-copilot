@@ -6,16 +6,16 @@ from dataclasses import FrozenInstanceError, replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import parity_entry_rules, parity_rules
-from drm_copilot_discovery.claim_rules import ClaimContext
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.parity_models import ParityValidation
-from drm_copilot_discovery.parity_rules import (
+from drm_harness_discovery import parity_entry_rules, parity_rules
+from drm_harness_discovery.claim_rules import ClaimContext
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.parity_models import ParityValidation
+from drm_harness_discovery.parity_rules import (
     ParityValidation as ExportedParityValidation,
 )
-from drm_copilot_discovery.parity_rules import validate_parity
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.parity_rules import validate_parity
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
 
 from tests.discovery_runtime.parity_test_support import (
     implementation,
@@ -33,11 +33,11 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.evidence_rules import EvidenceValidation
-    from drm_copilot_discovery.models import ParseLimits
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.references import ReferenceIndex
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.evidence_rules import EvidenceValidation
+    from drm_harness_discovery.models import ParseLimits
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.references import ReferenceIndex
 
 
 def test_existing_findings_constructor_and_reexport_preserve_identity() -> None:

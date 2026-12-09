@@ -7,15 +7,15 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import completion_report, mutation_plan, validation
-from drm_copilot_discovery.completion_report import (
+from drm_harness_discovery import completion_report, mutation_plan, validation
+from drm_harness_discovery.completion_report import (
     build_completion_report,
     plan_completion_report,
 )
-from drm_copilot_discovery.mutation_io import commit_mutation
-from drm_copilot_discovery.mutation_plan import CapturedWorkspace, MutationError
-from drm_copilot_discovery.path_models import WriteGrant
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.mutation_io import commit_mutation
+from drm_harness_discovery.mutation_plan import CapturedWorkspace, MutationError
+from drm_harness_discovery.path_models import WriteGrant
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
 
 from tests.discovery_runtime.mutation_test_support import capture, mutation_case
 from tests.discovery_runtime.mutation_test_support import (
@@ -26,11 +26,11 @@ from tests.discovery_runtime.test_snapshot_io import PROFILE_PATH
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import ParseLimits
-    from drm_copilot_discovery.report_models import DiscoveryReport
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
-    from drm_copilot_discovery.validation import ValidationMode
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import ParseLimits
+    from drm_harness_discovery.report_models import DiscoveryReport
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.validation import ValidationMode
     from pytest import MonkeyPatch
 
     from tests.discovery_runtime.test_snapshot_io import MemoryStore

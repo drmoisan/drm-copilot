@@ -47,7 +47,7 @@ Use the scoped tool patterns for quality gates:
 
 - **Python**: `poetry run black`, `poetry run ruff`, `poetry run pyright`, and the launcher `pytest` suite (`env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pytest`), which runs `poetry run pytest -n auto`
 - **TypeScript**: `npx prettier`, `npx eslint`, `npx tsc`, and the launcher `jest` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh jest`)
-- **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+- **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
 - **Git**: `git diff`, `git status`, `git log`
 
 Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
@@ -84,7 +84,7 @@ A run is a preflight run when its delegation prompt carries the directive `DIREC
   - `PREFLIGHT-DEFECT: <task id or heading> | <defect class> | <required change>`
   - `preflight-fix-record: <path>` when at least one fix was made.
 - `PREFLIGHT: ALL CLEAR` carries no `PREFLIGHT-DEFECT:` line; `PREFLIGHT: REVISIONS REQUIRED` carries at least one and lists every substantive defect found. A plan returns to the planner at most once; do not request or expect a further round.
-- Validate the plan with `mcp__drm-copilot__validate_orchestration_artifacts` (`artifact_type: "plan"`), or with `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>` when branch-current rules are required (see the `execution-environment` skill).
+- Validate the plan with `mcp__drm-harness__validate_orchestration_artifacts` (`artifact_type: "plan"`), or with `poetry run python -m scripts.dev_tools.validate_orchestration_artifacts plan <path>` when branch-current rules are required (see the `execution-environment` skill).
 
 <!-- harness-section: blocking-protocol -->
 ## Blocking Protocol
@@ -170,11 +170,11 @@ tools:
   - "Bash(env -u VIRTUAL_ENV sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh *)"
   - "Bash(pwsh *)"
   - "Bash(git *)"
-  - "mcp__drm-copilot__run_poshqc_format"
-  - "mcp__drm-copilot__run_poshqc_analyze"
-  - "mcp__drm-copilot__run_poshqc_test"
-  - "mcp__drm-copilot__run_poshqc_analyze_autofix"
-  - "mcp__drm-copilot__validate_orchestration_artifacts"
+  - "mcp__drm-harness__run_poshqc_format"
+  - "mcp__drm-harness__run_poshqc_analyze"
+  - "mcp__drm-harness__run_poshqc_test"
+  - "mcp__drm-harness__run_poshqc_analyze_autofix"
+  - "mcp__drm-harness__validate_orchestration_artifacts"
 skills:
   - policy-compliance-order
   - atomic-plan-contract

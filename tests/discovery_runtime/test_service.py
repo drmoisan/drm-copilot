@@ -8,30 +8,30 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, Literal, NoReturn, cast
 
 import pytest
-from drm_copilot_discovery import service
-from drm_copilot_discovery.analyzer.input_capture import pin_inventory_sources
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.catalog import CatalogError
-from drm_copilot_discovery.configuration import (
+from drm_harness_discovery import service
+from drm_harness_discovery.analyzer.input_capture import pin_inventory_sources
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.catalog import CatalogError
+from drm_harness_discovery.configuration import (
     DEFAULT_PROFILE,
     LOCATOR_PATH,
     ActivationRecord,
     locator_bytes,
 )
-from drm_copilot_discovery.init_flow import plan_initialization
-from drm_copilot_discovery.init_io import InitializationIO
-from drm_copilot_discovery.init_projection import InitializationRequest
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.mutation_io import GuardedMutationWriter, capture_workspace
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service import execute
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery.init_flow import plan_initialization
+from drm_harness_discovery.init_io import InitializationIO
+from drm_harness_discovery.init_projection import InitializationRequest
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.mutation_io import GuardedMutationWriter, capture_workspace
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service import execute
+from drm_harness_discovery.service_contracts import (
     DiscoveryResult,
     RuntimeIdentity,
     ServiceAuthority,
     ServiceRuntimeError,
 )
-from drm_copilot_discovery.source_read_models import ReadGrant, ReadSelection
+from drm_harness_discovery.source_read_models import ReadGrant, ReadSelection
 
 from tests.discovery_runtime.initialization_test_support import (
     MemoryRepository,
@@ -45,13 +45,13 @@ from tests.discovery_runtime.initialization_test_support import (
 from tests.discovery_runtime.test_activation_store import ConfigurationCase
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.init_flow import InitializationPlan
-    from drm_copilot_discovery.init_projection import InitializationTemplates
-    from drm_copilot_discovery.mutation_io import MutationWriter
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.path_models import WriteGrant
-    from drm_copilot_discovery.service_contracts import ServiceRequest
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.init_flow import InitializationPlan
+    from drm_harness_discovery.init_projection import InitializationTemplates
+    from drm_harness_discovery.mutation_io import MutationWriter
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.path_models import WriteGrant
+    from drm_harness_discovery.service_contracts import ServiceRequest
 
 
 class MemoryService:

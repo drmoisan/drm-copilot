@@ -6,28 +6,28 @@ from datetime import UTC, datetime
 from hashlib import sha256
 from typing import TYPE_CHECKING, Literal
 
-from drm_copilot_discovery.agent_output import InvocationContext, required_output_digest
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service import execute
-from drm_copilot_discovery.service_contracts import ServiceAuthority
+from drm_harness_discovery.agent_output import InvocationContext, required_output_digest
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service import execute
+from drm_harness_discovery.service_contracts import ServiceAuthority
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.activation_store import ActivationStore
-    from drm_copilot_discovery.init_io import InitializationIO
-    from drm_copilot_discovery.mutation_io import MutationWriter
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.path_models import WriteGrant
-    from drm_copilot_discovery.service_contracts import (
+    from drm_harness_discovery.activation_store import ActivationStore
+    from drm_harness_discovery.init_io import InitializationIO
+    from drm_harness_discovery.mutation_io import MutationWriter
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.path_models import WriteGrant
+    from drm_harness_discovery.service_contracts import (
         DiscoveryResult,
         RuntimeIdentity,
         ServiceRequest,
     )
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
-    from drm_copilot_discovery.source_read_models import ReadSelection
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.source_read_models import ReadSelection
 
     from tests.discovery_runtime.test_service import MemoryService
 

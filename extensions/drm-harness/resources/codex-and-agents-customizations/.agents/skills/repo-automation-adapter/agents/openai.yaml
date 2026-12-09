@@ -1,0 +1,5 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "drm-harness"
+      description: "Published drm-harness stdio MCP bridge for repository automation"

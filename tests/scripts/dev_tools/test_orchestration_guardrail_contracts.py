@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(
 CODEX_BUNDLE_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )
@@ -185,7 +185,7 @@ def test_claude_feature_promotion_lifecycle_requires_mcp_preflight() -> None:
     required_fragments = (
         (
             "Before any promotion step starts, verify that the required "
-            "`drm-copilot` MCP tools are available in the current "
+            "`drm-harness` MCP tools are available in the current "
             "agent session."
         ),
         (

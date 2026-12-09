@@ -18,8 +18,8 @@ Describe 'enforce-orchestration-preimplementation-gate-targets.ps1 surface parit
         $script:TargetsSurfaceRoots = @(
             '.claude/hooks'
             '.codex/hooks'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         )
         $script:TargetsPaths = @(
             foreach ($root in $script:TargetsSurfaceRoots) {

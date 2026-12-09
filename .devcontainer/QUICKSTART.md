@@ -76,7 +76,7 @@ Ctrl+` or Terminal → New Terminal
 ## File Persistence
 
 ### What Persists
-- Your host workspace is mounted directly at `/workspaces/drm-copilot`, including uncommitted edits, `artifacts/`, and `data/`
+- Your host workspace is mounted directly at `/workspaces/drm-harness`, including uncommitted edits, `artifacts/`, and `data/`
 - Linux dependency volumes persist `.venv` and the root, extension, and MCP server `node_modules` directories separately from host packages
 - Both local and Codespaces configurations run the shared post-create script and verify the runtime baseline before reporting success
 - The old `${localWorkspaceFolderBasename}-workspace` volume is retained but unused; recover any container-only changes before removing it

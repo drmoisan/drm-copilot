@@ -68,8 +68,8 @@ genuine `ci.yml` run. All eleven required checks passed at head `b6b9f280`:
 | --- | --- | --- |
 | build-check / Build Package | pass | 49s |
 | docs-validation / Documentation Validation | pass | 9s |
-| drm-copilot-extension-tests (ubuntu-latest) | pass | 32s |
-| drm-copilot-extension-tests (windows-latest) | pass | 1m3s |
+| drm-harness-extension-tests (ubuntu-latest) | pass | 32s |
+| drm-harness-extension-tests (windows-latest) | pass | 1m3s |
 | poshqc / PowerShell QC | pass | 5m49s |
 | quality-checks7 / Code Quality & Tests (3.10) | pass | 2m49s |
 | quality-checks7 / Code Quality & Tests (3.11) | pass | 2m16s |

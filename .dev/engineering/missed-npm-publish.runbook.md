@@ -1,6 +1,6 @@
 # Operator Runbook — A Tag Push That Published Nothing to npm
 
-Scope: issue #526, package `@danmoisan/drm-copilot-mcp`, repository `drmoisan/drm-copilot`.
+Scope: issue #526, package `@danmoisan/drm-harness-mcp`, repository `drmoisan/drm-copilot`.
 
 This runbook is the operator-facing companion to the release verification module
 `scripts/dev-tools/Invoke-ReleaseVerification.ps1`. That module reports exactly one state token per
@@ -26,7 +26,7 @@ without failing its job. Only an exact-version registry query settles whether a 
 The single query that settles consumption for a version is read-only and needs no authentication:
 
 ```
-npm view @danmoisan/drm-copilot-mcp@1.0.25 version
+npm view @danmoisan/drm-harness-mcp@1.0.25 version
 ```
 
 Substitute the version under investigation. The exact-version operand form is required. The bare
@@ -134,7 +134,7 @@ A red verify step after a green Publish to npm step is not a failed release.
 Check the exact version on the registry instead of re-running the publish, because re-publishing an existing version fails.
 
 ```
-npm view @danmoisan/drm-copilot-mcp@<version> version
+npm view @danmoisan/drm-harness-mcp@<version> version
 ```
 
 Substitute the version under investigation for `<version>`.
@@ -180,7 +180,7 @@ The exact version must resolve nowhere on the registry. Run the read-only exact-
 require a non-zero exit code:
 
 ```
-npm view @danmoisan/drm-copilot-mcp@1.0.25 version
+npm view @danmoisan/drm-harness-mcp@1.0.25 version
 ```
 
 A zero exit code means the version exists, the number is permanently consumed, and re-pushing the

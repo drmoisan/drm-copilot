@@ -68,7 +68,7 @@ Describe 'epic-state baseline isolation (issue #1273)' {
 Describe 'validate-agent-memory-committed registration (spec AC-16)' {
     It 'is registered as the last SubagentStop entry with the coordinator matcher in <Settings>' -ForEach @(
         @{ Settings = '.claude/settings.json' }
-        @{ Settings = 'extensions/drm-copilot/resources/claude-customizations/.claude/settings.json' }
+        @{ Settings = 'extensions/drm-harness/resources/claude-customizations/.claude/settings.json' }
     ) {
         # Arrange: read the settings file read-only.
         $settings = Get-Content -LiteralPath (Join-Path $script:RepoRoot $Settings) -Raw | ConvertFrom-Json

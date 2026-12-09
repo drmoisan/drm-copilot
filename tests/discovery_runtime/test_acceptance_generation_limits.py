@@ -7,22 +7,22 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import acceptance_generation as generation_module
-from drm_copilot_discovery import acceptance_generation_context as context_module
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.acceptance_generation_context import (
+from drm_harness_discovery import acceptance_generation as generation_module
+from drm_harness_discovery import acceptance_generation_context as context_module
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.acceptance_generation_context import (
     GenerationContext,
     generation_preflight,
 )
-from drm_copilot_discovery.acceptance_rules import validate_acceptance
-from drm_copilot_discovery.dimension_rules import FeatureObligation
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.profile_models import ProfileRequirements
-from drm_copilot_discovery.profile_v2 import ProfileError
-from drm_copilot_discovery.references import ArtifactRecord, ReferenceIndex
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.snapshot import ArtifactSnapshot
+from drm_harness_discovery.acceptance_rules import validate_acceptance
+from drm_harness_discovery.dimension_rules import FeatureObligation
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.profile_models import ProfileRequirements
+from drm_harness_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.references import ArtifactRecord, ReferenceIndex
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.snapshot import ArtifactSnapshot
 
 from tests.discovery_runtime.test_acceptance_generation import (
     amended,
@@ -36,17 +36,17 @@ from tests.discovery_runtime.test_snapshot_io import (
 if TYPE_CHECKING:
     from typing import Protocol
 
-    from drm_copilot_discovery.acceptance_models import (
+    from drm_harness_discovery.acceptance_models import (
         AcceptanceKind,
         AcceptanceSpecification,
     )
-    from drm_copilot_discovery.acceptance_rules import AcceptanceValidation
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.decision_rules import DecisionValidation
-    from drm_copilot_discovery.dimension_rules import DimensionValidation
-    from drm_copilot_discovery.evidence_rules import EvidenceValidation
-    from drm_copilot_discovery.findings import Finding
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.acceptance_rules import AcceptanceValidation
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.decision_rules import DecisionValidation
+    from drm_harness_discovery.dimension_rules import DimensionValidation
+    from drm_harness_discovery.evidence_rules import EvidenceValidation
+    from drm_harness_discovery.findings import Finding
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
     class Expansion(Protocol):
         """Describe only the expansion seam inspected by the counted regression."""

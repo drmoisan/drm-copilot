@@ -56,7 +56,7 @@
       "rationale": "The route is documented after the HTTP reference page exists.",
       "owner": "docs-team",
       "target": "Next minor release",
-      "updated_by": {"kind": "tool", "id": "drm-copilot-docs"},
+      "updated_by": {"kind": "tool", "id": "drm-harness-docs"},
       "extensions": {}
     }
   ]

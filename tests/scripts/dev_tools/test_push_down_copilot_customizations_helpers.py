@@ -504,13 +504,13 @@ def test_build_rewrite_catalog_contains_expected_command_targets() -> None:
     catalog = rewrite_module.build_rewrite_catalog()
 
     assert catalog["scripts.dev_tools.pr_context.collector"].command_id == (
-        "drmCopilotExtension.collectPrContext"
+        "drmHarnessExtension.collectPrContext"
     )
     assert (
         catalog["scripts.dev_tools.new_active_feature_folder"].is_placeholder is False
     )
     assert catalog["scripts/dev_tools/new-potential-entry.ps1"].command_id == (
-        "drmCopilotExtension.newPotentialEntry"
+        "drmHarnessExtension.newPotentialEntry"
     )
 
 
@@ -544,7 +544,7 @@ def test_rewrite_matched_reference_preserves_trailing_punctuation() -> None:
     assert placeholder_count == 0
     assert unmatched == []
     assert replacement.endswith(").")
-    assert "`drmCopilotExtension.newActiveFeatureFolder`" in replacement
+    assert "`drmHarnessExtension.newActiveFeatureFolder`" in replacement
 
 
 def test_rewrite_text_references_reports_unique_unmatched_references() -> None:
@@ -563,7 +563,7 @@ def test_rewrite_text_references_reports_unique_unmatched_references() -> None:
     assert rewritten_count == 1
     assert placeholder_count == 0
     assert unmatched == ["scripts.dev_tools.unknown_tool"]
-    assert "drm-copilot: Collect PR Context" in rewritten_text
+    assert "drm-harness: Collect PR Context" in rewritten_text
 
 
 def test_push_down_customizations_reads_from_explicit_source_root() -> None:
@@ -629,7 +629,7 @@ def test_thinking_beast_mode_bundle_mirror_matches_root_agent() -> None:
         repo_root / ".github/agents/5.1-Thinking-Beast-Mode-adjusted.agent.md"
     )
     mirror_agent_path = repo_root / (
-        "extensions/drm-copilot/resources/customizations/.github/agents/"
+        "extensions/drm-harness/resources/customizations/.github/agents/"
         "5.1-Thinking-Beast-Mode-adjusted.agent.md"
     )
 

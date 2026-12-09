@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery import init_models as mod
+from drm_harness_discovery import init_models as mod
 
 from scripts.dev_tools.discovery.init_models import resolve_default_template_root
 
@@ -106,7 +106,7 @@ def test_resolve_default_template_root_returns_expected_path() -> None:
 
 def test_v2_template_layout_is_separate_from_frozen_legacy_constants() -> None:
     """The new root workflow selects six closed templates without changing v1 paths."""
-    from drm_copilot_discovery.init_projection import ARTIFACT_TEMPLATES, TEMPLATE_NAMES
+    from drm_harness_discovery.init_projection import ARTIFACT_TEMPLATES, TEMPLATE_NAMES
 
     assert len(TEMPLATE_NAMES) == 6
     assert TEMPLATE_NAMES[0] == "domain-profile.yaml"

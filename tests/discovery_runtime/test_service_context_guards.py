@@ -7,15 +7,15 @@ from datetime import datetime
 from typing import TYPE_CHECKING, NoReturn
 
 import pytest
-from drm_copilot_discovery import service
-from drm_copilot_discovery.activation_store import ActivationStore
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE, ConfigurationSelection
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.report_models import bounded_object
-from drm_copilot_discovery.service_bootstrap import bootstrap
-from drm_copilot_discovery.snapshot_io import SnapshotIO
+from drm_harness_discovery import service
+from drm_harness_discovery.activation_store import ActivationStore
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.configuration import DEFAULT_PROFILE, ConfigurationSelection
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.report_models import bounded_object
+from drm_harness_discovery.service_bootstrap import bootstrap
+from drm_harness_discovery.snapshot_io import SnapshotIO
 
 from tests.discovery_runtime.test_service import MemoryService, invoke
 from tests.discovery_runtime.test_service import (
@@ -29,9 +29,9 @@ from tests.discovery_runtime.test_service import service_plan as service_plan
 from tests.discovery_runtime.test_service_boundaries import context as context
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.operations import OperationContext
-    from drm_copilot_discovery.service_contracts import ServiceAuthority, ServiceRequest
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.operations import OperationContext
+    from drm_harness_discovery.service_contracts import ServiceAuthority, ServiceRequest
 
 
 def test_configured_uncaptured_read_refuses_before_physical_io(

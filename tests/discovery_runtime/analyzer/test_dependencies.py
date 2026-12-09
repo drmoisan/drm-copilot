@@ -7,9 +7,9 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import dependencies
-from drm_copilot_discovery.analyzer.dependencies import DependencyAnalyzer
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer import dependencies
+from drm_harness_discovery.analyzer.dependencies import DependencyAnalyzer
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyAnchor,
     DependencyCandidate,
     DependencyInputError,
@@ -17,14 +17,14 @@ from drm_copilot_discovery.analyzer.dependency_inputs import (
     DependencyResult,
     DependencyValue,
 )
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.models import (
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.models import (
     Analysis,
     InventoryCapture,
     InventoryInput,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.models import JsonObject, canonical_json
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
@@ -33,7 +33,7 @@ from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def item(*, edge: bool = False, line: int | None = None) -> DependencyCandidate:

@@ -6,53 +6,53 @@
 
 ### File Analysis
 
-- `c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-04-11-claude-code-architecture-136\research.md`
+- `c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-04-11-claude-code-architecture-136\research.md`
   - The existing feature research correctly identifies Claude-native skills, subagents, settings, and hooks as the four runtime layers, but its recommended `/orchestrate` pattern still assumes a forked `orchestrator` subagent can delegate to other subagents. Current Claude documentation says subagents cannot spawn subagents, so that recommendation must be corrected.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\README.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\README.md`
   - `.github/skills` is already the repository’s canonical reusable-guidance layer. This maps directly to Claude project skills and should remain the single authored source for reusable workflow contracts.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\acceptance-criteria-tracking\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\acceptance-criteria-tracking\SKILL.md`
   - Defines authoritative AC source resolution and check-off timing; this belongs in a Claude skill that is preloaded into execution, review, and status-sync agents.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\atomic-plan-contract\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\atomic-plan-contract\SKILL.md`
   - Defines plan schema, preflight loop, baseline evidence, and QA loop requirements; this must remain a reusable skill rather than being duplicated inside planner or executor prompts.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\feature-promotion-lifecycle\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\feature-promotion-lifecycle\SKILL.md`
   - Encodes the promotion variable model and extension-first lifecycle. This is reusable orchestration knowledge and should stay as a Claude skill, preloaded into any orchestrator-style runtime.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\feature-review-workflow\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\feature-review-workflow\SKILL.md`
   - Encodes the review artifact workflow and required shared skills. This belongs in a Claude skill and should be preloaded into review agents.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\policy-compliance-order\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\policy-compliance-order\SKILL.md`
   - Provides the baseline policy order and hard constraints. In Claude, this should exist both as a reusable skill and as summarized standing instructions in `CLAUDE.md`/`.claude/rules/`.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\evidence-and-timestamp-conventions\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\evidence-and-timestamp-conventions\SKILL.md`
   - Defines canonical evidence directories and timestamp naming. This is reusable reference content and should stay as a Claude skill, not a hook script.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\orchestrator.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\orchestrator.agent.md`
   - The Copilot orchestrator assumes nested handoffs to planner, executor, reviewers, research, and feature-doc agents. In Claude, that orchestration can only be deterministic if the orchestrator runs in the main thread; a forked subagent cannot fan out to other subagents.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\python-orchestrator.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\python-orchestrator.agent.md`
   - Language-specific orchestrators are structurally similar to the top-level orchestrator and have the same nested-delegation incompatibility when modeled as Claude subagents.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\powershell-orchestrator.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\powershell-orchestrator.agent.md`
   - PowerShell orchestration also depends on downstream delegation, so it cannot remain a nested worker subagent in Claude. Its language-specific routing content should be extracted into skills consumed by the main-thread orchestrator.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\csharp-orchestrator.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\csharp-orchestrator.agent.md`
   - C# orchestration uses the same nested handoff pattern and must be treated the same way as Python and PowerShell orchestration.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\feature-review.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\feature-review.agent.md`
   - This agent is a viable Claude project subagent because it is a bounded review worker. Its automatic remediation handoff must be driven by the main thread, not from inside the subagent.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\task-researcher.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\task-researcher.agent.md`
   - This agent is already constrained to `artifacts/research/` and maps cleanly to a Claude project subagent.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\atomic_planning.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\atomic_planning.agent.md`
   - Planning-only behavior maps cleanly to a Claude subagent. The preflight loop must use main-thread chaining or a main-thread agent session so it can invoke the execution validator.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\atomic_executor.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\atomic_executor.agent.md`
   - Execution-only behavior maps cleanly to a Claude subagent and is the natural target for deterministic artifact and toolchain stop-gates.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\pr-author.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\pr-author.agent.md`
   - This is a direct-use authoring worker. It fits Claude best as a manual skill, optionally backed by a focused subagent.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\commit-steward.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\commit-steward.agent.md`
   - This is a direct-use authoring worker. It fits Claude best as a manual skill, optionally backed by a focused subagent.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\prd-feature.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\prd-feature.agent.md`
   - This fills feature docs and has an internal research handoff. In Claude, the doc-filling worker can remain a subagent, but the research handoff must move back to the main-thread orchestrator.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\epic-review.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\epic-review.agent.md`
   - This is a bounded review workflow that can be a Claude subagent, but any remediation-planning fan-out must be controlled by the main thread.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\staged-review.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\staged-review.agent.md`
   - This is a bounded review workflow that can be a Claude subagent, but its remediation planning must be orchestrated by the main thread.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\status_updater.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\status_updater.agent.md`
   - This is a bounded status-sync worker. It can be a Claude subagent, with optional remediation planning chained by the main thread if needed.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\prompts\*.prompt.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\prompts\*.prompt.md`
   - The prompt inventory shows that many current direct-use entry points are really workflow launchers (`orchestrate-*`, `generate-pr`, `generate-atomic-plan`, `research-issue`, `review-*`, `update_status`). In Claude, these should be project skills, not `.claude/commands/` files.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github`
+- `c:\Users\DanMoisan\repos\drm-harness\.github`
   - The top-level structure is `copilot-instructions.md`, `instructions/`, `skills/`, `agents/`, `prompts/`, `workflows/`, and `codex/`. In Claude-native terms this becomes standing instructions + rules, skills, subagents, settings/hooks, and documentation about sync and equivalence.
 
 ### Code Search Results
@@ -336,7 +336,7 @@ tools:
   - Write
   - Bash(git *)
   - Bash(pwsh *)
-  - mcp__drmCopilotExtension__*
+  - mcp__drmHarnessExtension__*
 model: sonnet
 skills:
   - policy-compliance-order

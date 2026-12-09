@@ -64,7 +64,7 @@
     },
     "jest-extension": {
       "jobNamePrefixes": [
-        "drm-copilot-extension-tests / drm-copilot Extension Tests ("
+        "drm-harness-extension-tests / drm-harness Extension Tests ("
       ],
       "junitArtifacts": [],
       "perFileCoverageArtifact": null

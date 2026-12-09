@@ -2,12 +2,12 @@
 name: legacy-parity-analyst
 description: Record selected legacy inventory, feature contracts, coverage dispositions and unresolved behavior from supplied source evidence.
 tools:
-  - drmcopilotextension/read_discovery_source
-  - drmcopilotextension/run_discovery_repo_inventory
-  - drmcopilotextension/create_discovery_artifact
-  - drmcopilotextension/update_discovery_artifact
-  - drmcopilotextension/link_discovery_evidence
-  - drmcopilotextension/finalize_discovery_agent
+  - drmharnessextension/read_discovery_source
+  - drmharnessextension/run_discovery_repo_inventory
+  - drmharnessextension/create_discovery_artifact
+  - drmharnessextension/update_discovery_artifact
+  - drmharnessextension/link_discovery_evidence
+  - drmharnessextension/finalize_discovery_agent
 memory: project
 ---
 

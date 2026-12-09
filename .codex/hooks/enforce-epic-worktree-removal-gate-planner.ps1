@@ -17,7 +17,7 @@
 .NOTES
     PowerShell 7+. Target, root, and recorded-path comparisons use the gate's
     Get-NormalizedCodexWorktreePath, so they follow the gate's existing path semantics.
-    Mirrored byte-identically under extensions/drm-copilot/resources/.
+    Mirrored byte-identically under extensions/drm-harness/resources/.
 #>
 
 try { . (Join-Path $PSScriptRoot 'hook-planner-worktree-removal.ps1') } catch { Add-HookDependencyFailure -Name 'hook-planner-worktree-removal.ps1' -ErrorRecord $_ }

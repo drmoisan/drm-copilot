@@ -35,16 +35,16 @@ if TYPE_CHECKING:
 
 SOURCE = Path("C:/repo")
 DEST = Path("C:/dest")
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 MANIFEST = DEST / ".push-down-exclusions"
 GITIGNORE = DEST / ".gitignore"
 QUALITY = ".claude/rules/quality-tiers.md"
 PYTHON = ".claude/rules/python.md"
 BLOCK_TEXT = (
-    "# BEGIN drm-copilot managed ignores\n"
+    "# BEGIN drm-harness managed ignores\n"
     ".claude/state/\n"
     ".codex/state/\n"
-    "# END drm-copilot managed ignores\n"
+    "# END drm-harness managed ignores\n"
 )
 
 

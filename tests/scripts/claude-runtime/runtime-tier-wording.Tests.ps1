@@ -309,9 +309,9 @@ Describe 'Runtime-tier positional and negative rows (WP)' {
 Describe 'Runtime-tier wording surfaces' {
     It 'RTW-SURFACES-PINNED holds the 68 surface IDs and paths' {
         # Arrange: the surface table of the wording table, ID and path.
-        $b1 = 'extensions/drm-copilot/resources/claude-customizations/'
-        $b2 = 'extensions/drm-copilot/resources/codex-and-agents-customizations/'
-        $b3 = 'extensions/drm-copilot/resources/feature-templates/'
+        $b1 = 'extensions/drm-harness/resources/claude-customizations/'
+        $b2 = 'extensions/drm-harness/resources/codex-and-agents-customizations/'
+        $b3 = 'extensions/drm-harness/resources/feature-templates/'
         $profiles = @('c1', 'c2', 'c3', 'c3-elevated', 'c4')
         $expected = [ordered]@{
             SA1 = '.claude/skills/atomic-plan-contract/SKILL.md'; SA2 = '.agents/skills/atomic-plan-contract/SKILL.md'; SA3 = "$($b1).claude/skills/atomic-plan-contract/SKILL.md"; SA4 = "$($b2).agents/skills/atomic-plan-contract/SKILL.md"

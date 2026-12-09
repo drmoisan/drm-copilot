@@ -9,6 +9,6 @@
     ]
   },
   "enabledMcpjsonServers": [
-    "drm-copilot"
+    "drm-harness"
   ]
 }

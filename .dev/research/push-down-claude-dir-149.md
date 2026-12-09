@@ -2,7 +2,7 @@
 
 - **Timestamp:** 2026-04-16T20-30
 - **Feature folder:** `docs/features/active/2026-04-16-push-down-claude-dir-149/`
-- **Command:** `drmCopilotExtension.pushDownClaudeDir`
+- **Command:** `drmHarnessExtension.pushDownClaudeDir`
 - **MCP tool name:** `push_down_claude_dir`
 
 ---
@@ -18,9 +18,9 @@ Lines 149–160:
 ```
 const pushDownCodexAndAgentsCustomizationsDisposable =
   vscode.commands.registerCommand(
-    "drmCopilotExtension.pushDownCodexAndAgentsCustomizations",
+    "drmHarnessExtension.pushDownCodexAndAgentsCustomizations",
     async () => {
-      const commandId = "drmCopilotExtension.pushDownCodexAndAgentsCustomizations";
+      const commandId = "drmHarnessExtension.pushDownCodexAndAgentsCustomizations";
       await service.pushDownCodexAndAgentsCustomizations({
         workspaceRoot: getWorkspaceRoot(),
         invocationId: commandId,
@@ -58,7 +58,7 @@ The `REPO_AUTOMATION_TOOLS` const (lines 22–39) is a `readonly` tuple that all
 
 ### Python entry-point template
 
-File: `extensions/drm-copilot/resources/templates/push_down_codex_and_agents_customizations.py`
+File: `extensions/drm-harness/resources/templates/push_down_codex_and_agents_customizations.py`
 
 This thin wrapper:
 1. Adds `resources/scripts/` to `sys.path`.
@@ -69,7 +69,7 @@ This thin wrapper:
 
 ### Dev-tools publisher script
 
-File: `extensions/drm-copilot/resources/scripts/dev_tools/push_down_codex_and_agents_customizations.py`
+File: `extensions/drm-harness/resources/scripts/dev_tools/push_down_codex_and_agents_customizations.py`
 
 It delegates to the shared `push_down_customizations` engine in `push_down_copilot_customizations.py`, passing:
 - `ROOT_FOLDERS = (Path(".codex"), Path(".agents"))`
@@ -130,7 +130,7 @@ A new `case "push_down_claude_dir":` block is required in the same switch.
 ### Current resource layout
 
 ```
-extensions/drm-copilot/resources/
+extensions/drm-harness/resources/
   customizations/              -> .github/ payload (for pushDownCopilotCustomizations)
   codex-and-agents-customizations/  -> .codex/ and .agents/ payload
   templates/                   -> Python/PS1 entry-point scripts
@@ -143,10 +143,10 @@ extensions/drm-copilot/resources/
 No `resources/.claude/` directory currently exists. It must be created at:
 
 ```
-extensions/drm-copilot/resources/claude-dir-customizations/.claude/
+extensions/drm-harness/resources/claude-dir-customizations/.claude/
 ```
 
-The directory name `claude-dir-customizations` follows the `codex-and-agents-customizations` naming convention. The `.claude/` tree to bundle is the entire `C:\Users\DanMoisan\repos\drm-copilot\.claude\` directory, which contains:
+The directory name `claude-dir-customizations` follows the `codex-and-agents-customizations` naming convention. The `.claude/` tree to bundle is the entire `C:\Users\DanMoisan\repos\drm-harness\.claude\` directory, which contains:
 
 ```
 .claude/
@@ -174,12 +174,12 @@ Current push-down command entries (lines 54–60):
 
 ```json
 {
-  "command": "drmCopilotExtension.pushDownCopilotCustomizations",
-  "title": "drm-copilot: Push Down Copilot Customizations"
+  "command": "drmHarnessExtension.pushDownCopilotCustomizations",
+  "title": "drm-harness: Push Down Copilot Customizations"
 },
 {
-  "command": "drmCopilotExtension.pushDownCodexAndAgentsCustomizations",
-  "title": "drm-copilot: Push Down Codex and Agents Customizations"
+  "command": "drmHarnessExtension.pushDownCodexAndAgentsCustomizations",
+  "title": "drm-harness: Push Down Codex and Agents Customizations"
 },
 ```
 
@@ -187,8 +187,8 @@ A new entry must be added to the `commands` array:
 
 ```json
 {
-  "command": "drmCopilotExtension.pushDownClaudeDir",
-  "title": "drm-copilot: Push Down Claude Dir"
+  "command": "drmHarnessExtension.pushDownClaudeDir",
+  "title": "drm-harness: Push Down Claude Dir"
 }
 ```
 
@@ -200,14 +200,14 @@ Position: after `pushDownCodexAndAgentsCustomizations`, consistent with the exis
 
 ### Registration test
 
-File: `extensions/drm-copilot/test/extension.workflow-commands.test.ts`
+File: `extensions/drm-harness/test/extension.workflow-commands.test.ts`
 
 The pattern for zero-argument push-down commands is a single registration test:
 
 ```typescript
 it("registers pushDownCodexAndAgentsCustomizations", () => {
   activateAndGetHandler(
-    "drmCopilotExtension.pushDownCodexAndAgentsCustomizations",
+    "drmHarnessExtension.pushDownCodexAndAgentsCustomizations",
   );
 });
 ```
@@ -216,7 +216,7 @@ A new `it("registers pushDownClaudeDir", ...)` test using `activateAndGetHandler
 
 ### MCP tool list test
 
-File: `extensions/drm-copilot/test/mcp-server.test.ts`, lines 69–90.
+File: `extensions/drm-harness/test/mcp-server.test.ts`, lines 69–90.
 
 The test `"registers the semantic repo automation tools"` asserts an **exact ordered array** of tool names via `toEqual`. Adding `push_down_claude_dir` to the tools tuple in `repo-automation-service.ts` means this test must have `"push_down_claude_dir"` inserted at the corresponding position in that array assertion.
 
@@ -235,16 +235,16 @@ No test for the script arguments of push-down commands (comparable to `collectCo
 
 | File | Change |
 |------|--------|
-| `extensions/drm-copilot/resources/claude-dir-customizations/.claude/` | **Create.** Bundle the curated `.claude/` directory tree here (agents, hooks, rules, settings.json, skills). Exclude `settings.local.json` and `agent-memory/`. |
-| `extensions/drm-copilot/resources/scripts/dev_tools/push_down_claude_dir.py` | **Create.** New dev-tools publisher. Import shared engine, set `ROOT_FOLDERS = (Path(".claude"),)` and `ARTIFACT_DIRECTORY = "artifacts/claude-dir-customizations"`. |
-| `extensions/drm-copilot/resources/templates/push_down_claude_dir.py` | **Create.** Thin entry-point wrapper that adds `resources/scripts/` to `sys.path`, imports `dev_tools.push_down_claude_dir`, resolves `source_root` to `../claude-dir-customizations`, invokes publisher, prints `Wrote push-down summary artifact to:` line. |
-| `extensions/drm-copilot/src/repo-automation-service.ts` | **Modify.** (a) Add `"push_down_claude_dir"` to `REPO_AUTOMATION_TOOLS` const at line 38. (b) Add `pushDownClaudeDir(input: WorkspaceExecutionInput): Promise<RepoAutomationExecutionResult>` to the interface. (c) Implement the method in `DefaultRepoAutomationService` using `executeScript` with `bundledRelativePath: "resources/templates/push_down_claude_dir.py"`. |
-| `extensions/drm-copilot/src/mcp-tool-inputs.ts` | **Modify.** Add `resolvePushDownClaudeDirToolInput` function. |
-| `extensions/drm-copilot/src/mcp-tools.ts` | **Modify.** (a) Import `resolvePushDownClaudeDirToolInput`. (b) Add tool definition entry. (c) Add dispatch switch case. |
-| `extensions/drm-copilot/src/extension.ts` | **Modify.** (a) Register command `drmCopilotExtension.pushDownClaudeDir`. (b) Add disposable to `context.subscriptions.push`. |
-| `extensions/drm-copilot/package.json` | **Modify.** Add command entry `{ "command": "drmCopilotExtension.pushDownClaudeDir", "title": "drm-copilot: Push Down Claude Dir" }`. |
-| `extensions/drm-copilot/test/extension.workflow-commands.test.ts` | **Modify.** Add registration test `it("registers pushDownClaudeDir", ...)`. |
-| `extensions/drm-copilot/test/mcp-server.test.ts` | **Modify.** (a) Add `pushDownClaudeDir: jest.fn()` to `createMockService()`. (b) Insert `"push_down_claude_dir"` in the tool name array assertion. |
+| `extensions/drm-harness/resources/claude-dir-customizations/.claude/` | **Create.** Bundle the curated `.claude/` directory tree here (agents, hooks, rules, settings.json, skills). Exclude `settings.local.json` and `agent-memory/`. |
+| `extensions/drm-harness/resources/scripts/dev_tools/push_down_claude_dir.py` | **Create.** New dev-tools publisher. Import shared engine, set `ROOT_FOLDERS = (Path(".claude"),)` and `ARTIFACT_DIRECTORY = "artifacts/claude-dir-customizations"`. |
+| `extensions/drm-harness/resources/templates/push_down_claude_dir.py` | **Create.** Thin entry-point wrapper that adds `resources/scripts/` to `sys.path`, imports `dev_tools.push_down_claude_dir`, resolves `source_root` to `../claude-dir-customizations`, invokes publisher, prints `Wrote push-down summary artifact to:` line. |
+| `extensions/drm-harness/src/repo-automation-service.ts` | **Modify.** (a) Add `"push_down_claude_dir"` to `REPO_AUTOMATION_TOOLS` const at line 38. (b) Add `pushDownClaudeDir(input: WorkspaceExecutionInput): Promise<RepoAutomationExecutionResult>` to the interface. (c) Implement the method in `DefaultRepoAutomationService` using `executeScript` with `bundledRelativePath: "resources/templates/push_down_claude_dir.py"`. |
+| `extensions/drm-harness/src/mcp-tool-inputs.ts` | **Modify.** Add `resolvePushDownClaudeDirToolInput` function. |
+| `extensions/drm-harness/src/mcp-tools.ts` | **Modify.** (a) Import `resolvePushDownClaudeDirToolInput`. (b) Add tool definition entry. (c) Add dispatch switch case. |
+| `extensions/drm-harness/src/extension.ts` | **Modify.** (a) Register command `drmHarnessExtension.pushDownClaudeDir`. (b) Add disposable to `context.subscriptions.push`. |
+| `extensions/drm-harness/package.json` | **Modify.** Add command entry `{ "command": "drmHarnessExtension.pushDownClaudeDir", "title": "drm-harness: Push Down Claude Dir" }`. |
+| `extensions/drm-harness/test/extension.workflow-commands.test.ts` | **Modify.** Add registration test `it("registers pushDownClaudeDir", ...)`. |
+| `extensions/drm-harness/test/mcp-server.test.ts` | **Modify.** (a) Add `pushDownClaudeDir: jest.fn()` to `createMockService()`. (b) Insert `"push_down_claude_dir"` in the tool name array assertion. |
 
 ---
 

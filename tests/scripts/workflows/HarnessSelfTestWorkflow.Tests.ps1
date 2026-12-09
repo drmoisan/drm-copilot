@@ -4,7 +4,7 @@ Set-StrictMode -Version Latest
 <#
 .SYNOPSIS
     Contract table W of issue #1247 over .github/workflows/_harness-self-test.yml, the harness-self-test job
-    of ci.yml, and the packaging steps of _drm-copilot-extension-tests.yml.
+    of ci.yml, and the packaging steps of _drm-harness-extension-tests.yml.
 .DESCRIPTION
     Each row of table W is written literally as a list of checks: a key map at one indent of a block (exact
     keys and values), or the lines of a block. The completeness check runs in both directions over the
@@ -84,7 +84,7 @@ BeforeAll {
     $script:RepoRoot = (Resolve-Path -LiteralPath (Join-Path -Path $PSScriptRoot -ChildPath '../../..')).ProviderPath
     Import-Module (Join-Path -Path $script:RepoRoot -ChildPath 'scripts/ci/HarnessSelfTest.psm1') -Force
     $script:Workflow = @{}
-    foreach ($name in '_harness-self-test.yml', 'ci.yml', '_drm-copilot-extension-tests.yml') {
+    foreach ($name in '_harness-self-test.yml', 'ci.yml', '_drm-harness-extension-tests.yml') {
         $script:Workflow[$name] = [string[]] (Get-Content -Raw -LiteralPath (Join-Path -Path $script:RepoRoot -ChildPath ".github/workflows/$name")).Replace("`r`n", "`n").Split("`n")
     }
 
@@ -231,7 +231,7 @@ Describe 'ci.yml harness-self-test contract (table W)' {
     }
 }
 
-Describe '_drm-copilot-extension-tests.yml packaging contract (table W)' {
+Describe '_drm-harness-extension-tests.yml packaging contract (table W)' {
     BeforeAll {
         $script:PackagingIf = "`${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}"
 
@@ -244,24 +244,24 @@ Describe '_drm-copilot-extension-tests.yml packaging contract (table W)' {
             [OutputType([object[]])]
             param([Parameter(Mandatory = $true)][AllowEmptyString()][string[]] $Line)
 
-            $names = @(Get-HstwStep -JobBlock (Get-HstwJob -Line $Line -Job 'drm-copilot-extension-tests') | ForEach-Object { $_.Name })
+            $names = @(Get-HstwStep -JobBlock (Get-HstwJob -Line $Line -Job 'drm-harness-extension-tests') | ForEach-Object { $_.Name })
             $index = [Array]::IndexOf($names, 'Run extension unit/integration tests')
             return , [string[]] @($names | Select-Object -Skip ($index + 1))
         }
     }
 
-    It '_drm-copilot-extension-tests.yml matches contract row <Id>' -ForEach @(
-        @{ Id = 'W26'; Step = 'Compile extension for packaging'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = 'npm --prefix extensions/drm-copilot run compile' }
-        @{ Id = 'W27'; Step = 'Package extension VSIX'; Keys = @('name', 'if', 'shell', 'working-directory', 'run'); WorkingDirectory = 'extensions/drm-copilot'; Contains = 'npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix' }
+    It '_drm-harness-extension-tests.yml matches contract row <Id>' -ForEach @(
+        @{ Id = 'W26'; Step = 'Compile extension for packaging'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = 'npm --prefix extensions/drm-harness run compile' }
+        @{ Id = 'W27'; Step = 'Package extension VSIX'; Keys = @('name', 'if', 'shell', 'working-directory', 'run'); WorkingDirectory = 'extensions/drm-harness'; Contains = 'npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix' }
         @{ Id = 'W28'; Step = 'Verify packaged harness workflows'; Keys = @('name', 'if', 'shell', 'run'); WorkingDirectory = $null; Contains = './scripts/ci/Invoke-HarnessSelfTest.ps1 -Mode VerifyPackage -VsixPath artifacts/vsix/ci-check.vsix' }
         @{ Id = 'W29'; Order = @('Compile extension for packaging', 'Package extension VSIX', 'Verify packaged harness workflows') }
     ) {
-        $line = $script:Workflow['_drm-copilot-extension-tests.yml']
+        $line = $script:Workflow['_drm-harness-extension-tests.yml']
         if ($_.ContainsKey('Order')) {
             (Get-HstwStepAfterTest -Line $line) | Should -Be $_.Order
             return
         }
-        $found = @(Get-HstwStep -JobBlock (Get-HstwJob -Line $line -Job 'drm-copilot-extension-tests') | Where-Object { $_.Name -ceq $Step })
+        $found = @(Get-HstwStep -JobBlock (Get-HstwJob -Line $line -Job 'drm-harness-extension-tests') | Where-Object { $_.Name -ceq $Step })
         $found.Count | Should -Be 1
         $map = Get-HstwKeyMap -Block $found[0].Line -Indent 8
         (@($map.Keys) -join ',') | Should -BeExactly ($Keys -join ',')
@@ -274,15 +274,15 @@ Describe '_drm-copilot-extension-tests.yml packaging contract (table W)' {
         if ($Id -ceq 'W27') { $run[0] | Should -BeExactly 'New-Item -ItemType Directory -Force -Path ../../artifacts/vsix | Out-Null' }
     }
 
-    It 'completeness check reports an extra step after the test step in an in-memory _drm-copilot-extension-tests.yml' {
+    It 'completeness check reports an extra step after the test step in an in-memory _drm-harness-extension-tests.yml' {
         $expected = @('Compile extension for packaging', 'Package extension VSIX', 'Verify packaged harness workflows')
-        $text = ($script:Workflow['_drm-copilot-extension-tests.yml'] -join "`n").Replace('      - name: Package extension VSIX', '      - name: Upload VSIX')
+        $text = ($script:Workflow['_drm-harness-extension-tests.yml'] -join "`n").Replace('      - name: Package extension VSIX', '      - name: Upload VSIX')
         $text = $text + "`n      - name: Extra step`n        run: echo extra`n"
 
         $result = Compare-HstwScope -Actual (Get-HstwStepAfterTest -Line $text.Split("`n")) -Expected $expected
 
         $result.Extra | Should -Be @('Upload VSIX', 'Extra step')
         $result.Removed | Should -Be @('Package extension VSIX')
-        (Compare-HstwScope -Actual (Get-HstwStepAfterTest -Line $script:Workflow['_drm-copilot-extension-tests.yml']) -Expected $expected).Extra | Should -BeNullOrEmpty
+        (Compare-HstwScope -Actual (Get-HstwStepAfterTest -Line $script:Workflow['_drm-harness-extension-tests.yml']) -Expected $expected).Extra | Should -BeNullOrEmpty
     }
 }

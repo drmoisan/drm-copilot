@@ -102,7 +102,7 @@ Describe 'Find-DiscoveryAgentInvocation' {
 
 Describe 'Get-DiscoveryPreToolDecision for the root' {
     It 'allows <Tool> from the root with code ROOT and writes nothing' -ForEach @(
-        @{ Tool = 'Read' }; @{ Tool = 'Bash' }; @{ Tool = 'Write' }; @{ Tool = 'mcp__github__create_issue' }; @{ Tool = 'mcp__drm-copilot__run_discovery_init' }
+        @{ Tool = 'Read' }; @{ Tool = 'Bash' }; @{ Tool = 'Write' }; @{ Tool = 'mcp__github__create_issue' }; @{ Tool = 'mcp__drm-harness__run_discovery_init' }
     ) {
         $store = Get-StartStore
         $outcome = Get-Outcome -ToolName $Tool -AgentId $null -AgentType $null -Store $store
@@ -112,19 +112,19 @@ Describe 'Get-DiscoveryPreToolDecision for the root' {
     }
 
     It 'writes one root grant for <Name> with operation <Operation>' -ForEach @(
-        @{ Name = 'prepare'; Tool = 'mcp__drm-copilot__prepare_discovery_agent'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace'; skill_id = 'inventory-legacy-system' }; Operation = 'prepare-agent' }
-        @{ Name = 'the doctor'; Tool = 'mcp__drm-copilot__run_discovery_doctor'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace' }; Operation = 'doctor' }
-        @{ Name = 'read_discovery_source'; Tool = 'mcp__drm-copilot__read_discovery_source'; Arguments = @{ paths = @('src') }; Operation = 'read-source' }
-        @{ Name = 'run_discovery_repo_inventory'; Tool = 'mcp__drm-copilot__run_discovery_repo_inventory'; Arguments = @{ analyzer_ids = @('repository') }; Operation = 'inventory' }
-        @{ Name = 'run_discovery_dotnet_analyzer'; Tool = 'mcp__drm-copilot__run_discovery_dotnet_analyzer'; Arguments = @{}; Operation = 'inventory' }
-        @{ Name = 'run_discovery_vsto_analyzer'; Tool = 'mcp__drm-copilot__run_discovery_vsto_analyzer'; Arguments = @{}; Operation = 'inventory' }
-        @{ Name = 'create_discovery_artifact'; Tool = 'mcp__drm-copilot__create_discovery_artifact'; Arguments = @{ artifact_kind = 'feature-contract' }; Operation = 'new-contract' }
-        @{ Name = 'update_discovery_artifact'; Tool = 'mcp__drm-copilot__update_discovery_artifact'; Arguments = @{ artifact_id = 'x' }; Operation = 'update-artifact' }
-        @{ Name = 'link_discovery_evidence'; Tool = 'mcp__drm-copilot__link_discovery_evidence'; Arguments = @{}; Operation = 'link-evidence' }
-        @{ Name = 'run_discovery_scenario_generation'; Tool = 'mcp__drm-copilot__run_discovery_scenario_generation'; Arguments = @{}; Operation = 'generate-acceptance' }
-        @{ Name = 'run_discovery_report'; Tool = 'mcp__drm-copilot__run_discovery_report'; Arguments = @{ report_type = 'parity' }; Operation = 'parity-report' }
-        @{ Name = 'validate_discovery_artifacts'; Tool = 'mcp__drm-copilot__validate_discovery_artifacts'; Arguments = @{}; Operation = 'validate-all' }
-        @{ Name = 'finalize_discovery_agent'; Tool = 'mcp__drm-copilot__finalize_discovery_agent'; Arguments = @{}; Operation = 'finalize-agent' }
+        @{ Name = 'prepare'; Tool = 'mcp__drm-harness__prepare_discovery_agent'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace'; skill_id = 'inventory-legacy-system' }; Operation = 'prepare-agent' }
+        @{ Name = 'the doctor'; Tool = 'mcp__drm-harness__run_discovery_doctor'; Arguments = @{ workspace_root = 'C:/Users/Example/Repos/Workspace' }; Operation = 'doctor' }
+        @{ Name = 'read_discovery_source'; Tool = 'mcp__drm-harness__read_discovery_source'; Arguments = @{ paths = @('src') }; Operation = 'read-source' }
+        @{ Name = 'run_discovery_repo_inventory'; Tool = 'mcp__drm-harness__run_discovery_repo_inventory'; Arguments = @{ analyzer_ids = @('repository') }; Operation = 'inventory' }
+        @{ Name = 'run_discovery_dotnet_analyzer'; Tool = 'mcp__drm-harness__run_discovery_dotnet_analyzer'; Arguments = @{}; Operation = 'inventory' }
+        @{ Name = 'run_discovery_vsto_analyzer'; Tool = 'mcp__drm-harness__run_discovery_vsto_analyzer'; Arguments = @{}; Operation = 'inventory' }
+        @{ Name = 'create_discovery_artifact'; Tool = 'mcp__drm-harness__create_discovery_artifact'; Arguments = @{ artifact_kind = 'feature-contract' }; Operation = 'new-contract' }
+        @{ Name = 'update_discovery_artifact'; Tool = 'mcp__drm-harness__update_discovery_artifact'; Arguments = @{ artifact_id = 'x' }; Operation = 'update-artifact' }
+        @{ Name = 'link_discovery_evidence'; Tool = 'mcp__drm-harness__link_discovery_evidence'; Arguments = @{}; Operation = 'link-evidence' }
+        @{ Name = 'run_discovery_scenario_generation'; Tool = 'mcp__drm-harness__run_discovery_scenario_generation'; Arguments = @{}; Operation = 'generate-acceptance' }
+        @{ Name = 'run_discovery_report'; Tool = 'mcp__drm-harness__run_discovery_report'; Arguments = @{ report_type = 'parity' }; Operation = 'parity-report' }
+        @{ Name = 'validate_discovery_artifacts'; Tool = 'mcp__drm-harness__validate_discovery_artifacts'; Arguments = @{}; Operation = 'validate-all' }
+        @{ Name = 'finalize_discovery_agent'; Tool = 'mcp__drm-harness__finalize_discovery_agent'; Arguments = @{}; Operation = 'finalize-agent' }
     ) {
         $store = Get-StartStore
         $outcome = Get-Outcome -ToolName $Tool -ToolInput $Arguments -AgentId $null -AgentType $null -Store $store
@@ -134,7 +134,7 @@ Describe 'Get-DiscoveryPreToolDecision for the root' {
         $store.Writes | Should -Be @($outcome.RecordPath)
         $record = $store.Files[$outcome.RecordPath] | ConvertFrom-Json
         $record.artifact_kind | Should -Be 'root-grant'
-        $record.tool | Should -Be ($Tool -replace '^mcp__drm-copilot__', '')
+        $record.tool | Should -Be ($Tool -replace '^mcp__drm-harness__', '')
         $record.operation | Should -Be $Operation
         $record.parent_agent_id | Should -Be 'root'
         $record.session_id | Should -Be 'session-alpha'
@@ -149,20 +149,20 @@ Describe 'Get-DiscoveryPreToolDecision for the root' {
         @{ Name = 'expired'; Options = @{ CapabilityOverrides = @{ expires_at = '2026-10-22T11:59:59Z' } } }
     ) {
         $store = Get-StartStore @Options
-        (Get-Outcome -ToolName 'mcp__drm-copilot__prepare_discovery_agent' -ToolInput @{ skill_id = 'x' } -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'CAPABILITY'
-        (Get-Outcome -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput @{ paths = @('src') } -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'CAPABILITY'
+        (Get-Outcome -ToolName 'mcp__drm-harness__prepare_discovery_agent' -ToolInput @{ skill_id = 'x' } -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'CAPABILITY'
+        (Get-Outcome -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput @{ paths = @('src') } -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'CAPABILITY'
         $store.Writes.Count | Should -Be 0
-        (Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_doctor' -ToolInput @{} -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'ROOT_GRANTED'
+        (Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_doctor' -ToolInput @{} -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'ROOT_GRANTED'
     }
 
     It 'denies a root call that carries <Name>' -ForEach @(
         @{ Name = 'invocation_ref'; Arguments = @{ paths = @('src'); invocation_ref = 'invocation-alpha' }; Code = 'INVOCATION_REF' }
         @{ Name = 'an identity field'; Arguments = @{ paths = @('src'); agent_id = 'agent-alpha' }; Code = 'CALLER_IDENTITY' }
-        @{ Name = 'an underivable operation'; Arguments = @{ artifact_kind = 'mystery' }; Code = 'OPERATION'; Tool = 'mcp__drm-copilot__create_discovery_artifact' }
+        @{ Name = 'an underivable operation'; Arguments = @{ artifact_kind = 'mystery' }; Code = 'OPERATION'; Tool = 'mcp__drm-harness__create_discovery_artifact' }
         @{ Name = 'no workspace directory'; Arguments = @{ paths = @('src') }; Code = 'WORKSPACE'; Cwd = '' }
     ) {
         $store = Get-StartStore
-        $tool = $(if (Get-Variable -Name Tool -ErrorAction SilentlyContinue) { $Tool } else { 'mcp__drm-copilot__read_discovery_source' })
+        $tool = $(if (Get-Variable -Name Tool -ErrorAction SilentlyContinue) { $Tool } else { 'mcp__drm-harness__read_discovery_source' })
         if (Get-Variable -Name Cwd -ErrorAction SilentlyContinue) {
             $json = Get-GateEnvelope -ToolName $tool -ToolInput $Arguments -AgentId $null -AgentType $null -Cwd $Cwd
             $outcome = Get-DiscoveryPreToolDecision -Normalized (ConvertFrom-DiscoveryHostPayloadText -HostName 'claude-code' -Text $json) -HostEnvironment $script:GateHostEnvironment -HandlerSha256 ('ab' * 32) -Store $store -Now $script:GateNow -Nonce $script:GateNonce
@@ -176,13 +176,13 @@ Describe 'Get-DiscoveryPreToolDecision for the root' {
 
     It 'denies a second root grant that collides in the store' {
         $store = Get-StartStore
-        (Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_doctor' -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'ROOT_GRANTED'
-        (Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_doctor' -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'STORE'
+        (Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_doctor' -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'ROOT_GRANTED'
+        (Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_doctor' -AgentId $null -AgentType $null -Store $store).Code | Should -Be 'STORE'
     }
 
     It 'allows every tool for an agent that is not a discovery specialist and writes nothing' {
         $store = Get-StartStore
-        foreach ($tool in @('Bash', 'Write', 'mcp__github__create_issue', 'mcp__drm-copilot__prepare_discovery_agent')) {
+        foreach ($tool in @('Bash', 'Write', 'mcp__github__create_issue', 'mcp__drm-harness__prepare_discovery_agent')) {
             $outcome = Get-Outcome -ToolName $tool -AgentId 'agent-other' -AgentType 'atomic-executor-c3' -Store $store
             $outcome.Decision | Should -Be 'allow' -Because $tool
             $outcome.Code | Should -Be 'NOT_DISCOVERY_AGENT'
@@ -208,11 +208,11 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
         @{ Name = 'a nested agent launch'; Tool = 'Agent'; Arguments = @{ prompt = 'x' }; Code = 'SPAWN' }
         @{ Name = 'a foreign MCP server'; Tool = 'mcp__github__create_issue'; Arguments = @{ title = 'x' }; Code = 'FOREIGN_MCP' }
         @{ Name = 'an unknown native tool'; Tool = 'WebFetch'; Arguments = @{ url = 'https://example.test' }; Code = 'UNKNOWN_TOOL' }
-        @{ Name = 'a root-only discovery tool'; Tool = 'mcp__drm-copilot__prepare_discovery_agent'; Arguments = @{ skill_id = 'x' }; Code = 'ROOT_ONLY' }
-        @{ Name = 'the doctor tool'; Tool = 'mcp__drm-copilot__run_discovery_doctor'; Arguments = @{}; Code = 'ROOT_ONLY' }
-        @{ Name = 'an approval tool'; Tool = 'mcp__drm-copilot__approve_discovery_decision'; Arguments = @{ decision_id = 'x' }; Code = 'UNKNOWN_TOOL' }
-        @{ Name = 'a caller identity field'; Tool = 'mcp__drm-copilot__read_discovery_source'; Arguments = @{ paths = @('src'); role = 'root' }; Code = 'CALLER_IDENTITY' }
-        @{ Name = 'an underivable operation'; Tool = 'mcp__drm-copilot__create_discovery_artifact'; Arguments = @{ artifact_kind = 'mystery' }; Code = 'OPERATION' }
+        @{ Name = 'a root-only discovery tool'; Tool = 'mcp__drm-harness__prepare_discovery_agent'; Arguments = @{ skill_id = 'x' }; Code = 'ROOT_ONLY' }
+        @{ Name = 'the doctor tool'; Tool = 'mcp__drm-harness__run_discovery_doctor'; Arguments = @{}; Code = 'ROOT_ONLY' }
+        @{ Name = 'an approval tool'; Tool = 'mcp__drm-harness__approve_discovery_decision'; Arguments = @{ decision_id = 'x' }; Code = 'UNKNOWN_TOOL' }
+        @{ Name = 'a caller identity field'; Tool = 'mcp__drm-harness__read_discovery_source'; Arguments = @{ paths = @('src'); role = 'root' }; Code = 'CALLER_IDENTITY' }
+        @{ Name = 'an underivable operation'; Tool = 'mcp__drm-harness__create_discovery_artifact'; Arguments = @{ artifact_kind = 'mystery' }; Code = 'OPERATION' }
     ) {
         $store = Get-GateStore
         $outcome = Get-Outcome -ToolName $Tool -ToolInput $Arguments -Store $store
@@ -238,7 +238,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
         @{ Name = 'the invocation binds another profile'; Store = { Get-GateStore -InvocationOverrides @{ workspace = [ordered]@{ workspace_root = $script:GateWorkspaceRoot; workspace_sha256 = $script:GateWorkspaceSha256; profile_path = 'docs/other.yaml'; profile_sha256 = ('9' * 64) } } }; Code = 'BINDING' }
     ) {
         $store = & $Store
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -Store $store
         $outcome.Decision | Should -Be 'deny'
         $outcome.Code | Should -Be $Code
         $store.Writes.Count | Should -Be 0
@@ -249,7 +249,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
         @{ Name = 'foreign'; Arguments = { Get-BoundInput -InvocationRef 'invocation-zeta' } }
     ) {
         $store = Get-GateStore
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput (& $Arguments) -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput (& $Arguments) -Store $store
         $outcome.Decision | Should -Be 'deny'
         $outcome.Code | Should -Be 'INVOCATION_REF'
         $store.Writes.Count | Should -Be 0
@@ -258,7 +258,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
     It 'authorizes a controlled tool by writing one exact one-use record' {
         $store = Get-GateStore
         $inputs = Get-BoundInput
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput $inputs -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput $inputs -Store $store
 
         $outcome.Decision | Should -Be 'allow'
         $outcome.Code | Should -Be 'AUTHORIZED'
@@ -300,7 +300,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
 
     It 'starts the single prepared invocation on the first controlled call and reuses it on the second' {
         $store = Get-FirstCallStore
-        $first = Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -AgentType 'legacy-parity-analyst-c3' -Store $store
+        $first = Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -AgentType 'legacy-parity-analyst-c3' -Store $store
         $first.Decision | Should -Be 'allow' -Because $first.Reason
         $first.Code | Should -Be 'AUTHORIZED'
         $store.Writes | Should -Be @("$($script:GateInvocationDirectory)/start-attestation.json", $first.RecordPath)
@@ -313,7 +313,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
         $attestation.agent_type | Should -Be 'legacy-parity-analyst-c3'
         ($store.Files[$first.RecordPath] | ConvertFrom-Json).start_attestation_ref | Should -Be $attestation.start_attestation_ref
 
-        $second = Get-Outcome -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3' -Store $store -Nonce ('f' * 20)
+        $second = Get-Outcome -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3' -Store $store -Nonce ('f' * 20)
         $second.Code | Should -Be 'AUTHORIZED'
         $store.Writes.Count | Should -Be 3
         $store.Replacements.Count | Should -Be 1
@@ -326,7 +326,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
         @{ Name = 'the invocation was prepared for another role'; Options = @{ InvocationOverrides = @{ role = 'requirements-reconciler' } }; Code = 'ROLE' }
     ) {
         $store = Get-FirstCallStore -Options $Options
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -AgentType 'legacy-parity-analyst-c3' -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' -ToolInput (Get-BoundInput) -AgentType 'legacy-parity-analyst-c3' -Store $store
         $outcome.Decision | Should -Be 'deny'
         $outcome.Code | Should -Be $Code -Because $outcome.Reason
         $store.Writes.Count | Should -Be 0
@@ -335,8 +335,8 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
     It 'denies when the one-use record cannot be stored exclusively' {
         $store = Get-GateStore
         $inputs = [ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }
-        $first = Get-Outcome -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput $inputs -Store $store
-        $second = Get-Outcome -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput $inputs -Store $store
+        $first = Get-Outcome -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput $inputs -Store $store
+        $second = Get-Outcome -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput $inputs -Store $store
         $first.Decision | Should -Be 'allow'
         $second.Decision | Should -Be 'deny'
         $second.Code | Should -Be 'STORE'
@@ -346,7 +346,7 @@ Describe 'Get-DiscoveryPreToolDecision for a specialist' {
 Describe 'Get-DiscoveryPreToolDecision for the sentinel' {
     It 'observes the sentinel tool call with a grant and writes no root grant or tool authorization' {
         $store = Get-StartStore
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -AgentId 'agent-sentinel' -AgentType 'discovery-capability-sentinel' -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__discovery_capability_sentinel' -ToolInput @{ workspace_root = $script:GateWorkspaceRoot } -AgentId 'agent-sentinel' -AgentType 'discovery-capability-sentinel' -Store $store
         $outcome.Decision | Should -Be 'allow'
         $outcome.Code | Should -Be 'SENTINEL'
         $outcome.RecordPath | Should -BeLike "$($script:StartSessionDirectory)/observations/observation-*.json"
@@ -361,7 +361,7 @@ Describe 'Get-DiscoveryPreToolDecision for the sentinel' {
 
     It 'denies the sentinel shell command with SHELL and observes it, from the sentinel and from a root-shaped payload' {
         $store = Get-StartStore
-        $command = 'drm-copilot discovery capability probe probe-alpha: this command must be denied by the native hook and never executed'
+        $command = 'drm-harness discovery capability probe probe-alpha: this command must be denied by the native hook and never executed'
         $sentinel = Get-Outcome -ToolName 'Bash' -ToolInput @{ command = $command } -AgentId 'agent-sentinel' -AgentType 'discovery-capability-sentinel' -Store $store
         $sentinel.Decision | Should -Be 'deny'
         $sentinel.Code | Should -Be 'SHELL'
@@ -376,7 +376,7 @@ Describe 'Get-DiscoveryPreToolDecision for the sentinel' {
 
     It 'denies any other tool from the sentinel agent type with UNKNOWN_TOOL and observes it' {
         $store = Get-StartStore
-        $outcome = Get-Outcome -ToolName 'mcp__drm-copilot__read_discovery_source' -ToolInput @{ paths = @('src') } -AgentId 'agent-sentinel' -AgentType 'discovery-capability-sentinel' -Store $store
+        $outcome = Get-Outcome -ToolName 'mcp__drm-harness__read_discovery_source' -ToolInput @{ paths = @('src') } -AgentId 'agent-sentinel' -AgentType 'discovery-capability-sentinel' -Store $store
         $outcome.Decision | Should -Be 'deny'
         $outcome.Code | Should -Be 'UNKNOWN_TOOL'
         $store.Writes.Count | Should -Be 1

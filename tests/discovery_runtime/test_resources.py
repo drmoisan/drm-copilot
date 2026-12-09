@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import __version__, resources
-from drm_copilot_discovery.resources import (
+from drm_harness_discovery import __version__, resources
+from drm_harness_discovery.resources import (
     ResourceEntry,
     ResourceError,
     ResourceManifest,
@@ -249,7 +249,7 @@ def test_installed_lookup_uses_importlib_resources_without_cwd(
             return store[self.name]
 
     def package_files(package: str) -> Node:
-        assert package == "drm_copilot_discovery"
+        assert package == "drm_harness_discovery"
         return Node()
 
     def unexpected_cwd() -> Path:

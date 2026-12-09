@@ -7,10 +7,10 @@ This rule file summarizes the PowerShell-specific policies for this repository.
 <!-- harness-section: toolchain -->
 ## Toolchain
 
-1. **Formatting — Invoke-Formatter**: Format all PowerShell files via PoshQC. MCP command: `mcp__drm-copilot__run_poshqc_format`
-2. **Linting — PSScriptAnalyzer**: Run PoshQC analyzer with repo settings. MCP command: `mcp__drm-copilot__run_poshqc_analyze`. Optional autofix: `mcp__drm-copilot__run_poshqc_analyze_autofix`
+1. **Formatting — Invoke-Formatter**: Format all PowerShell files via PoshQC. MCP command: `mcp__drm-harness__run_poshqc_format`
+2. **Linting — PSScriptAnalyzer**: Run PoshQC analyzer with repo settings. MCP command: `mcp__drm-harness__run_poshqc_analyze`. Optional autofix: `mcp__drm-harness__run_poshqc_analyze_autofix`
 3. **Type checking**: Not applicable for PowerShell; skip to testing.
-4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
 
 Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
 
@@ -116,20 +116,20 @@ If you encounter any conflicting instructions, **halt and notify the user.**
 
 **Agent execution requirement (explicit):**
 
-- Agents must use the MCP server functions: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp_drmcopilotext_run_poshqc_test`, and `mcp__drm-copilot__run_poshqc_analyze_autofix`.
+- Agents must use the MCP server functions: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp_drmharnessext_run_poshqc_test`, and `mcp__drm-harness__run_poshqc_analyze_autofix`.
 - Agents must **not** use VS Code task wrappers as a substitute.
 
 1) **Formatting - Invoke-Formatter**
 
 - Format all PowerShell files using the PoshQC formatter (Invoke-Formatter).
-- **Agent execution:** `mcp__drm-copilot__run_poshqc_format`
+- **Agent execution:** `mcp__drm-harness__run_poshqc_format`
 - Do not hand-format; re-run the formatter whenever PSScriptAnalyzer would change whitespace/indentation.
 
 2) **Linting - PSScriptAnalyzer**
 
 - Run the PoshQC analyzer (PSScriptAnalyzer) with repo settings.
-- **Agent execution:** `mcp__drm-copilot__run_poshqc_analyze`
-- Optional autofix: `mcp__drm-copilot__run_poshqc_analyze_autofix`; review diffs after running.
+- **Agent execution:** `mcp__drm-harness__run_poshqc_analyze`
+- Optional autofix: `mcp__drm-harness__run_poshqc_analyze_autofix`; review diffs after running.
 - Fix **all** findings (Error/Warning/Information). No rule suppressions unless strictly necessary and localized with a comment.
 
 3) **Compatibility**
@@ -167,10 +167,10 @@ If you encounter any conflicting instructions, **halt and notify the user.**
 
 When PowerShell code changes, your toolchain loop must include:
 
-1. Format: `mcp__drm-copilot__run_poshqc_format`
-2. Analyze: `mcp__drm-copilot__run_poshqc_analyze`
+1. Format: `mcp__drm-harness__run_poshqc_format`
+2. Analyze: `mcp__drm-harness__run_poshqc_analyze`
 3. (Type checking is not applicable for PowerShell; skip to testing.)
-4. Test: `mcp_drmcopilotext_run_poshqc_test`
+4. Test: `mcp_drmharnessext_run_poshqc_test`
 
 The MCP server functions above are the approved toolchain contract for agents.
 
@@ -196,7 +196,7 @@ If there is any conflict between these documents, halt and notify the user.
 
 - **Testing framework:** All PowerShell tests must use **Pester** (v6.x).
 - Use the repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
-- **Agent execution requirement:** use the MCP server function `mcp_drmcopilotext_run_poshqc_test`. Do **not** use VS Code task wrappers as a substitute.
+- **Agent execution requirement:** use the MCP server function `mcp_drmharnessext_run_poshqc_test`. Do **not** use VS Code task wrappers as a substitute.
 - Keep tests compatible with PowerShell 7+.
 
 ---
@@ -241,7 +241,7 @@ If there is any conflict between these documents, halt and notify the user.
 ## 4. Running the Toolchain (PowerShell Tests)
 
 - When running the "After Making Changes" toolchain, the **testing step** for PowerShell must use:
-  - MCP server function: `mcp_drmcopilotext_run_poshqc_test`
+  - MCP server function: `mcp_drmharnessext_run_poshqc_test`
 - Agents must use the MCP server function. VS Code task wrappers are not an approved substitute.
 - Do **not** substitute other test runners for PowerShell work without explicit approval.
 

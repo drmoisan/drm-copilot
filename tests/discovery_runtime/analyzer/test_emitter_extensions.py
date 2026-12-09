@@ -6,12 +6,12 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row, tool
-from drm_copilot_discovery.analyzer.inventory import RepositoryAnalyzer
-from drm_copilot_discovery.analyzer.models import Analysis
-from drm_copilot_discovery.analyzer.registry import builtin_analyzer_identities
-from drm_copilot_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row, tool
+from drm_harness_discovery.analyzer.inventory import RepositoryAnalyzer
+from drm_harness_discovery.analyzer.models import Analysis
+from drm_harness_discovery.analyzer.registry import builtin_analyzer_identities
+from drm_harness_discovery.models import JsonObject, canonical_json
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -24,8 +24,8 @@ from tests.discovery_runtime.analyzer.test_repository import (
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-    from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryResult
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryResult
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def emit(
@@ -372,7 +372,7 @@ def test_reserved_versions_are_taken_from_the_single_registry_authority(
     an isolated metadata replacement. Returns None; assertions check exact use.
     """
     descriptor = row(id="repository", version="test-authority")
-    from drm_copilot_discovery.analyzer import registry
+    from drm_harness_discovery.analyzer import registry
 
     def identities() -> tuple[JsonObject, ...]:
         """Return isolated reserved metadata without implementation imports.

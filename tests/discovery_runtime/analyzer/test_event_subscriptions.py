@@ -5,21 +5,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.dotnet_inventory import (
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.dotnet_inventory import (
     EventSubscriptionAnalyzer,
     classify_text,
 )
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.event_subscriptions import subscription_candidates
-from drm_copilot_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.event_subscriptions import subscription_candidates
+from drm_harness_discovery.analyzer.findings import row
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture, properties
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
 
 
 @pytest.mark.parametrize(

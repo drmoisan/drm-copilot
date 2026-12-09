@@ -17,7 +17,7 @@
       "revision": null,
       "claim": null,
       "pinned_at": "2026-10-30T12:05:00Z",
-      "pinned_by": {"kind": "tool", "id": "drm-copilot-docs"}
+      "pinned_by": {"kind": "tool", "id": "drm-harness-docs"}
     },
     {
       "pin_id": "pin-inventory-command",

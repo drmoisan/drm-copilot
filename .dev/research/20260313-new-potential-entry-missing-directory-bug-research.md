@@ -6,7 +6,7 @@
 
 ### File Analysis
 
-- `extensions/drm-copilot/resources/templates/new-potential-entry.ps1`
+- `extensions/drm-harness/resources/templates/new-potential-entry.ps1`
   - Line 145: `$target = Join-Path $workspace "docs/features/potential/$today-$ShortName.md"` — constructs target path under `docs/features/potential/`
   - Line 158: `Copy-Item $template $target -Force` — **no parent-directory guard**; fails if `docs/features/potential/` does not exist
   - Line 159: `Write-Output "Created: $target"` — runs unconditionally even after `Copy-Item` failure (misleading output)
@@ -19,7 +19,7 @@
 
 ### Code Search Results
 
-- `Copy-Item $template $target` in `extensions/drm-copilot/resources/templates/*.ps1`
+- `Copy-Item $template $target` in `extensions/drm-harness/resources/templates/*.ps1`
   - 1 match: `new-potential-entry.ps1` line 158
 - `Copy-Item $template $target` in `scripts/dev-tools/new-potential-entry.ps1`
   - 1 match: line 149
@@ -36,13 +36,13 @@
 
 ### Root Cause
 
-`Copy-Item -Force` overwrites an existing file but **does not create missing intermediate directories**. When a user runs `drmCopilotExtension.newPotentialEntry` against a workspace that does not yet contain a `docs/features/potential/` folder, the `Copy-Item` call at line 158 of the extension script fails with:
+`Copy-Item -Force` overwrites an existing file but **does not create missing intermediate directories**. When a user runs `drmHarnessExtension.newPotentialEntry` against a workspace that does not yet contain a `docs/features/potential/` folder, the `Copy-Item` call at line 158 of the extension script fails with:
 
 ```
 Could not find a part of the path 'C:\...\docs\features\potential\2026-03-13-<name>.md'
 ```
 
-This is distinct from the `drm-copilot` repo itself (which has the `potential/` folder), which is why the bug was not caught earlier — the dev-tools script and extension were always tested against a workspace that already had the directory.
+This is distinct from the `drm-harness` repo itself (which has the `potential/` folder), which is why the bug was not caught earlier — the dev-tools script and extension were always tested against a workspace that already had the directory.
 
 ### Cascade Failures
 
@@ -59,7 +59,7 @@ Both scripts share the same defect:
 
 | File | Defective Line |
 |------|---------------|
-| `extensions/drm-copilot/resources/templates/new-potential-entry.ps1` | 158 |
+| `extensions/drm-harness/resources/templates/new-potential-entry.ps1` | 158 |
 | `scripts/dev-tools/new-potential-entry.ps1` | 149 |
 
 ### Fix
@@ -144,7 +144,7 @@ Copy-Item $template $target -Force
 
 ---
 
-### Step 3 — Fix `extensions/drm-copilot/resources/templates/new-potential-entry.ps1`
+### Step 3 — Fix `extensions/drm-harness/resources/templates/new-potential-entry.ps1`
 
 **Replace** (exact literal, line 156 area):
 

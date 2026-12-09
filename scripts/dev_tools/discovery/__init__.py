@@ -1,6 +1,6 @@
 """Compatibility imports for the authoritative installed discovery runtime."""
 
-from drm_copilot_discovery import (
+from drm_harness_discovery import (
     DEFAULT_PROFILE_FILENAME,
     ArtifactsConfig,
     DomainProfile,

@@ -6,11 +6,11 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.parsing import parse_document
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.repository_reader import RepositoryIdentity
-from drm_copilot_discovery.snapshot import (
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.parsing import parse_document
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.repository_reader import RepositoryIdentity
+from drm_harness_discovery.snapshot import (
     ArtifactSnapshot,
     DiscoverySnapshot,
     InputManifest,
@@ -25,8 +25,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 def immutable(document: Mapping[str, object]) -> JsonObject:

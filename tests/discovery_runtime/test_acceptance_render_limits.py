@@ -6,18 +6,18 @@ import json
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import acceptance_render_text, gherkin
-from drm_copilot_discovery.acceptance_render_text import (
+from drm_harness_discovery import acceptance_render_text, gherkin
+from drm_harness_discovery.acceptance_render_text import (
     AcceptanceTextOutput,
     utf8_path_size,
 )
-from drm_copilot_discovery.gherkin import (
+from drm_harness_discovery.gherkin import (
     AcceptanceRenderBundle,
     AcceptanceRenderedFile,
     render_acceptance,
 )
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.report_models import ReportLimitError
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.report_models import ReportLimitError
 
 from tests.discovery_runtime.test_acceptance_properties import generation, specification
 from tests.discovery_runtime.test_gherkin import changed, file_text

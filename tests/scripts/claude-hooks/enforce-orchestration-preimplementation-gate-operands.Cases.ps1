@@ -83,7 +83,7 @@ $script:OperandGRows = @(
     # AC-7 and AC-8: every absolute path is returned; the resolver decides ambiguity and outside paths.
     @{ Name = 'M1 operands in two registered worktrees'; Command = 'poetry -C /synthetic-worktrees/w-item run pytest /synthetic-worktrees/w-other/tests'; Paths = @('/synthetic-worktrees/w-item', '/synthetic-worktrees/w-other/tests'); Unresolved = $false }
     @{ Name = 'M2 registered worktree plus an outside path'; Command = 'pytest /synthetic-worktrees/w-item/tests /synthetic-elsewhere/x.py'; Paths = @('/synthetic-worktrees/w-item/tests', '/synthetic-elsewhere/x.py'); Unresolved = $false }
-    @{ Name = 'R1 relative npm --prefix'; Command = 'npm --prefix extensions/drm-copilot run test:unit'; Paths = @(); Unresolved = $false }
+    @{ Name = 'R1 relative npm --prefix'; Command = 'npm --prefix extensions/drm-harness run test:unit'; Paths = @(); Unresolved = $false }
     @{ Name = 'R2 relative runner operand'; Command = 'poetry run pytest tests/x.py'; Paths = @(); Unresolved = $false }
     @{ Name = 'R3 lone outside absolute path'; Command = 'pytest /synthetic-elsewhere/tests/x.py'; Paths = @('/synthetic-elsewhere/tests/x.py'); Unresolved = $false }
     # AC-10: malformed records and unresolvable selectors.
@@ -168,7 +168,7 @@ $script:OperandGateRows = @(
     @{ Id = 'M1'; Label = 'two registered worktrees'; Command = 'poetry -C /synthetic-worktrees/w-item run pytest /synthetic-worktrees/w-other/tests'; ItemBody = 'Ready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'deny'; ReasonCode = 'TARGET_WORKTREE_AMBIGUOUS'; DetailPattern = ''; ItemReads = 0; SessionReads = 0; ListingCalls = 1 }
     @{ Id = 'M2'; Label = 'registered worktree plus an outside path'; Command = 'pytest /synthetic-worktrees/w-item/tests /synthetic-elsewhere/x.py'; ItemBody = 'Ready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'deny'; ReasonCode = 'TARGET_WORKTREE_AMBIGUOUS'; DetailPattern = ''; ItemReads = 0; SessionReads = 0; ListingCalls = 1 }
     # AC-8: relative operands and a lone outside path keep the session root (controls).
-    @{ Id = 'R1'; Label = 'relative npm --prefix'; Command = 'npm --prefix extensions/drm-copilot run test:unit'; ItemBody = 'Unready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'allow'; ReasonCode = ''; DetailPattern = ''; ItemReads = 0; SessionReads = 1; ListingCalls = 0 }
+    @{ Id = 'R1'; Label = 'relative npm --prefix'; Command = 'npm --prefix extensions/drm-harness run test:unit'; ItemBody = 'Unready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'allow'; ReasonCode = ''; DetailPattern = ''; ItemReads = 0; SessionReads = 1; ListingCalls = 0 }
     @{ Id = 'R2'; Label = 'relative runner operand'; Command = 'poetry run pytest tests/x.py'; ItemBody = 'Unready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'allow'; ReasonCode = ''; DetailPattern = ''; ItemReads = 0; SessionReads = 1; ListingCalls = 0 }
     @{ Id = 'R3'; Label = 'lone outside absolute path'; Command = 'pytest /synthetic-elsewhere/tests/x.py'; ItemBody = 'Unready'; SessionBody = 'Ready'; ListingMode = 'Normal'; Decision = 'allow'; ReasonCode = ''; DetailPattern = ''; ItemReads = 0; SessionReads = 1; ListingCalls = -1 }
     # AC-9: listing failure and empty listing with a runner selector.

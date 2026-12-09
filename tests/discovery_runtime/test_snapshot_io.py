@@ -7,18 +7,18 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.profile_v2 import ProfileV2
-from drm_copilot_discovery.snapshot_io import SnapshotIO, document_format, within_roots
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.profile_v2 import ProfileV2
+from drm_harness_discovery.snapshot_io import SnapshotIO, document_format, within_roots
 
 from tests.discovery_runtime.test_path_resolution import MemoryPaths
 from tests.discovery_runtime.test_profile_v2 import profile_document
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.path_models import PathKind
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.path_models import PathKind
 
 PROFILE_PATH = "docs/migration/discovery/domain-profile.yaml"
 

@@ -1,1 +1,1 @@
-{"version":1,"semantic_tools":{"drm-copilot.validate_orchestration_artifacts":{"operation":"resolve_provider_routing","transport_aliases":["mcp__drm-copilot__validate_orchestration_artifacts"]}}}
+{"version":1,"semantic_tools":{"drm-harness.validate_orchestration_artifacts":{"operation":"resolve_provider_routing","transport_aliases":["mcp__drm-harness__validate_orchestration_artifacts"]}}}

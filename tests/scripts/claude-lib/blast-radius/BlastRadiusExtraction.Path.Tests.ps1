@@ -59,7 +59,7 @@ Describe 'Get-PathTokenKind' {
 
     Context 'Directory-shaped token rejection (issue #489)' {
         It 'rejects the directory-shaped token <_>' -ForEach @(
-            'extensions/drm-copilot', 'scripts/dev_tools', 'docs/features',
+            'extensions/drm-harness', 'scripts/dev_tools', 'docs/features',
             '.claude/rules/', 'artifacts/pr_context/'
         ) {
             # Arrange: a wildcard-free token whose final component names no file.

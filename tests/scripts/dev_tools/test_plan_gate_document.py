@@ -4,7 +4,7 @@ G11 reports line-number citations, G12 reports commit-SHA citations, and G13
 reports a plan above the size guideline without a `## Size Justification`
 section. Every fixture is an in-memory string with LF line endings. The same
 twelve cases are duplicated, with the same names, in
-`extensions/drm-copilot/test/lib/validate/plan-gate-document.test.ts`.
+`extensions/drm-harness/test/lib/validate/plan-gate-document.test.ts`.
 """
 
 from __future__ import annotations

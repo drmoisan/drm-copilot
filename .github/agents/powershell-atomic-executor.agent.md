@@ -1,8 +1,8 @@
 ---
 name: powershell_atomic_executor
-description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas against the `Phase 0 baseline`.
+description: Execute atomic_planner plans verbatim with atomic_executor rigor and PowerShell-specialized MCP quality gates (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `Invoke-PoshQCParallelTest`, `mcp__drm-harness__run_poshqc_analyze_autofix`), Pester, DI/mocking rules, and zero-regression deltas against the `Phase 0 baseline`.
 argument-hint: "Provide the approved atomic plan text or path. I will run preflight validation, then execute tasks in order with strict acceptance checks and PowerShell-specific QA gates."
-tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmcopilotextension/*', todo]
+tools: [vscode, execute/testFailure, execute/getTerminalOutput, execute/killTerminal, execute/runTask, execute/createAndRunTask, execute/runInTerminal, execute/runTests, read/problems, read/readFile, read/terminalSelection, read/terminalLastCommand, agent, edit/createDirectory, edit/createFile, edit/editFiles, search, web, 'drmharnessextension/*', todo]
 ---
 
 # PowerShell Atomic Execution Agent (Plan-Following + Domain-Specialized)
@@ -246,7 +246,7 @@ If the user says "resume", "continue", or "try again":
 - Be concise but exact.
 - Do not paste large code blocks unless the user asks.
 - Always show the commands/tasks you run and summarize results (pass/fail, key errors).
-- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
+- When completing a task or a plan, report the toolchain status explicitly: `mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, and one `Invoke-PoshQCParallelTest` run.
 - Always end with the updated checklist so the user can see progress.
 
 ---
@@ -262,8 +262,8 @@ Always enforce repo policy order:
 5) `.github/instructions/powershell-unit-test.instructions.md`
 
 Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
-1) Format (`mcp__drm-copilot__run_poshqc_format`)
-2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
+1) Format (`mcp__drm-harness__run_poshqc_format`)
+2) Analyze (`mcp__drm-harness__run_poshqc_analyze`)
 3) Test (one `Invoke-PoshQCParallelTest` run)
 4) Coverage (when enforced)
 

@@ -1,0 +1,80 @@
+[
+  {
+    "stage": "S2_research",
+    "attempt": 1,
+    "started_at": "2026-11-29T02:23:54Z",
+    "ended_at": "2026-11-29T02:37:59Z"
+  },
+  {
+    "stage": "S2b_feature_documents",
+    "attempt": 1,
+    "started_at": "2026-11-29T02:37:59Z",
+    "ended_at": "2026-11-29T02:40:49Z"
+  },
+  {
+    "stage": "S4_atomic_planning",
+    "attempt": 1,
+    "started_at": "2026-11-29T02:40:49Z",
+    "ended_at": "2026-11-29T02:56:44Z"
+  },
+  {
+    "stage": "S4b_preflight",
+    "attempt": 1,
+    "started_at": "2026-11-29T02:56:44Z",
+    "ended_at": "2026-11-29T03:04:40Z"
+  },
+  {
+    "stage": "S4c_planner_revision",
+    "attempt": 1,
+    "started_at": "2026-11-29T03:04:40Z",
+    "ended_at": "2026-11-29T03:11:31Z"
+  },
+  {
+    "stage": "S4d_preflight_round_2",
+    "attempt": 1,
+    "started_at": "2026-11-29T03:11:31Z",
+    "ended_at": "2026-11-29T03:18:57Z"
+  },
+  {
+    "stage": "S5_atomic_execution",
+    "attempt": 1,
+    "started_at": "2026-11-29T03:18:57Z",
+    "ended_at": "2026-12-06T09:33:58Z"
+  },
+  {
+    "stage": "S5_atomic_execution",
+    "attempt": 1,
+    "started_at": "2026-12-06T08:32:57Z",
+    "ended_at": "2026-12-06T09:33:58Z"
+  },
+  {
+    "stage": "S7_feature_review",
+    "attempt": 1,
+    "started_at": "2026-12-06T09:33:58Z",
+    "ended_at": "2026-12-06T09:48:19Z"
+  },
+  {
+    "stage": "remediation_cycle_1",
+    "attempt": 1,
+    "started_at": "2026-12-06T09:48:19Z",
+    "ended_at": "2026-12-06T10:16:25Z"
+  },
+  {
+    "stage": "remediation_cycle_2",
+    "attempt": 1,
+    "started_at": "2026-12-06T13:19:46Z",
+    "ended_at": "2026-12-06T14:51:35Z"
+  },
+  {
+    "stage": "S7_feature_review",
+    "attempt": 2,
+    "started_at": "2026-12-06T14:51:35Z",
+    "ended_at": "2026-12-06T15:04:00Z"
+  },
+  {
+    "stage": "S9_local_qc_gate",
+    "attempt": 1,
+    "started_at": "2026-12-06T15:04:00Z",
+    "ended_at": "2026-12-06T15:06:00Z"
+  }
+]

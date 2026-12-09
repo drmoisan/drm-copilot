@@ -6,20 +6,20 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.claim_rules import validate_claims
-from drm_copilot_discovery.coverage_rules import validate_coverage
-from drm_copilot_discovery.decision_rules import validate_decisions
-from drm_copilot_discovery.dimension_rules import validate_dimensions
-from drm_copilot_discovery.evidence_rules import validate_evidence
-from drm_copilot_discovery.models import canonical_json, to_plain_value
-from drm_copilot_discovery.parity_report import (
+from drm_harness_discovery.claim_rules import validate_claims
+from drm_harness_discovery.coverage_rules import validate_coverage
+from drm_harness_discovery.decision_rules import validate_decisions
+from drm_harness_discovery.dimension_rules import validate_dimensions
+from drm_harness_discovery.evidence_rules import validate_evidence
+from drm_harness_discovery.models import canonical_json, to_plain_value
+from drm_harness_discovery.parity_report import (
     parity_summary,
     unavailable_parity_summary,
 )
-from drm_copilot_discovery.parity_rules import validate_parity
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.revision_rules import validate_revisions
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.parity_rules import validate_parity
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.revision_rules import validate_revisions
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.parity_test_support import (
     classification,
@@ -44,9 +44,9 @@ from tests.discovery_runtime.validation_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.snapshot import ArtifactSnapshot, DiscoverySnapshot
 
 
 @pytest.fixture(scope="module")

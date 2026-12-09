@@ -4,7 +4,7 @@ projects:
   - path: "."
     tier: T4
     rationale: "Root TypeScript scaffold and tool configuration only"
-  - path: "extensions/drm-copilot"
+  - path: "extensions/drm-harness"
     tier: T3
     rationale: "VS Code extension and MCP server; glue over the VS Code API, MCP SDK, and subprocesses"
   - path: "packages/mcp-server"
@@ -115,6 +115,9 @@ projects:
   - path: "scripts/ci"
     tier: T4
     rationale: "CI change-scope decision script and its pure helper module (CI scaffolding)"
+  - path: "scripts/product-rename"
+    tier: T4
+    rationale: "Repository-internal product rename tool and CI guard for epic #1249 (dev tooling and CI scaffolding); not published by push-down"
   - path: "scripts/harness"
     tier: T4
     rationale: "Repository-internal parity-matrix and contract checks run by the PowerShell QC gate; not published by push-down"

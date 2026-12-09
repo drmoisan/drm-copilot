@@ -14,8 +14,8 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import mutation_filesystem as filesystem
-from drm_copilot_discovery.mutation_filesystem import (
+from drm_harness_discovery import mutation_filesystem as filesystem
+from drm_harness_discovery.mutation_filesystem import (
     LocalMutationPrimitives,
     NativeDirectory,
 )
@@ -23,7 +23,7 @@ from drm_copilot_discovery.mutation_filesystem import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
 
-    from drm_copilot_discovery.mutation_filesystem import Directory
+    from drm_harness_discovery.mutation_filesystem import Directory
 
 
 from tests.discovery_runtime.mutation_test_support import MemoryDisk, constant

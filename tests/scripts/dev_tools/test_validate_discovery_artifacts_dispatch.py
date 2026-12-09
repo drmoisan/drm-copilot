@@ -20,8 +20,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast, overload
 
 import pytest
-from drm_copilot_discovery.models import ParseLimits
-from drm_copilot_discovery.report_models import ReportBudget, ReportLimitError
+from drm_harness_discovery.models import ParseLimits
+from drm_harness_discovery.report_models import ReportBudget, ReportLimitError
 
 import scripts.dev_tools.validate_discovery_artifacts as validator
 from tests.discovery_runtime.test_profile_v2 import profile_text

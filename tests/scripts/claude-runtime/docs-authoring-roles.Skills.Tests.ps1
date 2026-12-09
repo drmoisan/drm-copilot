@@ -6,7 +6,7 @@
 
 .DESCRIPTION
     Membership checks: every docs MCP tool a skill names is one of the six docs tools and is defined in
-    extensions/drm-copilot/src/repo-automation-tool-names.ts, and every -Command <name> with its
+    extensions/drm-harness/src/repo-automation-tool-names.ts, and every -Command <name> with its
     options is a row of the committed Invoke-DocsCommand.ps1 dispatch table. No test writes a file.
 #>
 
@@ -47,8 +47,8 @@ Describe 'documentation skill references' {
 
         # Act
         $named = @(
-            [regex]::Matches($text, 'mcp__drm-copilot__(?<name>[a-z_]+)') | ForEach-Object { $_.Groups['name'].Value }
-            [regex]::Matches($text, 'drmcopilotextension/(?<name>[a-z_]+)') | ForEach-Object { $_.Groups['name'].Value }
+            [regex]::Matches($text, 'mcp__drm-harness__(?<name>[a-z_]+)') | ForEach-Object { $_.Groups['name'].Value }
+            [regex]::Matches($text, 'drmharnessextension/(?<name>[a-z_]+)') | ForEach-Object { $_.Groups['name'].Value }
             [regex]::Matches($text, '`(?<name>[a-z]+_docs_[a-z_]+)`') | ForEach-Object { $_.Groups['name'].Value }
         ) | Sort-Object -Unique
         $foreign = @($named | Where-Object { $script:Set.McpTools -notcontains $_ -or $script:Defined -notcontains $_ })

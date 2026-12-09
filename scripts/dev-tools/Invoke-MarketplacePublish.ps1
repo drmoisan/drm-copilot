@@ -12,7 +12,7 @@
          status blocks the run with a reported error and a non-zero exit.
       2. Creates a release branch from the current HEAD.
       3. Patch-bumps only the extension manifest
-         (extensions/drm-copilot/package.json) via npm with
+         (extensions/drm-harness/package.json) via npm with
          --no-git-tag-version (smallest increment; npm does not create a tag).
       4. Commits the bumped manifest on the release branch.
       5. Opens a PR against main via gh pr create.
@@ -184,8 +184,8 @@ function Invoke-MarketplacePublishGuarded {
         return 2
     }
 
-    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot/package.json'
-    $extensionDir = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-copilot'
+    $extensionManifest = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness/package.json'
+    $extensionDir = Join-Path -Path $RepoRoot -ChildPath 'extensions/drm-harness'
 
     if (-not (Test-Path -LiteralPath $extensionManifest)) {
         Write-StderrLine -Message "Extension manifest not found at '$extensionManifest'."

@@ -33,7 +33,7 @@ Describe 'Test-CodexHookDispatchMatcher' {
     It 'evaluates the matcher as a regular expression as written' {
         Test-CodexHookDispatchMatcher -Matcher '^Bash$' -ToolName 'Bash' | Should -BeTrue
         Test-CodexHookDispatchMatcher -Matcher '^Bash$' -ToolName 'BashX' | Should -BeFalse
-        Test-CodexHookDispatchMatcher -Matcher '^(Bash|mcp__.*)$' -ToolName 'mcp__drm-copilot__run_discovery_repo_inventory' | Should -BeTrue
+        Test-CodexHookDispatchMatcher -Matcher '^(Bash|mcp__.*)$' -ToolName 'mcp__drm-harness__run_discovery_repo_inventory' | Should -BeTrue
     }
 
     It 'admits apply_patch when the matcher admits Edit or Write' {

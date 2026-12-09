@@ -14,7 +14,7 @@ report different error sets for the same checkpoint.
 imports `validate_drift_gate` from `scripts/dev_tools/_parallel_orchestrator_state_drift.py` (import at
 line 38) and dispatches it at line 325, immediately after `_validate_collections` and immediately
 before the F7 extension-seam block. The TypeScript core
-`extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts` has no counterpart:
+`extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts` has no counterpart:
 its dispatch list ends with the key-gated `drift_events` shape check
 (`if ("drift_events" in state)` at line 203, calling `validateDriftEvents`) followed by
 `validateReceiptArrays`, with no drift-gate call at all.
@@ -33,7 +33,7 @@ checkpoint validated through the Python CLI is rejected. The retrospective backs
 per-call `PreToolUse` deterrent non-bypassable is therefore only present on one of the two surfaces.
 
 **Insertion point when this is remediated.** One dispatch call belongs in
-`extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts`, placed beside the
+`extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts`, placed beside the
 existing key-gated `drift_events` dispatch at line 203 and **outside** the comment-delimited
 `BEGIN F7 EXTENSION SEAM -- PARALLEL_COHORT_BARRIER_VIOLATION` /
 `END F7 EXTENSION SEAM -- PARALLEL_COHORT_BARRIER_VIOLATION` block at lines 307-314. That block is
@@ -67,7 +67,7 @@ The port must not extend any enum or add any schema field; `.claude/rules/parall
 
 ## Acceptance Criteria (early draft)
 
-- [ ] `extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts` dispatches a
+- [ ] `extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts` dispatches a
       Layer-2 drift-gate check beside the existing key-gated `drift_events` dispatch and outside the
       F7 extension seam.
 - [ ] The TypeScript check emits `PARALLEL_DRIFT_GATE_VIOLATION:` error strings byte-identical to the

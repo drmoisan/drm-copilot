@@ -8,20 +8,20 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.claim_rules import ClaimContext
-from drm_copilot_discovery.evidence_linking import evidence_changes
-from drm_copilot_discovery.evidence_rules import EvidenceValidation
-from drm_copilot_discovery.models import ParseLimits, canonical_json
-from drm_copilot_discovery.mutation_plan import (
+from drm_harness_discovery.claim_rules import ClaimContext
+from drm_harness_discovery.evidence_linking import evidence_changes
+from drm_harness_discovery.evidence_rules import EvidenceValidation
+from drm_harness_discovery.models import ParseLimits, canonical_json
+from drm_harness_discovery.mutation_plan import (
     MutationError,
     plan_mutation,
 )
-from drm_copilot_discovery.path_models import PathPolicyError
-from drm_copilot_discovery.path_policy import PathPolicy
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.snapshot import SnapshotFile
-from drm_copilot_discovery.source_snapshots import prepare_snapshot_export
-from drm_copilot_discovery.transport_manifest import (
+from drm_harness_discovery.path_models import PathPolicyError
+from drm_harness_discovery.path_policy import PathPolicy
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.source_snapshots import prepare_snapshot_export
+from drm_harness_discovery.transport_manifest import (
     bind_transport,
     replica_aliases,
     transport_digest,
@@ -48,8 +48,8 @@ from tests.discovery_runtime.test_references import immutable
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
 
 
 def test_manifest_binds_exact_bytes_and_excludes_only_importer_verification(

@@ -3,7 +3,7 @@
     Enforces the planning-only boundary for route_id preparation.
 
 .DESCRIPTION
-    PreToolUse hook for Bash, apply_patch, and drm-copilot MCP tools. When the local canonical
+    PreToolUse hook for Bash, apply_patch, and drm-harness MCP tools. When the local canonical
     orchestrator checkpoint selects preparation, only planning artifacts, lifecycle MCP calls,
     read-only inspection, and the preparation commit sequence are permitted.
 #>
@@ -20,18 +20,18 @@ else {
 }
 
 $script:AllowedPreparationMcpTools = @(
-    'mcp__drm-copilot__new_potential_entry',
-    'mcp__drm-copilot__new_potential_bug_entry',
-    'mcp__drm-copilot__potential_to_issue',
-    'mcp__drm-copilot__new_active_feature_folder',
-    'mcp__drm-copilot__resolve_atomic_plan_prompt',
-    'mcp__drm-copilot__resolve_execute_hard_lock_prompt'
+    'mcp__drm-harness__new_potential_entry',
+    'mcp__drm-harness__new_potential_bug_entry',
+    'mcp__drm-harness__potential_to_issue',
+    'mcp__drm-harness__new_active_feature_folder',
+    'mcp__drm-harness__resolve_atomic_plan_prompt',
+    'mcp__drm-harness__resolve_execute_hard_lock_prompt'
 )
 $script:PreparationSemanticMcpIds = @(
-    'drm-copilot.validate_orchestration_artifacts',
-    'drm-copilot.resolve_orchestration_topology',
-    'drm-copilot.resolve_provider_routing',
-    'drm-copilot.transition_prepared_orchestration'
+    'drm-harness.validate_orchestration_artifacts',
+    'drm-harness.resolve_orchestration_topology',
+    'drm-harness.resolve_provider_routing',
+    'drm-harness.transition_prepared_orchestration'
 )
 
 function ConvertFrom-EpicPlanningJson {
@@ -82,7 +82,7 @@ function Get-EpicPlanningRegisteredMcpTool {
         }
         foreach ($alias in @($entry.transport_aliases)) {
             $escapedOperation = [regex]::Escape($operation)
-            if ([string]$alias -notmatch "^mcp__(?:drm-copilot|drm_copilot)__$escapedOperation`$") {
+            if ([string]$alias -notmatch "^mcp__(?:drm-harness|drm_harness)__$escapedOperation`$") {
                 throw "EPIC_PLANNING_ONLY_BLOCKED: semantic MCP id '$semanticId' has an invalid transport alias."
             }
             $registered.Add([string]$alias)

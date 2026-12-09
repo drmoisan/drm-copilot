@@ -11,7 +11,7 @@
 ## Objective
 
 Develop a reusable legacy-system discovery and parity-definition capability within the
-`drm-copilot` repository ("legacy-discovery-and-parity").
+`drm-harness` repository ("legacy-discovery-and-parity").
 
 The capability must support repositories migrating an existing application to a modern
 architecture by enabling agentic discovery of:

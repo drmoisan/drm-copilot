@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.references import index_references
+from drm_harness_discovery.references import index_references
 
 from tests.discovery_runtime.test_references import artifact, graph, reference
 from tests.discovery_runtime.test_snapshot import snapshot_profile as snapshot_profile
@@ -14,8 +14,8 @@ from tests.discovery_runtime.test_snapshot_io import (
 )
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 REPORT_KINDS = (
     "validation-report",

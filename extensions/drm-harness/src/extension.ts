@@ -1,0 +1,460 @@
+import * as fs from "node:fs";
+import * as path from "node:path";
+import * as vscode from "vscode";
+import {
+  buildBranchName,
+  buildWorktreePath,
+  buildWorktreeSessionCommands,
+  formatWorktreeTimestamp,
+} from "./claude-worktree-session";
+import { buildCodexWorktreeSessionCommands } from "./codex-worktree-session";
+import {
+  buildClaudeSessionShellArgs,
+  buildCodexSessionShellArgs,
+} from "./worktree-session-launch";
+import {
+  createOutputChannel,
+  detectRuntime,
+  executeBundledScript,
+  getWorkspaceRoot,
+  resolveCodexExecutable,
+} from "./command-runtime";
+import { registerDiscoveryCommands } from "./discovery-command-registration";
+import { registerDocumentWorkflowCommands } from "./document-workflow-commands";
+import { RealFileSystem } from "./lib/file-system";
+import { writeHelloMessage } from "./lib/hello-message";
+import { activateLegacyIdentity } from "./legacy-identity/legacy-identity-activation";
+import {
+  promptForChoice,
+  promptForWorkspaceScanFolders,
+  resolveWorkflowInvocation,
+} from "./extension-command-helpers";
+import { registerMcpProvider } from "./mcp-provider";
+import { registerPoshQcCommands } from "./poshqc-command-registration";
+import { buildRemovalSummaryMessage } from "./remove-worktrees";
+import {
+  createGitRunner,
+  createParentDirectoryFileSystem,
+  removeAllSecondaryWorktrees,
+} from "./remove-worktrees-runner";
+import { createRepoAutomationService } from "./repo-automation-service";
+import { registerRepoAutomationCommands } from "./repo-automation-command-registration";
+import { registerSubagentTreeCommand } from "./subagent-tree-command";
+import { resolveRunPoshQCSuiteInvocation } from "./workflow-command-arguments";
+
+// Re-export runtime helpers so existing test imports from this module keep working.
+export { detectRuntime, resolveCodexExecutable };
+
+const INSTALLED_CODEX_EXTENSION_IDS = ["openai.chatgpt", "openai.codex"];
+
+function getInstalledCodexExtensionCandidateRoots(): string[] {
+  return INSTALLED_CODEX_EXTENSION_IDS.map(
+    (extensionId) =>
+      vscode.extensions.getExtension(extensionId)?.extensionUri.fsPath,
+  ).filter(
+    (extensionRoot): extensionRoot is string =>
+      extensionRoot !== undefined && extensionRoot.trim().length > 0,
+  );
+}
+
+/**
+ * Detects whether the workspace's `pyproject.toml` declares poetry as the
+ * dependency-management tool, signalling that the worktree should run
+ * `poetry install --with dev` and activate the resulting in-project venv
+ * before starting Claude.
+ *
+ * @param workspaceRoot The absolute path of the source repository.
+ * @returns `true` when a `pyproject.toml` exists at the workspace root and
+ *          the literal substring "poetry" appears anywhere in the file.
+ */
+function pyprojectHasPoetry(workspaceRoot: string): boolean {
+  const normalizedRoot = workspaceRoot.replace(/\\/g, "/").replace(/\/+$/, "");
+  const pyprojectPath = `${normalizedRoot}/pyproject.toml`;
+  if (!fs.existsSync(pyprojectPath)) {
+    return false;
+  }
+
+  const contents = fs.readFileSync(pyprojectPath, "utf-8");
+  return contents.includes("poetry");
+}
+
+function resolveSourceRootPath(
+  sourceRoot: string,
+  configuredPath: string,
+): string {
+  const trimmedPath = configuredPath.trim();
+  if (trimmedPath.length === 0) {
+    return "";
+  }
+
+  const normalizedPath = trimmedPath.replace(/\\/g, "/");
+  if (/^[A-Za-z]:\//.test(normalizedPath) || normalizedPath.startsWith("/")) {
+    return normalizedPath;
+  }
+
+  const normalizedRoot = sourceRoot.replace(/\\/g, "/").replace(/\/+$/, "");
+  return `${normalizedRoot}/${normalizedPath.replace(/^\/+/, "")}`;
+}
+
+/**
+ * Activates the extension by registering all command handlers and shared resources.
+ *
+ * @param context The extension lifecycle context supplied by VS Code.
+ * @returns Nothing.
+ */
+export function activate(context: vscode.ExtensionContext): void {
+  const output = createOutputChannel();
+  const service = createRepoAutomationService({
+    extensionRoot: context.extensionUri.fsPath,
+    output,
+  });
+
+  const helloPythonDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.helloPython",
+    () => {
+      // Run the smoke test in-process: resolve the workspace root and write
+      // artifacts/hello_python.txt through the real filesystem. This preserves
+      // the command's observable output contract without spawning a runtime.
+      const result = writeHelloMessage({
+        fileSystem: new RealFileSystem(),
+        workspaceRoot: getWorkspaceRoot(),
+      });
+      output.appendLine(`[drmHarnessExtension.helloPython] ${result.summary}`);
+    },
+  );
+
+  const helloPowerShellDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.helloPowerShell",
+    async () => {
+      await executeBundledScript(context, output, {
+        runtimeKind: "powershell",
+        bundledRelativePath: "resources/templates/hello_pwsh.ps1",
+        commandId: "drmHarnessExtension.helloPowerShell",
+      });
+    },
+  );
+
+  const repoAutomationDisposables = registerRepoAutomationCommands({
+    context,
+    output,
+    service,
+  });
+
+  const newClaudeWorktreeSessionDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.newClaudeWorktreeSession",
+    async () => {
+      const commandId = "drmHarnessExtension.newClaudeWorktreeSession";
+
+      const objective = await vscode.window.showInputBox({
+        title: "drm-harness: New Claude Worktree Session",
+        prompt:
+          "Enter the objective to pass to claude as a prompt. Leave blank to skip.",
+        ignoreFocusOut: true,
+      });
+      if (objective === undefined) {
+        return;
+      }
+
+      // Resolve the PowerShell runtime first so a missing host fails fast with
+      // the established error message rather than after creating a terminal.
+      const runtime = detectRuntime("powershell");
+      const workspaceRoot = getWorkspaceRoot();
+      const repoName = path.basename(workspaceRoot);
+      const workspaceParent = path.dirname(workspaceRoot);
+      const timestamp = formatWorktreeTimestamp(new Date());
+      const worktreePath = buildWorktreePath(
+        workspaceParent,
+        timestamp,
+        repoName,
+      );
+      const branchName = buildBranchName(timestamp, repoName);
+      const usePoetry = pyprojectHasPoetry(workspaceRoot);
+      const configuredPreClaudeScriptPath =
+        vscode.workspace
+          .getConfiguration("drmHarnessExtension.newClaudeWorktreeSession")
+          .get<string>("preClaudeScriptPath") ??
+        ".claude/hooks/pre-claude-session.ps1";
+      const commands = buildWorktreeSessionCommands({
+        repoRoot: workspaceRoot,
+        worktreePath,
+        branchName,
+        usePoetry,
+        objective,
+        preClaudeScriptPath: configuredPreClaudeScriptPath,
+      });
+
+      // Compose the whole session into one script delivered at process start
+      // through -EncodedCommand; nothing is written to the terminal input
+      // stream. The length guard throws here, before any terminal exists.
+      const shellArgs = buildClaudeSessionShellArgs(commands);
+
+      // The terminal starts inside the source repository so `git worktree add`
+      // can locate `.git`. hideFromUser keeps the Python extension from
+      // injecting activation text; show() then reveals the terminal.
+      const terminal = vscode.window.createTerminal({
+        name: `Claude: ${branchName}`,
+        cwd: workspaceRoot,
+        shellPath: runtime.executable,
+        shellArgs,
+        hideFromUser: true,
+      });
+      terminal.show();
+
+      // Log only the objective length so the channel record is useful for
+      // diagnostics without recording potentially sensitive prompt text.
+      const objectiveLength = objective.trim().length;
+      const poetryNote = usePoetry
+        ? "with poetry install and activation"
+        : "no poetry";
+      const preClaudeNote =
+        commands.preClaude !== undefined
+          ? "pre-claude script: emitted"
+          : "pre-claude script: none";
+      output.appendLine(
+        `[${commandId}] opened terminal for branch ${branchName} at ${worktreePath} (objective length: ${objectiveLength}, ${poetryNote}, ${preClaudeNote}); session script delivered through -EncodedCommand`,
+      );
+    },
+  );
+
+  const newCodexWorktreeSessionDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.newCodexWorktreeSession",
+    async () => {
+      const commandId = "drmHarnessExtension.newCodexWorktreeSession";
+
+      const objective = await vscode.window.showInputBox({
+        title: "drm-harness: New Codex Worktree Session",
+        prompt:
+          "Enter the objective to pass to codex as a prompt. Leave blank to skip.",
+        ignoreFocusOut: true,
+      });
+      if (objective === undefined) {
+        return;
+      }
+
+      const runtime = detectRuntime("powershell");
+      const workspaceRoot = getWorkspaceRoot();
+      const repoName = path.basename(workspaceRoot);
+      const workspaceParent = path.dirname(workspaceRoot);
+      const timestamp = formatWorktreeTimestamp(new Date());
+      const worktreePath = buildWorktreePath(
+        workspaceParent,
+        timestamp,
+        repoName,
+      );
+      const branchName = buildBranchName(timestamp, repoName);
+      const usePoetry = pyprojectHasPoetry(workspaceRoot);
+      const codexConfiguration = vscode.workspace.getConfiguration(
+        "drmHarnessExtension.newCodexWorktreeSession",
+      );
+      const configuredPostCodexScriptPath =
+        codexConfiguration.get<string>("postCodexScriptPath") ??
+        ".codex/scripts/post-codex-worktree-session.ps1";
+      const configuredCodexExecutablePath =
+        codexConfiguration.get<string>("codexExecutablePath") ?? "";
+      const codexExecutablePath = resolveCodexExecutable(
+        configuredCodexExecutablePath,
+        getInstalledCodexExtensionCandidateRoots(),
+      );
+      const commands = buildCodexWorktreeSessionCommands({
+        repoRoot: workspaceRoot,
+        worktreePath,
+        branchName,
+        usePoetry,
+        objective,
+        codexExecutablePath,
+        postCodexScriptPath: resolveSourceRootPath(
+          workspaceRoot,
+          configuredPostCodexScriptPath,
+        ),
+      });
+
+      // Same delivery as the Claude session: one encoded script at process
+      // start, length-guarded before the terminal is created.
+      const shellArgs = buildCodexSessionShellArgs(commands);
+
+      const terminal = vscode.window.createTerminal({
+        name: `Codex: ${branchName}`,
+        cwd: workspaceRoot,
+        shellPath: runtime.executable,
+        shellArgs,
+        hideFromUser: true,
+      });
+      terminal.show();
+
+      const objectiveLength = objective.trim().length;
+      const poetryNote = usePoetry
+        ? "with poetry install and activation"
+        : "no poetry";
+      const postCodexNote =
+        commands.postCodex !== undefined
+          ? "post-codex script: emitted"
+          : "post-codex script: none";
+      output.appendLine(
+        `[${commandId}] opened terminal for branch ${branchName} at ${worktreePath} (objective length: ${objectiveLength}, ${poetryNote}, trust command: emitted, ${postCodexNote}); session script delivered through -EncodedCommand`,
+      );
+    },
+  );
+
+  const removeSecondaryWorktreesDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.removeSecondaryWorktrees",
+    async () => {
+      const commandId = "drmHarnessExtension.removeSecondaryWorktrees";
+      try {
+        const workspaceRoot = getWorkspaceRoot();
+
+        const confirmation = await vscode.window.showWarningMessage(
+          "Remove all secondary git worktrees? This action removes each secondary worktree directory.",
+          { modal: true },
+          "Remove All",
+        );
+        if (confirmation !== "Remove All") {
+          return;
+        }
+
+        const summary = await removeAllSecondaryWorktrees(
+          workspaceRoot,
+          createGitRunner(),
+          output,
+          createParentDirectoryFileSystem(),
+        );
+        const message = buildRemovalSummaryMessage(summary);
+        output.appendLine(`[${commandId}] ${message}`);
+        if (summary.skipped.length > 0) {
+          await vscode.window.showWarningMessage(message);
+        } else {
+          await vscode.window.showInformationMessage(message);
+        }
+      } catch (error: unknown) {
+        const detail =
+          error instanceof Error ? error.message : "Unknown error.";
+        output.appendLine(`[${commandId}] failed: ${detail}`);
+        await vscode.window.showErrorMessage(
+          `Remove Secondary Worktrees failed: ${detail}`,
+        );
+      }
+    },
+  );
+
+  const runPoshQCSuiteDisposable = vscode.commands.registerCommand(
+    "drmHarnessExtension.runPoshQCSuite",
+    async (...rawArgs: unknown[]) => {
+      const commandId = "drmHarnessExtension.runPoshQCSuite";
+      const invocation = resolveWorkflowInvocation(output, commandId, () =>
+        resolveRunPoshQCSuiteInvocation(rawArgs),
+      );
+      const workspaceRoot = getWorkspaceRoot();
+      if (invocation.mode === "direct") {
+        await service.runPoshQCSuite({
+          workspaceRoot,
+          invocationId: commandId,
+          ...invocation.input,
+        });
+        return;
+      }
+
+      const scopeChoice = await promptForChoice(
+        "drm-harness: Run PoshQC Suite",
+        "Choose the scan scope.",
+        ["Scan entire workspace", "Select folders to scan"],
+      );
+      if (!scopeChoice) {
+        return;
+      }
+
+      if (scopeChoice === "Select folders to scan") {
+        const selectedFolders =
+          await promptForWorkspaceScanFolders(workspaceRoot);
+        if (!selectedFolders) {
+          return;
+        }
+
+        await service.runPoshQCSuite({
+          workspaceRoot,
+          invocationId: commandId,
+          scanFolders: selectedFolders,
+        });
+        return;
+      }
+
+      await service.runPoshQCSuite({
+        workspaceRoot,
+        invocationId: commandId,
+      });
+    },
+  );
+
+  const [
+    runPoshQCFormatDisposable,
+    runPoshQCAnalyzeDisposable,
+    runPoshQCTestDisposable,
+    runPoshQCAnalyzeAutofixDisposable,
+  ] = registerPoshQcCommands({
+    output,
+    service,
+    createService: (commandOutput) =>
+      createRepoAutomationService({
+        extensionRoot: context.extensionUri.fsPath,
+        output: commandOutput,
+      }),
+  });
+
+  const [
+    resolvePolicyAuditTemplateAssetDisposable,
+    resolveExecuteHardLockPromptDisposable,
+    resolveAtomicPlanPromptDisposable,
+  ] = registerDocumentWorkflowCommands({
+    output,
+    service,
+  });
+
+  const mcpDisposables = registerMcpProvider(context);
+
+  const discoveryDisposables = registerDiscoveryCommands({
+    context,
+    output,
+    service,
+  });
+
+  const showSubagentTreeDisposable = registerSubagentTreeCommand({ output });
+
+  // Issue #1256: after every new command id is registered, start the settings
+  // migration and register the deprecated command aliases.
+  const legacyIdentity = activateLegacyIdentity({
+    host: vscode,
+    globalState: context.globalState,
+    workspaceState: context.workspaceState,
+    output,
+  });
+  void legacyIdentity.migration;
+
+  context.subscriptions.push(
+    helloPythonDisposable,
+    helloPowerShellDisposable,
+    newClaudeWorktreeSessionDisposable,
+    newCodexWorktreeSessionDisposable,
+    removeSecondaryWorktreesDisposable,
+    runPoshQCSuiteDisposable,
+    runPoshQCFormatDisposable,
+    runPoshQCAnalyzeDisposable,
+    runPoshQCTestDisposable,
+    runPoshQCAnalyzeAutofixDisposable,
+    resolvePolicyAuditTemplateAssetDisposable,
+    resolveExecuteHardLockPromptDisposable,
+    resolveAtomicPlanPromptDisposable,
+    showSubagentTreeDisposable,
+    ...repoAutomationDisposables,
+    ...mcpDisposables,
+    ...discoveryDisposables,
+    ...legacyIdentity.disposables,
+    output,
+  );
+}
+
+/**
+ * Deactivates the extension.
+ *
+ * @returns Nothing.
+ */
+export function deactivate(): void {
+  // No-op.
+}

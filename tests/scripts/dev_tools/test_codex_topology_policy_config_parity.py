@@ -21,7 +21,7 @@ CONFIG_PATH = REPO_ROOT / "config" / "orchestration-routing.json"
 BUNDLED_CONFIG_PATH = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "config"
     / "orchestration-routing.json"

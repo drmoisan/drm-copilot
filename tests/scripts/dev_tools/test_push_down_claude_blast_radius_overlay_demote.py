@@ -44,12 +44,12 @@ JsonObject = dict[str, object]
 REPO_ROOT = Path(__file__).resolve().parents[3]
 COMMITTED_BUNDLED_TEXT = (
     REPO_ROOT
-    / "extensions/drm-copilot/resources/claude-customizations/config/blast-radius.json"
+    / "extensions/drm-harness/resources/claude-customizations/config/blast-radius.json"
 ).read_text(encoding="utf-8")
 
 SOURCE = Path("/repo")
 DEST = Path("/dest")
-BUNDLE = SOURCE / "extensions/drm-copilot/resources/claude-customizations"
+BUNDLE = SOURCE / "extensions/drm-harness/resources/claude-customizations"
 TARGET = DEST / "config" / "blast-radius.json"
 OVERLAY = DEST / "config" / "blast-radius.local.json"
 OVERLAY_REL = BLAST_RADIUS_OVERLAY_RELATIVE_PATH

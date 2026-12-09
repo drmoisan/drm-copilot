@@ -2,7 +2,7 @@
 
 Mirrors the forbidden-glob guard, source-document parse failure, and exported
 scan-constant cases of
-``extensions/drm-copilot/test/lib/push-down/blast-radius-derive-core.test.ts``.
+``extensions/drm-harness/test/lib/push-down/blast-radius-derive-core.test.ts``.
 """
 
 from __future__ import annotations

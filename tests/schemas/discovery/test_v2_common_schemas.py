@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from drm_copilot_discovery.resources import read_resource
+from drm_harness_discovery.resources import read_resource
 from jsonschema import Draft202012Validator
 
 from scripts.dev_tools.build_discovery_runtime import verify_schema_closure

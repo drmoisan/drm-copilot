@@ -7,21 +7,21 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.analyzer.inventory import RepositoryAnalyzer
-from drm_copilot_discovery.analyzer.models import Analysis
-from drm_copilot_discovery.analyzer.pipeline import plan_inventory, run_inventory
-from drm_copilot_discovery.analyzer.registry import (
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.analyzer.inventory import RepositoryAnalyzer
+from drm_harness_discovery.analyzer.models import Analysis
+from drm_harness_discovery.analyzer.pipeline import plan_inventory, run_inventory
+from drm_harness_discovery.analyzer.registry import (
     InstalledInventoryRegistry,
     InventoryAdapter,
     normalized_analyzer_ids,
     select_analyzers,
 )
-from drm_copilot_discovery.models import canonical_json
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.path_models import WriteGrant
+from drm_harness_discovery.models import canonical_json
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.path_models import WriteGrant
 
 from tests.discovery_runtime.analyzer.test_pipeline import publication_case
 from tests.discovery_runtime.analyzer.test_registry_dispatch import selection
@@ -36,10 +36,10 @@ from tests.discovery_runtime.analyzer.test_repository import (
 if TYPE_CHECKING:
     from types import ModuleType
 
-    from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryResult
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonObject
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryResult
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonObject
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 class ObservedAdapter:
@@ -265,7 +265,7 @@ def test_optional_subset_imports_only_after_complete_consent(
         if ".analyzer.optional" in name:
             assert consented
             # Cold and warm module caches must prove the same requested dispatch.
-            if name == "drm_copilot_discovery.analyzer.optional.vsto_office":
+            if name == "drm_harness_discovery.analyzer.optional.vsto_office":
                 seen.append(name)
         return original(name, globals, locals, fromlist, level)
 

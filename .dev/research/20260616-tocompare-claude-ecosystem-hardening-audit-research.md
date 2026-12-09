@@ -13,7 +13,7 @@
 |---|---|
 | SOURCE (copied-in) | `artifacts/tocompare/.claude` |
 | CANONICAL RUNTIME | `.claude` |
-| BUNDLED MIRROR (contract-tested) | `extensions/drm-copilot/resources/claude-customizations/` |
+| BUNDLED MIRROR (contract-tested) | `extensions/drm-harness/resources/claude-customizations/` |
 | SECOND MIRROR (no standalone contract test found) | `packages/mcp-server/resources/claude-customizations/` |
 
 ### Method
@@ -28,7 +28,7 @@ Each file present in both SOURCE and REPO was read in full and compared section-
 
 ```python
 BUNDLED_ROOT = (
-    REPO_ROOT / "extensions" / "drm-copilot" / "resources" / "claude-customizations"
+    REPO_ROOT / "extensions" / "drm-harness" / "resources" / "claude-customizations"
 )
 ```
 
@@ -37,7 +37,7 @@ Three tests enforce byte-identical parity between `.claude/` and this bundle for
 
 The `packages/mcp-server/resources/claude-customizations/` path contains a `.claude` tree (verified by glob), but **no standalone Python contract test enforces its byte parity with the canonical runtime**. That mirror appears to be maintained manually or by the push-down script; it is not covered by the `test_push_down_claude_resource_contracts.py` suite.
 
-**Authoritative contract-enforced mirror:** `extensions/drm-copilot/resources/claude-customizations/`
+**Authoritative contract-enforced mirror:** `extensions/drm-harness/resources/claude-customizations/`
 
 The `packages/mcp-server/resources/claude-customizations/` mirror must be kept in sync but has no automated parity gate. Any propagation must update both mirrors.
 
@@ -58,7 +58,7 @@ The `packages/mcp-server/resources/claude-customizations/` mirror must be kept i
 | `rules/general-unit-test.md` — `## Test File Location` section | Present (requires `tests/` mirror structure, prohibits colocation in `src/`) | Absent | HARDENING | PROPAGATE | Adds deterministic structural rule for test placement; prevents test files from appearing alongside production source |
 | `skills/remediation-handoff-atomic-planner/SKILL.md` | More detailed (full chain diagram, per-artifact timestamp rules, preflight sub-loop, plan shape, exit gate) | Shorter version (basic trigger/input/handoff) | HARDENING | PROPAGATE | Source version is substantially more complete: adds `Full Handoff Chain` diagram, `Required Artifacts` with entry-vs-exit timestamp contract, `Plan Shape` contract, `Preflight Sub-Loop` formalization, and `Exit Gate` definition |
 | `settings.json` | Identical | Identical | NOISE | DO NOT PROPAGATE | Byte-for-byte match |
-| `settings.local.json` | SOURCE has 626-byte version with project-specific dotnet/gh allow-list from a different repo | REPO has 73-byte version | DIVERGENT/repo-specific | DO NOT PROPAGATE | SOURCE local settings reference `drm-copilot`/TMW worktree paths and dotnet commands from another repo's workflow; local settings are developer-local, not shared |
+| `settings.local.json` | SOURCE has 626-byte version with project-specific dotnet/gh allow-list from a different repo | REPO has 73-byte version | DIVERGENT/repo-specific | DO NOT PROPAGATE | SOURCE local settings reference `drm-harness`/TMW worktree paths and dotnet commands from another repo's workflow; local settings are developer-local, not shared |
 | All hook scripts (except `validate-orchestrator-output.ps1` and `validate-task-researcher-output.ps1`) | Identical | Identical | NOISE | DO NOT PROPAGATE | Verified identical content |
 | All agent files | Identical | Identical | NOISE | DO NOT PROPAGATE | Verified identical content |
 | All rules except `general-unit-test.md` and `orchestrator-state.md` | Identical | Identical | NOISE | DO NOT PROPAGATE | Verified identical content |
@@ -84,7 +84,7 @@ The section defines:
 
 **Files requiring change:**
 - `.claude/skills/orchestrate/SKILL.md` — add `## Autonomous-Execution Mandate` section (lines 27–55 of SOURCE; insert before `## Delegation Model`)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md` — same change
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md` — same change
 - `packages/mcp-server/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md` — same change
 
 ---
@@ -107,7 +107,7 @@ The function:
 **Files requiring change:**
 - `.claude/hooks/validate-orchestrator-output.ps1` — add `Test-HumanInteractionShape` function and wire it into `Invoke-OrchestratorOutputValidation`
 - `.claude/rules/orchestrator-state.md` — update the "Foreign Schema Warning" note to mention that `human_interaction` invariant is now also enforced by this hook (not just the schema)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-orchestrator-output.ps1` — same code change
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-orchestrator-output.ps1` — same code change
 - `packages/mcp-server/resources/claude-customizations/.claude/hooks/validate-orchestrator-output.ps1` — same code change
 
 ---
@@ -126,7 +126,7 @@ The function:
 
 **Files requiring change:**
 - `.claude/hooks/validate-task-researcher-output.ps1` — add `Test-AutomationFeasibilitySection` function and call site
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/validate-task-researcher-output.ps1` — same change
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/validate-task-researcher-output.ps1` — same change
 - `packages/mcp-server/resources/claude-customizations/.claude/hooks/validate-task-researcher-output.ps1` — same change
 
 ---
@@ -192,7 +192,7 @@ the production source tree has violated this rule.
 
 **Files requiring change:**
 - `.claude/rules/general-unit-test.md` — add both sections
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-unit-test.md` — same change
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/general-unit-test.md` — same change
 - `packages/mcp-server/resources/claude-customizations/.claude/rules/general-unit-test.md` — same change
 
 ---

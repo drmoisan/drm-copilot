@@ -183,7 +183,7 @@ function Get-StartProfileMarkdown {
     [OutputType([string])]
     param([Parameter(Mandatory = $false)][string]$Name = $script:StartAgentType)
 
-    return "---`nname: $Name`ndescription: Fixture profile.`ntools:`n  - `"mcp__drm-copilot__read_discovery_source`"`nmemory: project`n---`n`n# Fixture`n"
+    return "---`nname: $Name`ndescription: Fixture profile.`ntools:`n  - `"mcp__drm-harness__read_discovery_source`"`nmemory: project`n---`n`n# Fixture`n"
 }
 
 function Get-StartProfileReader {

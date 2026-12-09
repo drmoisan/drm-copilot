@@ -103,4 +103,39 @@ Describe "verify-published-releases.yml workflow invariants" {
             ($resetsExitCode -or $exitsExplicitly) | Should -BeTrue -Because "pwsh step '$($step.Name)' must reset `$LASTEXITCODE or exit explicitly"
         }
     }
+
+    # Issue #1254: the sweep excludes the tags of the pre-rename package through an
+    # exclusive version floor that is read from a data file, never written in the workflow.
+    It "passes the version floor read from the data file to the reconciliation script" {
+        $sweepStep = @($script:stepBlocks | Where-Object { $_.Text -match 'Invoke-ReleaseReconciliation\.ps1 -TagVersionList' })[0]
+        $sweepStep | Should -Not -BeNullOrEmpty
+        $sweepStep.Text | Should -Match '-VersionFloor \$versionFloor'
+        $sweepStep.Text | Should -Match 'config/release-reconciliation-floor\.json'
+    }
+
+    It "never writes a numeric version literal after -VersionFloor" {
+        $script:workflowLines.Count | Should -BeGreaterThan 0
+        ($script:workflowLines -join "`n") | Should -Not -Match '-VersionFloor\s+[''"]?\d'
+    }
+
+    It "fails the sweep with an error annotation when the floor is missing or blank" {
+        $sweepStep = @($script:stepBlocks | Where-Object { $_.Text -match 'Invoke-ReleaseReconciliation\.ps1 -TagVersionList' })[0]
+        $sweepStep.Text | Should -Match 'IsNullOrWhiteSpace\(\$versionFloor\)'
+        $sweepStep.Text | Should -Match '::error::config/release-reconciliation-floor\.json has no version_floor value'
+    }
+
+    It "runs the workflow when the floor data file changes" {
+        $script:triggerText | Should -Match '(?m)^\s+-\s+"?config/release-reconciliation-floor\.json"?\s*$'
+    }
+
+    It "keeps a floor data file that parses and does not exceed the mcp-server manifest version" {
+        $floorPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '../../../config/release-reconciliation-floor.json')).Path
+        $manifestPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '../../../packages/mcp-server/package.json')).Path
+        $floor = [string](Get-Content -Raw -LiteralPath $floorPath | ConvertFrom-Json).version_floor
+        $manifestVersion = [string](Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json).version
+
+        $floorVersion = $null
+        [System.Version]::TryParse($floor, [ref]$floorVersion) | Should -BeTrue -Because 'version_floor must be a parseable version'
+        $floorVersion | Should -BeLessOrEqual ([System.Version]$manifestVersion)
+    }
 }

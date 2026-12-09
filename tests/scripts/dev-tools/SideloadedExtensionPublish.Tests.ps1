@@ -39,14 +39,14 @@ Describe 'Resolve-ExtensionProjectRoot' {
         # Arrange
         Mock -CommandName Test-Path -ModuleName SideloadedExtensionPublish -MockWith {
             param([string]$LiteralPath)
-            $LiteralPath -in @('/repo/package.json', '/repo/extensions/drm-copilot/package.json')
+            $LiteralPath -in @('/repo/package.json', '/repo/extensions/drm-harness/package.json')
         }
         Mock -CommandName Get-Content -ModuleName SideloadedExtensionPublish -MockWith {
             param([string]$LiteralPath, [switch]$Raw)
             $null = $Raw
             switch ($LiteralPath) {
                 '/repo/package.json' { '{"name":"repo-package"}' }
-                '/repo/extensions/drm-copilot/package.json' { '{"name":"drm-copilot","engines":{"vscode":"^1.108.0"}}' }
+                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-harness","engines":{"vscode":"^1.108.0"}}' }
                 default { throw "Unexpected path: $LiteralPath" }
             }
         }
@@ -55,27 +55,27 @@ Describe 'Resolve-ExtensionProjectRoot' {
         $result = Resolve-ExtensionProjectRoot -RepoRoot '/repo'
 
         # Assert
-        $result | Should -Be '/repo/extensions/drm-copilot'
+        $result | Should -Be '/repo/extensions/drm-harness'
     }
 
     It 'prefers the extension folder when both root and extension package.json have engines.vscode' {
         Mock -CommandName Test-Path -ModuleName SideloadedExtensionPublish -MockWith {
             param([string]$LiteralPath)
-            $LiteralPath -in @('/repo/package.json', '/repo/extensions/drm-copilot/package.json')
+            $LiteralPath -in @('/repo/package.json', '/repo/extensions/drm-harness/package.json')
         }
         Mock -CommandName Get-Content -ModuleName SideloadedExtensionPublish -MockWith {
             param([string]$LiteralPath, [switch]$Raw)
             $null = $Raw
             switch ($LiteralPath) {
                 '/repo/package.json' { '{"name":"repo-extension","engines":{"vscode":"^1.108.0"}}' }
-                '/repo/extensions/drm-copilot/package.json' { '{"name":"drm-copilot","engines":{"vscode":"^1.108.0"}}' }
+                '/repo/extensions/drm-harness/package.json' { '{"name":"drm-harness","engines":{"vscode":"^1.108.0"}}' }
                 default { throw "Unexpected path: $LiteralPath" }
             }
         }
 
         $result = Resolve-ExtensionProjectRoot -RepoRoot '/repo'
 
-        $result | Should -Be '/repo/extensions/drm-copilot'
+        $result | Should -Be '/repo/extensions/drm-harness'
     }
 
     It 'keeps repo root when only root package.json has engines.vscode' {
@@ -102,7 +102,7 @@ Describe 'Resolve-ExtensionProjectRoot' {
         Mock -CommandName Test-Path -ModuleName SideloadedExtensionPublish -MockWith { $true }
         Mock -CommandName Get-Content -ModuleName SideloadedExtensionPublish -MockWith { '{"name":"plain-package"}' }
 
-        { Resolve-ExtensionProjectRoot -RepoRoot '/repo' } | Should -Throw -ExpectedMessage "Could not find a VS Code extension manifest with 'engines.vscode'. Checked: /repo/package.json, /repo/extensions/drm-copilot/package.json"
+        { Resolve-ExtensionProjectRoot -RepoRoot '/repo' } | Should -Throw -ExpectedMessage "Could not find a VS Code extension manifest with 'engines.vscode'. Checked: /repo/package.json, /repo/extensions/drm-harness/package.json"
     }
 }
 
@@ -124,7 +124,7 @@ Describe 'Test-IsVsCodeExtensionManifest' {
     }
 
     It 'accepts a manifest with a vscode engine' {
-        $manifest = [pscustomobject]@{ name = 'drm-copilot'; engines = [pscustomobject]@{ vscode = '^1.108.0' } }
+        $manifest = [pscustomobject]@{ name = 'drm-harness'; engines = [pscustomobject]@{ vscode = '^1.108.0' } }
 
         Test-IsVsCodeExtensionManifest -Manifest $manifest | Should -BeTrue
     }

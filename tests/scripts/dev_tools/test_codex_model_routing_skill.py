@@ -17,7 +17,7 @@ SKILL_PATHS: tuple[Path, ...] = (
     REPO_ROOT / ".agents" / "skills" / "codex-model-routing" / "SKILL.md",
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
     / ".agents"

@@ -7,15 +7,15 @@ from functools import partial
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import validation_operation
-from drm_copilot_discovery.agent_output import (
+from drm_harness_discovery import validation_operation
+from drm_harness_discovery.agent_output import (
     required_output_digest,
     validate_agent_output,
 )
-from drm_copilot_discovery.models import canonical_json, to_plain_value
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.snapshot import SnapshotFile
-from drm_copilot_discovery.validation import report_projection, validate_snapshot
+from drm_harness_discovery.models import canonical_json, to_plain_value
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.validation import report_projection, validate_snapshot
 
 from tests.discovery_runtime.test_decision_rules import decision
 from tests.discovery_runtime.test_references import immutable
@@ -37,8 +37,8 @@ from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixtu
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.validation import ValidationMode
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.validation import ValidationMode
     from pytest import MonkeyPatch
 
 

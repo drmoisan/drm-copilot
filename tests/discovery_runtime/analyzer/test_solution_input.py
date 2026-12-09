@@ -6,7 +6,7 @@ from dataclasses import FrozenInstanceError, replace
 from typing import cast
 
 import pytest
-from drm_copilot_discovery.analyzer.solution_input import (
+from drm_harness_discovery.analyzer.solution_input import (
     SolutionEntry,
     SolutionInputError,
     parse_solution,

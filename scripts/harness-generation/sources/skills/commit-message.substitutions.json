@@ -8,7 +8,7 @@
     },
     {
       "file": "SKILL.md",
-      "find": "2. When the `drm-copilot` MCP commit-context tool is available for the workflow, collect commit context through that tool and stop if the MCP call fails.\n3. Otherwise inspect read-only staged Git state only:\n",
+      "find": "2. When the `drm-harness` MCP commit-context tool is available for the workflow, collect commit context through that tool and stop if the MCP call fails.\n3. Otherwise inspect read-only staged Git state only:\n",
       "replace": "2. Otherwise inspect the staged diff and commit history only:\n"
     },
     {

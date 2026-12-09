@@ -5,15 +5,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.analyzer.csharp_declarations import declaration_candidates
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.dotnet_inventory import CSharpDeclarationAnalyzer
+from drm_harness_discovery.analyzer.csharp_declarations import declaration_candidates
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.dotnet_inventory import CSharpDeclarationAnalyzer
 
 from tests.discovery_runtime.analyzer.test_dotnet_projects import capture, properties
 from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as catalog
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.mark.parametrize(

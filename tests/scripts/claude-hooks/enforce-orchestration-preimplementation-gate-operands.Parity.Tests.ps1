@@ -17,8 +17,8 @@ Describe 'enforce-orchestration-preimplementation-gate-operands.ps1 surface pari
         $script:OperandsSurfaceRoots = @(
             '.claude/hooks'
             '.codex/hooks'
-            'extensions/drm-copilot/resources/claude-customizations/.claude/hooks'
-            'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+            'extensions/drm-harness/resources/claude-customizations/.claude/hooks'
+            'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         )
         $script:OperandsPaths = @(
             foreach ($root in $script:OperandsSurfaceRoots) {
@@ -54,8 +54,8 @@ Describe 'enforce-orchestration-preimplementation-gate-operands.ps1 surface pari
     It 'states the issue #1188 command-operand resolution in the Hook Execution Context section of <Copy>' -ForEach @(
         @{ Copy = '.claude/skills/execution-environment/SKILL.md' }
         @{ Copy = '.agents/skills/execution-environment/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md' }
     ) {
         # Arrange
         $text = [System.IO.File]::ReadAllText((Join-Path $script:RepoRoot $Copy))

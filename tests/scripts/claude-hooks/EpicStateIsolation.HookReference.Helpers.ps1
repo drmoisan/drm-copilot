@@ -8,7 +8,7 @@
     calls one helper defined there (Get-EpicStateIsolationElementText) at run time.
 
     Every function is pure. No function creates a file, runs a process, or reads gitignored
-    state. This file is not mirrored under extensions/drm-copilot/resources/.
+    state. This file is not mirrored under extensions/drm-harness/resources/.
 #>
 
 function Get-EpicStateIsolationPattern {

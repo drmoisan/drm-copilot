@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 import pytest
-from drm_copilot_discovery.schema_validation import (
+from drm_harness_discovery.schema_validation import (
     discovery_format_checker,
     is_http_evidence_uri,
     is_rfc3339_timestamp,

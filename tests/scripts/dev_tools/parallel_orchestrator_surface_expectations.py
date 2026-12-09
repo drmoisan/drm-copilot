@@ -300,14 +300,19 @@ FILLED_RESERVED_HEADINGS: tuple[str, ...] = (
 # `## Checkpoint Persistence` section gained the agent memory commit duty
 # paragraph. Only the agent digest moved in this step, and the pin stays live for
 # both entries.
+#
+# RE-BASELINED by issue #1252. The harness surface sweep of the drm-harness rename
+# (epic #1249) replaced the old product's MCP tool-name prefix with
+# `mcp__drm-harness__` in both files. Only that token rename moved both digests;
+# no other byte changed, and the pin stays live for both entries.
 PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
     (
         ".claude/agents/epic-orchestrator.md",
-        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
+        "af67b4070bdfed9065e98c3a85c904e4eb5e385b7ba4f1aae1eeff3ccf0f3350",
     ),
     (
         ".claude/skills/epic-orchestrate/SKILL.md",
-        "465003ac0867c3d7681065d84c9d31ae849a37bbac75b8697e78d0b32bba709e",
+        "2a6d56329fc8c8a30f4d5399cec2f899afc1d75b8fa76ecbf8c19ae9c895875d",
     ),
 )
 

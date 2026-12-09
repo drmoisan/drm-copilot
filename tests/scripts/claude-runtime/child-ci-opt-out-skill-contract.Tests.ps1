@@ -19,8 +19,8 @@
 #>
 
 BeforeDiscovery {
-    $claudeBundle = 'extensions/drm-copilot/resources/claude-customizations/'
-    $codexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations/'
+    $claudeBundle = 'extensions/drm-harness/resources/claude-customizations/'
+    $codexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations/'
     $dash = [string][char]0x2014
     $skillLabel = 'Child CI opt-out (issue #1233):'
     $briefLabel = 'Child-CI opt-out (#1233):'
@@ -90,7 +90,7 @@ BeforeDiscovery {
     )
     $script:TemplateRow = @(
         @{ Case = 'T-TEMPLATE [source]'; File = '.dev/templates/epic/epic.md' }
-        @{ Case = 'T-TEMPLATE [bundle]'; File = 'extensions/drm-copilot/resources/feature-templates/epic/epic.md' }
+        @{ Case = 'T-TEMPLATE [bundle]'; File = 'extensions/drm-harness/resources/feature-templates/epic/epic.md' }
     )
     $script:CaseCount = @(@{ Cases = @($script:UnitRow.Case + $script:RuleSectionRow.Case + $script:LimitRow.Case + $script:TemplateRow.Case) })
 }

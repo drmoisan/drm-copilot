@@ -171,7 +171,7 @@ def test_prd_feature_runtime_registration_is_exact_and_bundle_identical() -> Non
 
     canonical = read(".claude/settings.json")
     bundled = read(
-        "extensions/drm-copilot/resources/claude-customizations/.claude/settings.json"
+        "extensions/drm-harness/resources/claude-customizations/.claude/settings.json"
     )
 
     assert prd_feature_registration_error(canonical, bundled) is None

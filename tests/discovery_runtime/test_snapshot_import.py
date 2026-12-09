@@ -7,23 +7,23 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import mutation_io, source_snapshots
-from drm_copilot_discovery.models import ParseLimits, to_plain_value
-from drm_copilot_discovery.mutation_io import (
+from drm_harness_discovery import mutation_io, source_snapshots
+from drm_harness_discovery.models import ParseLimits, to_plain_value
+from drm_harness_discovery.mutation_io import (
     GuardedMutationWriter,
     MutationResult,
     commit_mutation,
 )
-from drm_copilot_discovery.mutation_plan import (
+from drm_harness_discovery.mutation_plan import (
     MutationChange,
     MutationError,
     MutationPlan,
     PlannedWrite,
     plan_mutation,
 )
-from drm_copilot_discovery.snapshot import SnapshotFile
-from drm_copilot_discovery.source_snapshots import prepare_snapshot_import
-from drm_copilot_discovery.transport_manifest import transport_digest
+from drm_harness_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.source_snapshots import prepare_snapshot_import
+from drm_harness_discovery.transport_manifest import transport_digest
 
 from tests.discovery_runtime.mutation_test_support import grants_for
 from tests.discovery_runtime.mutation_test_support import (
@@ -49,13 +49,13 @@ from tests.discovery_runtime.source_snapshot_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.agent_output import InvocationContext
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_io import MutationWriter
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.path_models import WriteGrant
-    from drm_copilot_discovery.source_snapshots import SnapshotImport
-    from drm_copilot_discovery.transport_manifest import TransportRoute
+    from drm_harness_discovery.agent_output import InvocationContext
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_io import MutationWriter
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.path_models import WriteGrant
+    from drm_harness_discovery.source_snapshots import SnapshotImport
+    from drm_harness_discovery.transport_manifest import TransportRoute
 
 
 def test_transport_rejects_specialist_invocation_before_projection(

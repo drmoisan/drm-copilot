@@ -98,7 +98,7 @@ spec with Phases 2 and 3 marked as delivered by child 7; child 7's spec cites it
 
 Re-key record (2026-10-30). Child 2 was prepared under #1016 before decision E1 arrived. At
 fan-in the epic planner: promoted the new child issue #1035 through
-`mcp__drm-copilot__potential_to_issue` (potential entry
+`mcp__drm-harness__potential_to_issue` (potential entry
 `2026-10-30-dev-docs-root-resolver-and-feature-folder-name-parser.md`); moved the folder
 `2026-10-30-move-development-docs-to-dev-root-and-reserve-docs-for-production-1016` to
 `2026-10-30-dev-docs-root-resolver-and-feature-folder-name-parser-1035` with `git mv`; rewrote the
@@ -147,7 +147,7 @@ is superseded by the integration branch.
   handoffs, hooks native in `.github`); Copilot collision controls in `.vscode/settings.json` if
   workspace scope works, otherwise documented.
 - **Child 7 (#1016 Phases 2 and 3).** The TypeScript migration command (MCP tool in
-  `@danmoisan/drm-copilot-mcp` with a thin `npx` entry point, no Python, idempotent), the move of
+  `@danmoisan/drm-harness-mcp` with a thin `npx` entry point, no Python, idempotent), the move of
   this repository to `.dev`, the rename of existing feature folders to `<NNNN>-<feature>` with the
   owner-decision stop for non-matching folders and issue-number collisions, and the default flip.
 - **Child 8 (#1049).** A vendored-code exception in the pushed-down coverage rules: exact paths

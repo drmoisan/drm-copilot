@@ -4,7 +4,7 @@ The G10 module decides three things with one explicit whitespace class,
 `PLAN_WHITESPACE_CLASS`: whether a physical line is blank, whether it continues
 the current logical line, and how a logical line is normalized. The fixtures
 below are duplicated in
-`extensions/drm-copilot/test/lib/validate/plan-gate-scratch.test.ts`, so a
+`extensions/drm-harness/test/lib/validate/plan-gate-scratch.test.ts`, so a
 divergence in either runtime fails on both sides (issue #932 remediation
 cycle 2).
 
@@ -15,7 +15,7 @@ pin the class against shrinking to ASCII.
 
 Since remediation cycle 3 the class and its normalizer are declared once
 per runtime, in `scripts/dev_tools/plan_gate_commands.py` and
-`extensions/drm-copilot/src/lib/validate/plan-gate-commands.ts`, and G6
+`extensions/drm-harness/src/lib/validate/plan-gate-commands.ts`, and G6
 uses them as well; the declaration-count test pins that location.
 """
 
@@ -33,7 +33,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[3]
 _TYPESCRIPT_MODULE = (
     _REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "src"
     / "lib"
     / "validate"
@@ -47,9 +47,9 @@ _DECLARATION_COUNTS = {
     "scripts/dev_tools/plan_gate_commands.py": 1,
     "scripts/dev_tools/plan_gate_scratch.py": 0,
     "scripts/dev_tools/plan_gate_discrimination.py": 0,
-    "extensions/drm-copilot/src/lib/validate/plan-gate-commands.ts": 1,
-    "extensions/drm-copilot/src/lib/validate/plan-gate-scratch.ts": 0,
-    "extensions/drm-copilot/src/lib/validate/plan-gate-rules.ts": 0,
+    "extensions/drm-harness/src/lib/validate/plan-gate-commands.ts": 1,
+    "extensions/drm-harness/src/lib/validate/plan-gate-scratch.ts": 0,
+    "extensions/drm-harness/src/lib/validate/plan-gate-rules.ts": 0,
 }
 
 _DEFINITION_LINE = "- SCRATCH means the session scratchpad."

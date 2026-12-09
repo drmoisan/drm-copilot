@@ -72,7 +72,7 @@ must never use placeholders.
 
 ## Epic-Level Issue Promotion
 
-Issue #663. Before the first preparation-mode child delegation, `epic-planner` promotes one epic-level GitHub issue for the epic itself. It authors a potential entry under `.dev/potential/` describing the epic and promotes it through `mcp__drm-copilot__potential_to_issue` with `promotion_type: epic`; `gh issue create` is not used. It records the resulting number as `epic_issue_num` in the epic planning checkpoint (`artifacts/orchestration/epic-planner-state.json`) and in the kickoff prompt artifact, and `epic-orchestrator` copies it into the epic checkpoint `artifacts/orchestration/epic-orchestrator-state.json` at its first checkpoint write. The integration-to-`main` pull request uses `epic_issue_num` as its canonical issue number.
+Issue #663. Before the first preparation-mode child delegation, `epic-planner` promotes one epic-level GitHub issue for the epic itself. It authors a potential entry under `.dev/potential/` describing the epic and promotes it through `mcp__drm-harness__potential_to_issue` with `promotion_type: epic`; `gh issue create` is not used. It records the resulting number as `epic_issue_num` in the epic planning checkpoint (`artifacts/orchestration/epic-planner-state.json`) and in the kickoff prompt artifact, and `epic-orchestrator` copies it into the epic checkpoint `artifacts/orchestration/epic-orchestrator-state.json` at its first checkpoint write. The integration-to-`main` pull request uses `epic_issue_num` as its canonical issue number.
 
 ## Complexity Assessment
 
@@ -204,7 +204,7 @@ As each preparation finishes:
 
 1. Merge the child preparation branch into the integration branch.
    Additive index pass (issue #1273): when the merge conflicts in `.claude/agent-memory/**/MEMORY.md`
-   index files, resolve those files through `mcp__drm-copilot__resolve_additive_index_conflicts`
+   index files, resolve those files through `mcp__drm-harness__resolve_additive_index_conflicts`
    before the conflict halts fan-in. Note files are never passed to it, and a same-note conflict
    follows the existing conflict procedure. Until the installed extension carries the tool,
    today's procedure runs unchanged.

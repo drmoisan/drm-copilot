@@ -13,8 +13,8 @@ from pathlib import Path
 from typing import Literal, cast
 
 import pytest
-from drm_copilot_discovery.activation_filesystem import RegistryLocation
-from drm_copilot_discovery.configuration import (
+from drm_harness_discovery.activation_filesystem import RegistryLocation
+from drm_harness_discovery.configuration import (
     ActivationRecord,
     ConfigurationError,
     locator_bytes,

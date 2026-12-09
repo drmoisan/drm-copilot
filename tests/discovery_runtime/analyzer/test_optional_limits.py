@@ -6,16 +6,16 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.optional import vsto_syntax as patterns
-from drm_copilot_discovery.analyzer.optional.vsto_office import (
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.optional import vsto_syntax as patterns
+from drm_harness_discovery.analyzer.optional.vsto_office import (
     VstoOfficeAnalyzer,
     classify_csharp,
     classify_project,
     classify_xml,
 )
-from drm_copilot_discovery.profile_v2 import ProfileError
-from drm_copilot_discovery.repository_reader import RepositoryFile
+from drm_harness_discovery.profile_v2 import ProfileError
+from drm_harness_discovery.repository_reader import RepositoryFile
 
 from tests.discovery_runtime.analyzer.test_optional_adapter import (
     captured,
@@ -31,9 +31,9 @@ from tests.discovery_runtime.analyzer.test_repository import (
 from tests.discovery_runtime.analyzer.test_repository import inventory_profile
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.analyzer.models import InventoryCapture
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.analyzer.models import InventoryCapture
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
 
 
 @pytest.mark.parametrize(

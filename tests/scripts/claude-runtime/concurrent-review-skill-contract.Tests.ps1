@@ -19,24 +19,24 @@ BeforeDiscovery {
     $script:OrchestrateCopy = @(
         @{ Copy = '.claude/skills/orchestrate/SKILL.md' }
         @{ Copy = '.agents/skills/orchestrate/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md' }
     )
     $script:ParallelCopy = @(
         @{ Copy = '.claude/skills/parallel-orchestrate/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/parallel-orchestrate/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/parallel-orchestrate/SKILL.md' }
     )
     $script:RuleCopy = @(
         @{ Copy = '.claude/rules/orchestrator-state.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md' }
     )
     $script:AgentsStateCopy = @(
         @{ Copy = '.agents/skills/orchestrator-state/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrator-state/SKILL.md' }
     )
     $script:AgentCopy = @(
         @{ Copy = '.claude/agents/orchestrator.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/agents/orchestrator.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/agents/orchestrator.md' }
     )
 }
 

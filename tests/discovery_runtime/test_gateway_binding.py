@@ -11,9 +11,9 @@ from types import ModuleType
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.repository_reader import LocalGitReader
+from drm_harness_discovery import gateway
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.repository_reader import LocalGitReader
 
 from tests.discovery_runtime.gateway_test_support import (
     NOW,
@@ -26,8 +26,8 @@ from tests.discovery_runtime.test_configuration import config_catalog as config_
 from tests.discovery_runtime.test_doctor import IDENTITY
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.repository_reader import RepositoryReader
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.repository_reader import RepositoryReader
 
 
 @pytest.mark.parametrize("with_repository", [False, True])
@@ -44,7 +44,7 @@ def test_main_binds_one_outer_reader_to_the_fixed_service(
     """
     case = ConfigurationCase(config_catalog)
     executor = MemoryExecutor(result_for())
-    module = ModuleType("drm_copilot_discovery.service")
+    module = ModuleType("drm_harness_discovery.service")
     module.__dict__["execute"] = executor
     monkeypatch.setitem(sys.modules, module.__name__, module)
     factories: list[RepositoryReader | None] = []
@@ -104,7 +104,7 @@ def test_main_binds_one_outer_reader_to_the_fixed_service(
 
     monkeypatch.setattr(gateway, "installed_local_io", create)
     monkeypatch.setattr(gateway, "installed_repository", bind)
-    monkeypatch.setattr("drm_copilot_discovery.gateway.datetime", FixedDatetime)
+    monkeypatch.setattr("drm_harness_discovery.gateway.datetime", FixedDatetime)
     arguments = [
         "--workspace-root",
         case.disk.root,

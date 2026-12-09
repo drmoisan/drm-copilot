@@ -12,15 +12,15 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.cli import run_installed_cli
-from drm_copilot_discovery.completion_report import (
+from drm_harness_discovery.cli import run_installed_cli
+from drm_harness_discovery.completion_report import (
     build_completion_summary as build_completion_summary,
 )
-from drm_copilot_discovery.completion_report import (
+from drm_harness_discovery.completion_report import (
     render_completion_report as render_completion_report,
 )
-from drm_copilot_discovery.parity_report import parse_parity_matrix
-from drm_copilot_discovery.report_models import parse_coverage_ledger
+from drm_harness_discovery.parity_report import parse_parity_matrix
+from drm_harness_discovery.report_models import parse_coverage_ledger
 
 from scripts.dev_tools.discovery.io import (
     ArtifactValidationError,

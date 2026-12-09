@@ -180,7 +180,7 @@ the two runtimes with a shared 30-document corpus both sides parametrize over; t
 failed exactly 8 of 30 cases, so the claim is measured rather than asserted.
 
 **`publish-extension.yml` does schedule on child PRs.** Unlike `ci.yml`, its `pull_request` trigger
-is path-filtered on `extensions/drm-copilot/**` with no branch filter, so any child touching that
+is path-filtered on `extensions/drm-harness/**` with no branch filter, so any child touching that
 path gets checks. The marketplace publish step is gated on `refs/tags/v*`, so a PR run builds and
 packages but cannot publish.
 
@@ -218,7 +218,7 @@ this defect class were caught and fixed; that was wrong. Two remain open **in th
 - `docs/features/potential/2026-08-09-parallel-drift-gate-typescript-parity-divergence.md` — the
   Layer-2 drift-gate dispatch exists only in the Python validator. `validate_parallel_orchestrator_state.py`
   dispatches `validate_drift_gate` at line 325; the TypeScript core
-  `extensions/drm-copilot/src/lib/validate/parallel-orchestrator-state-core.ts` has no counterpart.
+  `extensions/drm-harness/src/lib/validate/parallel-orchestrator-state-core.ts` has no counterpart.
 - `docs/features/potential/2026-08-09-parallel-f6-typescript-parity-gap.md` — three families of F6
   mutation-protocol invariants are absent from the TypeScript parity core.
 

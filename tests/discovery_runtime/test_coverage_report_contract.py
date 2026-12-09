@@ -7,20 +7,20 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.claim_rules import validate_claims
-from drm_copilot_discovery.coverage_population import CoveragePopulation
-from drm_copilot_discovery.coverage_report import (
+from drm_harness_discovery.claim_rules import validate_claims
+from drm_harness_discovery.coverage_population import CoveragePopulation
+from drm_harness_discovery.coverage_report import (
     build_coverage_report,
     coverage_preflight,
 )
-from drm_copilot_discovery.evidence_rules import validate_evidence
-from drm_copilot_discovery.models import to_plain_value
-from drm_copilot_discovery.references import index_references
-from drm_copilot_discovery.report_models import ReportLimitError
-from drm_copilot_discovery.snapshot import SnapshotFile
-from drm_copilot_discovery.snapshot_io import within_roots
-from drm_copilot_discovery.snapshot_loading import load_snapshot
-from drm_copilot_discovery.validation import report_input_digest
+from drm_harness_discovery.evidence_rules import validate_evidence
+from drm_harness_discovery.models import to_plain_value
+from drm_harness_discovery.references import index_references
+from drm_harness_discovery.report_models import ReportLimitError
+from drm_harness_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.snapshot_io import within_roots
+from drm_harness_discovery.snapshot_loading import load_snapshot
+from drm_harness_discovery.validation import report_input_digest
 
 from tests.discovery_runtime.test_coverage_report import change, summary
 from tests.discovery_runtime.test_coverage_rules import (
@@ -46,9 +46,9 @@ from tests.discovery_runtime.validation_test_support import (
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.profile_v2 import ProfileV2
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot, InputCategory
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.profile_v2 import ProfileV2
+    from drm_harness_discovery.snapshot import DiscoverySnapshot, InputCategory
 
 
 def test_public_report_renders_exact_fields_and_null_empty_percentages(
@@ -146,7 +146,7 @@ def test_aggregate_preflight_limits_nonascii_input_before_validation(
         nonlocal calls
         calls += 1
 
-    monkeypatch.setattr("drm_copilot_discovery.validation.report_projection", forbidden)
+    monkeypatch.setattr("drm_harness_discovery.validation.report_projection", forbidden)
     with pytest.raises(ReportLimitError):
         build_coverage_report(snapshot)
     assert calls == 0
@@ -275,7 +275,7 @@ def test_selector_work_is_reserved_before_the_accepted_scope_query(
         return within_roots(path, roots)
 
     monkeypatch.setattr(
-        "drm_copilot_discovery.coverage_scope_rules.within_roots", counted
+        "drm_harness_discovery.coverage_scope_rules.within_roots", counted
     )
     if overflow:
         with pytest.raises(ReportLimitError):

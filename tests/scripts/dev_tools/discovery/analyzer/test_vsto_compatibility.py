@@ -9,16 +9,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.csharp_tokens import SourceScanError
-from drm_copilot_discovery.analyzer.inventory import AnalyzerError
-from drm_copilot_discovery.analyzer.models import (
+from drm_harness_discovery.analyzer.csharp_tokens import SourceScanError
+from drm_harness_discovery.analyzer.inventory import AnalyzerError
+from drm_harness_discovery.analyzer.models import (
     Analysis,
     AnalyzerContext,
     ClassifyResult,
     InventoryCapture,
     ParseResult,
 )
-from drm_copilot_discovery.profile_v2 import ProfileError, ProfileV2
+from drm_harness_discovery.profile_v2 import ProfileError, ProfileV2
 
 from scripts.dev_tools.discovery.analyzer import vsto_office, vsto_patterns
 from tests.discovery_runtime.analyzer.test_repository import (
@@ -33,9 +33,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from types import ModuleType
 
-    from drm_copilot_discovery.analyzer.pipeline import AnalyzerFileSystem
-    from drm_copilot_discovery.analyzer.source_text import Detection
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.analyzer.pipeline import AnalyzerFileSystem
+    from drm_harness_discovery.analyzer.source_text import Detection
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 @pytest.fixture(scope="module")
@@ -202,7 +202,7 @@ def test_shim_delegates_exact_capture_with_optional_constructor_profile(
     canonical analyze; explicit (bool) selects the constructor form. Returns None;
     AssertionError signals delegation drift. No I/O or mutation of inputs.
     """
-    from drm_copilot_discovery.analyzer.optional import vsto_office as canonical
+    from drm_harness_discovery.analyzer.optional import vsto_office as canonical
 
     capture = replace(inventory_capture(analyzer_catalog), profile=office_profile)
     expected = Analysis()
@@ -263,7 +263,7 @@ def test_pattern_exports_forward_identical_inert_data() -> None:
     No parameters. Returns None; AssertionError signals identity drift. Imports
     only the fixed optional pattern module and performs no source analysis/I/O.
     """
-    from drm_copilot_discovery.analyzer.optional import vsto_patterns as canonical
+    from drm_harness_discovery.analyzer.optional import vsto_patterns as canonical
 
     # Cover the entire closed export set, including regex and description objects.
     for name in vsto_patterns.__all__:
@@ -300,7 +300,7 @@ def test_classifiers_forward_exact_profile_source_and_capacities(
     monkeypatch (pytest.MonkeyPatch) substitutes canonical output only. Returns
     None; AssertionError signals a changed capacity or carrier. Pure and isolated.
     """
-    from drm_copilot_discovery.analyzer.optional import vsto_office as canonical
+    from drm_harness_discovery.analyzer.optional import vsto_office as canonical
 
     expected: list[Detection] = []
     calls: list[tuple[str, str, ProfileV2 | None, dict[str, int]]] = []

@@ -103,12 +103,12 @@
             Except    = @()
         }
         @{
-            Key = 'mcp-allow'; ToolName = 'mcp__drm-copilot__run_poshqc_format'; Kind = 'allow'; Environment = @{}
+            Key = 'mcp-allow'; ToolName = 'mcp__drm-harness__run_poshqc_format'; Kind = 'allow'; Environment = @{}
             ToolInput = @{ workspace_root = '.' }
             Deny = @(); Except = @()
         }
         @{
-            Key = 'mcp-missing-tool-input'; ToolName = 'mcp__drm-copilot__run_poshqc_format'; Kind = 'deny'; Environment = @{}
+            Key = 'mcp-missing-tool-input'; ToolName = 'mcp__drm-harness__run_poshqc_format'; Kind = 'deny'; Environment = @{}
             ToolInput = $null
             Deny = @('enforce-discovery-artifact-gate.ps1'); Except = @()
         }

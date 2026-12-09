@@ -45,7 +45,7 @@ features:
 
 ## Goal
 
-Eliminate the defect class in which `drm-copilot` hooks and MCP tools resolve orchestration
+Eliminate the defect class in which `drm-harness` hooks and MCP tools resolve orchestration
 state — feature folders, checkpoints, and diff bases — against the invoking session's current
 working directory rather than against the worktree the tool call actually pertains to.
 
@@ -72,7 +72,7 @@ diagnosed separately before the common cause was recognised.
 ### Why the fix must land in this repository
 
 `.claude/**` (166 files) plus `config/blast-radius.json` and `config/orchestration-routing.json`
-are pushed from `drm-copilot` into consumer repositories with zero templating. A fix made in a
+are pushed from `drm-harness` into consumer repositories with zero templating. A fix made in a
 consumer repository is overwritten by the next push-down. That has already happened once: a local
 fix to `enforce-model-routing-receipt.ps1` in TaskMaster (commit `4389d95b`, 2026-09-02) was lost.
 
@@ -84,14 +84,14 @@ fix to `enforce-model-routing-receipt.ps1` in TaskMaster (commit `4389d95b`, 202
 | F5 | #673 | `enforce-pr-author-skill*.ps1` | **false approval** | never fall back to a sibling checkpoint |
 | F2 | #671 | `enforce-orchestration-preimplementation-gate*.ps1` | unreachable exemption | permit an explicit worktree selector |
 | F5 | #673 | `enforce-model-routing-receipt.ps1` | false approval | never fall back to a sibling checkpoint |
-| F6 | #675 | `mcp__drm-copilot__collect_pr_context` | vacuous context | explicit target; fail loudly on empty diff |
+| F6 | #675 | `mcp__drm-harness__collect_pr_context` | vacuous context | explicit target; fail loudly on empty diff |
 | F3 | #670 | `enforce-epic-merge-gate.ps1` | unlandable fix | authorization record (RULING 1) |
 | F7 | #674 | push-down to TaskMaster | — | **withdrawn** (see below) |
 
 > **F7 withdrawn (2026-09-28).** #674 was closed as not planned. Its scope was operational delivery
 > into a consumer repository: rebuild and reinstall the extension, push customizations down to
 > TaskMaster, and confirm TaskMaster run `bugs-2026-09-11` resumes. That is not development of
-> drm-copilot, and drm-copilot is not the repository in which to track work on a destination
+> drm-harness, and drm-harness is not the repository in which to track work on a destination
 > repository. Any push-down to TaskMaster is an operational step for a TaskMaster session. The
 > epic's development scope is complete: F1-F6 (#669-#673, #675) are delivered, and the epic issue
 > #678 is closed. The F7 folder is retained for reference under
@@ -156,7 +156,7 @@ helpers file has ample headroom and F2 correctly dropped the extraction, removin
 files and four config edits from its change.
 
 **2. There are four mirror surfaces, not three.**
-`extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/` also carries the
+`extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/` also carries the
 gate files and is hash-asserted by an existing Codex contract test, so a three-surface change
 fails at the last gate. F3 discovered this independently despite being briefed with three.
 
@@ -173,7 +173,7 @@ at the literal `docs`. The four-segment slice at 272-277 removes a *suffix*, cam
 site — is a comment.
 
 **5. The PoshQC MCP tools return no captured script output.**
-`extensions/drm-copilot/src/repo-automation-service.ts:355-379` composes the `summary` before the
+`extensions/drm-harness/src/repo-automation-service.ts:355-379` composes the `summary` before the
 child process runs and passes no `stdoutArtifactPattern`, unlike `newPotentialEntry` at lines
 225-236 which passes one. Any acceptance condition reading a count, percentage, per-file finding,
 or per-node result *out of* a PoshQC MCP result is unsatisfiable. See the audit section below.
@@ -233,14 +233,14 @@ explicitly rather than trusting the gate.
 
 ### Bundled-payload mirroring
 
-`extensions/drm-copilot/resources/claude-customizations/.claude/hooks/` carries byte-identical
+`extensions/drm-harness/resources/claude-customizations/.claude/hooks/` carries byte-identical
 copies of the target hooks. The push-down serves the **installed extension's** payload, not the
 repository tree, so a repo-side-only edit is inert at the push-down surface.
 
 Every child editing `.claude/**` must also update the corresponding bundled path. A **new**
 module additionally requires registration: each `.claude/lib/` module is asserted to appear
 exactly once in the `paths` array of
-`extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json`, or push-down
+`extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json`, or push-down
 does not deliver it under `--packs core`.
 
 ### File-size pressure

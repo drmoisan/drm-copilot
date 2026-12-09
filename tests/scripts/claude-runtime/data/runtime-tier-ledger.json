@@ -32,7 +32,7 @@
       "id": "LK-03",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -44,7 +44,7 @@
       "id": "LK-04",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -92,7 +92,7 @@
       "id": "LK-08",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/rules/general-code-change.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/rules/general-code-change.md",
           "kind": "generated"
         }
       ],
@@ -104,7 +104,7 @@
       "id": "LK-09",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/general-code-change/SKILL.md",
           "kind": "generated"
         }
       ],
@@ -120,7 +120,7 @@
           "kind": "unchanged"
         },
         {
-          "path": "extensions/drm-copilot/resources/customizations/.github/instructions/general-code-change.instructions.md",
+          "path": "extensions/drm-harness/resources/customizations/.github/instructions/general-code-change.instructions.md",
           "kind": "unchanged"
         }
       ],
@@ -144,7 +144,7 @@
       "id": "LK-12",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/AGENTS.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/AGENTS.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -180,7 +180,7 @@
       "id": "LK-15",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-executor.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-executor.md",
           "kind": "generated"
         }
       ],
@@ -204,7 +204,7 @@
       "id": "LK-17",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor.toml",
           "kind": "generated"
         }
       ],
@@ -236,23 +236,23 @@
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c1.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c2.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c3-elevated.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-executor-c4.toml",
           "kind": "generated"
         }
       ],
@@ -288,7 +288,7 @@
       "id": "LK-21",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md",
           "kind": "generated"
         }
       ],
@@ -312,7 +312,7 @@
       "id": "LK-23",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner.toml",
           "kind": "generated"
         }
       ],
@@ -344,23 +344,23 @@
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c1.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c2.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c3-elevated.toml",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.codex/agents/atomic-planner-c4.toml",
           "kind": "generated"
         }
       ],
@@ -396,7 +396,7 @@
       "id": "LK-27",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md",
           "kind": "generated"
         }
       ],
@@ -408,7 +408,7 @@
       "id": "LK-28",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -444,7 +444,7 @@
       "id": "LK-31",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md",
           "kind": "generated"
         }
       ],
@@ -456,7 +456,7 @@
       "id": "LK-32",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -492,7 +492,7 @@
       "id": "LK-35",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/evidence-and-timestamp-conventions/SKILL.md",
           "kind": "generated"
         }
       ],
@@ -504,7 +504,7 @@
       "id": "LK-36",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/evidence-and-timestamp-conventions/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -528,7 +528,7 @@
       "id": "LK-38",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -564,7 +564,7 @@
       "id": "LK-41",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/feature-review-workflow/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -576,7 +576,7 @@
       "id": "LK-42",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/feature-review-workflow/SKILL.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -624,7 +624,7 @@
       "id": "LK-46",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
+          "path": "extensions/drm-harness/resources/feature-templates/bug/plan.yyyy-MM-ddTHH-mm.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -636,7 +636,7 @@
       "id": "LK-47",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
+          "path": "extensions/drm-harness/resources/feature-templates/feature/plan.yyyy-MM-ddTHH-mm.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -648,7 +648,7 @@
       "id": "LK-48",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
+          "path": "extensions/drm-harness/resources/feature-templates/refactor/plan.yyyy-MM-ddTHH-mm.md",
           "kind": "byte-identical copy"
         }
       ],
@@ -672,11 +672,11 @@
       "id": "LK-50",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+          "path": "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json",
           "kind": "source"
         }
       ],
-      "key": "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+      "key": "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json",
       "blocks": 1,
       "recorded": "before"
     },
@@ -684,11 +684,11 @@
       "id": "LK-51",
       "paths": [
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json",
           "kind": "source"
         }
       ],
-      "key": "extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json",
+      "key": "extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json",
       "blocks": 1,
       "recorded": "before"
     },
@@ -744,35 +744,35 @@
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "path": "extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
           "kind": "generated"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceTier.psm1",
           "kind": "byte-identical copy"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceDiagnostic.psm1",
           "kind": "byte-identical copy"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/TestCadenceCoverage.psm1",
           "kind": "byte-identical copy"
         },
         {
-          "path": "extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
+          "path": "extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/scripts/Invoke-TestCadence.ps1",
           "kind": "byte-identical copy"
         },
         {
@@ -844,11 +844,11 @@
       "id": "LK-54",
       "paths": [
         {
-          "path": "extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts",
+          "path": "extensions/drm-harness/src/lib/push-down/push-down-shared-layer.ts",
           "kind": "source"
         }
       ],
-      "key": "extensions/drm-copilot/src/lib/push-down/push-down-shared-layer.ts",
+      "key": "extensions/drm-harness/src/lib/push-down/push-down-shared-layer.ts",
       "blocks": 1,
       "recorded": "after"
     },
@@ -856,11 +856,11 @@
       "id": "LK-55",
       "paths": [
         {
-          "path": "extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts",
+          "path": "extensions/drm-harness/test/lib/push-down/push-down-shared-layer.test.ts",
           "kind": "source"
         }
       ],
-      "key": "extensions/drm-copilot/test/lib/push-down/push-down-shared-layer.test.ts",
+      "key": "extensions/drm-harness/test/lib/push-down/push-down-shared-layer.test.ts",
       "blocks": 1,
       "recorded": "after"
     }

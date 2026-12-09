@@ -16,25 +16,25 @@
   - Current implementation is a single PowerShell script with a hard-coded `$sections` array, a frontmatter-stripping helper, a renderer that emits `AGENTS.md`, and a `SupportsShouldProcess` write path; it does not discover instruction files and currently generates from only a subset of `.github/instructions/*.instructions.md`.
 - `tests/scripts/dev-tools/sync-agents-from-instructions.Tests.ps1`
   - Current Pester coverage validates frontmatter stripping, empty-file handling, section aggregation, and write behavior, but it does not yet cover discovery, deterministic ordering, missing-input failure modes, or bundled-script parity.
-- `extensions/drm-copilot/src/extension.ts`
+- `extensions/drm-harness/src/extension.ts`
   - Existing command handlers follow a stable pattern: compute `workspaceRoot` with `getWorkspaceRoot()`, call `executeBundledScript(...)`, and execute a bundled resource relative to the extension installation while using the active workspace as `cwd`.
-- `extensions/drm-copilot/package.json`
+- `extensions/drm-harness/package.json`
   - The extension contributes ten live commands today; no sync-agents command is currently contributed.
-- `extensions/drm-copilot/src/command-runtime.ts`
+- `extensions/drm-harness/src/command-runtime.ts`
   - The execution contract is explicit: bundled scripts are resolved from the extension install path, launched with `python` or `pwsh`/`powershell`, and executed with the active workspace root as `cwd`.
-- `extensions/drm-copilot/resources/templates/`
+- `extensions/drm-harness/resources/templates/`
   - Current bundled templates include `new-potential-entry.ps1`, `hello_pwsh.ps1`, and several Python wrappers, but there is no bundled `sync-agents-from-instructions` template today.
-- `extensions/drm-copilot/resources/templates/new-potential-entry.ps1`
+- `extensions/drm-harness/resources/templates/new-potential-entry.ps1`
   - Shows the repository’s current PowerShell bundling pattern: ship a self-contained PowerShell template inside `resources/templates/` and execute it directly through the extension runtime.
 - `tests/scripts/dev-tools/new-potential-entry.Tests.ps1`
   - Demonstrates an existing parity-testing pattern that reads both the repo-root PowerShell script and the bundled extension template and asserts shared structure/behavior across both copies.
-- `extensions/drm-copilot/test/extension.test.ts`
+- `extensions/drm-harness/test/extension.test.ts`
   - Covers command registration in `activate()`.
-- `extensions/drm-copilot/test/extension.integration.test.ts`
+- `extensions/drm-harness/test/extension.integration.test.ts`
   - Covers bundled execution path, runtime selection, bundled script path resolution, and workspace-root argument forwarding for live commands such as `pushDownCopilotCustomizations`.
 - `scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
   - Holds the rewrite catalog that maps documented script references to live VS Code command IDs for pushed-down customization content.
-- `extensions/drm-copilot/resources/scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
+- `extensions/drm-harness/resources/scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
   - Bundled mirror of the rewrite catalog used by the extension-packaged customization publisher.
 - `tests/scripts/dev_tools/test_push_down_copilot_customizations.py`
   - Already tests rewrite-catalog behavior for live extension commands and is the natural place to add sync-agents rewrite coverage if the new command should replace raw script references in pushed-down documentation.
@@ -42,7 +42,7 @@
   - Already exposes `Dev: Sync AGENTS.md from Instructions`, which invokes the repo-root script directly and confirms the root PowerShell script is part of the supported repository-local workflow.
 - `README.md`
   - Documents the currently implemented extension commands and the repo-standard quality loops.
-- `extensions/drm-copilot/README.md`
+- `extensions/drm-harness/README.md`
   - Documents the extension command surface and bundled execution model; it will likely need a sync-agents command entry when implementation occurs.
 
 ### Code Search Results
@@ -50,14 +50,14 @@
 - `sync-agents-from-instructions|AGENTS.md`
   - Found the root script, the current Pester tests, the existing developer task, and multiple pushed-down agent docs that still mention the raw script path.
 - `pushDownCopilotCustomizations`
-  - Found the canonical live-command pattern across `extensions/drm-copilot/package.json`, `extensions/drm-copilot/src/extension.ts`, `extensions/drm-copilot/test/extension.test.ts`, `extensions/drm-copilot/test/extension.integration.test.ts`, `scripts/dev_tools/push_down_copilot_customizations_rewrites.py`, and the mirrored bundled rewrite module.
+  - Found the canonical live-command pattern across `extensions/drm-harness/package.json`, `extensions/drm-harness/src/extension.ts`, `extensions/drm-harness/test/extension.test.ts`, `extensions/drm-harness/test/extension.integration.test.ts`, `scripts/dev_tools/push_down_copilot_customizations_rewrites.py`, and the mirrored bundled rewrite module.
 - `.github/**/*.instructions.md`
   - Found 16 current instruction files under `.github/instructions/`, including `typescript-*`, `csharp-*`, and `github-actions-ci-cd-best-practices.instructions.md`; the current hard-coded sync script only includes 10 section definitions, so AGENTS generation is already drifting from the real instruction set.
 - `.github/**/*.prompt.md`
   - Found many prompt files under `.github/prompts/` and `.github/codex/`; these are not instruction files and should remain excluded from AGENTS generation under the feature’s stated scope.
 - `.github/**/*.agent.md`
   - Found many agent files under `.github/agents/`; these are not instruction files, but some of them reference `sync-agents-from-instructions.ps1`, which makes the push-down rewrite catalog relevant if the new extension command should replace raw script references in copied content.
-- `extensions/drm-copilot/resources/templates/*sync*agents*`
+- `extensions/drm-harness/resources/templates/*sync*agents*`
   - No bundled sync-agents template exists today.
 
 ### External Research
@@ -87,15 +87,15 @@ The implementation naturally spans four existing seams:
    - Directly invoked by `.vscode/tasks.json` for repository-local regeneration.
 
 2. **Bundled extension execution surface**
-   - `extensions/drm-copilot/package.json`
-   - `extensions/drm-copilot/src/extension.ts`
-   - `extensions/drm-copilot/src/command-runtime.ts`
-   - `extensions/drm-copilot/resources/templates/`
+   - `extensions/drm-harness/package.json`
+   - `extensions/drm-harness/src/extension.ts`
+   - `extensions/drm-harness/src/command-runtime.ts`
+   - `extensions/drm-harness/resources/templates/`
    - All live commands follow the same pattern: contribute in `package.json`, register in `activate()`, then execute a bundled resource with the active workspace as `cwd`.
 
 3. **Bundled payload / rewrite catalog**
    - `scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
-   - `extensions/drm-copilot/resources/scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
+   - `extensions/drm-harness/resources/scripts/dev_tools/push_down_copilot_customizations_rewrites.py`
    - Because pushed-down `.github` content already references `sync-agents-from-instructions.ps1`, the new live command is likely relevant here if copied documentation should prefer stable command IDs over raw script references.
 
 4. **Test surfaces already aligned to those seams**
@@ -120,7 +120,7 @@ This means the feature is not only an extension exposure task; it is also a corr
   - `command-runtime.ts` always resolves the script from the extension install path and launches it with the workspace root as `cwd`.
 
 - **Bundled PowerShell template pattern**
-  - PowerShell templates live directly under `extensions/drm-copilot/resources/templates/`.
+  - PowerShell templates live directly under `extensions/drm-harness/resources/templates/`.
   - The `new-potential-entry.ps1` template is a full PowerShell implementation, not a Python wrapper.
   - Existing Pester tests already validate parity assumptions between repo-root and bundled PowerShell scripts.
 
@@ -138,11 +138,11 @@ This means the feature is not only an extension exposure task; it is also a corr
 
 ```typescript
 // Current live-command pattern used by the extension.
-// Source: extensions/drm-copilot/src/extension.ts
+// Source: extensions/drm-harness/src/extension.ts
 const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
-  "drmCopilotExtension.pushDownCopilotCustomizations",
+  "drmHarnessExtension.pushDownCopilotCustomizations",
   async () => {
-    const commandId = "drmCopilotExtension.pushDownCopilotCustomizations";
+    const commandId = "drmHarnessExtension.pushDownCopilotCustomizations";
     const workspaceRoot = getWorkspaceRoot();
 
     await executeBundledScript(context, output, {
@@ -158,8 +158,8 @@ const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
 ### API and Schema Documentation
 
 - **Recommended extension command contract**
-  - Command ID: `drmCopilotExtension.syncAgentsFromInstructions`
-  - Command title: `drm-copilot: Sync AGENTS.md from Instructions`
+  - Command ID: `drmHarnessExtension.syncAgentsFromInstructions`
+  - Command title: `drm-harness: Sync AGENTS.md from Instructions`
   - Runtime: PowerShell
   - Bundled template path: `resources/templates/sync-agents-from-instructions.ps1`
   - Arguments: `-RepoRoot <workspaceRoot>`
@@ -204,8 +204,8 @@ const pushDownCopilotCustomizationsDisposable = vscode.commands.registerCommand(
   "contributes": {
     "commands": [
       {
-        "command": "drmCopilotExtension.syncAgentsFromInstructions",
-        "title": "drm-copilot: Sync AGENTS.md from Instructions"
+        "command": "drmHarnessExtension.syncAgentsFromInstructions",
+        "title": "drm-harness: Sync AGENTS.md from Instructions"
       }
     ]
   }
@@ -264,7 +264,7 @@ Recommended design details:
    - This removes the current drift where the header and body disagree.
    - It also makes repeated runs idempotent because the same ordered inputs always produce the same output.
 
-3. **Create `extensions/drm-copilot/resources/templates/sync-agents-from-instructions.ps1` as the bundled execution target**.
+3. **Create `extensions/drm-harness/resources/templates/sync-agents-from-instructions.ps1` as the bundled execution target**.
    - The bundled copy should remain byte-for-byte aligned with the repo-root script except for path location.
    - The extension command should call it with `runtimeKind: "powershell"` and `args: ["-RepoRoot", workspaceRoot]`.
 
@@ -305,15 +305,15 @@ Rejected alternatives (brief, non-exhaustive):
 - **Objectives**: expose a new live extension command for AGENTS sync; make generation discovery-based and deterministic; preserve root CLI behavior; keep repo-root and bundled implementations aligned.
 - **Key Tasks**:
   - Update `scripts/dev-tools/sync-agents-from-instructions.ps1` to discover instruction files and derive output from the discovered list.
-  - Add bundled template `extensions/drm-copilot/resources/templates/sync-agents-from-instructions.ps1`.
-  - Add `drmCopilotExtension.syncAgentsFromInstructions` to `extensions/drm-copilot/package.json` and `extensions/drm-copilot/src/extension.ts`.
+  - Add bundled template `extensions/drm-harness/resources/templates/sync-agents-from-instructions.ps1`.
+  - Add `drmHarnessExtension.syncAgentsFromInstructions` to `extensions/drm-harness/package.json` and `extensions/drm-harness/src/extension.ts`.
   - Extend Pester tests for discovery, missing inputs, deterministic output, and bundled parity.
   - Extend Jest tests for command registration and bundled execution/argument forwarding.
   - Optionally extend rewrite-catalog logic and tests if pushed-down docs should prefer the new live command reference.
-  - Update `README.md` and `extensions/drm-copilot/README.md` if the implemented command is intended to be documented alongside the existing command surface.
+  - Update `README.md` and `extensions/drm-harness/README.md` if the implemented command is intended to be documented alongside the existing command surface.
 - **Dependencies**: no new runtime dependencies are required; the design can use existing PowerShell, TypeScript, Pester, and Jest infrastructure.
 - **Success Criteria**:
-  - The extension contributes and registers `drmCopilotExtension.syncAgentsFromInstructions`.
+  - The extension contributes and registers `drmHarnessExtension.syncAgentsFromInstructions`.
   - Invoking the command runs the bundled PowerShell script with the active workspace as `cwd` and forwards that workspace as `-RepoRoot`.
   - The generator fails when `.github/copilot-instructions.md` is missing or no instruction files are discovered.
   - A newly added `*.instructions.md` file appears automatically in generated `AGENTS.md` without code changes.

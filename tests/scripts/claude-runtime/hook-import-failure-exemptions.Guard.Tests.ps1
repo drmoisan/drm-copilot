@@ -25,7 +25,7 @@ Describe 'named import-failure handler exemptions guard (issue #786)' {
         $repo = (Resolve-Path "$PSScriptRoot/../../..").Path -replace '\\', '/'
         $script:HookRoots = @{
             repository = @("$repo/.claude/hooks", "$repo/.codex/hooks")
-            mirror     = @("$repo/extensions/drm-copilot/resources/claude-customizations/.claude/hooks", "$repo/extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks")
+            mirror     = @("$repo/extensions/drm-harness/resources/claude-customizations/.claude/hooks", "$repo/extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks")
         }
 
         function Get-RootFinding {

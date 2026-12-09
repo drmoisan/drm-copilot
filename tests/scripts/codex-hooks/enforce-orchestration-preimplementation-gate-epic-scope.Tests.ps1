@@ -37,7 +37,7 @@ Describe 'Codex preimplementation gate epic scope (issue #707)' {
         Register-EpicStateBaselineMock -Seam 'Get-CheckpointContent', 'Get-EpicCheckpointContent', 'Get-EpicScopeCheckpointText', 'Get-ParallelCheckpointContent', 'Get-WorktreeResolutionGitFileText' -Surface 'Codex'
         . (Join-Path $script:RepoRoot 'tests/scripts/claude-runtime/EnforcementHooksNoPythonInvocation.Helpers.ps1')
 
-        $script:BundleHookRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks'
+        $script:BundleHookRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks'
         $script:ReadyEpicJson = '{"route_id":"epic","epic_feature_folder":"sample-epic","epic_manifest_path":".dev/epics/sample-epic/epic.md","integration_branch":"epic/sample-epic-integration","epic_issue_num":900,"features":[{"feature_folder":"2026-09-25-child-a-901","merge_status":"merged"},{"feature_folder":"2026-09-25-child-b-902","merge_status":"worktree_removed"}],"model_routing_receipts":[{"agent":"pr-author"}]}'
         $script:NotReadySingleFeature = '{"issue-num":"707","route_id":"large","lifecycle_ready":false}'
         $script:ReadySingleFeature = '{"issue-num":"707","feature-folder":".dev/active/sample","route_id":"full-bug","lifecycle_ready":true}'

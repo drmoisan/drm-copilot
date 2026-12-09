@@ -3,5 +3,5 @@
     "allow": ["Read"],
     "deny": ["Write"]
   },
-  "mcpServers": ["drmCopilotExtension"]
+  "mcpServers": ["drmHarnessExtension"]
 }

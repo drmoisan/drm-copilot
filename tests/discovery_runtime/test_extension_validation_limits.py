@@ -6,20 +6,20 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.extension_inputs import extension_input_digest
-from drm_copilot_discovery.extension_results import (
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.extension_inputs import extension_input_digest
+from drm_harness_discovery.extension_results import (
     ExtensionResultError,
     validate_extension_results,
 )
-from drm_copilot_discovery.extension_validation import (
+from drm_harness_discovery.extension_validation import (
     ExtensionBudget,
     ExtensionValidation,
 )
-from drm_copilot_discovery.models import JsonValue, canonical_json
-from drm_copilot_discovery.profile_models import ProfileLimits
-from drm_copilot_discovery.snapshot import SnapshotFile
+from drm_harness_discovery.models import JsonValue, canonical_json
+from drm_harness_discovery.profile_models import ProfileLimits
+from drm_harness_discovery.snapshot import SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -35,7 +35,7 @@ from tests.discovery_runtime.test_extension_results import bundle as bundle
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.snapshot import DiscoverySnapshot
+    from drm_harness_discovery.snapshot import DiscoverySnapshot
 
 
 @pytest.mark.parametrize(
@@ -120,7 +120,7 @@ def test_diagnostic_link_work_has_an_independent_operation_ceiling(
     Expects EXTENSION_LIMIT only above the operation ceiling; assertions detect
     incorrect equality/empty handling. No mutation or external effects occur.
     """
-    from drm_copilot_discovery.extension_validation import check_link_work
+    from drm_harness_discovery.extension_validation import check_link_work
 
     # The prospective operation budget includes empty and exact-boundary populations.
     if allowed:
@@ -274,7 +274,7 @@ def test_integer_budget_never_renders_before_reservation(
     detect rendering or wrong byte costs, with EXTENSION_LIMIT expected on denial.
     Mutates only local counters and a temporary module attribute; no I/O occurs.
     """
-    import drm_copilot_discovery.extension_validation as module
+    import drm_harness_discovery.extension_validation as module
 
     conversions: list[object] = []
 

@@ -6,9 +6,9 @@ import json
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.gateway_host import CONSUMED_LATCH_SUFFIX, HostServiceIO
-from drm_copilot_discovery.operations import OperationFailure
-from drm_copilot_discovery.service_contracts import ServiceRequest
+from drm_harness_discovery.gateway_host import CONSUMED_LATCH_SUFFIX, HostServiceIO
+from drm_harness_discovery.operations import OperationFailure
+from drm_harness_discovery.service_contracts import ServiceRequest
 
 from tests.discovery_runtime.gateway_host_test_support import (
     EXISTING_OUTPUT,

@@ -15,7 +15,7 @@ $script:CiRequiredGateSkippableJobs = [string[]] @('full-run-marker', 'harness-s
 
 # The jobs that must be present and 'success' on a docs-only run.
 $script:CiRequiredGateDocsOnlyRequiredJobs = [string[]] @(
-    'changes', 'quality-checks7', 'security-scan', 'docs-validation', 'build-check', 'poshqc', 'shell-coverage', 'drm-copilot-extension-tests'
+    'changes', 'quality-checks7', 'security-scan', 'docs-validation', 'build-check', 'poshqc', 'shell-coverage', 'drm-harness-extension-tests'
 )
 
 function Get-CiRequiredGateSkippableJob {

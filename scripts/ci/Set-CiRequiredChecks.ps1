@@ -3,7 +3,7 @@
 Create the CI Required Gate ruleset on the default branch of this repository (opt-in, issue #1050).
 
 .DESCRIPTION
-The drm-copilot push-down delivers this command with the destination CI files and never runs it.
+The drm-harness push-down delivers this command with the destination CI files and never runs it.
 The default run is a dry run: it reads the required context from the data file beside this script
 (ci-required-checks.json), prints the ruleset body it would create, and makes no change. With -Apply
 it creates one new ruleset on the default branch through one `gh api --method POST
@@ -23,17 +23,17 @@ Repository in owner/name form. Defaults to the repository that `gh repo view` re
 Name of the ruleset to create.
 
 .EXAMPLE
-pwsh -NoProfile -File .github/drm-copilot/Set-CiRequiredChecks.ps1
+pwsh -NoProfile -File .github/drm-harness/Set-CiRequiredChecks.ps1
 
 .EXAMPLE
-pwsh -NoProfile -File .github/drm-copilot/Set-CiRequiredChecks.ps1 -Apply
+pwsh -NoProfile -File .github/drm-harness/Set-CiRequiredChecks.ps1 -Apply
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [switch] $Apply,
     [string] $DataFilePath = (Join-Path -Path $PSScriptRoot -ChildPath 'ci-required-checks.json'),
     [string] $Repository = '',
-    [string] $RulesetName = 'drm-copilot CI Required Gate'
+    [string] $RulesetName = 'drm-harness CI Required Gate'
 )
 
 function Invoke-GhExe {
@@ -142,7 +142,7 @@ function New-CiRequiredChecksRulesetBody {
 function Invoke-SetCiRequiredChecks {
     <#
     .SYNOPSIS
-    Print the planned ruleset and, with -Apply, create it unless a ruleset of the same name exists.
+    Print the planned ruleset and, with -Apply, create it unless a ruleset of the same name or of the legacy name exists.
     #>
     # The plural noun matches the command name Set-CiRequiredChecks fixed by the issue #1050 spec.
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'The name is fixed by the issue #1050 plan and mirrors the command Set-CiRequiredChecks.')]
@@ -153,7 +153,7 @@ function Invoke-SetCiRequiredChecks {
         [Parameter(Mandatory = $true)]
         [string] $DataFilePath,
         [string] $Repository = '',
-        [string] $RulesetName = 'drm-copilot CI Required Gate'
+        [string] $RulesetName = 'drm-harness CI Required Gate'
     )
 
     $body = New-CiRequiredChecksRulesetBody -DataText (Get-CiRequiredChecksDataText -Path $DataFilePath) -RulesetName $RulesetName
@@ -187,9 +187,12 @@ function Invoke-SetCiRequiredChecks {
         throw "The output of gh $($listArgs -join ' ') is not JSON: $($_.Exception.Message)"
     }
     $rulesets = @(foreach ($page in @($pages)) { foreach ($ruleset in @($page)) { $ruleset } })
-    $existing = @($rulesets | Where-Object { $_.name -ceq $RulesetName })
+    # Issue #1253: a ruleset created under the old product name counts as existing, so -Apply on a
+    # destination that applied the old ruleset creates no second ruleset. Exact, case-sensitive names.
+    $legacyRulesetName = 'drm-copilot CI Required Gate' # Legacy name before the drm-harness rename (issue #1253).
+    $existing = @($rulesets | Where-Object { $_.name -ceq $RulesetName -or $_.name -ceq $legacyRulesetName })
     if ($existing.Count -gt 0) {
-        Write-Output "Ruleset '$RulesetName' already exists in $repo (id $($existing[0].id)); no change was made."
+        Write-Output "Ruleset '$($existing[0].name)' already exists in $repo (id $($existing[0].id)); no change was made."
         return
     }
 

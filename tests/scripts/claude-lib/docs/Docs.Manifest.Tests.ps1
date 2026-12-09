@@ -11,7 +11,7 @@
     helper Select-DocsCoreManifestPath (only the python pack manifest lists that subtree),
     and asserts that each remaining path is listed exactly once in the paths array of the
     core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json) and
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json) and
     ships a byte-identical bundled counterpart.
 
     Modeled on tests/scripts/claude-lib/file-size-policy/FileSizePolicy.Manifest.Tests.ps1.
@@ -22,9 +22,9 @@
 BeforeAll {
     # Resolve the repository root four levels up: docs -> claude-lib -> scripts -> tests.
     $script:RepoRoot = [System.IO.Path]::GetFullPath((Join-Path -Path $PSScriptRoot -ChildPath '../../../..'))
-    $manifestFile = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestFile = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -LiteralPath $manifestFile -Raw | ConvertFrom-Json).paths)
-    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations'
 
     function Select-DocsCoreManifestPath {
         # Pure: keeps the paths that the core manifest must list, dropping every path in the

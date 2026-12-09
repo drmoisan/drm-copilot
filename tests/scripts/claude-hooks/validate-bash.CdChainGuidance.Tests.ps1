@@ -49,9 +49,9 @@ Describe 'validate-bash.ps1 cd-chained guidance (issue #1165)' {
             @{ Command = 'cd /tmp/x && sed -n 1,5p file.txt'; Blocked = $true; ReadOp = 'sed -n'; DestructiveReason = $null }
             @{ Command = 'cd /tmp/x && grep -n test /tmp/x/file.txt'; Blocked = $true; ReadOp = 'grep'; DestructiveReason = $null }
             @{ Command = 'grep -n pattern /abs/path/file'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
-            @{ Command = 'cd extensions/drm-copilot && npm test'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
-            @{ Command = 'cd extensions/drm-copilot && npm ci'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
-            @{ Command = 'cd extensions/drm-copilot && npx jest'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
+            @{ Command = 'cd extensions/drm-harness && npm test'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
+            @{ Command = 'cd extensions/drm-harness && npm ci'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
+            @{ Command = 'cd extensions/drm-harness && npx jest'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
             @{ Command = 'cd /tmp/x && rm -rf /tmp/x/file.txt'; Blocked = $true; ReadOp = $null; DestructiveReason = 'Blocked dangerous command pattern detected: ''rm -rf''' }
             @{ Command = 'git push --force-with-lease origin HEAD'; Blocked = $false; ReadOp = $null; DestructiveReason = $null }
             @{ Command = 'git -C ../wt push --force origin HEAD'; Blocked = $true; ReadOp = $null; DestructiveReason = 'Blocked dangerous command pattern detected: ''git push --force''' }

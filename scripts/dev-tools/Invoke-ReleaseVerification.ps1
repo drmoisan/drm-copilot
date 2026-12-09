@@ -131,7 +131,7 @@ function Test-NpmVersionResolved {
     param(
         [Parameter(Mandatory = $true)]
         [string]$Version,
-        [string]$PackageName = '@danmoisan/drm-copilot-mcp'
+        [string]$PackageName = '@danmoisan/drm-harness-mcp'
     )
 
     $packageOperand = '{0}@{1}' -f $PackageName, $Version

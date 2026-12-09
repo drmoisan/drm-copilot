@@ -62,7 +62,7 @@ Describe 'Codex enforce-discovery-artifact-gate.ps1' {
 
     It 'allows every non-grant tool for a root Codex payload without an agent identity' {
         $store = Get-StartStore -HostName 'codex'
-        foreach ($tool in @('apply_patch', 'shell', 'mcp__drmCopilotExtension__run_discovery_init')) {
+        foreach ($tool in @('apply_patch', 'shell', 'mcp__drmHarnessExtension__run_discovery_init')) {
             (Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName $tool -ToolInput @{ x = 1 } -AgentId $null -AgentType $null) -Store $store).Decision | Should -Be 'allow' -Because $tool
         }
         $store.Writes.Count | Should -Be 0
@@ -70,7 +70,7 @@ Describe 'Codex enforce-discovery-artifact-gate.ps1' {
 
     It 'grants a root Codex doctor call once with a root grant bound to the codex host' {
         $store = Get-StartStore -HostName 'codex'
-        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmCopilotExtension__run_discovery_doctor' -ToolInput @{} -AgentId $null -AgentType $null) -Store $store
+        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmHarnessExtension__run_discovery_doctor' -ToolInput @{} -AgentId $null -AgentType $null) -Store $store
         $outcome.Code | Should -Be 'ROOT_GRANTED'
         ($store.Files[$outcome.RecordPath] | ConvertFrom-Json).host | Should -Be 'codex'
     }
@@ -79,9 +79,9 @@ Describe 'Codex enforce-discovery-artifact-gate.ps1' {
         @{ Name = 'a shell command'; Tool = 'shell'; Arguments = @{ command = @('rm', '-rf', 'src') }; Code = 'SHELL' }
         @{ Name = 'an apply_patch mutation'; Tool = 'apply_patch'; Arguments = @{ input = '*** Begin Patch' }; Code = 'MUTATION' }
         @{ Name = 'a foreign MCP server'; Tool = 'mcp__github__create_issue'; Arguments = @{ title = 't' }; Code = 'FOREIGN_MCP' }
-        @{ Name = 'a root-only discovery operation'; Tool = 'mcp__drmCopilotExtension__run_discovery_init'; Arguments = @{}; Code = 'ROOT_ONLY' }
-        @{ Name = 'a caller-supplied invocation id'; Tool = 'mcp__drmCopilotExtension__read_discovery_source'; Arguments = @{ paths = @('src'); invocation_id = 'x' }; Code = 'CALLER_IDENTITY' }
-        @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drmCopilotExtension__read_discovery_source'; Arguments = @{ paths = @('src') }; Code = 'INVOCATION_REF' }
+        @{ Name = 'a root-only discovery operation'; Tool = 'mcp__drmHarnessExtension__run_discovery_init'; Arguments = @{}; Code = 'ROOT_ONLY' }
+        @{ Name = 'a caller-supplied invocation id'; Tool = 'mcp__drmHarnessExtension__read_discovery_source'; Arguments = @{ paths = @('src'); invocation_id = 'x' }; Code = 'CALLER_IDENTITY' }
+        @{ Name = 'a controlled call without invocation_ref'; Tool = 'mcp__drmHarnessExtension__read_discovery_source'; Arguments = @{ paths = @('src') }; Code = 'INVOCATION_REF' }
     ) {
         $store = Get-GateStore -HostName 'codex'
         $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName $Tool -ToolInput $Arguments) -Store $store
@@ -93,7 +93,7 @@ Describe 'Codex enforce-discovery-artifact-gate.ps1' {
     It 'authorizes a controlled Codex request with a record bound to the codex host' {
         $store = Get-GateStore -HostName 'codex'
         $inputs = [ordered]@{ analyzer_ids = @('repository'); repository_id = 'legacy-crm'; draft = $false; invocation_ref = 'invocation-alpha' }
-        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmCopilotExtension__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
+        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmHarnessExtension__run_discovery_repo_inventory' -ToolInput $inputs) -Store $store
         $outcome.Decision | Should -Be 'allow'
         $record = $store.Files[$outcome.RecordPath] | ConvertFrom-Json
         $record.identity.host | Should -Be 'codex'
@@ -105,13 +105,13 @@ Describe 'Codex enforce-discovery-artifact-gate.ps1' {
 
     It 'denies a Codex agent whose invocation is bound to the Claude host' {
         $store = Get-GateStore -HostName 'claude-code'
-        (Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmCopilotExtension__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' })) -Store $store).Code | Should -Be 'NO_INVOCATION'
+        (Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmHarnessExtension__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' })) -Store $store).Code | Should -Be 'NO_INVOCATION'
     }
 
     It 'reports PROFILE when a Codex specialist without an attested start makes its first controlled call' {
         # The Codex SubagentStart attestation binds the prepared invocation; the gate reads no TOML profile itself.
         $store = Get-StartStore -HostName 'codex'
-        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmCopilotExtension__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3') -Store $store
+        $outcome = Get-CodexOutcome -Json (Get-GateEnvelope -HostName 'codex' -ToolName 'mcp__drmHarnessExtension__read_discovery_source' -ToolInput ([ordered]@{ paths = @('src'); invocation_ref = 'invocation-alpha' }) -AgentType 'legacy-parity-analyst-c3') -Store $store
         $outcome.Decision | Should -Be 'deny'
         $outcome.Code | Should -Be 'PROFILE'
         $store.Writes.Count | Should -Be 0

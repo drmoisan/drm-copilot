@@ -15,16 +15,16 @@ real-bundle integration test, and a bundle-location hook probe.
 
 It was not verified against a live destination, because a live Codex session in a destination
 loads the MCP server pinned in `.codex/config.toml`. The fixes that ship through the
-`@danmoisan/drm-copilot-mcp` package (the anchored prepack filter that now packages the nested
+`@danmoisan/drm-harness-mcp` package (the anchored prepack filter that now packages the nested
 `.codex/scripts` wrappers) reach a destination only after the next package release and a version-pin
 bump.
 
 ## Proposed Behavior
 
-After the next `@danmoisan/drm-copilot-mcp` release:
+After the next `@danmoisan/drm-harness-mcp` release:
 
 1. Bump the MCP version pin in `.codex/config.toml` and in
-   `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml` to the
+   `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml` to the
    released version.
 2. Re-run `push_down_codex_and_agents_customizations` into a destination workspace that has no
    Python toolchain and no prior `.codex` tree.
@@ -37,7 +37,7 @@ After the next `@danmoisan/drm-copilot-mcp` release:
 
 ## Acceptance Criteria (early draft)
 
-- [ ] Both `.codex/config.toml` copies pin the released `@danmoisan/drm-copilot-mcp` version.
+- [ ] Both `.codex/config.toml` copies pin the released `@danmoisan/drm-harness-mcp` version.
 - [ ] A fresh push-down into a Python-free destination reports zero hook failures.
 - [ ] Codex reports no malformed-role warning in the destination.
 - [ ] Both routing wrappers resolve successfully in the destination.

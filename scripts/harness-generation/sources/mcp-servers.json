@@ -106,8 +106,8 @@
         "version_source": "packages/mcp-server/package.json"
       },
       "command": "npx",
-      "name": "drm-copilot",
-      "package": "@danmoisan/drm-copilot-mcp"
+      "name": "drm-harness",
+      "package": "@danmoisan/drm-harness-mcp"
     }
   ]
 }

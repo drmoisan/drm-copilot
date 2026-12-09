@@ -10,8 +10,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.catalog import load_catalog
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.catalog import load_catalog
+from drm_harness_discovery.schema_validation import validate_document
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

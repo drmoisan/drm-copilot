@@ -6,21 +6,21 @@
 
 ### File Analysis
 
-- `c:\Users\DanMoisan\repos\drm-copilot\docs\features\potential\2026-04-11-claude-code-architecture.md`
+- `c:\Users\DanMoisan\repos\drm-harness\docs\features\potential\2026-04-11-claude-code-architecture.md`
   - The draft feature frames Claude support primarily around `CLAUDE.md` plus `.claude/commands/`, but it does not account for Claude Code's first-class project skills, custom subagents, `.claude/rules/`, hooks, or native skill/subagent permission controls.
-- `c:\Users\DanMoisan\repos\drm-copilot\docs\features\research\claude-ecosystem.md`
+- `c:\Users\DanMoisan\repos\drm-harness\docs\features\research\claude-ecosystem.md`
   - The earlier research correctly identified `CLAUDE.md`, permissions, and checkpoint reuse, but it is now incomplete in two important ways: it treats `.claude/commands/` as the primary user-extensibility surface and states that Claude has no direct skill primitive.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\agents\orchestrator.agent.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\agents\orchestrator.agent.md`
   - The Copilot orchestrator relies on declarative `handoffs:`, specialist agent routing, reusable skills, and a checkpoint file at `artifacts/orchestration/orchestrator-state.json`; those concerns need native Claude equivalents rather than a flat command-only port.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\feature-promotion-lifecycle\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\feature-promotion-lifecycle\SKILL.md`
   - The repository already treats reusable workflow rules as canonical skill content, not inline agent duplication. That matches Claude Code's skill model more closely than the current draft suggests.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\policy-compliance-order\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\policy-compliance-order\SKILL.md`
   - The repo expects a deterministic policy reading order and hard constraints. In Claude Code, those belong in `CLAUDE.md` and `.claude/rules/`, not in ad hoc slash commands.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\evidence-and-timestamp-conventions\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\evidence-and-timestamp-conventions\SKILL.md`
   - Canonical artifact naming and evidence location rules already exist as reusable skill content and should remain reusable in Claude through skills or rule files rather than being flattened into one monolithic `CLAUDE.md`.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\skills\README.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\skills\README.md`
   - The repository's own skill taxonomy mirrors Claude's current design intent: reusable guidance belongs in skills and should be referenced rather than duplicated.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\prompts\research-issue.prompt.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\prompts\research-issue.prompt.md`
   - Direct-use prompts in the Copilot ecosystem behave more like Claude skills than like Claude subagents; they are user-invocable workflows that inject structured instructions on demand.
 
 ### Code Search Results
@@ -143,7 +143,7 @@ tools:
   - Grep
   - Glob
   - Bash
-  - mcp__drmCopilotExtension__.*
+  - mcp__drmHarnessExtension__.*
 model: sonnet
 skills:
   - policy-compliance-order
@@ -217,7 +217,7 @@ Claude-native roles and their authoritative capabilities are now clearer than th
       "Read",
       "Edit(/docs/**)",
       "Write(/docs/**)",
-      "mcp__drmCopilotExtension__.*",
+      "mcp__drmHarnessExtension__.*",
       "Skill(orchestrate *)",
       "Skill(commit-message *)",
       "Skill(pr-author *)",
@@ -346,5 +346,5 @@ Rejected alternatives (brief, non-exhaustive):
 
 - **Objectives**: correct the draft Claude architecture so it uses the actual Claude-native primitives; preserve deterministic orchestration semantics; minimize maintenance drift between Copilot and Claude assets.
 - **Key Tasks**: add `CLAUDE.md`; add `.claude/rules/`; convert direct-use prompts into skills; convert specialist agents into `.claude/agents/`; add `.claude/settings.json` permissions and hooks; document the sync strategy between existing `.github` assets and Claude-native files.
-- **Dependencies**: current `.github/agents/*.agent.md`, `.github/prompts/*.prompt.md`, `.github/skills/*/SKILL.md`, `artifacts/orchestration/orchestrator-state.json`, Claude Code project settings/hook support, and the `drmCopilotExtension` MCP surface already referenced by the repo.
+- **Dependencies**: current `.github/agents/*.agent.md`, `.github/prompts/*.prompt.md`, `.github/skills/*/SKILL.md`, `artifacts/orchestration/orchestrator-state.json`, Claude Code project settings/hook support, and the `drmHarnessExtension` MCP surface already referenced by the repo.
 - **Success Criteria**: the final architecture explicitly distinguishes instructions vs skills vs subagents vs enforcement; user-invocable workflows are implemented as skills rather than command-only files; specialist personas are implemented as Claude project subagents; permissions and hooks cover deterministic handoffs; the issue draft is updated to remove the claim that everything should live only in `CLAUDE.md` or `.claude/commands/`.

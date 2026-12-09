@@ -23,8 +23,8 @@ BeforeAll {
     if (Get-Command Get-EpicOrchestratorCheckpointContent -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Get-EpicOrchestratorCheckpointContent' -Surface 'Codex' }
     if (Get-Command Get-ParallelOrchestratorCheckpointContent -ErrorAction SilentlyContinue) { Register-EpicStateBaselineMock -Seam 'Get-ParallelOrchestratorCheckpointContent' -Surface 'Codex' }
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-    $script:ClaudeBundle = 'extensions/drm-copilot/resources/claude-customizations'
-    $script:CodexBundle = 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+    $script:ClaudeBundle = 'extensions/drm-harness/resources/claude-customizations'
+    $script:CodexBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
     $script:LegPath = '.claude/hooks/enforce-epic-merge-gate-direct.ps1'
 
     function Get-DirectLegParityText {
@@ -65,7 +65,7 @@ Describe 'direct-merge leg parity and seam-free contracts (#1246)' {
         @{ Pack = 'codex-and-agents-customizations'; Path = '.codex/hooks/enforce-epic-merge-gate-direct.ps1' }
     ) {
         # Arrange
-        $manifest = Get-DirectLegParityText -RelativePath "extensions/drm-copilot/resources/$Pack/pack-manifests/core.json" | ConvertFrom-Json
+        $manifest = Get-DirectLegParityText -RelativePath "extensions/drm-harness/resources/$Pack/pack-manifests/core.json" | ConvertFrom-Json
 
         # Act and Assert
         @($manifest.paths) -ccontains $Path | Should -BeTrue -Because "core.json of $Pack lists $Path"
@@ -73,9 +73,9 @@ Describe 'direct-merge leg parity and seam-free contracts (#1246)' {
 
     It 'dot-sources the leg once, guarded, in <Path> (AC-4, PD-1)' -ForEach @(
         @{ Path = '.claude/hooks/enforce-epic-merge-gate.ps1' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1' }
         @{ Path = '.codex/hooks/enforce-epic-merge-gate.ps1' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1' }
     ) {
         # Arrange
         $expected = "try { . (Join-Path `$PSScriptRoot 'enforce-epic-merge-gate-direct.ps1') } catch { Add-HookDependencyFailure -Name 'enforce-epic-merge-gate-direct.ps1' -ErrorRecord `$_ }"

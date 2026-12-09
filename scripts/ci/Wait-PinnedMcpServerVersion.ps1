@@ -40,8 +40,8 @@
 
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml',
-    [string]$PackageName = '@danmoisan/drm-copilot-mcp',
+    [string]$ConfigPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml',
+    [string]$PackageName = '@danmoisan/drm-harness-mcp',
     [int]$IntervalSeconds = 60,
     [int]$MaxAttempts = 245
 )
@@ -150,7 +150,7 @@ function Get-PinnedMcpServerVersion {
         [AllowNull()]
         [AllowEmptyString()]
         [object]$ConfigText,
-        [string]$PackageName = '@danmoisan/drm-copilot-mcp'
+        [string]$PackageName = '@danmoisan/drm-harness-mcp'
     )
 
     if ($null -eq $ConfigText) {
@@ -197,7 +197,7 @@ function Wait-PinnedMcpServerVersion {
     param(
         [Parameter(Mandatory = $true)]
         [string]$Version,
-        [string]$PackageName = '@danmoisan/drm-copilot-mcp',
+        [string]$PackageName = '@danmoisan/drm-harness-mcp',
         [ValidateRange(0, 86400)]
         [int]$IntervalSeconds = 60,
         [ValidateRange(1, 100000)]
@@ -237,8 +237,8 @@ function Invoke-PinnedMcpServerVersionGate {
     [CmdletBinding()]
     [OutputType([int])]
     param(
-        [string]$ConfigPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml',
-        [string]$PackageName = '@danmoisan/drm-copilot-mcp',
+        [string]$ConfigPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml',
+        [string]$PackageName = '@danmoisan/drm-harness-mcp',
         [int]$IntervalSeconds = 60,
         [int]$MaxAttempts = 245
     )

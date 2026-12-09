@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery.path_models import PathPolicyError
+from drm_harness_discovery.path_models import PathPolicyError
 
 from tests.discovery_runtime.gateway_host_test_support import (
     READ_REFERENCE,
@@ -26,7 +26,7 @@ from tests.discovery_runtime.test_service import service_io as service_io
 from tests.discovery_runtime.test_service import service_plan as service_plan
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.service_contracts import ServiceRequest
+    from drm_harness_discovery.service_contracts import ServiceRequest
 
     from tests.discovery_runtime.test_service import MemoryService
 

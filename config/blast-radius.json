@@ -2,11 +2,11 @@
   "version": 1,
   "shared_surfaces": [
     "config/orchestration-routing.json",
-    "extensions/drm-copilot/resources/config/orchestration-routing.json",
+    "extensions/drm-harness/resources/config/orchestration-routing.json",
     ".claude/settings.json",
     "poetry.lock",
     "package-lock.json",
-    "extensions/drm-copilot/package-lock.json",
+    "extensions/drm-harness/package-lock.json",
     "packages/mcp-server/package-lock.json",
     "config/blast-radius.json",
     "scripts/powershell/PoshQC/settings/pester.runsettings.psd1"
@@ -51,9 +51,9 @@
     "default_band": "C1",
     "append_only_paths": [
       "**/CHANGELOG.md",
-      "extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json",
+      "extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json",
       "quality-tiers.yml",
-      "extensions/drm-copilot/resources/**"
+      "extensions/drm-harness/resources/**"
     ],
     "combination_threshold_percent": 400
   },

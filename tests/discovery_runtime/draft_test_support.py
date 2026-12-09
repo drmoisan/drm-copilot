@@ -6,7 +6,7 @@ import json
 from hashlib import sha256
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.draft_contracts import ContractDraft, contract_changes
+from drm_harness_discovery.draft_contracts import ContractDraft, contract_changes
 
 from tests.discovery_runtime.mutation_test_support import capture, mutation_case
 from tests.discovery_runtime.test_references import immutable
@@ -14,8 +14,8 @@ from tests.discovery_runtime.test_snapshot_io import PROFILE_PATH
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
 
     from tests.discovery_runtime.test_snapshot_io import MemoryStore
 

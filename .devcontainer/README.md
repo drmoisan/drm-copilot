@@ -1,6 +1,6 @@
 # Docker Dev Container Setup
 
-This directory contains the Docker Dev Container configuration for the DRM Copilot project.
+This directory contains the Docker Dev Container configuration for the DRM Harness project.
 
 > **Important**: This repo uses **separate configurations** for GitHub Codespaces and local Docker. Both require **manual selection** to avoid conflicts.
 
@@ -74,8 +74,8 @@ This directory contains the Docker Dev Container configuration for the DRM Copil
 - ChatGPT, GitHub Actions
 
 ### Mounts and Storage Layout
-- Local workspace bind mount: `${localWorkspaceFolder} -> /workspaces/drm-copilot`; host edits and uncommitted changes are immediately available inside the container
-- Dedicated background worktree volume: `${localWorkspaceFolderBasename}-workspace-bg -> /workspaces/drm-copilot-bg` (used by background tasks)
+- Local workspace bind mount: `${localWorkspaceFolder} -> /workspaces/drm-harness`; host edits and uncommitted changes are immediately available inside the container
+- Dedicated background worktree volume: `${localWorkspaceFolderBasename}-workspace-bg -> /workspaces/drm-harness-bg` (used by background tasks)
 - Local Linux dependency volumes cover `.venv` and each `node_modules` directory (root, extension, MCP server). `volume-nocopy` prevents Windows dependencies from entering these volumes
 - `artifacts/` and `data/` use the workspace bind mount directly
 - The Docker outside-of-Docker feature provides access to the host Docker daemon
@@ -91,7 +91,7 @@ The former `${localWorkspaceFolderBasename}-workspace` volume is no longer used.
 ## Container Features
 
 ### Virtual Environment
-Poetry creates a virtual environment at `/workspaces/drm-copilot/.venv` which is:
+Poetry creates a virtual environment at `/workspaces/drm-harness/.venv` which is:
 - Stored in a dedicated Linux volume locally, separate from the host environment
 - Automatically activated in the terminal
 - Configured as the default Python interpreter

@@ -8,21 +8,21 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.analyzer.emitter import inventory_result
-from drm_copilot_discovery.analyzer.findings import row
-from drm_copilot_discovery.analyzer.input_capture import capture_snapshot
-from drm_copilot_discovery.analyzer.models import Analysis
-from drm_copilot_discovery.extension_inputs import (
+from drm_harness_discovery.analyzer.emitter import inventory_result
+from drm_harness_discovery.analyzer.findings import row
+from drm_harness_discovery.analyzer.input_capture import capture_snapshot
+from drm_harness_discovery.analyzer.models import Analysis
+from drm_harness_discovery.extension_inputs import (
     extension_input_digest,
     extension_manifest_digest,
 )
-from drm_copilot_discovery.extension_results import (
+from drm_harness_discovery.extension_results import (
     ExtensionResultError,
     validate_extension_results,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json, to_plain_value
-from drm_copilot_discovery.repository_reader import RepositoryFile, RepositoryIdentity
-from drm_copilot_discovery.snapshot import DiscoverySnapshot, SnapshotFile
+from drm_harness_discovery.models import JsonObject, canonical_json, to_plain_value
+from drm_harness_discovery.repository_reader import RepositoryFile, RepositoryIdentity
+from drm_harness_discovery.snapshot import DiscoverySnapshot, SnapshotFile
 
 from tests.discovery_runtime.analyzer.test_repository import (
     analyzer_catalog as analyzer_catalog,
@@ -33,7 +33,7 @@ from tests.discovery_runtime.validation_test_support import captured
 from tests.schemas.discovery.v2_schema_test_support import as_object
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 MANIFEST = "docs/migration/discovery/inventory/extension.json"
 MEMBER = "docs/migration/discovery/inventory/member.json"

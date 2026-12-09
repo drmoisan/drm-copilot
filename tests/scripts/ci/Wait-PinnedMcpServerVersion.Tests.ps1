@@ -11,11 +11,11 @@ Describe "Wait-PinnedMcpServerVersion gate" {
         $script:scriptPath = (Resolve-Path -Path (Join-Path -Path $PSScriptRoot -ChildPath '../../../scripts/ci/Wait-PinnedMcpServerVersion.ps1')).Path
         . $script:scriptPath
 
-        $script:packageName = '@danmoisan/drm-copilot-mcp'
+        $script:packageName = '@danmoisan/drm-harness-mcp'
 
         function Get-PinText {
             param([Parameter(Mandatory)] [string] $Operand)
-            return "[mcp_servers.drm-copilot]`ncommand = `"npx`"`nargs = [`"-y`", `"$Operand`"]`nrequired = true`n"
+            return "[mcp_servers.drm-harness]`ncommand = `"npx`"`nargs = [`"-y`", `"$Operand`"]`nrequired = true`n"
         }
     }
 
@@ -109,8 +109,8 @@ Describe "Wait-PinnedMcpServerVersion gate" {
         It "queries the exact-version operand and never the bare package name" {
             $script:npmReplies.Enqueue('7.8.9')
             Invoke-PinnedMcpServerVersionGate -IntervalSeconds 60 -MaxAttempts 3 | Should -Be 0
-            Should -Invoke -CommandName Invoke-PinnedMcpNpmView -Times 1 -Exactly -ParameterFilter { $PackageOperand -eq '@danmoisan/drm-copilot-mcp@7.8.9' }
-            Should -Invoke -CommandName Invoke-PinnedMcpNpmView -Times 0 -Exactly -ParameterFilter { $PackageOperand -eq '@danmoisan/drm-copilot-mcp' }
+            Should -Invoke -CommandName Invoke-PinnedMcpNpmView -Times 1 -Exactly -ParameterFilter { $PackageOperand -eq '@danmoisan/drm-harness-mcp@7.8.9' }
+            Should -Invoke -CommandName Invoke-PinnedMcpNpmView -Times 0 -Exactly -ParameterFilter { $PackageOperand -eq '@danmoisan/drm-harness-mcp' }
         }
 
         It "succeeds on the first attempt without sleeping" {
@@ -135,7 +135,7 @@ Describe "Wait-PinnedMcpServerVersion gate" {
             Should -Invoke -CommandName Invoke-PinnedMcpSleep -Times 5 -Exactly
             $errorLines = @($script:lines | Where-Object { $_ -like '::error::*' })
             $errorLines.Count | Should -Be 1
-            $errorLines[0] | Should -Match ([regex]::Escape('@danmoisan/drm-copilot-mcp@7.8.9'))
+            $errorLines[0] | Should -Match ([regex]::Escape('@danmoisan/drm-harness-mcp@7.8.9'))
             $errorLines[0] | Should -Match 're-run'
             $errorLines[0] | Should -Match 'The Marketplace publish did not run'
         }
@@ -154,9 +154,9 @@ Describe "Wait-PinnedMcpServerVersion gate" {
 
     Context "config read seam" {
         It "returns the text of the repository's bundled config" {
-            $bundled = Join-Path -Path $PSScriptRoot -ChildPath '../../../extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml'
+            $bundled = Join-Path -Path $PSScriptRoot -ChildPath '../../../extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml'
             $text = Get-PinnedMcpConfigText -Path $bundled
-            $text | Should -Match ([regex]::Escape('@danmoisan/drm-copilot-mcp@'))
+            $text | Should -Match ([regex]::Escape('@danmoisan/drm-harness-mcp@'))
             (Get-PinnedMcpServerVersion -ConfigText $text).Error | Should -BeNullOrEmpty
         }
 

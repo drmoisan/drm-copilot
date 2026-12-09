@@ -23,8 +23,8 @@
 BeforeDiscovery {
     $script:SkillCopy = @(
         @{ Copy = '.agents/skills/owner-directives/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/owner-directives/SKILL.md' }
-        @{ Copy = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/owner-directives/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/owner-directives/SKILL.md' }
+        @{ Copy = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/owner-directives/SKILL.md' }
     )
     $script:SkillStatement = @(
         @{ Token = 'Owner directives:'; Ac = 'U2' }

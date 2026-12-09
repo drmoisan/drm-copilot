@@ -19,8 +19,8 @@ BeforeDiscovery {
     $script:PrAuthorCopyRows = @(
         @{ Path = '.claude/skills/pr-author/SKILL.md' }
         @{ Path = '.agents/skills/pr-author/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/claude-customizations/.claude/skills/pr-author/SKILL.md' }
-        @{ Path = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/pr-author/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/claude-customizations/.claude/skills/pr-author/SKILL.md' }
+        @{ Path = 'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/pr-author/SKILL.md' }
     )
 }
 

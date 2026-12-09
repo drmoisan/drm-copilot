@@ -9,20 +9,20 @@ from typing import cast
 
 import pytest
 import yaml
-from drm_copilot_discovery.catalog import (
+from drm_harness_discovery.catalog import (
     DIALECT,
     ExtensionSchema,
     SchemaCatalog,
     load_catalog,
 )
-from drm_copilot_discovery.models import JsonObject, ParseLimits, to_plain_value
-from drm_copilot_discovery.profile_models import (
+from drm_harness_discovery.models import JsonObject, ParseLimits, to_plain_value
+from drm_harness_discovery.profile_models import (
     ArtifactKey,
     ClientProfile,
     RepositoryProfile,
     SystemProfile,
 )
-from drm_copilot_discovery.profile_v2 import ProfileError, ProfileV2, parse_profile_v2
+from drm_harness_discovery.profile_v2 import ProfileError, ProfileV2, parse_profile_v2
 
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 

@@ -87,7 +87,7 @@ merged into the integration branch. The wave barrier guarantees this; do not lau
 **EA-3 (#509, #523) — Expected fan-in overlap.** Both wave-1 children edit
 `.agents/skills/orchestrator-workflow/SKILL.md`, `.claude/rules/orchestrator-state.md`,
 `.claude/skills/orchestrate/SKILL.md`, `.agents/skills/orchestrate/SKILL.md` (each with its bundled
-copy), and `extensions/drm-copilot/jest.config.cjs`. No function is edited by both. The second of
+copy), and `extensions/drm-harness/jest.config.cjs`. No function is edited by both. The second of
 the two to merge should expect text conflicts and resolve them through the standard R1-R5
 merge-conflict loop.
 

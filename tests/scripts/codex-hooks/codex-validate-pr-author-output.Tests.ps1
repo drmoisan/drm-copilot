@@ -262,7 +262,7 @@ Describe 'pr-author SubagentStop registration' {
 
     Context 'the <Copy> .codex/config.toml' -ForEach @(
         @{ Copy = 'root'; ConfigPath = '.codex/config.toml'; RegistryPath = '.codex/hooks/pretooluse-dispatch.json' }
-        @{ Copy = 'bundled'; ConfigPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/config.toml'; RegistryPath = 'extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json' }
+        @{ Copy = 'bundled'; ConfigPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/config.toml'; RegistryPath = 'extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/pretooluse-dispatch.json' }
     ) {
         BeforeAll {
             $script:Tables = @(Get-CodexSubagentStopTable -Path (Join-Path $script:RepoRoot $ConfigPath) | Where-Object { "$($_.Command)" -like "*/.codex/hooks/$($script:HookLeaf)*" })

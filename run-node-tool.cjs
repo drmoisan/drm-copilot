@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 function getToolSearchRoots(cwd = process.cwd()) {
-  return [cwd, path.join(cwd, "extensions", "drm-copilot")];
+  return [cwd, path.join(cwd, "extensions", "drm-harness")];
 }
 
 function getNodePathEntries(cwd = process.cwd()) {

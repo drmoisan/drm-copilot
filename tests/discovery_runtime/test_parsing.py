@@ -9,14 +9,14 @@ from itertools import permutations
 from typing import Literal, cast
 
 import pytest
-from drm_copilot_discovery.models import (
+from drm_harness_discovery.models import (
     JsonObject,
     JsonValue,
     ParsedDocument,
     canonical_json,
     to_plain_value,
 )
-from drm_copilot_discovery.parsing import parse_document
+from drm_harness_discovery.parsing import parse_document
 
 
 def test_json_and_yaml_normalize_to_identical_immutable_content() -> None:

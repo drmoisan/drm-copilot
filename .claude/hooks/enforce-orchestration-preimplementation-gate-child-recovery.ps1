@@ -35,7 +35,7 @@
     Get-CheckpointContent with an absolute path, the staged index through
     Get-OrchestrationGateStagedIndex, and HEAD through Invoke-DocsOnlyGitExe. Call-time
     dependencies are loaded by the gate and the epic-scope file. Claude only. Mirrored
-    byte-identically under extensions/drm-copilot/resources/claude-customizations/.
+    byte-identically under extensions/drm-harness/resources/claude-customizations/.
 #>
 
 # The receipt freshness window, in minutes (RL-3). Not configurable.

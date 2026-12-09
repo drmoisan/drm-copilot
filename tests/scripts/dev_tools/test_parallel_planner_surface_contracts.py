@@ -178,7 +178,7 @@ def test_agent_frontmatter_declares_required_tool_allowlist() -> None:
         '"Write(docs/features/parallel/**)"',
         '"Edit(docs/features/parallel/**)"',
         '"Bash(poetry run *)"',
-        '"mcp__drm-copilot__validate_orchestration_artifacts"',
+        '"mcp__drm-harness__validate_orchestration_artifacts"',
     )
 
     # Assert every required allowlist entry appears in the frontmatter block.

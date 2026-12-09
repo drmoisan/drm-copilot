@@ -63,7 +63,7 @@ control.
 
 ## Steps
 
-1. Push down the Claude customizations from the drm-copilot extension, so the repository has
+1. Push down the Claude customizations from the drm-harness extension, so the repository has
    `.claude/lib/docs/`.
 2. Preview the files `init` would write:
 
@@ -105,6 +105,6 @@ full commit SHA, and the workflow grants only `contents: read`.
 ## Using the Epic Template
 
 To plan the estate as an epic, copy the template manually as its `README.md` describes:
-`extensions/drm-copilot/resources/feature-templates/epic/documentation-estate/epic.md` goes to
+`extensions/drm-harness/resources/feature-templates/epic/documentation-estate/epic.md` goes to
 `docs/features/epics/<slug>/epic.md`, and `/epic-plan docs/features/epics/<slug>/epic.md` plans the
 children. No command copies the template.

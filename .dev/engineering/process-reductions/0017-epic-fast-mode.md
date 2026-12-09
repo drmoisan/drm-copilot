@@ -22,70 +22,70 @@ The reduction builds on entry 0015, whose `child_ci: integration_only` opt-out a
 Every path the #1246 units change, with mirrors, bundle copies, the pinned hash file, and contract tests. Each path carries one kind marker: `source`, `generated`, or `byte-identical copy`; a path this item creates is also marked `created`.
 
 - `.claude/skills/orchestrate/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/orchestrate/SKILL.md`, byte-identical copy
 - `.agents/skills/orchestrate/SKILL.md`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/orchestrate/SKILL.md`, byte-identical copy
 - `.agents/skills/execution-environment/SKILL.md`, source
 - `.claude/skills/execution-environment/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, generated
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md`, generated
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md`, byte-identical copy
 - `.claude/hooks/enforce-epic-merge-gate-direct.ps1`, source (created)
 - `.codex/hooks/enforce-epic-merge-gate-direct.ps1`, byte-identical copy (created)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-direct.ps1`, byte-identical copy (created)
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-direct.ps1`, byte-identical copy (created)
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate-direct.ps1`, byte-identical copy (created)
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate-direct.ps1`, byte-identical copy (created)
 - `.claude/hooks/enforce-epic-merge-gate.ps1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-epic-merge-gate.ps1`, byte-identical copy
 - `.codex/hooks/enforce-epic-merge-gate.ps1`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-epic-merge-gate.ps1`, byte-identical copy
 - `.claude/hooks/enforce-completion-helpers.ps1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-helpers.ps1`, byte-identical copy
 - `.codex/hooks/enforce-completion-helpers.ps1`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-helpers.ps1`, byte-identical copy
 - `.claude/hooks/enforce-completion-consistency.ps1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/enforce-completion-consistency.ps1`, byte-identical copy
 - `.codex/hooks/enforce-completion-consistency.ps1`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/enforce-completion-consistency.ps1`, byte-identical copy
 - `.claude/hooks/hook-epic-fan-in.ps1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/hooks/hook-epic-fan-in.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/hooks/hook-epic-fan-in.ps1`, byte-identical copy
 - `.codex/hooks/hook-epic-fan-in.ps1`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.codex/hooks/hook-epic-fan-in.ps1`, byte-identical copy
-- `extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json`, source
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.codex/hooks/hook-epic-fan-in.ps1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json`, source
+- `extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json`, source
 - `scripts/dev_tools/_orchestrator_state_route_gates.py`, source
 - `scripts/dev_tools/_orchestrator_state_routing.py`, source
 - `scripts/dev_tools/validate_orchestrator_state.py`, source
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-fast-mode.ts`, source (created)
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts`, source
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-routing.ts`, source
-- `extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts`, source
-- `extensions/drm-copilot/jest.config.cjs`, source
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-fast-mode.ts`, source (created)
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts`, source
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-routing.ts`, source
+- `extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts`, source
+- `extensions/drm-harness/jest.config.cjs`, source
 - `.claude/lib/orchestrator-state/OrchestratorStateFastMode.psm1`, source (created)
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateFastMode.psm1`, byte-identical copy (created)
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateFastMode.psm1`, byte-identical copy (created)
 - `.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletionChecks.psm1`, byte-identical copy
 - `.claude/lib/orchestrator-state/OrchestratorStateRoutingContract.psm1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateRoutingContract.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateRoutingContract.psm1`, byte-identical copy
 - `.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1`, byte-identical copy
 - `.claude/skills/epic-run/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-run/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-run/SKILL.md`, byte-identical copy
 - `.agents/skills/epic-run/SKILL.md`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-run/SKILL.md`, byte-identical copy
 - `.claude/skills/epic-orchestrate/SKILL.md`, source
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-orchestrate/SKILL.md`, byte-identical copy
 - `.agents/skills/epic-orchestrate/SKILL.md`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-orchestrate/SKILL.md`, byte-identical copy
 - `.dev/templates/epic/epic.md`, source
-- `extensions/drm-copilot/resources/feature-templates/epic/epic.md`, byte-identical copy
+- `extensions/drm-harness/resources/feature-templates/epic/epic.md`, byte-identical copy
 - `.agents/skills/epic-plan/SKILL.md`, source
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md`, byte-identical copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/epic-plan/SKILL.md`, byte-identical copy
 - `scripts/harness-generation/sources/skills/epic-plan.substitutions.json`, source
 - `.claude/skills/epic-plan/SKILL.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/epic-plan/SKILL.md`, generated
 - `scripts/harness-generation/sources/rules/orchestrator-state.md`, source
 - `scripts/harness-generation/sources/rules/orchestrator-state.json`, source
 - `.claude/rules/orchestrator-state.md`, generated
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/orchestrator-state.md`, generated
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/orchestrator-state.md`, generated
 - `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py`, source (pinned hash)
 - `tests/fixtures/epic_merge_gate_direct/decision-table.json`, source (created)
 - `tests/scripts/claude-hooks/enforce-epic-merge-gate-direct.Tests.ps1`, source (created)
@@ -102,7 +102,7 @@ Every path the #1246 units change, with mirrors, bundle copies, the pinned hash 
 - `tests/fixtures/orchestrator_state_fast_mode/fast-mode-integer-one.json`, source (created)
 - `tests/fixtures/orchestrator_state_fast_mode/fast-child-epic-mode-false.json`, source (created)
 - `tests/scripts/dev_tools/test_validate_orchestrator_state_completion.py`, source
-- `extensions/drm-copilot/test/lib/validate/orchestrator-state-fast-mode.test.ts`, source (created)
+- `extensions/drm-harness/test/lib/validate/orchestrator-state-fast-mode.test.ts`, source (created)
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorStateFastMode.Tests.ps1`, source (created)
 - `tests/scripts/claude-lib/orchestrator-state/OrchestratorState.Manifest.Tests.ps1`, source
 - `tests/scripts/claude-hooks/enforce-completion-consistency.Tests.ps1`, source
@@ -236,7 +236,7 @@ The run gates `enforce-orchestration-preimplementation-gate.ps1` and `enforce-ep
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -255,7 +255,7 @@ re-established at the new head before the direct merge is retried.
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -371,7 +371,7 @@ re-established at the new head before the direct merge is retried.
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -392,7 +392,7 @@ nothing and halts. It never commits memory directly to the trunk (`main`).
 
 Additive index pass (issue #1273): when the conflicted file list names
 `.claude/agent-memory/**/MEMORY.md` index files, those files are resolved through
-`mcp__drm-copilot__resolve_additive_index_conflicts` before the conflict halts or enters the
+`mcp__drm-harness__resolve_additive_index_conflicts` before the conflict halts or enters the
 remediation loop. Note files are never passed to it, and a same-note conflict follows the
 existing conflict procedure. Until the installed extension carries the tool, today's procedure
 runs unchanged.
@@ -663,12 +663,12 @@ Honest disclosure: the release pull-request legs are a policy-level control, not
 ### Revert Block: .claude/skills/execution-environment/SKILL.md
 
 ````Current
-- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-harness__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 - Fast mode (#1246): installed MCP applies the fast-mode completion rules (no `pr_gate` and no pr-author receipt for a fast-mode child, and the error `Checkpoint completion validation failed: fast_mode requires child_ci integration_only.`) only after the extension release that carries the TypeScript port is installed. Until then a Claude run validates a fast-mode child checkpoint through `scripts/dev_tools/validate_orchestration_artifacts.py` in its `orchestrator-state` subcommand with `--require-complete`, and on Codex, whose orchestrator requires the installed MCP validator, fast mode is unavailable.
 ````
 
 ````Prior
-- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-copilot__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
+- Additive index resolver (#1248): `resolve_additive_index_conflicts` runs in the installed extension, so the orchestrate, parallel-orchestrate, and cleanup-merged-worktrees skills reach it through `mcp__drm-harness__resolve_additive_index_conflicts` only after an extension and MCP package release that carries it is installed. Until then the tool is unavailable and today's procedure runs unchanged; Codex enables the tool through `enabled_tools` with prompt approval.
 ````
 
 ### Revert Block: .claude/skills/execution-environment/SKILL.md
@@ -1141,7 +1141,7 @@ Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateIssueA
         if ($actualAgents -cnotcontains $agent) {
 ````
 
-### Revert Block: extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+### Revert Block: extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
 
 ````Current
     ".claude/hooks/enforce-epic-merge-gate-release.ps1",
@@ -1154,7 +1154,7 @@ Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateIssueA
     ".claude/hooks/enforce-orchestration-preimplementation-gate-release-receipt.ps1",
 ````
 
-### Revert Block: extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json
+### Revert Block: extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json
 
 ````Current
     ".claude/lib/orchestrator-state/OrchestratorStateCompletion.psm1",
@@ -1167,7 +1167,7 @@ Import-Module (Join-Path -Path $PSScriptRoot -ChildPath 'OrchestratorStateIssueA
     ".claude/lib/orchestrator-state/OrchestratorStateCheckpointValue.psm1",
 ````
 
-### Revert Block: extensions/drm-copilot/resources/codex-and-agents-customizations/pack-manifests/core.json
+### Revert Block: extensions/drm-harness/resources/codex-and-agents-customizations/pack-manifests/core.json
 
 ````Current
     ".codex/hooks/enforce-epic-merge-gate-release.ps1",
@@ -1475,7 +1475,7 @@ def collect_fast_mode_completion_errors(
         errors.extend(validate_phase_completeness(state_map))
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts
 
 ````Current
 } from "./orchestrator-state-routing";
@@ -1490,7 +1490,7 @@ import { isChildFastMode } from "./orchestrator-state-fast-mode";
 /** Keys required on the completion PR gate. */
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-completion.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-completion.ts
 
 ````Current
   const prGate = state["pr_gate"];
@@ -1507,7 +1507,7 @@ import { isChildFastMode } from "./orchestrator-state-fast-mode";
   const missing = missingObjectKeys(prGate, PR_GATE_KEYS);
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-routing.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-routing.ts
 
 ````Current
 import { resolveIssueAdoption } from "./orchestrator-state-issue-adoption";
@@ -1525,7 +1525,7 @@ import { resolveIssueAdoption } from "./orchestrator-state-issue-adoption";
 /**
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-routing.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-routing.ts
 
 ````Current
   const actualAgents = receiptAgents(state);
@@ -1540,7 +1540,7 @@ import { resolveIssueAdoption } from "./orchestrator-state-issue-adoption";
   for (const agent of requiredAgents) {
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-routing.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-routing.ts
 
 ````Current
     if (fastChild && agent === FAST_MODE_WAIVED_AGENT) {
@@ -1553,7 +1553,7 @@ import { resolveIssueAdoption } from "./orchestrator-state-issue-adoption";
     if (!actualAgents.has(agent)) {
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
 import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
@@ -1568,7 +1568,7 @@ import { validateCompletionGateEvidence } from "./orchestrator-state-child-ci";
 // Re-export the completion-gate constants the core ports historically carried so
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
 export { VALID_BLOCKED_REASONS };
@@ -1611,7 +1611,7 @@ export { VALID_BLOCKED_REASONS };
 /**
 ````
 
-### Revert Block: extensions/drm-copilot/src/lib/validate/orchestrator-state-core.ts
+### Revert Block: extensions/drm-harness/src/lib/validate/orchestrator-state-core.ts
 
 ````Current
     }
@@ -1625,7 +1625,7 @@ export { VALID_BLOCKED_REASONS };
     errors.push(...validatePhaseCompleteness(stateMap));
 ````
 
-### Revert Block: extensions/drm-copilot/jest.config.cjs
+### Revert Block: extensions/drm-harness/jest.config.cjs
 
 ````Current
     },
@@ -2069,10 +2069,111 @@ PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
         "6fa8f3d30ede95af7431741d434212d66beeefb83ab70185a8e31c3ff29b44ce",
 ````
 
+### Later Landing: #1252
+
+### Revert Block: tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py
+
+````Current
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1233. That change added the child CI opt-out
+# (`child_ci: integration_only`) paragraphs to the epic skill: a list item of
+# `## Epic Dependency Manifest`, a paragraph after item 6 of
+# `## Epic Integration Branch Lifecycle`, a kickoff paragraph and a paragraph
+# after `Epic-child CI verification (issue #1130)` in
+# `## Merge-on-Green Kickoff Parameter`, and a paragraph of
+# `## Epic-Level Checkpoint`. Only the skill digest moved; the agent digest is
+# unchanged and the pin stays live for both entries.
+#
+# RE-BASELINED by issue #1246. That change added one `Fast mode (issue #1246):`
+# paragraph to each of `## Epic Dependency Manifest`,
+# `## Merge-on-Green Kickoff Parameter`, `## Merge-Conflict Handling (Fan-In)`,
+# `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
+# epic skill. Only the skill digest moved; the agent digest is unchanged and the
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1252. The harness surface sweep of the drm-harness rename
+# (epic #1249) replaced the old product's MCP tool-name prefix with
+# `mcp__drm-harness__` in both files. Only that token rename moved both digests;
+# no other byte changed, and the pin stays live for both entries.
+PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
+    (
+        ".claude/agents/epic-orchestrator.md",
+        "af67b4070bdfed9065e98c3a85c904e4eb5e385b7ba4f1aae1eeff3ccf0f3350",
+    ),
+    (
+        ".claude/skills/epic-orchestrate/SKILL.md",
+        "2a6d56329fc8c8a30f4d5399cec2f899afc1d75b8fa76ecbf8c19ae9c895875d",
+````
+
+````Prior
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1233. That change added the child CI opt-out
+# (`child_ci: integration_only`) paragraphs to the epic skill: a list item of
+# `## Epic Dependency Manifest`, a paragraph after item 6 of
+# `## Epic Integration Branch Lifecycle`, a kickoff paragraph and a paragraph
+# after `Epic-child CI verification (issue #1130)` in
+# `## Merge-on-Green Kickoff Parameter`, and a paragraph of
+# `## Epic-Level Checkpoint`. Only the skill digest moved; the agent digest is
+# unchanged and the pin stays live for both entries.
+#
+# RE-BASELINED by issue #1246. That change added one `Fast mode (issue #1246):`
+# paragraph to each of `## Epic Dependency Manifest`,
+# `## Merge-on-Green Kickoff Parameter`, `## Merge-Conflict Handling (Fan-In)`,
+# `## Early Dependent Starts (early_start)`, and `## Epic-Level Checkpoint` of the
+# epic skill. Only the skill digest moved; the agent digest is unchanged and the
+# pin stays live for both entries.
+#
+# RE-BASELINED by issue #1270. That change made `model_budget.fable_policy` in
+# `config/orchestration-routing.json` the single authority for the default: the
+# `## Model Selection` sentence of the epic skill and a new paragraph of the epic
+# agent's `## Delegation Model` section state that every child delegation prompt
+# carries the resolved marker line. Both digests moved, and the pin stays live for
+# both entries.
+#
+# RE-BASELINED by issue #1273. That change added the agent memory commit points:
+# an additive index paragraph to `## Merge-Conflict Handling (Fan-In)` and an
+# agent memory paragraph to `## Epic Integration Branch Lifecycle` of the epic
+# skill. Only the skill digest moved; the agent digest is unchanged and the pin
+# stays live for both entries.
+#
+# RE-BASELINED again by issue #1273 for the agent: the epic agent's
+# `## Checkpoint Persistence` section gained the agent memory commit duty
+# paragraph. Only the agent digest moved in this step, and the pin stays live for
+# both entries.
+PINNED_FROZEN_SURFACE_HASHES: tuple[tuple[str, str], ...] = (
+    (
+        ".claude/agents/epic-orchestrator.md",
+        "af9df0f2e92d2cfaa35003bbd731d3131e373d2dba74f5b04f70f9034033a9c2",
+    ),
+    (
+        ".claude/skills/epic-orchestrate/SKILL.md",
+        "465003ac0867c3d7681065d84c9d31ae849a37bbac75b8697e78d0b32bba709e",
+````
+
 ## Revert Steps
 
 1. Apply the blocks: replace each `Current` fence with its `Prior` fence in the named file. Then delete each file marked `created` in `## Files Changed` together with its pack-manifest entry, and remove the 0017 row from `README.md`.
-2. Re-copy mirrors and bundles: copy each source listed in `## Files Changed` to every byte-identical copy listed with it, including the hook, library, and skill bundle copies and `extensions/drm-copilot/resources/feature-templates/epic/epic.md`.
+2. Re-copy mirrors and bundles: copy each source listed in `## Files Changed` to every byte-identical copy listed with it, including the hook, library, and skill bundle copies and `extensions/drm-harness/resources/feature-templates/epic/epic.md`.
 3. Regenerate Codex variants: run `scripts/harness-generation/Invoke-HarnessGeneration.ps1` (write), which regenerates `.claude/skills/epic-plan/SKILL.md`, `.claude/rules/orchestrator-state.md`, `.claude/skills/execution-environment/SKILL.md`, and their bundle copies, then `Invoke-HarnessGeneration.ps1 -Check` and the Codex generator `--check`; no Codex agent variant changes.
 4. Restore pinned hashes: the block for `tests/scripts/dev_tools/parallel_orchestrator_surface_expectations.py` restores the `.claude/skills/epic-orchestrate/SKILL.md` digest of `PINNED_FROZEN_SURFACE_HASHES` and removes the `RE-BASELINED by issue #1246` paragraph.
 5. Restore contract-test literals: remove `tests/scripts/claude-runtime/fast-mode-skill-contract.Tests.ps1` and `tests/scripts/claude-hooks/enforce-epic-merge-gate-direct.Parity.Tests.ps1`; the blocks restore the rows added to the existing completion-consistency, fan-in, and manifest suites.

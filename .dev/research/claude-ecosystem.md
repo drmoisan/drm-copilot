@@ -33,7 +33,7 @@ This replaces `copilot-instructions.md` + `*.instructions.md` files. Create a `C
 - The orchestration state machine protocol
 - The handoff contract rules
 
-You can also place `CLAUDE.md` files in subdirectories. For example, `scripts/powershell/CLAUDE.md` for PowerShell-specific instructions, `extensions/drm-copilot/CLAUDE.md` for TypeScript instructions. These are automatically included when Claude works in those directories.
+You can also place `CLAUDE.md` files in subdirectories. For example, `scripts/powershell/CLAUDE.md` for PowerShell-specific instructions, `extensions/drm-harness/CLAUDE.md` for TypeScript instructions. These are automatically included when Claude works in those directories.
 
 ### Layer 2: Commands vs Agent Definitions
 
@@ -100,7 +100,7 @@ The permission patterns support:
 - `Edit(docs/**)` — allow edits in docs
 - `Edit(scripts/**)` — allow edits in scripts
 - `Write(docs/**)` — allow new files in docs
-- `mcp__drmcopilotextension__*` — allow all MCP tools from the extension
+- `mcp__drmharnessextension__*` — allow all MCP tools from the extension
 
 For truly autonomous operation, `Bash(*)` removes all guardrails. A more measured approach is to allowlist the specific patterns the orchestration needs.
 

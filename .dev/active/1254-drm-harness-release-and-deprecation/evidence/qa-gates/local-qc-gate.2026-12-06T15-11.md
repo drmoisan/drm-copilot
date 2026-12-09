@@ -1,0 +1,7 @@
+# Local QC Gate (#1254)
+
+Timestamp: 2026-12-06T15-11
+Head: 63075272e1c4ca7cdec1874fd9d664bce6a3be5b
+Command: git diff --name-only 608296799 63075272e1c4ca7cdec1874fd9d664bce6a3be5b (confirms no change outside the feature folder since the final QC run); final QC results cited from evidence/qa-gates/final-qc-summary.2026-12-06T14-34.md
+EXIT_CODE: 0
+Output Summary: Local QC gate for epic child #1254 under child_ci integration_only and fast mode. The reviewed head 63075272e1c4ca7cdec1874fd9d664bce6a3be5b differs from the final QC head 6082967994cb416b04a4c331604405644e25a2d9 only in feature-folder records (review artifacts, pending-integration record, coordinator-deferral record); no code, test, workflow, or configuration file changed, so final QA was not re-run. Cited final QC results (EXIT_CODE 0): final-static-powershell.2026-12-06T14-20.md (format, Invoke-ScriptAnalyzer, actionlint on the three workflows), final-pester.2026-12-06T14-34.md (one full Invoke-PoshQCParallelTest through the launcher, 33951 passed, 0 failed), final-pytest-guard.2026-12-06T14-35.md (workflow npm-token guard through the launcher, 70 passed), self-review.2026-12-06T14-36.md. Review at this head: remediation-inputs.2026-12-06T15-06.md, Review-Verdict PASS, zero blocking findings. modified-workflow-needs-green-run for publish-extension.yml, publish-mcp-npm.yml and verify-published-releases.yml is UNVERIFIED, pending integration CI, per the coordinator deferral in evidence/other/coordinator-deferral.2026-12-06T15-03.md.

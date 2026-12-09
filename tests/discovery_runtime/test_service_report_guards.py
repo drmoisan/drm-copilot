@@ -8,15 +8,15 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, NoReturn, cast
 
 import pytest
-from drm_copilot_discovery import validation
-from drm_copilot_discovery.acceptance_generation import generate_acceptance
-from drm_copilot_discovery.configuration import DEFAULT_PROFILE
-from drm_copilot_discovery.gherkin import render_acceptance
-from drm_copilot_discovery.models import JsonObject
-from drm_copilot_discovery.mutation_io import capture_workspace
-from drm_copilot_discovery.operations import OperationContext, OperationFailure
-from drm_copilot_discovery.report_models import DiscoveryReport, ReportLimitError
-from drm_copilot_discovery.service_reports import project, report_findings
+from drm_harness_discovery import validation
+from drm_harness_discovery.acceptance_generation import generate_acceptance
+from drm_harness_discovery.configuration import DEFAULT_PROFILE
+from drm_harness_discovery.gherkin import render_acceptance
+from drm_harness_discovery.models import JsonObject
+from drm_harness_discovery.mutation_io import capture_workspace
+from drm_harness_discovery.operations import OperationContext, OperationFailure
+from drm_harness_discovery.report_models import DiscoveryReport, ReportLimitError
+from drm_harness_discovery.service_reports import project, report_findings
 
 from tests.discovery_runtime.test_service import (
     initialization_catalog as initialization_catalog,
@@ -30,10 +30,10 @@ from tests.discovery_runtime.test_service_boundaries import context as context
 from tests.schemas.discovery.v2_schema_test_support import as_object, load_fixture
 
 if TYPE_CHECKING:
-    from drm_copilot_discovery.acceptance_models import AcceptanceGeneration
-    from drm_copilot_discovery.mutation_plan import MutationChange, MutationPlan
-    from drm_copilot_discovery.service_contracts import Operation
-    from drm_copilot_discovery.transport_manifest import TransportRoute
+    from drm_harness_discovery.acceptance_models import AcceptanceGeneration
+    from drm_harness_discovery.mutation_plan import MutationChange, MutationPlan
+    from drm_harness_discovery.service_contracts import Operation
+    from drm_harness_discovery.transport_manifest import TransportRoute
 
     from tests.discovery_runtime.test_service import MemoryService
 

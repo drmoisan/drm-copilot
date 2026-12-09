@@ -3,7 +3,7 @@
 Purpose:
     Codex-side counterpart to `test_push_down_claude_pack_manifest_completeness.py`
     (which itself is the Python-side counterpart to
-    `extensions/drm-copilot/test/lib/push-down/claude-pack-manifest-completeness.test.ts`,
+    `extensions/drm-harness/test/lib/push-down/claude-pack-manifest-completeness.test.ts`,
     issue #279), closing the same manifest-omission gap for the Codex-native
     bundle: `compute_published_paths()` only publishes files listed in a
     selected pack manifest's `paths` array, so a bundled Codex agent, skill,
@@ -51,7 +51,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_CODEX_ROOT = (
     REPO_ROOT
     / "extensions"
-    / "drm-copilot"
+    / "drm-harness"
     / "resources"
     / "codex-and-agents-customizations"
 )

@@ -11,14 +11,14 @@
 Describe 'Bundled Codex PreToolUse hooks run from the bundle location (issue #697)' {
     BeforeAll {
         $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
-        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-copilot/resources/codex-and-agents-customizations'
+        $script:BundleRoot = Join-Path $script:RepoRoot 'extensions/drm-harness/resources/codex-and-agents-customizations'
         $script:BundleHookRoot = Join-Path $script:BundleRoot '.codex/hooks'
         $script:BundleConfigPath = Join-Path $script:BundleRoot '.codex/config.toml'
         $script:PwshPath = (Get-Command pwsh -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 
         # Candidate tool names probed against each matcher regex; one shape per
         # payload family named by AC-2.4 (Bash, apply_patch, Edit, and mcp__).
-        $script:CandidateToolNames = @('Bash', 'apply_patch', 'Edit', 'mcp__drm_copilot__run_poshqc_format')
+        $script:CandidateToolNames = @('Bash', 'apply_patch', 'Edit', 'mcp__drm_harness__run_poshqc_format')
         # Issue #1159: the bundle config registers the PreToolUse dispatcher once, and the dispatched
         # hooks are registered in the bundle registry; both sets are derived at test time.
         $script:BundleRegistryPath = Join-Path $script:BundleHookRoot 'pretooluse-dispatch.json'

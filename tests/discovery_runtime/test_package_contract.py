@@ -9,11 +9,11 @@ from itertools import permutations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import drm_copilot_discovery as runtime
+import drm_harness_discovery as runtime
 import pytest
-from drm_copilot_discovery import domain_profile, domain_profile_models
-from drm_copilot_discovery.io import validate_or_raise
-from drm_copilot_discovery.rendering import render_pretty_json, sort_rows
+from drm_harness_discovery import domain_profile, domain_profile_models
+from drm_harness_discovery.io import validate_or_raise
+from drm_harness_discovery.rendering import render_pretty_json, sort_rows
 
 from scripts.dev_tools import discovery as compatibility
 
@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 PACKAGE = REPOSITORY / "packages" / "discovery-runtime"
-SOURCE = PACKAGE / "src" / "drm_copilot_discovery"
+SOURCE = PACKAGE / "src" / "drm_harness_discovery"
 MODULES = (
     "domain_profile",
     "domain_profile_models",
@@ -62,7 +62,7 @@ def test_root_package_reexports_identical_authoritative_values() -> None:
 def test_legacy_module_reexports_have_no_duplicate_implementation(name: str) -> None:
     """Adapters preserve their exports without retaining a second semantic engine."""
     legacy = importlib.import_module(f"scripts.dev_tools.discovery.{name}")
-    canonical = importlib.import_module(f"drm_copilot_discovery.{name}")
+    canonical = importlib.import_module(f"drm_harness_discovery.{name}")
     allowed_local: set[str] = (
         {"resolve_default_template_root"} if name == "init_models" else set()
     )
@@ -86,7 +86,7 @@ def test_runtime_metadata_has_bounded_dependencies_and_minimum_python() -> None:
         if "=" in line
     }
     assert dependency_names == {"python", "PyYAML", "jsonschema", "referencing", "lxml"}
-    assert 'name = "drm-copilot-discovery"' in text
+    assert 'name = "drm-harness-discovery"' in text
     assert 'version = "2.0.0"' in text
     assert 'python = ">=3.11,<4.0"' in text
     assert 'build-backend = "poetry.core.masonry.api"' in text
@@ -99,7 +99,7 @@ def test_root_tooling_includes_the_local_runtime_for_types_and_coverage() -> Non
     text = (REPOSITORY / "pyproject.toml").read_text(encoding="utf-8")
     # Read the dependency declaration itself, not an unrelated path occurrence.
     dependency = next(
-        line for line in text.splitlines() if line.startswith("drm-copilot-discovery =")
+        line for line in text.splitlines() if line.startswith("drm-harness-discovery =")
     )
     assert 'path = "packages/discovery-runtime", develop = true' in dependency
     assert '"packages/discovery-runtime/src"' in text.split("[tool.coverage.run]", 1)[1]

@@ -8,14 +8,14 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from drm_copilot_discovery import gateway
-from drm_copilot_discovery.activation_store import ActivationStore
-from drm_copilot_discovery.gateway_host import (
+from drm_harness_discovery import gateway
+from drm_harness_discovery.activation_store import ActivationStore
+from drm_harness_discovery.gateway_host import (
     HostPrincipal,
     HostServiceIO,
     installed_host_io,
 )
-from drm_copilot_discovery.gateway_host_store import InstalledHostStore
+from drm_harness_discovery.gateway_host_store import InstalledHostStore
 
 from tests.discovery_runtime.gateway_host_test_support import (
     AGENT,

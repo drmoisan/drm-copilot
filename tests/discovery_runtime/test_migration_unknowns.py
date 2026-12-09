@@ -8,20 +8,20 @@ from hashlib import sha256
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import migration_conversion, migration_v1
-from drm_copilot_discovery.catalog import V1_KINDS
-from drm_copilot_discovery.migration_conversion import convert_artifact, legacy_features
-from drm_copilot_discovery.migration_models import (
+from drm_harness_discovery import migration_conversion, migration_v1
+from drm_harness_discovery.catalog import V1_KINDS
+from drm_harness_discovery.migration_conversion import convert_artifact, legacy_features
+from drm_harness_discovery.migration_models import (
     MIGRATION_EXTENSION,
     ConvertedArtifact,
     MigrationBinding,
     MigrationPlan,
     MigrationSource,
 )
-from drm_copilot_discovery.models import JsonObject, canonical_json
-from drm_copilot_discovery.mutation_plan import MutationError
-from drm_copilot_discovery.profile_v2 import parse_profile_v2
-from drm_copilot_discovery.schema_validation import validate_document
+from drm_harness_discovery.models import JsonObject, canonical_json
+from drm_harness_discovery.mutation_plan import MutationError
+from drm_harness_discovery.profile_v2 import parse_profile_v2
+from drm_harness_discovery.schema_validation import validate_document
 
 from tests.discovery_runtime.initialization_test_support import (
     initialization_catalog as initialization_catalog,

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery.catalog import CatalogError, schema_path
+from drm_harness_discovery.catalog import CatalogError, schema_path
 
 import scripts.dev_tools.validate_discovery_schema_artifacts as discovery_schema
 from tests.schemas.discovery.v2_schema_test_support import load_fixture

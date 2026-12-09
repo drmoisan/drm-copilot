@@ -1,0 +1,11 @@
+# Task Check [P4-T3] (self-review FAIL fix)
+
+Timestamp: 2026-12-06T12-44
+Command: sh SCRATCH/exec/issue-1256-tcprep.sh <worktree> SCRATCH/exec p4fix write (prettier --write then --check on the README and the README test; eslint and npm --prefix extensions/drm-harness run typecheck; launcher suites jest-extension, pytest (pending node 31 deselected), and pester -TestPath over the [P3-T3] README selection); pwsh -NoProfile -File scripts/product-rename/Invoke-ProductRename.ps1 -Surface extension -DryRun -ReportPath .dev/active/1256-drm-harness-extension-and-mcp-identity/evidence/other/rename-dry-run-post-apply.2026-12-06T12-43.md; pwsh -NoProfile -File scripts/product-rename/Invoke-ProductRenameGuard.ps1
+EXIT_CODE: 0
+Output Summary:
+- FAIL found: the README bullet for the previous-extension conflict case stated that the aliases are not registered when the previous extension is installed after the new extension activates. `registerLegacyCommandAliases` checks `getExtension` once at activation, and spec.md `## Constraints & Risks` requires the note to state that the previous extension's activation fails on its own ids in that session. The self-review files 2026-12-06T12-35 and 2026-12-06T12-36 marked the related rows PASS; the same finding is F1 of the concurrent review's remediation-inputs.2026-12-06T11-52.md.
+- Fix: `extensions/drm-harness/README.md` now has two bullets: when the previous extension is already installed at activation, the aliases are not registered; when it is installed after the new extension activates, its activation fails on its own command ids in that session (reload the window or uninstall it). `test/legacy-identity/readme-deprecation-note.test.ts` test `readme states the previous-extension conflict case` now requires exactly one line with `installed after the new extension activates` and that line to contain `activation fails on its own command ids`.
+- prettier 0, eslint 0, tsc 0; jest-extension 24 suites, 460 tests passed; pytest 424 passed; Pester exit 0 (wall-clock 256.89 s).
+- Post-fix dry run: exit 0, `Files changed` 0, `Occurrences` 0, `Path renames` 0, `## Cross-Surface References` `None.` (no README rewrite). Guard: exit 0, `PRODUCT_RENAME_GUARD_PASS: enforced=extension; full=false`.
+- Selection: the [P3-T3] selection (task-check.P3-T3.2026-12-06T11-34.md).

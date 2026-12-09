@@ -92,10 +92,10 @@ jobs:
     with:
       run-heavy: ${{ needs.changes.outputs.code != 'false' }}
 
-  drm-copilot-extension-tests:
+  drm-harness-extension-tests:
     needs: changes
     if: ${{ !cancelled() }}
-    uses: ./.github/workflows/_drm-copilot-extension-tests.yml
+    uses: ./.github/workflows/_drm-harness-extension-tests.yml
     with:
       run-heavy: ${{ needs.changes.outputs.code != 'false' }}
 
@@ -121,6 +121,9 @@ jobs:
       contents: read
     uses: ./.github/workflows/_harness-self-test.yml
 
+  product-rename-guard:
+    uses: ./.github/workflows/_product-rename-guard.yml
+
   ci-required-gate:
     name: CI Required Gate
     needs:
@@ -132,10 +135,11 @@ jobs:
       - build-check
       - poshqc
       - shell-coverage
-      - drm-copilot-extension-tests
+      - drm-harness-extension-tests
       - root-typescript-tests
       - npm-audit-gate
       - harness-self-test
+      - product-rename-guard
     if: always()
     runs-on: ubuntu-latest
     permissions:

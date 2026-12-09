@@ -17,7 +17,7 @@
 .NOTES
     PowerShell 7+. Functions only, with no StrictMode and no preference assignment.
     Dot-sourced by enforce-orchestration-preimplementation-gate-epic-scope.ps1.
-    Mirrored byte-identically under extensions/drm-copilot/resources/codex-and-agents-customizations/.
+    Mirrored byte-identically under extensions/drm-harness/resources/codex-and-agents-customizations/.
     AUTHORITY: PowerShell-authoritative. The epic readiness predicate has no reference implementation in another language, and this hook starts no interpreter process (issue #707, D15).
 #>
 

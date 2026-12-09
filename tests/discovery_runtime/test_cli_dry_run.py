@@ -10,10 +10,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import cli, service
-from drm_copilot_discovery.cli import CliPorts, run_cli
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.service_contracts import (
+from drm_harness_discovery import cli, service
+from drm_harness_discovery.cli import CliPorts, run_cli
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.service_contracts import (
     DiscoveryResult,
     ServiceArtifact,
     ServiceRuntimeError,
@@ -39,8 +39,8 @@ if TYPE_CHECKING:
     from datetime import datetime
     from typing import NoReturn, TextIO
 
-    from drm_copilot_discovery.repository_reader import RepositoryReader
-    from drm_copilot_discovery.service_contracts import ServiceIO
+    from drm_harness_discovery.repository_reader import RepositoryReader
+    from drm_harness_discovery.service_contracts import ServiceIO
 
     from tests.discovery_runtime.test_service import MemoryService
 

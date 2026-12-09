@@ -360,7 +360,7 @@ Describe 'inert default and fast path (AC-25 hook part, AC-33 worker part)' {
         @{ Case = 'an acknowledgement-set Bash call'; Payload = { Get-PassDownWorkerCall } }
         @{ Case = 'an acknowledgement-set Write'; Payload = { Get-PassDownWorkerCall -ToolName 'Write' -ToolInput @{ file_path = "$script:Item/src/a.ps1"; content = 'x' } } }
         @{ Case = 'an acknowledgement-set Edit'; Payload = { Get-PassDownWorkerCall -ToolName 'Edit' -ToolInput @{ file_path = "$script:Item/src/a.ps1"; old_string = 'a'; new_string = 'b' } } }
-        @{ Case = 'an acknowledgement-set mcp__ call'; Payload = { Get-PassDownWorkerCall -ToolName 'mcp__drm-copilot__run_poshqc_format' -ToolInput @{ workspace_root = $script:Item } } }
+        @{ Case = 'an acknowledgement-set mcp__ call'; Payload = { Get-PassDownWorkerCall -ToolName 'mcp__drm-harness__run_poshqc_format' -ToolInput @{ workspace_root = $script:Item } } }
         @{ Case = 'a decision-file write'; Payload = { Get-PassDownWorkerCall -ToolName 'Write' -ToolInput @{ file_path = (Get-PassDownDecisionPath); content = 'x' } } }
         @{ Case = 'a main-session valid first ledger append'; Payload = { @{ tool_name = 'Write'; cwd = $script:Session; tool_input = @{ file_path = $script:ItemLedgerPath; content = $script:Entry } } } }
     ) {

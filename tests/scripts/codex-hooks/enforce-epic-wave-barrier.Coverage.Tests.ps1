@@ -101,8 +101,8 @@ Describe 'Codex enforce-epic-wave-barrier coverage (issue #786)' {
         It 'classifies <Tool> as mutation <Expected>' -ForEach @(
             @{ Tool = 'Write'; Expected = $true },
             @{ Tool = 'mcp__other__write'; Expected = $true },
-            @{ Tool = 'mcp__drm-copilot__validate_plan'; Expected = $false },
-            @{ Tool = 'mcp__drm-copilot__promote'; Expected = $true },
+            @{ Tool = 'mcp__drm-harness__validate_plan'; Expected = $false },
+            @{ Tool = 'mcp__drm-harness__promote'; Expected = $true },
             @{ Tool = 'shell_command'; Expected = $true },
             @{ Tool = 'Read'; Expected = $false }
         ) {

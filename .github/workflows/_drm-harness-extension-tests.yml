@@ -1,0 +1,73 @@
+name: drm-harness Extension Tests (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      run-heavy:
+        description: "Run the heavy steps. ci.yml passes false only for a docs-only change scope."
+        required: false
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      run-heavy:
+        description: "Run the heavy steps. ci.yml passes false only for a docs-only change scope."
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  drm-harness-extension-tests:
+    name: drm-harness Extension Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+
+    steps:
+      - name: Check out repository
+        if: ${{ inputs.run-heavy }}
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        if: ${{ inputs.run-heavy }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26.13.0"
+          cache: npm
+          cache-dependency-path: extensions/drm-harness/package-lock.json
+
+      - name: Install extension dependencies
+        if: ${{ inputs.run-heavy }}
+        run: npm --prefix extensions/drm-harness ci
+
+      - name: Type-check extension source and test tree
+        if: ${{ inputs.run-heavy }}
+        run: npm --prefix extensions/drm-harness run typecheck
+
+      - name: Run extension unit/integration tests
+        if: ${{ inputs.run-heavy }}
+        run: npm --prefix extensions/drm-harness run test
+
+      - name: Compile extension for packaging
+        if: ${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}
+        shell: pwsh
+        run: |
+          npm --prefix extensions/drm-harness run compile
+          exit $LASTEXITCODE
+
+      - name: Package extension VSIX
+        if: ${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}
+        shell: pwsh
+        working-directory: extensions/drm-harness
+        run: |
+          New-Item -ItemType Directory -Force -Path ../../artifacts/vsix | Out-Null
+          npx --yes @vscode/vsce package --out ../../artifacts/vsix/ci-check.vsix
+          exit $LASTEXITCODE
+
+      - name: Verify packaged harness workflows
+        if: ${{ inputs.run-heavy && matrix.os == 'ubuntu-latest' }}
+        shell: pwsh
+        run: |
+          ./scripts/ci/Invoke-HarnessSelfTest.ps1 -Mode VerifyPackage -VsixPath artifacts/vsix/ci-check.vsix
+          exit $LASTEXITCODE

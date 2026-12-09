@@ -5,7 +5,7 @@
 .DESCRIPTION
     Asserts that every .claude/lib/parallel-admission PowerShell file (issue #1047)
     is listed in the paths array of the core pack manifest
-    (extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json)
+    (extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json)
     and ships a byte-identical bundled counterpart, so push-down delivers the
     admission entry point and both modules it imports under --packs core.
 
@@ -18,9 +18,9 @@ BeforeAll {
     # Resolve the repo root four levels up: parallel-admission -> claude-lib ->
     # scripts -> tests -> repo root.
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../../..").Path
-    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations/pack-manifests/core.json'
+    $manifestPath = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json'
     $script:ManifestPath = @((Get-Content -Path $manifestPath -Raw | ConvertFrom-Json).paths)
-    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-copilot/resources/claude-customizations'
+    $script:BundleRoot = Join-Path -Path $script:RepoRoot -ChildPath 'extensions/drm-harness/resources/claude-customizations'
 
     # Discover the library files from disk rather than restating them, so a file
     # added later cannot ship without also being listed. A missing directory

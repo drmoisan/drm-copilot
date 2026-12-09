@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from _pytest.monkeypatch import MonkeyPatch
 
 import pytest
-from drm_copilot_discovery.io import (
+from drm_harness_discovery.io import (
     ArtifactValidationError,
     read_artifact_text,
     validate_or_raise,

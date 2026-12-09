@@ -18,7 +18,7 @@ See .github/copilot-instructions.md first.
 Open .github/instructions/general-code-change.instructions.md.
 Use .github/skills/review-workflow/SKILL.md during review.
 Delegate to .github/agents/orchestrator.agent.md.
-Run drmCopilotExtension.collectPrContext before proceeding.
+Run drmHarnessExtension.collectPrContext before proceeding.
 """.strip()
 
     rewritten_text, applied_rewrites = rewrite_supported_automation_reference(
@@ -30,7 +30,7 @@ Run drmCopilotExtension.collectPrContext before proceeding.
     assert ".agents/skills/general-code-change/SKILL.md" in rewritten_text
     assert ".agents/skills/review-workflow/SKILL.md" in rewritten_text
     assert ".codex/agents/orchestrator.toml" in rewritten_text
-    assert "mcp__drmCopilotExtension__collect_pr_context" in rewritten_text
+    assert "mcp__drmHarnessExtension__collect_pr_context" in rewritten_text
     assert ".github/" not in rewritten_text
     assert applied_rewrites
     assert not detect_unresolved_runtime_reference(rewritten_text)

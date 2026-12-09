@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from drm_copilot_discovery.cli import run_installed_cli
+from drm_harness_discovery.cli import run_installed_cli
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

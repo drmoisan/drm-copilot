@@ -6,7 +6,7 @@
 
 ## Summary
 
-Issue #151 identified that the migration of `.github/instructions/*.md` policy files into `.claude/rules/*.md` was incomplete: six cross-cutting instruction files had no Claude-native mirrors, and two existing rule files were missing coverage thresholds. A prior agent session completed the majority of the fix without documentation. All 10 target `.claude/rules/` files now exist with correct content and frontmatter, both feature-review-workflow SKILL.md files include coverage enforcement, both agent files include Coverage Verification sections, and the root `package.json` has the `test:unit:coverage` script. The sole remaining gap is the bundled extension mirror `extensions/drm-copilot/resources/customizations/.github/agents/feature-review.agent.md`, which has 41 lines and is missing all content added to the root agent file (Coverage Verification, Constraints, Operating rules, and Phase A/B execution plan — 71 lines omitted).
+Issue #151 identified that the migration of `.github/instructions/*.md` policy files into `.claude/rules/*.md` was incomplete: six cross-cutting instruction files had no Claude-native mirrors, and two existing rule files were missing coverage thresholds. A prior agent session completed the majority of the fix without documentation. All 10 target `.claude/rules/` files now exist with correct content and frontmatter, both feature-review-workflow SKILL.md files include coverage enforcement, both agent files include Coverage Verification sections, and the root `package.json` has the `test:unit:coverage` script. The sole remaining gap is the bundled extension mirror `extensions/drm-harness/resources/customizations/.github/agents/feature-review.agent.md`, which has 41 lines and is missing all content added to the root agent file (Coverage Verification, Constraints, Operating rules, and Phase A/B execution plan — 71 lines omitted).
 
 ---
 
@@ -103,7 +103,7 @@ Issue #151 identified that the migration of `.github/instructions/*.md` policy f
 - **Frontmatter `paths`:** `"**/*.ps1"`, `"**/*.psm1"`, `"**/*.psd1"` — correct
 - **Coverage thresholds present:** Yes
 - **Verification evidence:** Testing Standards section contains: "Repository-wide line coverage must remain >= 80%.", "Any new module, class, or method must reach >= 90% coverage.", "Coverage regression on changed lines is a blocking finding."
-- **Ancillary gap (outside issue #151 scope):** Toolchain section uses `mcp__drmCopilotExtension__run_poshqc_format`, `mcp__drmCopilotExtension__run_poshqc_analyze`, and `mcp__drmCopilotExtension__run_poshqc_test`. Per repo memory, the canonical test function name is `mcp_drmcopilotext_run_poshqc_test`. This stale naming is a separate defect not covered by issue #151.
+- **Ancillary gap (outside issue #151 scope):** Toolchain section uses `mcp__drmHarnessExtension__run_poshqc_format`, `mcp__drmHarnessExtension__run_poshqc_analyze`, and `mcp__drmHarnessExtension__run_poshqc_test`. Per repo memory, the canonical test function name is `mcp_drmharnessext_run_poshqc_test`. This stale naming is a separate defect not covered by issue #151.
 
 ---
 
@@ -136,13 +136,13 @@ Issue #151 identified that the migration of `.github/instructions/*.md` policy f
 ### `package.json` — `test:unit:coverage` script
 
 - **Status:** Present in root `package.json` (line 18): `"test:unit:coverage": "node run-jest.cjs --coverage"`
-- **Note:** The spec referenced `extensions/drm-copilot/package.json` as the target, but the script was added to the root `package.json`. `extensions/drm-copilot/package.json` has `test:unit` but not `test:unit:coverage`. Since the TypeScript test runner (`run-jest.cjs`, `jest.config.cjs`) and coverage output (`coverage/`) reside at the repo root, the root `package.json` is the appropriate location. The `.claude/rules/typescript.md` coverage command (`npm run test:unit:coverage`) runs correctly from the root.
+- **Note:** The spec referenced `extensions/drm-harness/package.json` as the target, but the script was added to the root `package.json`. `extensions/drm-harness/package.json` has `test:unit` but not `test:unit:coverage`. Since the TypeScript test runner (`run-jest.cjs`, `jest.config.cjs`) and coverage output (`coverage/`) reside at the repo root, the root `package.json` is the appropriate location. The `.claude/rules/typescript.md` coverage command (`npm run test:unit:coverage`) runs correctly from the root.
 
 ---
 
 ## Bundled Extension Mirror Status
 
-### `extensions/drm-copilot/resources/customizations/.github/agents/feature-review.agent.md`
+### `extensions/drm-harness/resources/customizations/.github/agents/feature-review.agent.md`
 
 - **Line count:** 41 lines
 - **Root file line count:** 112 lines (`.github/agents/feature-review.agent.md`)
@@ -159,11 +159,11 @@ Issue #151 identified that the migration of `.github/instructions/*.md` policy f
 
 ## Remaining Gaps
 
-1. **`extensions/drm-copilot/resources/customizations/.github/agents/feature-review.agent.md` is not synchronized with the root.** The bundled mirror has 41 lines; the root has 112 lines. The mirror is missing the Coverage Verification section, Constraints, Operating rules, and Phase A/B execution plan. This is the only substantive remaining gap from the issue #151 fix scope. Fix: overwrite bundled mirror with root file content and verify files are identical.
+1. **`extensions/drm-harness/resources/customizations/.github/agents/feature-review.agent.md` is not synchronized with the root.** The bundled mirror has 41 lines; the root has 112 lines. The mirror is missing the Coverage Verification section, Constraints, Operating rules, and Phase A/B execution plan. This is the only substantive remaining gap from the issue #151 fix scope. Fix: overwrite bundled mirror with root file content and verify files are identical.
 
 2. **Minor: `.claude/rules/self-explanatory-code-commenting.md` does not explicitly state the prohibition on numbered notes** (`NOTE 1:`, `NOTE 2:`). The source instruction file includes this under a dedicated section. The `.claude/rules/` file omits it. This is a low-priority content gap that does not affect coverage enforcement or the primary bug fix.
 
-3. **Ancillary (outside issue #151 scope): `.claude/rules/powershell.md` uses stale MCP function names** (`mcp__drmCopilotExtension__*` instead of canonical `mcp_drmcopilotext_*`). This is a separate defect predating issue #151 and should be tracked independently.
+3. **Ancillary (outside issue #151 scope): `.claude/rules/powershell.md` uses stale MCP function names** (`mcp__drmHarnessExtension__*` instead of canonical `mcp_drmharnessext_*`). This is a separate defect predating issue #151 and should be tracked independently.
 
 ---
 
@@ -173,7 +173,7 @@ Based on verified remaining gaps, the following work remains to close issue #151
 
 ### Required
 
-1. **Synchronize the bundled extension mirror.** Overwrite `extensions/drm-copilot/resources/customizations/.github/agents/feature-review.agent.md` with the complete content of `.github/agents/feature-review.agent.md`. Verify byte-identical content after the update. This restores Coverage Verification, Constraints, Operating rules, and Phase A/B execution plan to the push-down payload.
+1. **Synchronize the bundled extension mirror.** Overwrite `extensions/drm-harness/resources/customizations/.github/agents/feature-review.agent.md` with the complete content of `.github/agents/feature-review.agent.md`. Verify byte-identical content after the update. This restores Coverage Verification, Constraints, Operating rules, and Phase A/B execution plan to the push-down payload.
 
 ### Optional (can be included in issue #151 or deferred)
 
@@ -181,4 +181,4 @@ Based on verified remaining gaps, the following work remains to close issue #151
 
 ### Out of scope for issue #151 (track separately)
 
-3. **Fix stale MCP function names in `.claude/rules/powershell.md`.** Update `mcp__drmCopilotExtension__run_poshqc_*` references to canonical `mcp_drmcopilotext_*`. This is a separate defect not introduced by issue #151.
+3. **Fix stale MCP function names in `.claude/rules/powershell.md`.** Update `mcp__drmHarnessExtension__run_poshqc_*` references to canonical `mcp_drmharnessext_*`. This is a separate defect not introduced by issue #151.

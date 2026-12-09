@@ -8,14 +8,14 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast
 
 import pytest
-from drm_copilot_discovery import gateway
-from drm_copilot_discovery.analyzer.registry import InstalledInventoryRegistry
-from drm_copilot_discovery.findings import Finding
-from drm_copilot_discovery.gateway_local import LocalServiceIO
-from drm_copilot_discovery.models import JsonObject, ParseLimits
-from drm_copilot_discovery.schema_validation import validate_document
-from drm_copilot_discovery.service_contracts import DiscoveryResult
-from drm_copilot_discovery.snapshot import InputManifest
+from drm_harness_discovery import gateway
+from drm_harness_discovery.analyzer.registry import InstalledInventoryRegistry
+from drm_harness_discovery.findings import Finding
+from drm_harness_discovery.gateway_local import LocalServiceIO
+from drm_harness_discovery.models import JsonObject, ParseLimits
+from drm_harness_discovery.schema_validation import validate_document
+from drm_harness_discovery.service_contracts import DiscoveryResult
+from drm_harness_discovery.snapshot import InputManifest
 
 from tests.discovery_runtime.mutation_test_support import capture
 from tests.discovery_runtime.test_activation_store import ConfigurationCase
@@ -28,12 +28,12 @@ if TYPE_CHECKING:
     from types import TracebackType
     from typing import BinaryIO, Literal
 
-    from drm_copilot_discovery.analyzer.registry import InventoryRegistry
-    from drm_copilot_discovery.catalog import SchemaCatalog
-    from drm_copilot_discovery.models import JsonValue
-    from drm_copilot_discovery.mutation_plan import CapturedWorkspace
-    from drm_copilot_discovery.repository_reader import RepositoryReader
-    from drm_copilot_discovery.service_contracts import Clock, ServiceIO
+    from drm_harness_discovery.analyzer.registry import InventoryRegistry
+    from drm_harness_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.models import JsonValue
+    from drm_harness_discovery.mutation_plan import CapturedWorkspace
+    from drm_harness_discovery.repository_reader import RepositoryReader
+    from drm_harness_discovery.service_contracts import Clock, ServiceIO
 
 REQUEST = b'{"operation":"doctor","mode":"structural"}'
 NOW = datetime(2026, 1, 1, tzinfo=UTC)
@@ -49,7 +49,7 @@ def installed_schema(
     memory-only effects; AssertionError on mismatch.
     """
     monkeypatch.setattr(
-        "drm_copilot_discovery.service_serialization.load_catalog",
+        "drm_harness_discovery.service_serialization.load_catalog",
         lambda: config_catalog,
     )
 
@@ -315,5 +315,5 @@ def fixed_deadline(monkeypatch: pytest.MonkeyPatch) -> list[MemoryDeadline]:
         timers.append(timer)
         return timer
 
-    monkeypatch.setattr("drm_copilot_discovery.gateway_local.threading.Timer", create)
+    monkeypatch.setattr("drm_harness_discovery.gateway_local.threading.Timer", create)
     return timers

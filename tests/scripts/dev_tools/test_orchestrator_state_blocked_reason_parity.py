@@ -4,7 +4,7 @@ Parametrize over every ``tests/fixtures/orchestrator_state_blocked_reason/*.json
 file and assert that the Python validator emits exactly the ``blocked_reason``
 errors the fixture records. The same corpus is asserted by the Jest suite
 ``orchestrator-state-blocked-reason-parity.test.ts`` (under
-``extensions/drm-copilot/test/lib/validate/``) and the Pester suite
+``extensions/drm-harness/test/lib/validate/``) and the Pester suite
 ``OrchestratorStateBlockedReason.Parity.Tests.ps1`` (under
 ``tests/scripts/claude-lib/orchestrator-state/``), so the corpus binds the
 three runtimes together. The pattern follows

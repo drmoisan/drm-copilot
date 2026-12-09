@@ -80,7 +80,7 @@ function Resolve-ExtensionProjectRoot {
 
         [Parameter()]
         [ValidateNotNullOrEmpty()]
-        [string]$RelativeExtensionPath = 'extensions\drm-copilot'
+        [string]$RelativeExtensionPath = 'extensions\drm-harness'
     )
 
     $joinProjectPath = {
@@ -404,7 +404,7 @@ function Invoke-SideloadedExtensionPublish {
     }
 
     $timestamp = Get-Date -Date (& $Now) -Format 'yyyyMMdd-HHmmss'
-    $vsixPath = Join-Path $VsixOutputDir ('drm-copilot-{0}.vsix' -f $timestamp)
+    $vsixPath = Join-Path $VsixOutputDir ('drm-harness-{0}.vsix' -f $timestamp)
 
     if (-not $SkipNpmCi) {
         if ($PSCmdlet.ShouldProcess($extensionProjectRoot, 'npm ci')) {

@@ -425,7 +425,7 @@ Describe 'bundled wrapper ScanFoldersJson transport' {
     It 'run-poshqc-format decodes ScanFoldersJson into string array input' {
         Remove-Item Env:\POSHQC_CAPTURED_SCAN_FOLDERS -ErrorAction SilentlyContinue
 
-        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-copilot/resources/templates/run-poshqc-format.ps1'
+        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-harness/resources/templates/run-poshqc-format.ps1'
 
         Mock -CommandName Import-Module -MockWith { }
         Mock -CommandName Invoke-PoshQCFormat -MockWith {
@@ -442,7 +442,7 @@ Describe 'bundled wrapper ScanFoldersJson transport' {
     It 'run-poshqc-analyze decodes ScanFoldersJson into string array input' {
         Remove-Item Env:\POSHQC_CAPTURED_SCAN_FOLDERS -ErrorAction SilentlyContinue
 
-        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-copilot/resources/templates/run-poshqc-analyze.ps1'
+        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-harness/resources/templates/run-poshqc-analyze.ps1'
 
         Mock -CommandName Import-Module -MockWith { }
         Mock -CommandName Invoke-PoshQCAnalyze -MockWith {
@@ -459,7 +459,7 @@ Describe 'bundled wrapper ScanFoldersJson transport' {
     It 'run-poshqc-test decodes ScanFoldersJson into string array input' {
         Remove-Item Env:\POSHQC_CAPTURED_SCAN_FOLDERS -ErrorAction SilentlyContinue
 
-        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-copilot/resources/templates/run-poshqc-test.ps1'
+        $wrapperPath = Join-Path $PSScriptRoot '../../../../extensions/drm-harness/resources/templates/run-poshqc-test.ps1'
 
         Mock -CommandName Import-Module -MockWith { }
         Mock -CommandName Invoke-PoshQCTest -MockWith {

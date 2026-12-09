@@ -77,7 +77,7 @@ Describe 'CiChangeScope.psm1 pure change-scope helpers' {
         }
 
         It 'Test-CiChangeScopeEventEligible returns FORK_PULL_REQUEST for a different head repository (AC-2)' {
-            $result = Test-CiChangeScopeEventEligible -EventName 'pull_request' -HeadRepository 'someone/drm-copilot' -Repository $script:Repository
+            $result = Test-CiChangeScopeEventEligible -EventName 'pull_request' -HeadRepository 'someone/drm-harness' -Repository $script:Repository
 
             $result | Should -BeExactly 'FORK_PULL_REQUEST' -Because 'a fork pull request always runs the full CI'
         }
@@ -271,7 +271,7 @@ Describe 'CiChangeScope.psm1 pure change-scope helpers' {
         }
 
         It 'Select-CiGreenBaseCandidates excludes runs from a foreign head repository (AC-5)' {
-            $json = ConvertTo-TestRunListJson -Runs @((Get-TestRunEntry -Id 900 -RunNumber 9), (Get-TestRunEntry -Id 901 -RunNumber 10 -HeadRepository 'someone/drm-copilot'))
+            $json = ConvertTo-TestRunListJson -Runs @((Get-TestRunEntry -Id 900 -RunNumber 9), (Get-TestRunEntry -Id 901 -RunNumber 10 -HeadRepository 'someone/drm-harness'))
 
             $result = @(Select-CiGreenBaseCandidates -RunsJson $json -CurrentRunId '1000' -Repository $script:Repository)
 

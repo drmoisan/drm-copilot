@@ -90,12 +90,12 @@ function Import-HarnessGenerationMatrix {
 function Get-HarnessBundlePath {
     <#
     .SYNOPSIS
-        Returns the bundle copy path under extensions/drm-copilot/resources/ of a generated target, or $null when the target has none.
+        Returns the bundle copy path under extensions/drm-harness/resources/ of a generated target, or $null when the target has none.
     #>
     [CmdletBinding()]
     [OutputType([string])]
     param([Parameter(Mandatory = $true)][string] $Path)
-    $resources = 'extensions/drm-copilot/resources'
+    $resources = 'extensions/drm-harness/resources'
     if ($Path -ceq '.mcp.json') { return "$resources/claude-dir-customizations/.mcp.json" }
     if ($Path.StartsWith('.claude/')) { return "$resources/claude-customizations/$Path" }
     if ($Path.StartsWith('.agents/') -or $Path.StartsWith('.codex/') -or $Path -ceq 'AGENTS.md') { return "$resources/codex-and-agents-customizations/$Path" }

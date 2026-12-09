@@ -1,7 +1,7 @@
 """Contract tests for bundled `.claude` customization resources.
 
 These tests require the bundled `.claude` payload at
-`extensions/drm-copilot/resources/claude-customizations/`, which exists in the
+`extensions/drm-harness/resources/claude-customizations/`, which exists in the
 repository, so they are expected to pass. The byte-identical mirror assertion
 exempts local-only runtime paths (`.claude/agent-memory/**`, `.claude/state/**`,
 `.claude/worktrees/**`, `.claude/settings.local.json`) through the shared helper.
@@ -24,7 +24,7 @@ from tests.scripts.dev_tools.push_down_handoff_test_support import (
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 BUNDLED_ROOT = (
-    REPO_ROOT / "extensions" / "drm-copilot" / "resources" / "claude-customizations"
+    REPO_ROOT / "extensions" / "drm-harness" / "resources" / "claude-customizations"
 )
 SCOPED_ROOTS: tuple[Path, ...] = (Path(".claude"),)
 REQUIRED_BUNDLED_FILES = (

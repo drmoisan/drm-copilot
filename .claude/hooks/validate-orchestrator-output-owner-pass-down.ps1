@@ -27,7 +27,7 @@
     PowerShell 7+. File reads go through Get-CheckpointFileContent, the stop hook's file seam,
     which the stop-hook suites already mock. The clock, the parent resolver, the child resolver,
     and the item-branch reader are functions that tests mock. Mirrored byte-identically under
-    extensions/drm-copilot/resources/claude-customizations/.
+    extensions/drm-harness/resources/claude-customizations/.
 #>
 
 function Get-OrchestratorOutputOwnerPassDownClock {

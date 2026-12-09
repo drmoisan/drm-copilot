@@ -44,7 +44,7 @@ TELEMETRY_FIELD = "observed_resolution"
 NO_TUNING_ROOTS: tuple[Path, ...] = (
     Path("scripts"),
     Path(".claude/lib"),
-    Path("extensions/drm-copilot/resources/claude-customizations/.claude/lib"),
+    Path("extensions/drm-harness/resources/claude-customizations/.claude/lib"),
 )
 NO_TUNING_SUFFIXES: tuple[str, ...] = (".py", ".ps1", ".psm1", ".sh")
 COMBINATION_LINE_PATTERN = re.compile(

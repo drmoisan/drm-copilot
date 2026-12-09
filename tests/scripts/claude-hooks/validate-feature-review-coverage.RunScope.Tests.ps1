@@ -276,7 +276,7 @@ Describe 'run-scope record documentation (issue #1228)' {
             return ($body -join "`n")
         }
 
-        $resources = 'extensions/drm-copilot/resources'
+        $resources = 'extensions/drm-harness/resources'
         $script:BriefCopy = @('.claude/skills', '.agents/skills', "$resources/claude-customizations/.claude/skills", "$resources/codex-and-agents-customizations/.agents/skills") | ForEach-Object { "$_/execution-environment/SKILL.md" }
         $script:PolicyCopy = @('.claude/skills', '.agents/skills', "$resources/claude-customizations/.claude/skills", "$resources/codex-and-agents-customizations/.agents/skills") | ForEach-Object { "$_/test-execution-policy/SKILL.md" }
     }
@@ -284,8 +284,8 @@ Describe 'run-scope record documentation (issue #1228)' {
     It 'RSCOPE-DOC-BRIEF: <_> names the run-scope record in its hook and test-execution sections' -ForEach @(
         '.claude/skills/execution-environment/SKILL.md'
         '.agents/skills/execution-environment/SKILL.md'
-        'extensions/drm-copilot/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
-        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
+        'extensions/drm-harness/resources/claude-customizations/.claude/skills/execution-environment/SKILL.md'
+        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/execution-environment/SKILL.md'
     ) {
         # Arrange
         $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot $_) -Raw
@@ -303,8 +303,8 @@ Describe 'run-scope record documentation (issue #1228)' {
     It 'RSCOPE-DOC-POLICY: <_> names the run-scope record in its run-scope subsection' -ForEach @(
         '.claude/skills/test-execution-policy/SKILL.md'
         '.agents/skills/test-execution-policy/SKILL.md'
-        'extensions/drm-copilot/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md'
-        'extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md'
+        'extensions/drm-harness/resources/claude-customizations/.claude/skills/test-execution-policy/SKILL.md'
+        'extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/test-execution-policy/SKILL.md'
     ) {
         # Arrange
         $text = Get-Content -LiteralPath (Join-Path $script:RepoRoot $_) -Raw

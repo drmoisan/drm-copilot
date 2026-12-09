@@ -192,7 +192,7 @@ RUN curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh \
 RUN PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin pipx install "poetry==${POETRY_VERSION}"
 
 # Set working directory
-WORKDIR /workspaces/drm-copilot
+WORKDIR /workspaces/drm-harness
 
 # Install the selected PowerShell modules for every container user.
 

@@ -6,17 +6,17 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, Protocol, cast
 
 import pytest
-from drm_copilot_discovery.analyzer import dependencies
-from drm_copilot_discovery.analyzer.dependencies import DependencyAnalyzer
-from drm_copilot_discovery.analyzer.dependency_inputs import (
+from drm_harness_discovery.analyzer import dependencies
+from drm_harness_discovery.analyzer.dependencies import DependencyAnalyzer
+from drm_harness_discovery.analyzer.dependency_inputs import (
     DependencyAnchor,
     DependencyInputError,
     DependencyLimits,
     DependencyResult,
 )
-from drm_copilot_discovery.analyzer.findings import pinned_matches
-from drm_copilot_discovery.analyzer.models import InventoryCapture, InventoryInput
-from drm_copilot_discovery.models import canonical_json
+from drm_harness_discovery.analyzer.findings import pinned_matches
+from drm_harness_discovery.analyzer.models import InventoryCapture, InventoryInput
+from drm_harness_discovery.models import canonical_json
 
 from tests.discovery_runtime.analyzer.test_dependencies import (
     codes,
@@ -30,7 +30,7 @@ from tests.discovery_runtime.analyzer.test_dotnet_projects import catalog as cat
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from drm_copilot_discovery.catalog import SchemaCatalog
+    from drm_harness_discovery.catalog import SchemaCatalog
 
 
 def test_all_diagnostics_and_error_fallbacks_share_output_limits(

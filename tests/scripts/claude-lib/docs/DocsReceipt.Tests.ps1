@@ -205,7 +205,7 @@ Describe 'Measure-DocsReceiptCount and New-DocsValidationReceipt' {
         foreach ($receipt in @($pass, $fail, $profilePass)) { Get-TestReceiptFindingCount -Receipt $receipt | Should -Be 0 }
         $pass['validation_result'] | Should -BeExactly 'pass'
         $fail['validation_result'] | Should -BeExactly 'fail'
-        $pass['writer']['tool'] | Should -BeExactly 'drm-copilot-docs'
+        $pass['writer']['tool'] | Should -BeExactly 'drm-harness-docs'
         $pass['writer']['version'] | Should -BeExactly '1.0.0'
         $pass['issued_at'] | Should -BeExactly '2026-03-01T12:00:00Z'
         $pass['revision'] | Should -BeExactly $script:Revision

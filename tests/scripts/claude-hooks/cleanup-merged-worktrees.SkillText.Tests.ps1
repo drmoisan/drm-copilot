@@ -68,7 +68,7 @@ Describe 'cleanup-merged-worktrees skill text (issue #1026)' {
 
     Context 'End-to-End Workflow step 4' {
         It 'names collect_pr_context with workspace_root set to the consolidation worktree' {
-            $script:Step4 | Should -Match ([regex]::Escape('`mcp__drm-copilot__collect_pr_context` using base branch `main` and `workspace_root` set to the consolidation worktree'))
+            $script:Step4 | Should -Match ([regex]::Escape('`mcp__drm-harness__collect_pr_context` using base branch `main` and `workspace_root` set to the consolidation worktree'))
         }
 
         It 'names the explicit head and base of the consolidation pull request' {

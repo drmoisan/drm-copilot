@@ -35,7 +35,7 @@ $script:ClassificationExistingDenialCase = @(
     @{ Id = 'ED-02'; Command = 'git add .'; Expected = $true }
     @{ Id = 'ED-03'; Command = 'git commit -m "test"'; Expected = $true }
     @{ Id = 'ED-04'; Command = 'poetry run black scripts --check'; Expected = $true }
-    @{ Id = 'ED-05'; Command = 'npm --prefix extensions/drm-copilot run test:unit -- --coverage'; Expected = $true }
+    @{ Id = 'ED-05'; Command = 'npm --prefix extensions/drm-harness run test:unit -- --coverage'; Expected = $true }
     @{ Id = 'ED-06'; Command = 'pwsh -NoProfile -Command "Invoke-Pester -Path tests/scripts/claude-hooks"'; Expected = $true }
     @{ Id = 'ED-07'; Command = 'git -C ../other-worktree add .'; Expected = $true }
     @{ Id = 'ED-08'; Command = 'git --git-dir=../other/.git commit -m wip'; Expected = $true }

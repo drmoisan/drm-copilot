@@ -1,7 +1,7 @@
 # Research: Remove All Secondary Git Worktrees — Issue #194
 
 **Date:** 2026-06-17
-**Feature:** VS Code command `drmCopilotExtension.removeAllWorktrees`
+**Feature:** VS Code command `drmHarnessExtension.removeAllWorktrees`
 **Canonical issue number:** 194
 
 ---
@@ -94,11 +94,11 @@ A prunable worktree's directory does not exist. `git worktree remove` without `-
 
 ### Existing command registration pattern (verified)
 
-All VS Code commands are registered in `activate()` in `extensions/drm-copilot/src/extension.ts` (lines 69–291) by calling `vscode.commands.registerCommand(id, asyncHandler)` and pushing the returned disposable into `context.subscriptions`. The pattern is:
+All VS Code commands are registered in `activate()` in `extensions/drm-harness/src/extension.ts` (lines 69–291) by calling `vscode.commands.registerCommand(id, asyncHandler)` and pushing the returned disposable into `context.subscriptions`. The pattern is:
 
 ```typescript
 const disposable = vscode.commands.registerCommand(
-  "drmCopilotExtension.<name>",
+  "drmHarnessExtension.<name>",
   async () => { /* handler body */ },
 );
 context.subscriptions.push(disposable);
@@ -191,7 +191,7 @@ Git invocation sequence:
 
 ### VS Code command handler (in `extension.ts`)
 
-Registered as `drmCopilotExtension.removeAllWorktrees`. Handler:
+Registered as `drmHarnessExtension.removeAllWorktrees`. Handler:
 1. `getWorkspaceRoot()`.
 2. `vscode.window.showWarningMessage("Remove all secondary git worktrees?", { modal: true }, "Remove All")` — return if user does not confirm.
 3. Run `removeAllSecondaryWorktrees(workspaceRoot, createGitRunner(), output)`.
@@ -207,7 +207,7 @@ The handler wraps the call in try/catch; if `removeAllSecondaryWorktrees` throws
 
 Per `jest.config.cjs` (line 4), tests match `<rootDir>/test/**/*.test.ts`. The new test file belongs at:
 
-`extensions/drm-copilot/test/remove-worktrees.test.ts`
+`extensions/drm-harness/test/remove-worktrees.test.ts`
 
 ### Pure module tests (`remove-worktrees.test.ts`)
 
@@ -229,7 +229,7 @@ The fake does not spawn processes; it resolves from the `responses` array in ord
 
 The existing harness in `test/extension-test-harness.ts` mocks `node:child_process`. Because `createGitRunner` uses `child_process.spawn`, the existing `childProcessMock.spawn` can be configured to return canned `createMockProcess(exitCode, stdout)` values. The handler test verifies:
 - Confirmation prompt cancellation returns without spawning git.
-- Happy path: `commandHandlers.get("drmCopilotExtension.removeAllWorktrees")` is registered.
+- Happy path: `commandHandlers.get("drmHarnessExtension.removeAllWorktrees")` is registered.
 - Error in `git worktree list` produces `showErrorMessage`.
 
 ---
@@ -240,12 +240,12 @@ Only extension-local files change. No `.claude/`, `.codex/`, or `.github/` runti
 
 | File | Change |
 |---|---|
-| `extensions/drm-copilot/src/remove-worktrees.ts` | New pure module |
-| `extensions/drm-copilot/src/remove-worktrees-runner.ts` | New I/O module with `GitRunner` and `removeAllSecondaryWorktrees` |
-| `extensions/drm-copilot/src/extension.ts` | Register `drmCopilotExtension.removeAllWorktrees` handler |
-| `extensions/drm-copilot/package.json` | Add entry under `contributes.commands` |
-| `extensions/drm-copilot/README.md` | Add command to command list and prose description |
-| `extensions/drm-copilot/test/remove-worktrees.test.ts` | Unit tests for pure module and runner orchestration |
+| `extensions/drm-harness/src/remove-worktrees.ts` | New pure module |
+| `extensions/drm-harness/src/remove-worktrees-runner.ts` | New I/O module with `GitRunner` and `removeAllSecondaryWorktrees` |
+| `extensions/drm-harness/src/extension.ts` | Register `drmHarnessExtension.removeAllWorktrees` handler |
+| `extensions/drm-harness/package.json` | Add entry under `contributes.commands` |
+| `extensions/drm-harness/README.md` | Add command to command list and prose description |
+| `extensions/drm-harness/test/remove-worktrees.test.ts` | Unit tests for pure module and runner orchestration |
 
 No new runtime dependencies. `node:child_process` is already used by `command-runtime.ts`.
 
@@ -267,11 +267,11 @@ No `git worktree prune` invocation. Prunable entries are reported as skipped.
 
 ### Output channel (logged via `output.appendLine`)
 
-- `[drmCopilotExtension.removeAllWorktrees] listing worktrees`
-- Per worktree: `[drmCopilotExtension.removeAllWorktrees] skipping <path>: <reason>` or `removing <path>`
-- Per successful remove: `[drmCopilotExtension.removeAllWorktrees] removed <path>`
-- Per failed remove: `[drmCopilotExtension.removeAllWorktrees] failed to remove <path>: <stderr>`
-- `[drmCopilotExtension.removeAllWorktrees] done: removed <N>, skipped <M>`
+- `[drmHarnessExtension.removeAllWorktrees] listing worktrees`
+- Per worktree: `[drmHarnessExtension.removeAllWorktrees] skipping <path>: <reason>` or `removing <path>`
+- Per successful remove: `[drmHarnessExtension.removeAllWorktrees] removed <path>`
+- Per failed remove: `[drmHarnessExtension.removeAllWorktrees] failed to remove <path>: <stderr>`
+- `[drmHarnessExtension.removeAllWorktrees] done: removed <N>, skipped <M>`
 
 ### VS Code notification
 
@@ -284,7 +284,7 @@ After completion, one `vscode.window.showInformationMessage` (all removed) or `v
 
 ## Automation Feasibility
 
-This feature is entirely local tooling within the VS Code extension. It touches no third-party UI, no external service, no CI pipeline, and no protected branch. All file changes are in `extensions/drm-copilot/` under TypeScript source and the extension manifest. There are no required human interaction steps. Full autonomous implementation is achievable.
+This feature is entirely local tooling within the VS Code extension. It touches no third-party UI, no external service, no CI pipeline, and no protected branch. All file changes are in `extensions/drm-harness/` under TypeScript source and the extension manifest. There are no required human interaction steps. Full autonomous implementation is achievable.
 
 ---
 

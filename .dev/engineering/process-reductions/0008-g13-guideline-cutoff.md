@@ -24,42 +24,42 @@ Result check: `docs/features/active/reduce-feature-cycle-time-with-revertible-le
 - `scripts/dev_tools/plan_gate_document.py`: canonical
 - `scripts/dev_tools/plan_gate_discrimination.py`: canonical
 - `scripts/dev_tools/validate_orchestration_artifacts.py`: canonical
-- `extensions/drm-copilot/src/lib/validate/plan-gate-document.ts`: canonical
-- `extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts`: canonical
-- `extensions/drm-copilot/src/lib/validate/orchestration-artifacts.ts`: canonical
+- `extensions/drm-harness/src/lib/validate/plan-gate-document.ts`: canonical
+- `extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts`: canonical
+- `extensions/drm-harness/src/lib/validate/orchestration-artifacts.ts`: canonical
 - `tests/scripts/dev_tools/test_plan_gate_guideline_cutoff.py`: created contract test
 - `tests/scripts/dev_tools/test_plan_gate_document_parity.py`: contract test
 - `tests/scripts/dev_tools/test_validate_orchestration_artifacts_plan_gates.py`: contract test
 - `tests/scripts/dev_tools/test_plan_gate_document_docs.py`: contract test
-- `extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts`: created contract test
-- `extensions/drm-copilot/test/lib/validate/plan-gate-document-parity.test.ts`: contract test
+- `extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts`: created contract test
+- `extensions/drm-harness/test/lib/validate/plan-gate-document-parity.test.ts`: contract test
 - `tests/scripts/claude-runtime/planning-contract-wording.Tests.ps1`: contract test
 - `.claude/rules/plan-acceptance-gates.md`: canonical
-- `extensions/drm-copilot/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/rules/plan-acceptance-gates.md`: byte-identical bundle copy
 - `.claude/skills/atomic-plan-contract/SKILL.md`: canonical
 - `.agents/skills/atomic-plan-contract/SKILL.md`: canonical
 - `.github/skills/atomic-plan-contract/SKILL.md`: canonical
-- `extensions/drm-copilot/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
-- `extensions/drm-copilot/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/customizations/.github/skills/atomic-plan-contract/SKILL.md`: byte-identical bundle copy
 - `.claude/agents/atomic-planner.md`: canonical
 - `.github/agents/atomic_planning.agent.md`: canonical
-- `extensions/drm-copilot/resources/claude-customizations/.claude/agents/atomic-planner.md`: byte-identical bundle copy
-- `extensions/drm-copilot/resources/customizations/.github/agents/atomic_planning.agent.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/claude-customizations/.claude/agents/atomic-planner.md`: byte-identical bundle copy
+- `extensions/drm-harness/resources/customizations/.github/agents/atomic_planning.agent.md`: byte-identical bundle copy
 - `docs/engineering/process-reductions/0008-g13-guideline-cutoff.md`: this entry
 - `docs/engineering/process-reductions/README.md`: index row
-- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-copilot/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
+- Issue #1032 retired the Copilot skill copies (the `skills` folder under `.github` and its bundle copy under `extensions/drm-harness/resources/customizations/`). In the same commit this entry's revert blocks and stored-patch sections for those copies were removed; a revert step that names one of those copies no longer applies.
 
 ## Stored Patch
 
-`patches/0008-g13-guideline-cutoff.patch` holds the reduction as one diff. It was generated as `git diff --cached --binary --no-renames HEAD` over the paths of `## Files Changed` other than the ledger folder, after the final cutoff pair was written, in the run that made the commit whose subject carries `reduction: 0008`. Its hunks therefore hold the final pair, and its two create hunks hold the two new test files. A later fix commit with `reduction: 0008` in its subject regenerated the patch to add the removal of the unreachable blocking arm of the G5 channel choice in `extensions/drm-copilot/src/lib/validate/plan-gate-discrimination.ts`; the regeneration diffed the same path set from the parent of the reduction commit against the fixed tree, so the patch still reverts the whole reduction in one apply.
+`patches/0008-g13-guideline-cutoff.patch` holds the reduction as one diff. It was generated as `git diff --cached --binary --no-renames HEAD` over the paths of `## Files Changed` other than the ledger folder, after the final cutoff pair was written, in the run that made the commit whose subject carries `reduction: 0008`. Its hunks therefore hold the final pair, and its two create hunks hold the two new test files. A later fix commit with `reduction: 0008` in its subject regenerated the patch to add the removal of the unreachable blocking arm of the G5 channel choice in `extensions/drm-harness/src/lib/validate/plan-gate-discrimination.ts`; the regeneration diffed the same path set from the parent of the reduction commit against the fixed tree, so the patch still reverts the whole reduction in one apply.
 
 The check of README `## Revert Order`: `0008` is the highest number, so it is reverted first, against the live tree, and its `git apply -R --check` runs there. It changes text in recorded regions of two older entries: the `**Size guideline.**` bullet of the six contract copies is a context line of hunks in `patches/0001-parallel-only-test-gates.patch`, and the planner clause of `.claude/agents/atomic-planner.md` and its bundle is a context line of hunks in both `patches/0001-parallel-only-test-gates.patch` and `patches/0006-test-suite-baseline-restored.patch`. No `Current` fence of `0001` to `0007` holds either line. Those hunks need no regeneration, because reverting `0008` first restores both lines byte-for-byte before the `0006` and `0001` turns.
 
 ## Revert Steps
 
-1. Apply the blocks: run `git apply -R` of `patches/0008-g13-guideline-cutoff.patch`, which restores every changed path and deletes `tests/scripts/dev_tools/test_plan_gate_guideline_cutoff.py` and `extensions/drm-copilot/test/lib/validate/plan-gate-guideline-cutoff.test.ts`; then remove the `0008` row from `README.md` and delete this entry. Revert this entry before `0006` and `0001`: the `**Size guideline.**` bullet is a context line of the `0001` hunks on the six contract copies, and the planner clause is a context line of the `0001` and `0006` hunks on `.claude/agents/atomic-planner.md` and its bundle. Reverting `0008` first restores both lines byte-for-byte, so those hunks apply again unchanged; regenerating them to carry `0008` text would make them fail once `0008` is reverted.
-2. Re-copy mirrors and bundles: copy `.claude/rules/plan-acceptance-gates.md`, the three `atomic-plan-contract` sources, `.claude/agents/atomic-planner.md`, and `.github/agents/atomic_planning.agent.md` to their six bundle paths under `extensions/drm-copilot/resources/`.
+1. Apply the blocks: run `git apply -R` of `patches/0008-g13-guideline-cutoff.patch`, which restores every changed path and deletes `tests/scripts/dev_tools/test_plan_gate_guideline_cutoff.py` and `extensions/drm-harness/test/lib/validate/plan-gate-guideline-cutoff.test.ts`; then remove the `0008` row from `README.md` and delete this entry. Revert this entry before `0006` and `0001`: the `**Size guideline.**` bullet is a context line of the `0001` hunks on the six contract copies, and the planner clause is a context line of the `0001` and `0006` hunks on `.claude/agents/atomic-planner.md` and its bundle. Reverting `0008` first restores both lines byte-for-byte, so those hunks apply again unchanged; regenerating them to carry `0008` text would make them fail once `0008` is reverted.
+2. Re-copy mirrors and bundles: copy `.claude/rules/plan-acceptance-gates.md`, the three `atomic-plan-contract` sources, `.claude/agents/atomic-planner.md`, and `.github/agents/atomic_planning.agent.md` to their six bundle paths under `extensions/drm-harness/resources/`.
 3. Regenerate Codex variants: not applicable, because no Codex base or variant states the guideline; still run `scripts/dev_tools/generate_codex_agent_variants.py` in module form with `--check`.
 4. Restore pinned hashes: not applicable, because no `PINNED_FROZEN_SURFACE_HASHES` entry covers these files.
 5. Restore contract-test literals: the patch restores `_RULE_TOKENS` and removes `test_cutoff_value_is_identical_in_rule_file_and_both_validators` in `test_plan_gate_document_docs.py`, restores the `g13` rows of `test_plan_gate_document_parity.py` and `plan-gate-document-parity.test.ts`, restores `test_plan_branch_builds_context_and_calls_two_channel_entry_point`, and removes the `PCW-SIZE-GUIDELINE-<Copy>` and `PCW-SIZE-AGENT-<Id>` row groups from `planning-contract-wording.Tests.ps1`.
