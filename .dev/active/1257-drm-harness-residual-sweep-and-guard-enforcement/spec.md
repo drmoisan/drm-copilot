@@ -82,7 +82,7 @@ Every criterion is stated on a tool output or a test result produced at executio
 - [x] Renamed test files keep consistent keys: `config/file-size-baseline.json`, `config/poshqc-shard-weights.json`, and `config/poshqc-leak-allowlist.json` entries that name a renamed path are rewritten by the tool, and the tests that read them (file-size policy gate, shard-weight, and leak-scan suites) pass.
 - [x] A whole-tree tool dry run after the apply reports no remaining changes.
 - [ ] The residual marker and then the full-enforcement marker are added only after the no-change run, and `Invoke-ProductRenameGuard.ps1` reports `PRODUCT_RENAME_GUARD_PASS` with `full=true` locally. The guard CI job result is pending integration CI.
-- [ ] Every test suite that reads residual content passes in the final QA run: the Pester shards (a single parallel `Invoke-PoshQCParallelTest` invocation), `pytest -n auto` (schema, handoff, blast-radius, build-identity, quality-tiers, and devcontainer contract suites), and the extension Jest parallel run (handoff, identity, and blast-radius suites). Full CI on the integration PR, including the Linux-only and case-sensitive-path checks, is pending integration CI (`child_ci: integration_only`).
+- [x] Every test suite that reads residual content passes in the final QA run: the Pester shards (a single parallel `Invoke-PoshQCParallelTest` invocation), `pytest -n auto` (schema, handoff, blast-radius, build-identity, quality-tiers, and devcontainer contract suites), and the extension Jest parallel run (handoff, identity, and blast-radius suites). Full CI on the integration PR, including the Linux-only and case-sensitive-path checks, is pending integration CI (`child_ci: integration_only`).
 
 ## Constraints & Risks
 
