@@ -42,7 +42,7 @@ After the surface children sweep their surfaces, the remainder of the tree (`sch
 - [x] The extension's old folder path forms are already rewritten before this run (X-3); the dry run shows none remaining outside exclusions.
 - [x] The workflow files `_drm-copilot-extension-tests.yml` and `ci.yml`, `scripts/ci/CiRequiredGate.psm1`, and `tests/scripts/workflows/**` are renamed together (X-6), and when required check names change, every copy of the `execution-environment` brief's `## CI Shape and Required Checks` section is updated in the same change.
 - [x] Staged discovery resources match their sources (the build script's check mode passes) and `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
-- [ ] A whole-tree tool run after the apply reports no remaining changes, and the guard in full-enforcement mode passes locally; the guard CI result is pending integration CI.
+- [x] A whole-tree tool run after the apply reports no remaining changes, and the guard in full-enforcement mode passes locally; the guard CI result is pending integration CI.
 - [ ] Every test suite that reads residual content passes in the final QA run (parallel runs only); full CI on the integration PR is pending integration CI.
 
 ## Non-Goals
