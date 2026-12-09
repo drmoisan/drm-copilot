@@ -13,13 +13,13 @@ The MCP `validate_orchestration_artifacts` TypeScript surface reports `ok: true`
 ## Environment
 
 - OS/version: Windows 11 Pro 10.0.26200
-- Command/flags used: `mcp__drm-copilot__validate_orchestration_artifacts` with `artifact_type: orchestrator-state` and `require_pr_creation_ready: true`, compared against `validate_orchestrator_state_text(text, require_pr_creation_ready=True)`
+- Command/flags used: `mcp__drm-harness__validate_orchestration_artifacts` with `artifact_type: orchestrator-state` and `require_pr_creation_ready: true`, compared against `validate_orchestrator_state_text(text, require_pr_creation_ready=True)`
 - Data source or fixture: `artifacts/orchestration/orchestrator-state.json` for issue 472 with `step8_status: "pending"` and `next_step: "S8_create_pr"`
 
 ## Steps to Reproduce
 
 1. Author an orchestrator-state checkpoint that satisfies every PR-creation-readiness condition except that `step8_status` is `"pending"`, with `next_step: "S8_create_pr"`.
-2. Call `mcp__drm-copilot__validate_orchestration_artifacts` with `artifact_type: "orchestrator-state"` and `require_pr_creation_ready: true`.
+2. Call `mcp__drm-harness__validate_orchestration_artifacts` with `artifact_type: "orchestrator-state"` and `require_pr_creation_ready: true`.
 3. Call `validate_orchestrator_state_text(text, require_pr_creation_ready=True)` against the identical file.
 4. Compare the two results.
 
@@ -71,12 +71,12 @@ Note the self-blocking shape of the condition: `next_step: "S8_create_pr"` with 
 The owner directive of 2026-08-15 sets the resolution direction: **no enforcement hook may use Python.** Every enforcement hook must be implemented in bash or PowerShell, and bash is preferred because the hook surface is migrating to bash long-term. That reframes this defect. The correct fix is not to add a third parity obligation across TypeScript, Python, and PowerShell; it is to remove the Python leg from the enforcement path entirely so the divergence has nowhere to occur.
 
 - [ ] Remove the Python deference from `.claude/lib/orchestrator-state/OrchestratorState.psm1`. The module already carries a complete PowerShell mirror of the readiness logic but calls `Test-PythonOrchestratorValidatorAvailable` and defers to the Python CLI whenever it is importable. Deleting that branch makes the hook enforce one implementation everywhere.
-- [ ] Preferred target per the directive: port the readiness logic to a bash library under `.claude/lib/bash/` and have the hook call that, so the enforcement path is identical in drm-copilot and in every destination.
+- [ ] Preferred target per the directive: port the readiness logic to a bash library under `.claude/lib/bash/` and have the hook call that, so the enforcement path is identical in drm-harness and in every destination.
 - [ ] Unit coverage areas: assert the hook returns the same verdict with and without a Python environment present. That is the assertion which would have caught this, and it is stronger than a TypeScript-versus-Python parity corpus.
 - [ ] Integration scenario to retest: a checkpoint with each blocking `stepN_status` value in turn must be rejected by the hook in an environment with no Python available.
 - [ ] Document the expected `step8_status` value during PR creation. `in_progress` clears the gate truthfully while a PR is being created; `pending` is self-blocking and `completed` would be false before the PR exists.
 
-Note that this is not only a drm-copilot concern. Because the module runs the Python validator here and the PowerShell mirror in a destination, the same hook enforces via a different implementation depending on the repository — which is the portability failure mode the directive is intended to prevent.
+Note that this is not only a drm-harness concern. Because the module runs the Python validator here and the PowerShell mirror in a destination, the same hook enforces via a different implementation depending on the repository — which is the portability failure mode the directive is intended to prevent.
 
 ## Next Step
 

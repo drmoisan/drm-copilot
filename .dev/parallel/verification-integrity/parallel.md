@@ -165,7 +165,7 @@ items:
         - "expected_exit_code:"
         - "int"
         - "matches**."
-        - "mcp__drm-copilot__collect_pr_context"
+        - "mcp__drm-harness__collect_pr_context"
         - "number"
         - "parsed"
         - "pr-context-service-call.ts:30"

@@ -17,8 +17,8 @@ against the published artifacts before installation:
 | Package | Version | Install |
 |---|---|---|
 | `drm_copilot_discovery-2.0.0-py3-none-any.whl` | 2.0.0 | `python -I -m pip install <published-path>/drm_copilot_discovery-2.0.0-py3-none-any.whl` |
-| `drm-copilot` VS Code extension | 1.1.22 | Install the VSIX; it registers the `drmCopilotMcpProvider` MCP server. |
-| `@danmoisan/drm-copilot-mcp` | 1.1.22 | `npx @danmoisan/drm-copilot-mcp` from the agent client's MCP configuration. |
+| `drm-harness` VS Code extension | 1.1.22 | Install the VSIX; it registers the `drmHarnessMcpProvider` MCP server. |
+| `@danmoisan/drm-harness-mcp` | 1.1.22 | `npx @danmoisan/drm-harness-mcp` from the agent client's MCP configuration. |
 
 Known limit of this release, recorded in the feature handoff: the installed runtime cannot
 mint a completion receipt (`finalize_discovery_agent` and agent-scoped `read_discovery_source`
@@ -35,7 +35,7 @@ repository's own `.venv` is the deterministic way to bind the runtime a host wil
 
 ```text
 <repo>/.venv/Scripts/python.exe -I -m pip install <published-path>/drm_copilot_discovery-2.0.0-py3-none-any.whl
-<repo>/.venv/Scripts/python.exe -I -m drm_copilot_discovery.cli doctor --workspace-root <repo>
+<repo>/.venv/Scripts/python.exe -I -m drm_harness_discovery.cli doctor --workspace-root <repo>
 ```
 
 (`<repo>/.venv/bin/python` on macOS and Linux.) The doctor must report the installed

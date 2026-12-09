@@ -231,7 +231,7 @@ the twelve pending paths before touching anything else.
 The 599 atomic plan embeds an absolute worktree path in every bash command:
 
 ```
-wsl -d Ubuntu -e bash -lc 'cd /mnt/c/Users/DanMoisan/repos/drm-copilot/.claude/worktrees/<agent-id> && ...'
+wsl -d Ubuntu -e bash -lc 'cd /mnt/c/Users/DanMoisan/repos/drm-harness/.claude/worktrees/<agent-id> && ...'
 ```
 
 A worktree id is ephemeral and changes on every relaunch, so each retry must rewrite the entire

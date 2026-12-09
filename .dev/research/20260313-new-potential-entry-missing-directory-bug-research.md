@@ -36,13 +36,13 @@
 
 ### Root Cause
 
-`Copy-Item -Force` overwrites an existing file but **does not create missing intermediate directories**. When a user runs `drmCopilotExtension.newPotentialEntry` against a workspace that does not yet contain a `docs/features/potential/` folder, the `Copy-Item` call at line 158 of the extension script fails with:
+`Copy-Item -Force` overwrites an existing file but **does not create missing intermediate directories**. When a user runs `drmHarnessExtension.newPotentialEntry` against a workspace that does not yet contain a `docs/features/potential/` folder, the `Copy-Item` call at line 158 of the extension script fails with:
 
 ```
 Could not find a part of the path 'C:\...\docs\features\potential\2026-03-13-<name>.md'
 ```
 
-This is distinct from the `drm-copilot` repo itself (which has the `potential/` folder), which is why the bug was not caught earlier — the dev-tools script and extension were always tested against a workspace that already had the directory.
+This is distinct from the `drm-harness` repo itself (which has the `potential/` folder), which is why the bug was not caught earlier — the dev-tools script and extension were always tested against a workspace that already had the directory.
 
 ### Cascade Failures
 

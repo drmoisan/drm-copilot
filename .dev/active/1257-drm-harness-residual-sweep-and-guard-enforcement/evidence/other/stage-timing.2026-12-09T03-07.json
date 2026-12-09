@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "S5_atomic_execution",
+    "attempt": 1,
+    "started_at": "2026-12-06T20:12:16Z",
+    "ended_at": "2026-12-06T21:53:23Z"
+  },
+  {
+    "stage": "S7_feature_review",
+    "attempt": 1,
+    "started_at": "2026-12-06T21:53:23Z",
+    "ended_at": "2026-12-06T22:05:51Z"
+  },
+  {
+    "stage": "remediation.cycle_1.plan",
+    "attempt": 1,
+    "started_at": "2026-12-06T22:05:51Z",
+    "ended_at": "2026-12-06T22:14:02Z"
+  },
+  {
+    "stage": "remediation.cycle_1.execute",
+    "attempt": 1,
+    "started_at": "2026-12-06T22:14:02Z",
+    "ended_at": "2026-12-09T02:43:03Z"
+  },
+  {
+    "stage": "remediation.cycle_1.reaudit",
+    "attempt": 1,
+    "started_at": "2026-12-09T02:43:03Z",
+    "ended_at": "2026-12-09T03:07:13Z"
+  }
+]

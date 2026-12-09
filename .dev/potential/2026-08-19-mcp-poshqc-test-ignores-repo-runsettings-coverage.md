@@ -7,7 +7,7 @@
 
 ## Summary
 
-`mcp__drm-copilot__run_poshqc_test` does not consume the repository's
+`mcp__drm-harness__run_poshqc_test` does not consume the repository's
 `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`. It resolves its own bundled copy from
 inside the published MCP package. Consequently any module registered in the repository's
 `CodeCoverage.Path` opt-in array is not measured when coverage is produced through the MCP tool, and
@@ -15,7 +15,7 @@ a coverage gate that relies on that path passes vacuously.
 
 ## Root cause
 
-`.mcp.json` runs the server as `npx -y @danmoisan/drm-copilot-mcp`. Its template
+`.mcp.json` runs the server as `npx -y @danmoisan/drm-harness-mcp`. Its template
 `resources/templates/run-poshqc-test.ps1` imports `..\powershell\PoshQC\PoshQC.psd1` from inside the
 published package, and `PoshQC.psm1:3` resolves `settings/pester.runsettings.psd1` relative to that
 module root. The repository copy is never read, so repository-side edits to `CodeCoverage.Path` have
@@ -23,11 +23,11 @@ no effect on an MCP-produced coverage run.
 
 ## Reproduction
 
-Observed in worktree `drm-copilot-wt/2026-08-19T08-39` during issue #491 preflight, using
+Observed in worktree `drm-harness-wt/2026-08-19T08-39` during issue #491 preflight, using
 `BlastRadiusNormalization.psm1` — a module registered in the repository runsettings by issue #489 —
 as the probe.
 
-1. Produce coverage through the MCP tool by calling `mcp__drm-copilot__run_poshqc_test`, then count
+1. Produce coverage through the MCP tool by calling `mcp__drm-harness__run_poshqc_test`, then count
    occurrences in the emitted report:
 
    ```

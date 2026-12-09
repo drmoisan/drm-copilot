@@ -35,14 +35,14 @@ After the surface children sweep their surfaces, the remainder of the tree (`sch
 
 ## Acceptance Criteria
 
-- [ ] The whole-tree dry-run report lists each `.dev/active` folder with its issue state (read at run time, read-only) and its include or exclude decision.
-- [ ] Open-issue `.dev/active/` folders are rewritten; closed-issue folders, `.dev/completed/`, `.dev/archive/`, `.dev/potential/promoted/`, the epic's own records, evidence under `.dev/active/*/evidence/`, and the runbook show no change against the merge base; no GitHub issue body is edited.
-- [ ] The run halts before the apply, with the finding recorded and no hand edit, when the tool data lacks the X-2 mapping rows or the X-1 protected spans, a required exclusion is missing from the tool, or the dry run reports an X-1 identifier as an occurrence to rewrite.
-- [ ] The dry-run report and the apply diff show no rewrite of any frozen X-1 identifier (the `urn:drm-copilot:` and `drm-copilot.dev/schemas/` identifiers, `semantic-tool:drm-copilot.`, the `drm-copilot/discovery` and `drm-copilot/test-execution` user-state segments, `drm-copilot.generation`, `drm-copilot.migration-v1`) and no rewrite of `drmoisan/drm-copilot` repository slug URLs, which keep the old name until the owner renames the repository.
-- [ ] The extension's old folder path forms are already rewritten before this run (X-3); the dry run shows none remaining outside exclusions.
-- [ ] The workflow files `_drm-copilot-extension-tests.yml` and `ci.yml`, `scripts/ci/CiRequiredGate.psm1`, and `tests/scripts/workflows/**` are renamed together (X-6), and when required check names change, every copy of the `execution-environment` brief's `## CI Shape and Required Checks` section is updated in the same change.
-- [ ] Staged discovery resources match their sources (the build script's check mode passes) and `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
-- [ ] A whole-tree tool run after the apply reports no remaining changes, and the guard in full-enforcement mode passes locally; the guard CI result is pending integration CI.
+- [x] The whole-tree dry-run report lists each `.dev/active` folder with its issue state (read at run time, read-only) and its include or exclude decision.
+- [x] Open-issue `.dev/active/` folders are rewritten; closed-issue folders, `.dev/completed/`, `.dev/archive/`, `.dev/potential/promoted/`, the epic's own records, evidence under `.dev/active/*/evidence/`, and the runbook show no change against the merge base; no GitHub issue body is edited.
+- [x] The run halts before the apply, with the finding recorded and no hand edit, when the tool data lacks the X-2 mapping rows or the X-1 protected spans, a required exclusion is missing from the tool, or the dry run reports an X-1 identifier as an occurrence to rewrite.
+- [x] The dry-run report and the apply diff show no rewrite of any frozen X-1 identifier (the `urn:drm-copilot:` and `drm-copilot.dev/schemas/` identifiers, `semantic-tool:drm-copilot.`, the `drm-copilot/discovery` and `drm-copilot/test-execution` user-state segments, `drm-copilot.generation`, `drm-copilot.migration-v1`) and no rewrite of `drmoisan/drm-copilot` repository slug URLs, which keep the old name until the owner renames the repository.
+- [x] The extension's old folder path forms are already rewritten before this run (X-3); the dry run shows none remaining outside exclusions.
+- [x] The workflow files `_drm-copilot-extension-tests.yml` and `ci.yml`, `scripts/ci/CiRequiredGate.psm1`, and `tests/scripts/workflows/**` are renamed together (X-6), and when required check names change, every copy of the `execution-environment` brief's `## CI Shape and Required Checks` section is updated in the same change.
+- [x] Staged discovery resources match their sources (the build script's check mode passes) and `Invoke-HarnessGeneration.ps1 -Check` reports no drift.
+- [x] A whole-tree tool run after the apply reports no remaining changes, and the guard in full-enforcement mode passes locally; the guard CI result is pending integration CI.
 - [ ] Every test suite that reads residual content passes in the final QA run (parallel runs only); full CI on the integration PR is pending integration CI.
 
 ## Non-Goals

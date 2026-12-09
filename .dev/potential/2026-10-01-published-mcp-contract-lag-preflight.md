@@ -7,7 +7,7 @@
 
 ## Problem / Why
 
-The Codex MCP transport is pinned to the repository's package version (`.codex/config.toml`, kept equal to `packages/mcp-server/package.json` `version` by a test). The package published under that version can predate repository validator and routing changes. Orchestration then fails validation for reasons no repository remediation can fix (issue #467: a Codex agent family added after `@danmoisan/drm-copilot-mcp@1.0.24` was published). The server reports its version only in the MCP `serverInfo` handshake, and nothing compares the published contract with the repository contract.
+The Codex MCP transport is pinned to the repository's package version (`.codex/config.toml`, kept equal to `packages/mcp-server/package.json` `version` by a test). The package published under that version can predate repository validator and routing changes. Orchestration then fails validation for reasons no repository remediation can fix (issue #467: a Codex agent family added after `@danmoisan/drm-harness-mcp@1.0.24` was published). The server reports its version only in the MCP `serverInfo` handshake, and nothing compares the published contract with the repository contract.
 
 ## Proposed Behavior
 
@@ -16,7 +16,7 @@ Detect the lag at orchestration startup and halt with `blocked_reason: "external
 ## Acceptance Criteria (early draft)
 
 - [ ] A deterministic contract fingerprint over `VALID_BLOCKED_REASONS`, `GENERATED_AGENT_FAMILIES`, the routing matrix, and the remediation-loop vocabularies (`REVIEW_VERDICTS`, `REMEDIABILITY_CLASSES`) is computed identically by a Python helper and by the TypeScript server.
-- [ ] An MCP tool returns the fingerprint and package version; `.codex/config.toml` `enabled_tools`, its bundle copy, and the `EXPECTED_DRM_COPILOT_TOOLS` test list are updated.
+- [ ] An MCP tool returns the fingerprint and package version; `.codex/config.toml` `enabled_tools`, its bundle copy, and the `EXPECTED_DRM_HARNESS_TOOLS` test list are updated.
 - [ ] An orchestrator S0 preflight in both orchestrate skills compares the two fingerprints and records a mismatch as an `external_dependency` halt with a `human_interaction` `halt` requirement naming the release action.
 - [ ] Tests cover fingerprint parity across runtimes and mismatch handling.
 

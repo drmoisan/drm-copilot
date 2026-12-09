@@ -190,7 +190,7 @@ Add to devcontainer.json:
 
 **Keep workspace on a fast path**
 - Local Docker mounts the host checkout directly, while Linux volumes hold `.venv` and all three `node_modules` directories. Host edits are visible without rebuilding. Prefer the WSL2 backend and a checkout in the WSL filesystem for faster source I/O.
-- The old `drm-copilot-workspace` volume is no longer used. Recover container-only changes from it before removing it.
+- The old `${localWorkspaceFolderBasename}-workspace` volume is no longer used. Recover container-only changes from it before removing it.
 
 **Rebuild after config changes**
 - `F1 → Dev Containers: Rebuild Container` to ensure extension set and mounts are applied.
@@ -365,13 +365,13 @@ docker exec -it <container-id> pwsh
 
 ### Inspect Container
 ```bash
-docker inspect drm-copilot-dev
+docker inspect drm-harness-dev
 ```
 
 ### Start Container Manually
 ```bash
-docker start drm-copilot-dev
-docker attach drm-copilot-dev
+docker start drm-harness-dev
+docker attach drm-harness-dev
 ```
 
 ---
@@ -387,12 +387,12 @@ docker ps -a
 
 **Container Resources**
 ```bash
-docker stats drm-copilot-dev
+docker stats drm-harness-dev
 ```
 
 **Docker Logs**
 ```bash
-docker logs drm-copilot-dev
+docker logs drm-harness-dev
 ```
 
 ### Documentation Links
@@ -416,12 +416,12 @@ If you encounter a bug specific to this dev container setup:
 
 **Remove Container**
 ```bash
-docker rm -f drm-copilot-dev
+docker rm -f drm-harness-dev
 ```
 
 **Remove Image**
 ```bash
-docker images | grep drm-copilot
+docker images | grep drm-harness
 docker rmi <image-id>
 ```
 

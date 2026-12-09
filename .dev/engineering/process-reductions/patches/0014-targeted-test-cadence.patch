@@ -233,8 +233,8 @@ index d764f7bb1..478a01b19 100644
 -Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass.
 +Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass. In a remediation gate, the test step runs the cycle's test selection in coverage mode (the selected test files appended to the test command, or `-TestPath` for the launcher `pester` suite); the full suite runs only in the final QA loop.
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
 @@ -41,7 +41,8 @@ Compare the final results to the Phase A baseline (the `Phase 0 baseline`), read
  - **PSScriptAnalyzer delta**: 0 new findings across the repository.
  - **Pester delta**: zero failures in the single gate run and 0 new failing tests against the baseline.
@@ -263,7 +263,7 @@ index 244063ac7..bd1727d69 100644
 +++ b/.agents/skills/powershell/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
- 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+ 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
  
 -Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
@@ -564,7 +564,7 @@ index fc8833627..7ee4aa793 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -83,7 +83,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -843,7 +843,7 @@ index e41a38af0..ae74c6923 100644
 +++ b/.claude/rules/powershell.md
 @@ -17,7 +17,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
- 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+ 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
  
 -Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
@@ -1092,8 +1092,8 @@ index 91da1c0d0..c33ff7d65 100644
 -Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass.
 +Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass. In a remediation gate, the test step runs the cycle's test selection in coverage mode (the selected test files appended to the test command, or `-TestPath` for the launcher `pester` suite); the full suite runs only in the final QA loop.
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
 @@ -41,7 +41,8 @@ Compare the final results to the Phase A baseline (the `Phase 0 baseline`), read
  - **PSScriptAnalyzer delta**: 0 new findings across the repository.
  - **Pester delta**: zero failures in the single gate run and 0 new failing tests against the baseline.
@@ -1384,7 +1384,7 @@ index 894d544b7..a193ab2c6 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -1406,7 +1406,7 @@ index c5cf51d24..4fbde9a08 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -1428,7 +1428,7 @@ index aad2f16af..470b5a4fc 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -1450,7 +1450,7 @@ index 3c01a287d..42f396538 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -1472,7 +1472,7 @@ index 2f2275efc..4ff1e53a9 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -1494,7 +1494,7 @@ index 37b6974c0..548dd61b1 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -2147,8 +2147,8 @@ index ba8a20bc4..ddf82f1d6 100644
  
 -Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
- 1) Format (`mcp__drm-copilot__run_poshqc_format`)
- 2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
+ 1) Format (`mcp__drm-harness__run_poshqc_format`)
+ 2) Analyze (`mcp__drm-harness__run_poshqc_analyze`)
  3) Test (one `Invoke-PoshQCParallelTest` run)
 diff --git a/.github/agents/powershell-atomic-planning.agent.md b/.github/agents/powershell-atomic-planning.agent.md
 index 6df535c56..69a63c87d 100644
@@ -2365,7 +2365,7 @@ index fc8833627..7ee4aa793 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -83,7 +83,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -2644,7 +2644,7 @@ index e41a38af0..ae74c6923 100644
 +++ b/extensions/drm-harness/resources/claude-customizations/.claude/rules/powershell.md
 @@ -17,7 +17,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
- 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+ 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
  
 -Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
@@ -2893,8 +2893,8 @@ index 91da1c0d0..c33ff7d65 100644
 -Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass.
 +Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass. In a remediation gate, the test step runs the cycle's test selection in coverage mode (the selected test files appended to the test command, or `-TestPath` for the launcher `pester` suite); the full suite runs only in the final QA loop.
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
 @@ -41,7 +41,8 @@ Compare the final results to the Phase A baseline (the `Phase 0 baseline`), read
  - **PSScriptAnalyzer delta**: 0 new findings across the repository.
  - **Pester delta**: zero failures in the single gate run and 0 new failing tests against the baseline.
@@ -3463,8 +3463,8 @@ index d764f7bb1..478a01b19 100644
 -Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass.
 +Run the full toolchain in this exact order. If any step fails or modifies files, fix the issue and restart from step 1. Do not stop the loop until all steps complete without errors in a single pass. In a remediation gate, the test step runs the cycle's test selection in coverage mode (the selected test files appended to the test command, or `-TestPath` for the launcher `pester` suite); the full suite runs only in the final QA loop.
  
- 1. `mcp__drm-copilot__run_poshqc_format`
- 2. `mcp__drm-copilot__run_poshqc_analyze`
+ 1. `mcp__drm-harness__run_poshqc_format`
+ 2. `mcp__drm-harness__run_poshqc_analyze`
 @@ -41,7 +41,8 @@ Compare the final results to the Phase A baseline (the `Phase 0 baseline`), read
  - **PSScriptAnalyzer delta**: 0 new findings across the repository.
  - **Pester delta**: zero failures in the single gate run and 0 new failing tests against the baseline.
@@ -3493,7 +3493,7 @@ index 244063ac7..bd1727d69 100644
 +++ b/extensions/drm-harness/resources/codex-and-agents-customizations/.agents/skills/powershell/SKILL.md
 @@ -14,7 +14,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
- 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+ 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
  
 -Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
@@ -3807,7 +3807,7 @@ index 894d544b7..a193ab2c6 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -3829,7 +3829,7 @@ index c5cf51d24..4fbde9a08 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -3851,7 +3851,7 @@ index aad2f16af..470b5a4fc 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -3873,7 +3873,7 @@ index 3c01a287d..42f396538 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -3895,7 +3895,7 @@ index 2f2275efc..4ff1e53a9 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -3917,7 +3917,7 @@ index 37b6974c0..548dd61b1 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -94,7 +94,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -4526,8 +4526,8 @@ index ba8a20bc4..ddf82f1d6 100644
  
 -Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Phase-gate and final-QA toolchain for PowerShell (each task runs a task check instead). Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.
- 1) Format (`mcp__drm-copilot__run_poshqc_format`)
- 2) Analyze (`mcp__drm-copilot__run_poshqc_analyze`)
+ 1) Format (`mcp__drm-harness__run_poshqc_format`)
+ 2) Analyze (`mcp__drm-harness__run_poshqc_analyze`)
  3) Test (one `Invoke-PoshQCParallelTest` run)
 diff --git a/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md b/extensions/drm-harness/resources/customizations/.github/agents/powershell-atomic-planning.agent.md
 index 6df535c56..69a63c87d 100644
@@ -4718,7 +4718,7 @@ index 5724e2983..c80b24742 100644
  
  `[expect-fail]` tasks: a failing test is the expected outcome for that task only. Formatting, linting, and type checks remain normal pass/fail gates unless the task text explicitly waives them. See `atomic-plan-contract` for full `[expect-fail]` evidence requirements.
 @@ -48,7 +48,7 @@ Use the scoped tool patterns for quality gates:
- - **PowerShell**: MCP server functions (`mcp__drm-copilot__run_poshqc_format`, `mcp__drm-copilot__run_poshqc_analyze`, `mcp__drm-copilot__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
+ - **PowerShell**: MCP server functions (`mcp__drm-harness__run_poshqc_format`, `mcp__drm-harness__run_poshqc_analyze`, `mcp__drm-harness__run_poshqc_analyze_autofix`), and one `Invoke-PoshQCParallelTest` run as the Pester gate through the launcher `pester` suite (`sh .claude/skills/test-execution-policy/scripts/run-test-suite.sh pester`)
  - **Git**: `git diff`, `git status`, `git log`
  
 -Run toolchain in order: format, lint, type-check, test. Restart from step 1 if any step fails or changes files. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
@@ -4933,7 +4933,7 @@ index 97ccb9806..5771563fc 100644
 +++ b/scripts/harness-generation/sources/rules/powershell.md
 @@ -12,7 +12,7 @@ This rule file summarizes the PowerShell-specific policies for this repository.
  3. **Type checking**: Not applicable for PowerShell; skip to testing.
- 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-copilot__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
+ 4. **Testing — Pester (v6.x)**: Run tests via MCP. MCP command: `mcp__drm-harness__run_poshqc_test`. Use repo config at `scripts/powershell/PoshQC/settings/pester.runsettings.psd1`.
  
 -Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: a task check after each task, and the full toolchain loop at each phase gate and in the final QA loop.
 +Run the toolchain in order: format → analyze → test. Restart from step 1 if any step fails or changes files. Use the MCP server functions; do not substitute VS Code task wrappers. Test cadence follows `## Test Cadence (Mandatory)` in the `atomic-plan-contract` skill: the full test suite runs only at the `Phase 0 baseline` and in the final QA loop, a task check runs its test selection after each task, and each phase gate runs its unit stage over the union of the test selections of the phase's tasks.

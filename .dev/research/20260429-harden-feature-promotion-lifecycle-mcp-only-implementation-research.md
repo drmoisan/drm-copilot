@@ -6,37 +6,37 @@
 
 ### File Analysis
 
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\prompts\research-issue.prompt.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\prompts\research-issue.prompt.md`
   - Requires one research artifact under `artifacts/research/` using the Task Researcher template, a single final recommendation, brief rejected alternatives, explicit implementation hooks, risks, and verification guidance.
-- `c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-04-29-harden-feature-promotion-lifecycle-mcp-only-168\issue.md`
+- `c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-04-29-harden-feature-promotion-lifecycle-mcp-only-168\issue.md`
   - Defines the feature scope: make the Claude-side `feature-promotion-lifecycle` skill MCP-only for agent sessions, add a Bash pre-tool guard for promotion-script bypass attempts, and document/validate `delegation_receipts.promotion.{potential_entry,issue,feature_folder}` without changing the MCP server or underlying promotion modules.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\skills\feature-promotion-lifecycle\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\skills\feature-promotion-lifecycle\SKILL.md`
   - Current Claude-side skill still documents fallback script sequences (`scripts/dev_tools`, `scripts/dev-tools`, `poetry run python -m scripts.dev_tools...`) and therefore does not yet enforce MCP-only guidance for agent sessions.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\settings.json`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\settings.json`
   - Current project settings already register a `PreToolUse` Bash hook via `pwsh -NoProfile -File .claude/hooks/validate-bash.ps1`, allow broad `Bash(poetry run *)` and `Bash(pwsh *)`, and list the promotion MCP tools in `permissions.allow`.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\hooks\validate-bash.ps1`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\hooks\validate-bash.ps1`
   - Existing Bash hook is a simple pattern scanner for destructive commands. It reads `CLAUDE_TOOL_INPUT`, emits `Write-Error`, and exits `1`; it does not follow the richer ordered-dictionary/JSON decision pattern used by the newer `.claude/hooks/*.ps1` files.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\hooks\enforce-evidence-locations.ps1`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\hooks\enforce-evidence-locations.ps1`
   - Establishes the current repo hook convention for policy gates: parse `CLAUDE_TOOL_INPUT`, expose reusable helper functions, support dot-sourcing in tests, emit JSON `{"decision":"block"|"allow"}` on stdout, and reserve exit `1` for hard failures.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\hooks\enforce-python-batch-budget.ps1`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\hooks\enforce-python-batch-budget.ps1`
   - Confirms the same reusable-hook pattern for more complex logic: helper functions, JSON allow/block response, optional state persistence, and an explicit entrypoint that can be exercised independently in tests.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\skills\csharp-orchestration-state-machine\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\skills\csharp-orchestration-state-machine\SKILL.md`
   - Documents checkpoint field conventions for language-specific orchestration states, but only for `csharp-orchestrator-state.json`; it does not cover the main `artifacts/orchestration/orchestrator-state.json` file used by the Claude main-thread orchestrator.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\skills\powershell-orchestration-state-machine\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\skills\powershell-orchestration-state-machine\SKILL.md`
   - Matches the C# state-machine pattern and likewise does not define nested receipt namespaces for the main orchestrator checkpoint.
-- `c:\Users\DanMoisan\repos\drm-copilot\.claude\agents\orchestrator.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.claude\agents\orchestrator.md`
   - This is the Claude-side runtime contract for the main orchestrator checkpoint. It names the canonical file `artifacts/orchestration/orchestrator-state.json` and already lists `delegation_receipts` as a required persisted field, but it does not enumerate the nested `promotion` receipt keys.
-- `c:\Users\DanMoisan\repos\drm-copilot\.github\prompts\orchestrate-work.prompt.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.github\prompts\orchestrate-work.prompt.md`
   - Requires persistence in `artifacts/orchestration/orchestrator-state.json` and reporting of promotion lifecycle variables, reinforcing that the main orchestrator checkpoint is a first-class contract surface.
-- `c:\Users\DanMoisan\repos\drm-copilot\scripts\dev_tools\validate_orchestration_artifacts.py`
+- `c:\Users\DanMoisan\repos\drm-harness\scripts\dev_tools\validate_orchestration_artifacts.py`
   - This is the only fail-closed schema validator for orchestration artifacts. It currently requires `delegation_receipts` to be a list of agent receipt objects and therefore does not validate or accept the nested `delegation_receipts.promotion.*` structure requested by the issue.
-- `c:\Users\DanMoisan\repos\drm-copilot\artifacts\orchestration\orchestrator-state.json`
+- `c:\Users\DanMoisan\repos\drm-harness\artifacts\orchestration\orchestrator-state.json`
   - The live checkpoint already stores `delegation_receipts` as an object with a `promotion` namespace containing `potential_entry`, `issue`, and `feature_folder`, so the persisted runtime shape has already diverged from the validator’s list-only expectation.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_validate_orchestration_artifacts.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_validate_orchestration_artifacts.py`
   - Current validator tests only cover the legacy list-based `delegation_receipts` shape and therefore need additive coverage if nested promotion receipts become part of the formal contract.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_orchestration_guardrail_contracts.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_orchestration_guardrail_contracts.py`
   - Existing contract tests show the repository pattern for enforcement-by-wording: test files under `tests/scripts/dev_tools/` assert required fragments in orchestration skills and agents.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_push_down_claude_resource_contracts.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_push_down_claude_resource_contracts.py`
   - Existing parity tests treat repo `.claude` files as the source for the bundled Claude customization payload. Changes to `.claude/settings.json` or `.claude/skills/...` have downstream bundle parity implications even when the runtime source of truth remains the root `.claude` tree.
 
 ### Code Search Results

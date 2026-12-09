@@ -386,18 +386,18 @@ Describe 'Resolve-ProjectRepoRoot' {
         $actual | Should -BeExactly $expected
     }
 
-    It 'returns the drm-copilot project target path under the workspace' {
+    It 'returns the drm-harness project target path under the workspace' {
         Mock -CommandName Test-Path -ModuleName HostBootstrapWorkspace -MockWith { $false }
-        $projects = @([pscustomobject]@{ name = 'drm-copilot'; url = 'https://example.invalid/drm-copilot.git'; targetPath = 'custom-dir' })
+        $projects = @([pscustomobject]@{ name = 'drm-harness'; url = 'https://example.invalid/drm-harness.git'; targetPath = 'custom-dir' })
 
         Resolve-ProjectRepoRoot -RepoRootPath '' -WorkspaceRootPath $script:Ws -Projects $projects | Should -BeExactly (Join-Path $script:Ws 'custom-dir')
     }
 
-    It 'falls back to the drm-copilot folder name when the project target path is empty' {
+    It 'falls back to the drm-harness folder name when the project target path is empty' {
         Mock -CommandName Test-Path -ModuleName HostBootstrapWorkspace -MockWith { $false }
-        $projects = @([pscustomobject]@{ name = 'drm-copilot'; url = 'https://example.invalid/drm-copilot.git'; targetPath = '' })
+        $projects = @([pscustomobject]@{ name = 'drm-harness'; url = 'https://example.invalid/drm-harness.git'; targetPath = '' })
 
-        Resolve-ProjectRepoRoot -RepoRootPath '' -WorkspaceRootPath $script:Ws -Projects $projects | Should -BeExactly (Join-Path $script:Ws 'drm-copilot')
+        Resolve-ProjectRepoRoot -RepoRootPath '' -WorkspaceRootPath $script:Ws -Projects $projects | Should -BeExactly (Join-Path $script:Ws 'drm-harness')
     }
 
     It 'returns an empty string when no root can be resolved' {

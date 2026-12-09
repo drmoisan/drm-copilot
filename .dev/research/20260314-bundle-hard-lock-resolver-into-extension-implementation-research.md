@@ -6,49 +6,49 @@
 
 ### File Analysis
 
-- c:\Users\DanMoisan\repos\drm-copilot\.github\prompts\research-issue.prompt.md
+- c:\Users\DanMoisan\repos\drm-harness\.github\prompts\research-issue.prompt.md
   - Governs this task and requires a single recommendation, brief rejected alternatives, and exact use of the Task Researcher template.
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\issue.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\issue.md
   - Defines the feature objective: add an extension command that resolves the hard-lock prompt through a thin bundled wrapper while keeping the root Python script and prompt template as the authoring source of truth.
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\spec.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\spec.md
   - Confirms acceptance criteria, explicit non-repo-workspace requirement, and the need to preserve current execute-flow behavior without duplicating business logic inside the extension.
-- c:\Users\DanMoisan\repos\drm-copilot\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\user-story.md
+- c:\Users\DanMoisan\repos\drm-harness\docs\features\active\2026-03-14-bundle-hard-lock-resolver-into-extension-103\user-story.md
   - Repeats the thin-wrapper requirement and makes the execute-template bundle requirement explicit.
-- c:\Users\DanMoisan\repos\drm-copilot\scripts\dev_tools\resolve_hard_lock_prompt.py
+- c:\Users\DanMoisan\repos\drm-harness\scripts\dev_tools\resolve_hard_lock_prompt.py
   - Current source-of-truth resolver already supports `--target`, `--workspace`, and `--template-kind`; it resolves `${plan-path}`, `${work-mode}`, and `${fallback-reason}` but currently hardcodes template lookup to `<workspace>/.github/codex/<template-name>`.
-- c:\Users\DanMoisan\repos\drm-copilot\.github\codex\execute-hard-lock.prompt.md
+- c:\Users\DanMoisan\repos\drm-harness\.github\codex\execute-hard-lock.prompt.md
   - Canonical execute hard-lock prompt template consumed by the resolver today.
-- c:\Users\DanMoisan\repos\drm-copilot\.github\codex\resume-hard-lock.prompt.md
+- c:\Users\DanMoisan\repos\drm-harness\.github\codex\resume-hard-lock.prompt.md
   - Canonical sibling template already supported by `--template-kind resume`, making resume parity a real packaging consideration even if the first command only exposes execute.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\src\extension.ts
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\src\extension.ts
   - Live command handlers follow a repeated pattern: gather user inputs, compute bundled resource roots when needed, and call `executeBundledScript(...)` with a wrapper under `resources/templates/`; no hard-lock command exists yet.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\src\command-runtime.ts
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\src\command-runtime.ts
   - Confirms the extension already resolves resource files with `vscode.Uri.joinPath(context.extensionUri, relativePath)`, probes runtimes, and executes subprocesses in the active workspace `cwd`.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\templates\potential_to_issue.py
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\templates\potential_to_issue.py
   - Thin wrapper pattern: prepend `resources/scripts` to `sys.path`, import `dev_tools.*`, and delegate without reimplementing business logic.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\templates\new_active_feature_folder.py
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\templates\new_active_feature_folder.py
   - Thin wrapper pattern plus resource-root injection precedent: computes bundled feature-template root and appends `--template-root` before delegating.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\scripts\dev_tools\potential_to_issue.py
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\scripts\dev_tools\potential_to_issue.py
   - Bundled Python logic modules are import-rewritten copies that import `dev_tools.*`, not `scripts.dev_tools.*`.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\scripts\dev_tools\new_active_feature_folder.py
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\scripts\dev_tools\new_active_feature_folder.py
   - Bundled package root exposes copied logic and helper modules under `resources/scripts/dev_tools/`.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\scripts\dev_tools\prompt_mode_contract.py
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\scripts\dev_tools\prompt_mode_contract.py
   - Shared dependency is already bundled once and reused by multiple extension-side Python workflows, which is the same dependency shape the hard-lock resolver needs.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\package.json
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\package.json
   - The extension manifest contributes command palette entries directly; adding a hard-lock command requires a new `contributes.commands` item, but no legacy `activationEvents` entry is necessary for the current `engines.vscode` range.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\.vscodeignore
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\.vscodeignore
   - The package ignores `src/**`, `test/**`, artifacts, coverage, and TypeScript configs, but does not ignore `resources/**`, so newly added bundled scripts/templates/customizations will ship automatically.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\README.md
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\README.md
   - Documents the current execution model: extension commands run bundled resource files in the active workspace; this feature should fit that documented model.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\test\extension.potential-to-issue.test.ts
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\test\extension.potential-to-issue.test.ts
   - Existing Jest tests verify command registration, prompt wiring, and exact spawned argv for the bundled wrapper path.
-- c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\test\extension.new-active-feature-folder.test.ts
+- c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\test\extension.new-active-feature-folder.test.ts
   - Existing Jest tests verify the same wrapper/argv contract for a command that also injects a bundled template root.
-- c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_resolve_hard_lock_prompt.py
+- c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_resolve_hard_lock_prompt.py
   - Current Python coverage already verifies path normalization, work-mode fallback behavior, execute-template lookup, resume-template lookup, clipboard best-effort behavior, and CLI handling; this is the strongest evidence that the resolver should be generalized rather than reimplemented.
-- c:\Users\DanMoisan\repos\drm-copilot\artifacts\research\20260301-scaffold-extension-extension-side-execution-research.md
+- c:\Users\DanMoisan\repos\drm-harness\artifacts\research\20260301-scaffold-extension-extension-side-execution-research.md
   - Prior research established the extension-side execution foundation: bundled resources should be located with `extensionUri`, run in workspace context, and never be copied into the workspace root.
-- c:\Users\DanMoisan\repos\drm-copilot\artifacts\research\20260311-expose-placeholder-commands-implementation-research.md
+- c:\Users\DanMoisan\repos\drm-harness\artifacts\research\20260311-expose-placeholder-commands-implementation-research.md
   - Prior research documents the exact bundled-script pattern now used in production: thin wrapper in `resources/templates/`, import-rewritten logic under `resources/scripts/dev_tools/`, and shared helper modules bundled once.
 
 ### Code Search Results
@@ -167,8 +167,8 @@ This is the same design family already used by bundled feature-template workflow
   "contributes": {
     "commands": [
       {
-        "command": "drmCopilotExtension.resolveExecuteHardLockPrompt",
-        "title": "drm-copilot: Resolve Execute Hard-Lock Prompt"
+        "command": "drmHarnessExtension.resolveExecuteHardLockPrompt",
+        "title": "drm-harness: Resolve Execute Hard-Lock Prompt"
       }
     ]
   }
@@ -223,7 +223,7 @@ Recommended concrete design:
 
 5. **Extension command wiring**
    - In `extensions/drm-harness/src/extension.ts`, add a helper that resolves an active plan path or prompts the user with `showOpenDialog` rooted under `docs/features/active`.
-   - Register `drmCopilotExtension.resolveExecuteHardLockPrompt`.
+   - Register `drmHarnessExtension.resolveExecuteHardLockPrompt`.
    - Pass `--target <selected-plan>` and `--workspace <workspaceRoot>` to `executeBundledScript(...)` with bundled wrapper `resources/templates/resolve_hard_lock_prompt.py`.
    - Do not pass `--template-root` from TypeScript; keep that responsibility in the wrapper so the command surface stays small and the wrapper remains the extension/bundling adapter.
 

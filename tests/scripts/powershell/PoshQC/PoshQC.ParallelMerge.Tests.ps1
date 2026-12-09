@@ -128,7 +128,7 @@ Describe 'ConvertTo-PoshQCShardWeight and Export-PoshQCShardWeight' {
     It 'PM09-WEIGHTS-NORMALIZE-ABSOLUTE-PATHS keys files by the repository-relative path from the first tests or scripts segment' {
         # Arrange
         $report = & $script:NewJunit @(
-            @{ Name = 'D:\a\drm-copilot\drm-copilot\tests\scripts\x.Tests.ps1'; Tests = 1; Failures = 0; Time = '1' },
+            @{ Name = 'D:\a\drm-harness\drm-harness\tests\scripts\x.Tests.ps1'; Tests = 1; Failures = 0; Time = '1' },
             @{ Name = '/home/runner/work/repo/scripts/tools/y.Tests.ps1'; Tests = 1; Failures = 0; Time = '2' },
             @{ Name = 'C:\elsewhere\z.Tests.ps1'; Tests = 1; Failures = 0; Time = '3' }
         ) '6'

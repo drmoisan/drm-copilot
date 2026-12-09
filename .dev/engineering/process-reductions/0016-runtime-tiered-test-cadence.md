@@ -737,7 +737,7 @@ The tier of each suite comes from the Runtime tiers: line of the planner prompt,
 ### Revert Block: .claude/skills/test-execution-policy/SKILL.md
 
 ````Current
-`mcp__drm-copilot__run_poshqc_test` and `mcp__drm-copilot__run_poshqc_suite` are denied while the lock is busy, naming the holder. The MCP templates hold the lock and pass the lane exclusions only after the extension release that carries them is installed; until then an MCP Pester run does not itself hold the lock. An MCP result carries no exit code, so a template exit 75 is not visible in it, and an MCP Pester run is not gate evidence.
+`mcp__drm-harness__run_poshqc_test` and `mcp__drm-harness__run_poshqc_suite` are denied while the lock is busy, naming the holder. The MCP templates hold the lock and pass the lane exclusions only after the extension release that carries them is installed; until then an MCP Pester run does not itself hold the lock. An MCP result carries no exit code, so a template exit 75 is not visible in it, and an MCP Pester run is not gate evidence.
 
 ## Runtime Tier Commands
 
@@ -756,7 +756,7 @@ The entry script Invoke-TestCadence.ps1 in the `scripts/` folder of this skill i
 ````
 
 ````Prior
-`mcp__drm-copilot__run_poshqc_test` and `mcp__drm-copilot__run_poshqc_suite` are denied while the lock is busy, naming the holder. The MCP templates hold the lock and pass the lane exclusions only after the extension release that carries them is installed; until then an MCP Pester run does not itself hold the lock. An MCP result carries no exit code, so a template exit 75 is not visible in it, and an MCP Pester run is not gate evidence.
+`mcp__drm-harness__run_poshqc_test` and `mcp__drm-harness__run_poshqc_suite` are denied while the lock is busy, naming the holder. The MCP templates hold the lock and pass the lane exclusions only after the extension release that carries them is installed; until then an MCP Pester run does not itself hold the lock. An MCP result carries no exit code, so a template exit 75 is not visible in it, and an MCP Pester run is not gate evidence.
 ````
 
 ### Revert Block: .claude/skills/evidence-and-timestamp-conventions/SKILL.md

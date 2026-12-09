@@ -70,8 +70,9 @@ fi
 echo ""
 echo "Creating PowerShell profile..."
 mkdir -p ~/.config/powershell
-cat >~/.config/powershell/Microsoft.PowerShell_profile.ps1 <<'PROFILE_END'
-$env:WORKSPACE_DIR = '/workspaces/drm-copilot'
+# The workspace path differs between Codespaces and the local container, so write the resolved one.
+printf "\$env:WORKSPACE_DIR = '%s'\n" "$WORKSPACE_DIR" >~/.config/powershell/Microsoft.PowerShell_profile.ps1
+cat >>~/.config/powershell/Microsoft.PowerShell_profile.ps1 <<'PROFILE_END'
 
 # Activate venv silently (suppress all output)
 $activateScript = "$env:WORKSPACE_DIR/.venv/bin/Activate.ps1"

@@ -96,10 +96,10 @@ directive and binds every child:
 
 Consequences applied in this document:
 
-- Withdrawn: the Python package design (`packages/docs-runtime` as `drm_copilot_docs`,
-  `packages/docs-page-check` as `drm_copilot_docs_check`, `dev.docs.*` Poetry console commands, a
+- Withdrawn: the Python package design (`packages/docs-runtime` as `drm_harness_docs`,
+  `packages/docs-page-check` as `drm_harness_docs_check`, `dev.docs.*` Poetry console commands, a
   Python wheel build script) and the interim TypeScript runtime design (`extensions/drm-harness/src/docs/`
-  and a `drm-copilot-docs` npm bin), which ran pushed-down logic in TypeScript.
+  and a `drm-harness-docs` npm bin), which ran pushed-down logic in TypeScript.
 - Children 1020, 1021, 1022, 1023 and 1024 were prepared, or were being prepared, against a
   withdrawn design. Each is re-prepared with one planner revision against this document.
 - Every child plan carries an artifact classification table: each new or edited file, its class
@@ -536,7 +536,7 @@ Outcome of 1037's preparation (2026-10-31, `PREFLIGHT: ALL CLEAR`), open items:
 - Analyzer guarantees documented in `docs/engineering/legacy-discovery-and-parity/analyzers.md`
   (captured inputs, deterministic identities, no value leakage, bounded parsing, diagnostics over
   guesses) are requirements for the PowerShell analyzers.
-- Python modules under `packages/discovery-runtime/src/drm_copilot_discovery/` are design
+- Python modules under `packages/discovery-runtime/src/drm_harness_discovery/` are design
   references only.
 
 ### Cross-feature conflict surface

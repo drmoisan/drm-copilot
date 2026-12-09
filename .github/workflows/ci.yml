@@ -92,10 +92,10 @@ jobs:
     with:
       run-heavy: ${{ needs.changes.outputs.code != 'false' }}
 
-  drm-copilot-extension-tests:
+  drm-harness-extension-tests:
     needs: changes
     if: ${{ !cancelled() }}
-    uses: ./.github/workflows/_drm-copilot-extension-tests.yml
+    uses: ./.github/workflows/_drm-harness-extension-tests.yml
     with:
       run-heavy: ${{ needs.changes.outputs.code != 'false' }}
 
@@ -135,7 +135,7 @@ jobs:
       - build-check
       - poshqc
       - shell-coverage
-      - drm-copilot-extension-tests
+      - drm-harness-extension-tests
       - root-typescript-tests
       - npm-audit-gate
       - harness-self-test

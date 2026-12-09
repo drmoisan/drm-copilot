@@ -103,7 +103,7 @@ Issue #151 identified that the migration of `.github/instructions/*.md` policy f
 - **Frontmatter `paths`:** `"**/*.ps1"`, `"**/*.psm1"`, `"**/*.psd1"` — correct
 - **Coverage thresholds present:** Yes
 - **Verification evidence:** Testing Standards section contains: "Repository-wide line coverage must remain >= 80%.", "Any new module, class, or method must reach >= 90% coverage.", "Coverage regression on changed lines is a blocking finding."
-- **Ancillary gap (outside issue #151 scope):** Toolchain section uses `mcp__drmCopilotExtension__run_poshqc_format`, `mcp__drmCopilotExtension__run_poshqc_analyze`, and `mcp__drmCopilotExtension__run_poshqc_test`. Per repo memory, the canonical test function name is `mcp_drmcopilotext_run_poshqc_test`. This stale naming is a separate defect not covered by issue #151.
+- **Ancillary gap (outside issue #151 scope):** Toolchain section uses `mcp__drmHarnessExtension__run_poshqc_format`, `mcp__drmHarnessExtension__run_poshqc_analyze`, and `mcp__drmHarnessExtension__run_poshqc_test`. Per repo memory, the canonical test function name is `mcp_drmharnessext_run_poshqc_test`. This stale naming is a separate defect not covered by issue #151.
 
 ---
 
@@ -163,7 +163,7 @@ Issue #151 identified that the migration of `.github/instructions/*.md` policy f
 
 2. **Minor: `.claude/rules/self-explanatory-code-commenting.md` does not explicitly state the prohibition on numbered notes** (`NOTE 1:`, `NOTE 2:`). The source instruction file includes this under a dedicated section. The `.claude/rules/` file omits it. This is a low-priority content gap that does not affect coverage enforcement or the primary bug fix.
 
-3. **Ancillary (outside issue #151 scope): `.claude/rules/powershell.md` uses stale MCP function names** (`mcp__drmCopilotExtension__*` instead of canonical `mcp_drmcopilotext_*`). This is a separate defect predating issue #151 and should be tracked independently.
+3. **Ancillary (outside issue #151 scope): `.claude/rules/powershell.md` uses stale MCP function names** (`mcp__drmHarnessExtension__*` instead of canonical `mcp_drmharnessext_*`). This is a separate defect predating issue #151 and should be tracked independently.
 
 ---
 
@@ -181,4 +181,4 @@ Based on verified remaining gaps, the following work remains to close issue #151
 
 ### Out of scope for issue #151 (track separately)
 
-3. **Fix stale MCP function names in `.claude/rules/powershell.md`.** Update `mcp__drmCopilotExtension__run_poshqc_*` references to canonical `mcp_drmcopilotext_*`. This is a separate defect not introduced by issue #151.
+3. **Fix stale MCP function names in `.claude/rules/powershell.md`.** Update `mcp__drmHarnessExtension__run_poshqc_*` references to canonical `mcp_drmharnessext_*`. This is a separate defect not introduced by issue #151.

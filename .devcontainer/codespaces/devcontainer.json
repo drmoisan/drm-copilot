@@ -1,6 +1,6 @@
 {
   "$schema": "../devcontainer.schema.json",
-  "name": "DRM Copilot Dev Container",
+  "name": "DRM Harness Dev Container",
   "build": {
     "context": "../..",
     "dockerfile": "Dockerfile"

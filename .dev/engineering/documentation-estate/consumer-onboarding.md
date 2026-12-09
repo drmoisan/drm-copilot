@@ -63,7 +63,7 @@ control.
 
 ## Steps
 
-1. Push down the Claude customizations from the drm-copilot extension, so the repository has
+1. Push down the Claude customizations from the drm-harness extension, so the repository has
    `.claude/lib/docs/`.
 2. Preview the files `init` would write:
 

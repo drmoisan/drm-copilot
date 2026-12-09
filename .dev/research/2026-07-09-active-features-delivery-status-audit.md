@@ -2,7 +2,7 @@
 
 - Date: 2026-07-09
 - Scope: one-off repository housekeeping audit (not tied to a single feature)
-- Repository under audit: `drmoisan/drm-copilot` (GitHub), local working tree at `C:\Users\DanMoisan\repos\drm-copilot-wt\2026-07-09T09-26`
+- Repository under audit: `drmoisan/drm-copilot` (GitHub), local working tree at `C:\Users\DanMoisan\repos\drm-harness-wt\2026-07-09T09-26`
 - Objective: determine, for each of the 12 folders currently under `docs/features/active/`, whether the underlying work has already been merged to `main`, even though the folder has not been relocated to `docs/features/completed/`.
 
 ## Method

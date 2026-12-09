@@ -10,9 +10,9 @@ protected authority without ever running Python.
 flowchart LR
   subgraph Hosts["TypeScript gateway client"]
     EXT["VS Code extension: commands and MCP provider"]
-    MCP["Standalone MCP server: drm-copilot-mcp"]
+    MCP["Standalone MCP server: drm-harness-mcp"]
   end
-  subgraph Engine["Python engine: drm_copilot_discovery wheel"]
+  subgraph Engine["Python engine: drm_harness_discovery wheel"]
     GW["gateway: one service-request in, one service-result out"]
     SVC["service: operations, validation modes, reports, migration"]
     RES["staged resources: schemas v1 and v2, templates, hash-verified"]
@@ -43,8 +43,8 @@ flowchart LR
 
 ### Python engine
 
-The wheel `drm_copilot_discovery-2.0.0-py3-none-any.whl` (package
-`packages/discovery-runtime`, import name `drm_copilot_discovery`) is the authoritative
+The wheel `drm_harness_discovery-2.0.0-py3-none-any.whl` (package
+`packages/discovery-runtime`, import name `drm_harness_discovery`) is the authoritative
 implementation. It is installed into a trusted interpreter chosen by the consumer and
 depends only on PyYAML, jsonschema, referencing and lxml. It contains:
 
@@ -74,12 +74,12 @@ depends only on PyYAML, jsonschema, referencing and lxml. It contains:
   installed file so an installation can prove its identity.
 
 The engine exposes thirty-one `dev.discovery.*` console scripts and the gateway module
-`drm_copilot_discovery.gateway`.
+`drm_harness_discovery.gateway`.
 
 ### TypeScript gateway client
 
 `extensions/drm-harness/src/discovery-runtime.ts` launches
-`python -I -m drm_copilot_discovery.gateway --workspace-root <absolute> --principal
+`python -I -m drm_harness_discovery.gateway --workspace-root <absolute> --principal
 <principal>` without a shell, writes exactly one canonical JSON `service-request` to stdin
 and validates the single JSON `service-result` on stdout. No module, program or code string
 chosen by a caller is executed and no stdout sentence is parsed. When the module is missing
@@ -88,9 +88,9 @@ the client names the wheel file explicitly so the operator can install it.
 Two hosts embed the same client and the same tool set
 (`extensions/drm-harness/src/mcp-server.ts` is the shared entry):
 
-- the VS Code extension, which registers the `drmCopilotMcpProvider` MCP server definition
-  and thirteen `drmCopilotExtension.*Discovery*` commands;
-- the standalone MCP server `@danmoisan/drm-copilot-mcp` (package `packages/mcp-server`),
+- the VS Code extension, which registers the `drmHarnessMcpProvider` MCP server definition
+  and thirteen `drmHarnessExtension.*Discovery*` commands;
+- the standalone MCP server `@danmoisan/drm-harness-mcp` (package `packages/mcp-server`),
   which bundles the same entry with the VS Code module shimmed out and ships the native
   customization resources.
 

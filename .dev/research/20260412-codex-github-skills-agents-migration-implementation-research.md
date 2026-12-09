@@ -6,49 +6,49 @@
 
 ### File Analysis
 
-- `c:\Users\DanMoisan\repos\drm-copilot\.github`
+- `c:\Users\DanMoisan\repos\drm-harness\.github`
   - The migration source is large and still structurally authoritative today: `rg --files .github` returned 109 files, and a repo-local line count across those files reported 13,668 lines spanning agents, instructions, prompts, skills, workflows, and the `.github/codex` utility files.
-- `c:\Users\DanMoisan\repos\drm-copilot\AGENTS.md`
+- `c:\Users\DanMoisan\repos\drm-harness\AGENTS.md`
   - The current always-on Codex instruction file is generated from `.github/copilot-instructions.md` plus `.github/instructions/*.instructions.md`, so the current Codex runtime still depends on GitHub-ecosystem source files for repository policy.
-- `c:\Users\DanMoisan\repos\drm-copilot\.agents\README.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.agents\README.md`
   - The repo already defines the intended Codex runtime split: `.agents/skills/<skill>/SKILL.md` for reusable skills, `.codex/agents/*.toml` for subagents, and `.codex/prompts/*.md` for prompt launchers. That is the strongest internal evidence for where the final native source of truth should live.
-- `c:\Users\DanMoisan\repos\drm-copilot\.agents\skills\README.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.agents\skills\README.md`
   - The Codex skill taxonomy already groups foundation, integration, language-routing, workflow, and specialist-support skills. This is a usable target architecture, not a greenfield design.
-- `c:\Users\DanMoisan\repos\drm-copilot\.agents\skills\policy-compliance-order\SKILL.md`
+- `c:\Users\DanMoisan\repos\drm-harness\.agents\skills\policy-compliance-order\SKILL.md`
   - The skill still instructs agents to read `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md`, so one of the most central Codex-native skills still points back into the GitHub ecosystem.
-- `c:\Users\DanMoisan\repos\drm-copilot\.agents\skills\repo-automation-adapter\SKILL.md`
-  - This is already a good Codex-native pattern: host-specific automation is centralized in one shared skill, semantic MCP tools on server `drmCopilotExtension` are the canonical dependency, and the skill explicitly forbids duplicating raw VS Code command IDs across workflows.
-- `c:\Users\DanMoisan\repos\drm-copilot\.agents\skills\repo-automation-adapter\agents\openai.yaml`
+- `c:\Users\DanMoisan\repos\drm-harness\.agents\skills\repo-automation-adapter\SKILL.md`
+  - This is already a good Codex-native pattern: host-specific automation is centralized in one shared skill, semantic MCP tools on server `drmHarnessExtension` are the canonical dependency, and the skill explicitly forbids duplicating raw VS Code command IDs across workflows.
+- `c:\Users\DanMoisan\repos\drm-harness\.agents\skills\repo-automation-adapter\agents\openai.yaml`
   - The repo already uses a Codex-native MCP dependency declaration beside the owning skill. The final migration should keep this pattern and expand it only where a skill truly owns an external MCP dependency.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\agents\orchestrator.toml`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\agents\orchestrator.toml`
   - The orchestrator is already authored as a native Codex agent with repo-local skill references and strict delegation receipts. It no longer reads `.github` directly.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\agents\atomic-planner.toml`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\agents\atomic-planner.toml`
   - The planner is already native and preserves the strict planner -> executor preflight loop as a Codex subagent contract, including validator requirements and in-place plan revision.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\agents\feature-reviewer.toml`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\agents\feature-reviewer.toml`
   - The feature reviewer is already native and preserves remediation-triggered automatic planning handoffs without referring back to `.github`.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\agents\task-researcher.toml`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\agents\task-researcher.toml`
   - This and many other agents remain migration wrappers. The file explicitly says it is a Codex migration wrapper, names `.github/agents/task-researcher.agent.md` as the canonical migration source, and requires reading that source file first.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\agents`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\agents`
   - A repo-local count found 42 Codex agent files. Of those, 15 are native contracts and 27 are wrappers that still require `.github/agents/*.agent.md` at runtime.
-- `c:\Users\DanMoisan\repos\drm-copilot\.codex\prompts`
+- `c:\Users\DanMoisan\repos\drm-harness\.codex\prompts`
   - Only four prompt launchers currently exist: `feature-review-remediate.md`, `generate-commit-message-repo.md`, `generate-pr.md`, and `orchestrate-work.md`. The `.github/prompts` source tree contains 24 files, so most GitHub prompt entry points have not yet been re-expressed natively.
-- `c:\Users\DanMoisan\repos\drm-copilot\scripts\dev-tools\sync-agents-from-instructions.ps1`
+- `c:\Users\DanMoisan\repos\drm-harness\scripts\dev-tools\sync-agents-from-instructions.ps1`
   - The AGENTS generator hard-codes `.github/copilot-instructions.md` and `.github/instructions/*.instructions.md` as its discovery and rendering source, then writes a generated `AGENTS.md`. This script is a primary implementation target because it is the mechanism that keeps Codex always-on instructions coupled to `.github`.
-- `c:\Users\DanMoisan\repos\drm-copilot\scripts\dev_tools\agentic_sync.py`
+- `c:\Users\DanMoisan\repos\drm-harness\scripts\dev_tools\agentic_sync.py`
   - The cross-repo synchronization tool only syncs `.github/agents`, `.github/instructions`, `.github/prompts`, and `.github/skills`. It does not synchronize `.agents`, `.codex`, or any future project-level Codex plugin/config layer.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_codex_full_migration_inventory.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_codex_full_migration_inventory.py`
   - Current tests intentionally allow two Codex agent shapes: native contracts and strict wrappers. For non-bespoke agents, the tests explicitly require wrapper fragments such as `Canonical migration source:` and `.github/agents/` references. These tests must change if the final runtime is to stop reading GitHub ecosystem files.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_codex_agent_wrapper_contracts.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_codex_agent_wrapper_contracts.py`
   - The wrapper-contract tests currently preserve strict handoff behavior in native agents. They are useful and should survive, but their assertions should move from wrapper provenance to native contract wording.
-- `c:\Users\DanMoisan\repos\drm-copilot\tests\scripts\dev_tools\test_codex_handoff_contract_parity.py`
+- `c:\Users\DanMoisan\repos\drm-harness\tests\scripts\dev_tools\test_codex_handoff_contract_parity.py`
   - The parity tests already validate important Codex-native workflow guarantees across skills and agents: strict planner preflight, executor preflight return signals, and automatic remediation handoff. These are the correct guards to keep after migration.
-- `c:\Users\DanMoisan\repos\drm-copilot\README.md`
-  - The README already documents the `drmCopilotExtension` MCP surface for Codex but still describes `.github/skills/` as the skill-definition location and still documents `syncAgentsFromInstructions` as a `.github/instructions` aggregator.
-- `c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\README.md`
+- `c:\Users\DanMoisan\repos\drm-harness\README.md`
+  - The README already documents the `drmHarnessExtension` MCP surface for Codex but still describes `.github/skills/` as the skill-definition location and still documents `syncAgentsFromInstructions` as a `.github/instructions` aggregator.
+- `c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\README.md`
   - The extension README and related templates still describe `.github/instructions/*.instructions.md` as the canonical AGENTS source. The extension command surface therefore still publishes GitHub-ecosystem assumptions into downstream workspaces.
-- `c:\Users\DanMoisan\repos\drm-copilot\extensions\drm-harness\resources\templates\policy_audit\AGENTS.md`
+- `c:\Users\DanMoisan\repos\drm-harness\extensions\drm-harness\resources\templates\policy_audit\AGENTS.md`
   - The policy-audit template AGENTS file tells Codex to follow `.github/instructions/*.instructions.md`. This is another direct runtime dependency that must be removed if a downstream workspace is expected to be functional without the GitHub ecosystem.
-- `c:\Users\DanMoisan\repos\drm-copilot\artifacts\research\20260412-claude-code-github-skills-agents-migration-research.md`
+- `c:\Users\DanMoisan\repos\drm-harness\artifacts\research\20260412-claude-code-github-skills-agents-migration-research.md`
   - The Claude migration research is a strong example of the required evidence quality and of full-tree mapping, but the runtime conclusions are not directly reusable because Codex supports different native primitives, especially AGENTS.md, project skills, subagents, MCP config, and plugins.
 
 ### Code Search Results
@@ -79,7 +79,7 @@
 - #fetch:https://developers.openai.com/codex/subagents
   - Official docs define subagents as first-class specialist workers and state that subagents only run when the user explicitly asks. The docs also document agent nesting controls through `agents.max_depth` and concurrency via `agents.max_threads`. Current repo workflows that require planner -> executor or reviewer -> planner nested handoffs therefore need an explicit Codex config, not an implicit assumption.
 - #fetch:https://developers.openai.com/codex/mcp
-  - Official Codex docs define MCP server configuration in `~/.codex/config.toml` and in project `.codex/config.toml` for trusted repositories. This is the correct native place to declare the `drmCopilotExtension` server and any future optional GitHub-related MCP bindings for this repo.
+  - Official Codex docs define MCP server configuration in `~/.codex/config.toml` and in project `.codex/config.toml` for trusted repositories. This is the correct native place to declare the `drmHarnessExtension` server and any future optional GitHub-related MCP bindings for this repo.
 - #fetch:https://developers.openai.com/codex/plugins/build
   - Official plugin docs define plugins as installable packages with `.codex-plugin/plugin.json` plus optional `.mcp.json`, `.app.json`, and skills. The docs explicitly recommend local skills first and plugins later when packaging stable, shareable workflows. That makes plugins an optional distribution layer, not the primary runtime truth for this migration.
 - #fetch:https://developers.openai.com/codex/rules
@@ -122,7 +122,7 @@ The current layers are:
 
 5. External tool and automation bindings
    - Runtime surface today: `repo-automation-adapter` plus `agents/openai.yaml`
-   - Strength: this is already the correct abstraction boundary for `drmCopilotExtension` MCP usage.
+   - Strength: this is already the correct abstraction boundary for `drmHarnessExtension` MCP usage.
    - Problem: the repo does not yet have a project `.codex/config.toml`, so MCP server availability, nesting depth, and any future optional plugin/app configuration are not expressed in Codex’s native config surface.
 
 6. Distribution
@@ -159,7 +159,7 @@ The native roles should be:
 4. `.codex/config.toml`
    - Purpose: Codex-native project configuration.
    - Required here because the repo needs:
-     - `mcp_servers.drmCopilotExtension`
+     - `mcp_servers.drmHarnessExtension`
      - explicit `agents.max_depth` for nested handoff chains
      - optional `agents.max_threads`
      - optional `project_doc_fallback_filenames` only if additional persistent instruction files are introduced deliberately
@@ -167,7 +167,7 @@ The native roles should be:
 
 5. `repo-automation-adapter` + `agents/openai.yaml`
    - Purpose: the only place where repo-local workflow skills depend on MCP semantics.
-   - Keep this centralization. Do not duplicate `drmCopilotExtension` bindings across skills or agent files.
+   - Keep this centralization. Do not duplicate `drmHarnessExtension` bindings across skills or agent files.
 
 6. Optional plugin packaging
    - Purpose: stable cross-repo installation and bundled integration metadata.
@@ -191,7 +191,7 @@ The concrete migration implication is that the current repo should preserve its 
 max_depth = 2
 max_threads = 6
 
-[mcp_servers.drmCopilotExtension]
+[mcp_servers.drmHarnessExtension]
 command = "python"
 args = ["-m", "scripts.dev_tools.run_mcp_server"]
 
@@ -280,7 +280,7 @@ State transitions should be fail-closed:
 max_depth = 2
 max_threads = 6
 
-[mcp_servers.drmCopilotExtension]
+[mcp_servers.drmHarnessExtension]
 command = "python"
 args = ["-m", "scripts.dev_tools.run_mcp_server"]
 
@@ -310,7 +310,7 @@ project_doc_fallback_filenames = ["AGENTS.md"]
 
 5. Add a real Codex project config.
    - Create `.codex/config.toml`.
-   - Declare the `drmCopilotExtension` MCP server there.
+   - Declare the `drmHarnessExtension` MCP server there.
    - Set `agents.max_depth` high enough to support the existing planner -> executor and reviewer -> planner handoff chains. With the current workflow design, `2` is the minimum defensible setting.
 
 6. Keep MCP/tooling ownership centralized.
@@ -345,7 +345,7 @@ Adopt a **Codex-native source-of-truth migration**:
 2. Move persistent policy authorship to native instruction sources that render `AGENTS.md`, instead of generating `AGENTS.md` from `.github/instructions`.
 3. Convert every remaining wrapper agent into a native Codex agent that references repo-local skills directly.
 4. Keep strict handoff, template, and validation contracts in shared skills plus native agent instructions, then enforce them with validators and regression tests.
-5. Keep `repo-automation-adapter` as the only MCP-owning adapter skill and declare `drmCopilotExtension` in project `.codex/config.toml`.
+5. Keep `repo-automation-adapter` as the only MCP-owning adapter skill and declare `drmHarnessExtension` in project `.codex/config.toml`.
 6. Keep `.codex/prompts` only as thin launchers where useful; do not make them the canonical workflow body.
 7. Treat plugin packaging as a later optional distribution layer once the repo-local runtime is fully native and self-contained.
 
@@ -366,5 +366,5 @@ Rejected alternatives (brief, non-exhaustive):
 
 - **Objectives**: remove all runtime `.github` dependencies from Codex surfaces; preserve strict handoffs, validation loops, and template usage; add native Codex configuration for MCP and nesting; keep downstream installation possible without the GitHub ecosystem.
 - **Key Tasks**: retarget AGENTS generation to native sources; rewrite wrapper agents as native contracts; update baseline skills that still reference `.github`; add `.codex/config.toml`; update extension docs/templates and bundle resources; invert inventory tests so they fail on runtime `.github` references; optionally add a plugin package only after native migration is complete.
-- **Dependencies**: `AGENTS.md`; `.agents/skills/**`; `.codex/agents/**`; `.codex/prompts/**`; `scripts/dev-tools/sync-agents-from-instructions.ps1`; `scripts/dev_tools/agentic_sync.py`; `extensions/drm-harness/**`; `tests/scripts/dev_tools/**`; the `drmCopilotExtension` MCP server; official Codex docs for AGENTS, skills, subagents, MCP, plugins, rules, and hooks.
+- **Dependencies**: `AGENTS.md`; `.agents/skills/**`; `.codex/agents/**`; `.codex/prompts/**`; `scripts/dev-tools/sync-agents-from-instructions.ps1`; `scripts/dev_tools/agentic_sync.py`; `extensions/drm-harness/**`; `tests/scripts/dev_tools/**`; the `drmHarnessExtension` MCP server; official Codex docs for AGENTS, skills, subagents, MCP, plugins, rules, and hooks.
 - **Success Criteria**: `AGENTS.md`, `.agents`, `.codex`, and the bundled Codex payload contain no required runtime references to `.github`; all previously wrappered agents are native; `.codex/config.toml` exists and explicitly defines MCP plus agent nesting; strict handoff/template/validator parity tests still pass; extension and publisher docs no longer tell downstream workspaces to depend on `.github/instructions`; a downstream repo can receive the Codex payload and operate without any GitHub-ecosystem runtime files.

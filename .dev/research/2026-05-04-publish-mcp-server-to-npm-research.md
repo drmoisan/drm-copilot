@@ -1,4 +1,4 @@
-# Research: Publishing the drm-copilot MCP Server to the Public npm Registry
+# Research: Publishing the drm-harness MCP Server to the Public npm Registry
 
 Date: 2026-05-04
 
@@ -8,7 +8,7 @@ Date: 2026-05-04
 
 1. **Introduce a new sibling package `packages/mcp-server/`** that owns its own `package.json`, copies the esbuild bundle script, and declares only the subset of the extension's source that the MCP path actually uses. This avoids polluting an npm package with VS Code manifests (`contributes`, `activationEvents`, `engines.vscode`) and 10+ VS Code-only devDependencies.
 
-2. **Use the scoped name `@danmoisan/drm-copilot-mcp`**. Publish with `npm publish --access public`. The `npx -y @danmoisan/drm-copilot-mcp` UX is identical to unscoped. The scoped name is available without checking availability against a crowded unscoped namespace.
+2. **Use the scoped name `@danmoisan/drm-harness-mcp`**. Publish with `npm publish --access public`. The `npx -y @danmoisan/drm-harness-mcp` UX is identical to unscoped. The scoped name is available without checking availability against a crowded unscoped namespace.
 
 3. **Publish the esbuild single-file bundle** (`out/mcp-server.js`). The bundle is already vscode-free due to the shim. Add a `#!/usr/bin/env node` shebang and declare it under `bin`. `files` whitelist must include `out/mcp-server.js` only. Do not ship source, test, or template assets.
 
@@ -55,18 +55,18 @@ Overkill for the current state. The MCP path is already cleanly separated from V
 
 ## Finding 2: `bin` and `npx` Mechanics
 
-For `npx -y @danmoisan/drm-copilot-mcp` to work:
+For `npx -y @danmoisan/drm-harness-mcp` to work:
 
 ### Required `package.json` fields
 
 ```json
 {
-  "name": "@danmoisan/drm-copilot-mcp",
+  "name": "@danmoisan/drm-harness-mcp",
   "version": "0.1.0",
-  "description": "Stdio MCP server exposing drm-copilot repo-automation tools.",
+  "description": "Stdio MCP server exposing drm-harness repo-automation tools.",
   "license": "MIT",
   "bin": {
-    "drm-copilot-mcp": "./out/mcp-server.js"
+    "drm-harness-mcp": "./out/mcp-server.js"
   },
   "files": [
     "out/mcp-server.js"
@@ -109,23 +109,23 @@ The esbuild output uses CommonJS (`require`/`module.exports`) because the extens
 
 ## Finding 3: Scoped vs Unscoped Name
 
-### Scoped: `@danmoisan/drm-copilot-mcp`
+### Scoped: `@danmoisan/drm-harness-mcp`
 
 - Requires `npm publish --access public` (scoped packages default to restricted).
 - The `danmoisan` npm scope is tied to the npm user `danmoisan`. No separate org account is needed; a free npm account owning that username controls the scope automatically.
-- `npx -y @danmoisan/drm-copilot-mcp` works identically to unscoped from a consumer's perspective. The `@scope/name` form is a fully supported `npx` target.
+- `npx -y @danmoisan/drm-harness-mcp` works identically to unscoped from a consumer's perspective. The `@scope/name` form is a fully supported `npx` target.
 - Zero risk of name collision. The namespace `@danmoisan/*` is exclusively yours.
 
-### Unscoped: `drm-copilot-mcp`
+### Unscoped: `drm-harness-mcp`
 
 - Requires checking availability on the public registry before publishing.
 - `npm publish` without `--access public` works (unscoped packages default to public).
-- Name squatting is possible; the name `drm-copilot-mcp` may be taken.
+- Name squatting is possible; the name `drm-harness-mcp` may be taken.
 - Slightly shorter consumer config string.
 
 ### Recommendation
 
-**Use `@danmoisan/drm-copilot-mcp`.** The namespace is guaranteed available, `npx` UX is equivalent, and the single extra flag (`--access public`) is a one-time configuration. For MCP client config files, the scoped form is unambiguous and self-documenting.
+**Use `@danmoisan/drm-harness-mcp`.** The namespace is guaranteed available, `npx` UX is equivalent, and the single extra flag (`--access public`) is a one-time configuration. For MCP client config files, the scoped form is unambiguous and self-documenting.
 
 ---
 
@@ -133,7 +133,7 @@ The esbuild output uses CommonJS (`require`/`module.exports`) because the extens
 
 ### CI baseline
 
-The existing `ci.yml` runs the extension unit test job `drm-copilot-extension-tests` on `ubuntu-latest` and `windows-latest` for every push and PR. A publish workflow can depend on this job.
+The existing `ci.yml` runs the extension unit test job `drm-harness-extension-tests` on `ubuntu-latest` and `windows-latest` for every push and PR. A publish workflow can depend on this job.
 
 ### Recommended flow: GitHub Actions on semver tag
 
@@ -206,7 +206,7 @@ Fields required or strongly recommended for a public npm package, mapped to curr
 
 | Field | Required/Recommended | Current State | Action |
 |---|---|---|---|
-| `name` | Required | Extension: `drm-copilot` (wrong for npm) | New package: `@danmoisan/drm-copilot-mcp` |
+| `name` | Required | Extension: `drm-harness` (wrong for npm) | New package: `@danmoisan/drm-harness-mcp` |
 | `version` | Required | `0.0.1` | Bump to `0.1.0` for first npm release |
 | `description` | Recommended | Present in extension `package.json` | Copy/adapt |
 | `license` | Required | `"MIT"` in extension `package.json` | Copy to new package `package.json` |
@@ -237,7 +237,7 @@ Fields required or strongly recommended for a public npm package, mapped to curr
 
 ```ts
 const serverDef = new vscode.McpStdioServerDefinition(
-  "drmCopilotExtension",
+  "drmHarnessExtension",
   "node",
   [
     vscode.Uri.joinPath(context.extensionUri, "out", "mcp-server.js").fsPath,
@@ -254,9 +254,9 @@ For Claude Desktop, Codex, or any MCP client that accepts a stdio server definit
 ```json
 {
   "mcpServers": {
-    "drm-copilot": {
+    "drm-harness": {
       "command": "npx",
-      "args": ["-y", "@danmoisan/drm-copilot-mcp"],
+      "args": ["-y", "@danmoisan/drm-harness-mcp"],
       "cwd": "/absolute/path/to/destination/workspace"
     }
   }

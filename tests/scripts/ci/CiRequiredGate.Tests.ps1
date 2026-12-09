@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest
 
 BeforeDiscovery {
     $script:DiscoveryAllJobs = @(
-        'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
+        'build-check', 'changes', 'docs-validation', 'drm-harness-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
         'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage'
     )
     $script:DiscoverySkippable = @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests')
@@ -26,7 +26,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
         $script:ModulePath = Join-Path -Path $PSScriptRoot -ChildPath '../../../scripts/ci/CiRequiredGate.psm1'
         Import-Module -Name $script:ModulePath -Force
         $script:AllJobs = @(
-            'build-check', 'changes', 'docs-validation', 'drm-copilot-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
+            'build-check', 'changes', 'docs-validation', 'drm-harness-extension-tests', 'full-run-marker', 'harness-self-test', 'npm-audit-gate',
             'poshqc', 'quality-checks7', 'root-typescript-tests', 'security-scan', 'shell-coverage'
         )
         $script:SkippableJobs = @('full-run-marker', 'harness-self-test', 'npm-audit-gate', 'root-typescript-tests')
@@ -250,7 +250,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
                 '| build-check | success | success | ok |'
                 '| changes | success | success | ok |'
                 '| docs-validation | success | success | ok |'
-                '| drm-copilot-extension-tests | success | success | ok |'
+                '| drm-harness-extension-tests | success | success | ok |'
                 '| full-run-marker | skipped | success, skipped | ok |'
                 '| harness-self-test | skipped | success, skipped | ok |'
                 '| npm-audit-gate | skipped | success, skipped | ok |'
@@ -277,7 +277,7 @@ Describe 'CiRequiredGate.psm1 decision module' {
                 '| build-check | success | success | ok |'
                 '| changes | success | success | ok |'
                 '| docs-validation | failure | success | fail |'
-                '| drm-copilot-extension-tests | success | success | ok |'
+                '| drm-harness-extension-tests | success | success | ok |'
                 '| full-run-marker | success | success | ok |'
                 '| harness-self-test | success | success | ok |'
                 '| npm-audit-gate | success | success | ok |'

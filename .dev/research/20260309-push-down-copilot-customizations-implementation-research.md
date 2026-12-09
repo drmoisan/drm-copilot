@@ -45,7 +45,7 @@
   - Found repeated `.github` references to `${workspaceFolder}/scripts/dev_tools/new_potential_bug_entry.py` and `${workspaceFolder}/scripts/dev-tools/new-potential-entry.ps1`, confirming the rewrite layer must normalize both slash variants.
 - `collectCommitContext|collectPrContext|new_active_feature_folder|potential_to_issue|new_potential_bug_entry|new-potential-entry`
   - Verified that `.github` content currently mentions the PR-context collector plus four feature-promotion/orchestration scripts, but only PR-context has a real extension command today.
-- `scaffoldExtension\.|drm-copilot:|collectCommitContext|collectPrContext` inside `.github/**`
+- `scaffoldExtension\.|drm-harness:|collectCommitContext|collectPrContext` inside `.github/**`
   - Found no existing extension-command references in copied `.github` content, so the push-down tool must introduce a new canonical textual reference format rather than preserving an existing one.
 - `extensions/drm-harness/resources/**`
   - Found both bundled template entrypoints (`collect_commit_context.py`, `collect_pr_context.py`) and a packaged Python subtree under `resources/scripts/dev_tools/pr_context/*`, proving the extension already supports packaged resource layouts for Python logic.
@@ -173,11 +173,11 @@ ROOT_FOLDERS: tuple[Path, ...] = (
     "commands": [
       {
         "command": "scaffoldExtension.collectCommitContext",
-        "title": "drm-copilot: Collect Commit Context"
+        "title": "drm-harness: Collect Commit Context"
       },
       {
         "command": "scaffoldExtension.collectPrContext",
-        "title": "drm-copilot: Collect PR Context"
+        "title": "drm-harness: Collect PR Context"
       }
     ]
   }
@@ -248,7 +248,7 @@ Selected design:
 
 3. **Rewrite copied files to canonical textual extension references, not `command:` URIs**
    - Recommended textual form:
-     - `VS Code command: \`drm-copilot: Collect PR Context\` (command ID: \`scaffoldExtension.collectPrContext\`)`
+     - `VS Code command: \`drm-harness: Collect PR Context\` (command ID: \`scaffoldExtension.collectPrContext\`)`
    - For placeholder targets, use the same format with the placeholder command title/ID.
    - Reason: official VS Code docs restrict `command:` URIs to trusted runtime markdown contexts, which ordinary copied repo files are not.
 

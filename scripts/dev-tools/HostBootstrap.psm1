@@ -311,8 +311,8 @@ function Set-BootstrapResumeRunOnce {
 
     $scriptPath = Join-Path -Path $PSScriptRoot -ChildPath "bootstrap-host.ps1"
     $command = "pwsh -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`" -Apply -EnableAutoResumeAfterReboot $ResumeArguments"
-    if ($PSCmdlet.ShouldProcess("$runOncePath\\DrmCopilotHostBootstrapResume", "Set RunOnce bootstrap resume command")) {
-        New-ItemProperty -Path $runOncePath -Name "DrmCopilotHostBootstrapResume" -Value $command -PropertyType String -Force | Out-Null
+    if ($PSCmdlet.ShouldProcess("$runOncePath\\DrmHarnessHostBootstrapResume", "Set RunOnce bootstrap resume command")) {
+        New-ItemProperty -Path $runOncePath -Name "DrmHarnessHostBootstrapResume" -Value $command -PropertyType String -Force | Out-Null
     }
 }
 
@@ -329,8 +329,8 @@ function Remove-BootstrapResumeRunOnce {
         return
     }
 
-    if ($PSCmdlet.ShouldProcess("$runOncePath\\DrmCopilotHostBootstrapResume", "Remove RunOnce bootstrap resume command")) {
-        Remove-ItemProperty -Path $runOncePath -Name "DrmCopilotHostBootstrapResume" -ErrorAction SilentlyContinue
+    if ($PSCmdlet.ShouldProcess("$runOncePath\\DrmHarnessHostBootstrapResume", "Remove RunOnce bootstrap resume command")) {
+        Remove-ItemProperty -Path $runOncePath -Name "DrmHarnessHostBootstrapResume" -ErrorAction SilentlyContinue
     }
 }
 

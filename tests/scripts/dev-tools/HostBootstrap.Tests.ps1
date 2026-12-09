@@ -277,7 +277,7 @@ Describe 'Set-BootstrapResumeRunOnce' {
 
         Should -Invoke -CommandName New-Item -ModuleName HostBootstrap -Times 1 -Exactly -ParameterFilter { $Path -eq 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce' }
         Should -Invoke -CommandName New-ItemProperty -ModuleName HostBootstrap -Times 1 -Exactly -ParameterFilter {
-            $Name -eq 'DrmCopilotHostBootstrapResume' -and $Value -like '*bootstrap-host.ps1" -Apply -EnableAutoResumeAfterReboot -RepoRoot "C:\repo"'
+            $Name -eq 'DrmHarnessHostBootstrapResume' -and $Value -like '*bootstrap-host.ps1" -Apply -EnableAutoResumeAfterReboot -RepoRoot "C:\repo"'
         }
     }
 
@@ -307,7 +307,7 @@ Describe 'Remove-BootstrapResumeRunOnce' {
         Remove-BootstrapResumeRunOnce
 
         Should -Invoke -CommandName Remove-ItemProperty -ModuleName HostBootstrap -Times 1 -Exactly -ParameterFilter {
-            $Path -eq 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -and $Name -eq 'DrmCopilotHostBootstrapResume'
+            $Path -eq 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce' -and $Name -eq 'DrmHarnessHostBootstrapResume'
         }
     }
 }

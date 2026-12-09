@@ -214,6 +214,13 @@ Describe 'Invoke-ProductRenameRewrite (fixture)' {
         $result.Counts.Contains('drmcopilotext') | Should -BeFalse
     }
 
+    It 'counts case-variant from keys drmCopilotExtension and drmcopilotextension separately' {
+        $result = Invoke-FixtureRewrite -Text 'drmCopilotExtension drmcopilotextension drmcopilotextension'
+        $result.Counts['drmCopilotExtension'] | Should -Be 1
+        $result.Counts['drmcopilotextension'] | Should -Be 2
+        ($result.Counts.Values | Measure-Object -Sum).Sum | Should -Be $result.Total
+    }
+
     It 'gives the same output for the entries in another order (M2)' {
         $text = (@(Get-ProductRenameSpecEntry | ForEach-Object { $_.From }) -join ' | ')
         $reversed = New-ProductRenameTokenSet -Entries ([object[]]@($script:Fixture.Entries[($script:Fixture.Entries.Count - 1)..0]))

@@ -230,7 +230,7 @@ Commands independently executed (all exit0 unless result explicitly noted):
 - `poetry run ruff check tests/scripts/dev_tools/test_host_environment_contracts.py tests/scripts/dev_tools/test_execution_environment_brief_contracts.py`.
 - `poetry run pyright tests/scripts/dev_tools/test_host_environment_contracts.py tests/scripts/dev_tools/test_execution_environment_brief_contracts.py`.
 - `poetry run pytest tests/scripts/dev_tools/test_host_environment_contracts.py tests/scripts/dev_tools/test_execution_environment_brief_contracts.py -q --no-cov`.
-- `docker exec -u vscode -w /workspaces/drm-copilot 4ce6ae052778 bash -c 'shfmt -d .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && shellcheck .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && bash -n .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && bats tests/shell/test_devcontainer_workspace.bats tests/shell/test_devcontainer_verification.bats tests/shell/test_container_versions.bats && bash .devcontainer/verify-container.sh'`.
+- `docker exec -u vscode -w /workspaces/drm-harness 4ce6ae052778 bash -c 'shfmt -d .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && shellcheck .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && bash -n .devcontainer/lib/workspace.sh .devcontainer/post-create.sh .devcontainer/verify-container.sh scripts/bash/container_versions.sh && bats tests/shell/test_devcontainer_workspace.bats tests/shell/test_devcontainer_verification.bats tests/shell/test_container_versions.bats && bash .devcontainer/verify-container.sh'`.
 - `gh run list --branch bug/devcontainer-current-baseline-1082 --limit 15 --json databaseId,workflowName,headSha,conclusion,status` → [].
 - Logical lines: `@(Get-Content -LiteralPath <each-added-or-modified-covered-file>).Count`;51 files, max766.
 - SHA256 comparison: `Get-FileHash -LiteralPath <each-of-78-changed-non-feature-paths>` versus `SCRATCH/stage/current-source-final/<same-path>` → zero mismatches.
@@ -238,7 +238,7 @@ Commands independently executed (all exit0 unless result explicitly noted):
 
 Reused full ordered gate commands/results are recorded exactly in the referenced individual evidence files: python-format/lint/type-corrected 04-34; python-tests-corrected04-41; shell-format/lint/syntax-final-corrected04-22; shell-test-final-corrected04-27; native PowerShell format/analyze06-16 and final cohort06-31. Required MCP scoped format/analyze/test invocation receipts04-45 were inspected with their native-exit limitation, not assigned fabricated exit codes. Actionlint four changed workflows04-12; full resource/closure consumer contracts04-41/parity06-34.
 
-Artifact templates resolved/copied with MCP selectors template, code-review-template, feature-audit-template. Each review artifact is validated with `mcp__drm_copilot__validate_orchestration_artifacts` for its exact artifact type before reporting.
+Artifact templates resolved/copied with MCP selectors template, code-review-template, feature-audit-template. Each review artifact is validated with `mcp__drm_harness__validate_orchestration_artifacts` for its exact artifact type before reporting.
 
 
 # Current CI Coordination Update
