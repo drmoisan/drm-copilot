@@ -230,4 +230,34 @@ Describe "Enter-DrmHarnessShell.ps1" {
             $RepoRootPath -ceq $script:DefaultRepoRoot -and $VirtualEnvironmentPath -ceq $expectedVenvPath -and $PromptName -ceq 'drm-harness'
         }
     }
+
+    It "keeps the .venv default of the script location when only the repository root is given" {
+        # Arrange: a fixture root that is never created or read.
+        $repoRoot = Join-Path ([System.IO.Path]::GetPathRoot($script:DefaultRepoRoot)) 'enter-drmharnessshell-entry'
+        $expectedVenvPath = Join-Path $script:DefaultRepoRoot '.venv'
+
+        # Act
+        & $script:EntryScriptPath -RepoRootPath $repoRoot
+
+        # Assert
+        Should -Invoke Start-DrmHarnessPromptSession -Times 1 -Exactly -ParameterFilter {
+            $RepoRootPath -ceq $repoRoot -and $VirtualEnvironmentPath -ceq $expectedVenvPath
+        }
+    }
+
+    It "forwards an explicitly empty virtual environment path instead of the default" {
+        # Act
+        & $script:EntryScriptPath -VirtualEnvironmentPath ''
+
+        # Assert
+        Should -Invoke Start-DrmHarnessPromptSession -Times 1 -Exactly -ParameterFilter {
+            $RepoRootPath -ceq $script:DefaultRepoRoot -and $VirtualEnvironmentPath -ceq ''
+        }
+    }
+
+    It "forwards an explicitly empty repository root, which the session function rejects" {
+        # Act and assert: substituting the default would let the call succeed.
+        { & $script:EntryScriptPath -RepoRootPath '' } | Should -Throw "*RepoRootPath*empty string*"
+        Should -Invoke Start-DrmHarnessPromptSession -Times 0 -Exactly
+    }
 }
