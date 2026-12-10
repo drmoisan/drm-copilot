@@ -9,7 +9,7 @@ Describe "Invoke-ReleaseVerification.ps1 - release verification library" {
         . $script:scriptPath
 
         $script:tag = 'mcp-server-v1.1.2'
-        $script:package = '@danmoisan/drm-harness-mcp'
+        $script:package = '@dmoisan/drm-harness-mcp'
         $script:runUrl = 'https://github.example/synthetic/actions/runs/42'
         $script:runListFound = '[{"databaseId":42,"headBranch":"mcp-server-v1.1.2","status":"completed","conclusion":"success","url":"https://github.example/synthetic/actions/runs/42"}]'
         $script:runListFoundWithoutUrl = '[{"databaseId":42,"headBranch":"mcp-server-v1.1.2","status":"completed","conclusion":"success","url":""}]'
@@ -118,7 +118,7 @@ Describe "Invoke-ReleaseVerification.ps1 - release verification library" {
             Mock -CommandName Invoke-NpmExe -MockWith {
                 param([string[]]$NpmArgs)
                 $script:capturedNpmArgs.Add($NpmArgs)
-                if ($NpmArgs[1] -eq '@danmoisan/drm-harness-mcp') {
+                if ($NpmArgs[1] -eq '@dmoisan/drm-harness-mcp') {
                     # Bare-package form: resolves 'latest' and exits 0 with a different version.
                     return @{ Output = @('1.1.2'); ExitCode = 0 }
                 }
@@ -182,9 +182,9 @@ Describe "Invoke-ReleaseVerification.ps1 - seam bodies" {
     }
 
     It "runs the npm seam body through the injected command and returns its output and exit code" {
-        $result = Invoke-NpmExe -NpmArgs @('view', '@danmoisan/drm-harness-mcp@1.1.2', 'version') -ExecutableName 'Write-Output'
+        $result = Invoke-NpmExe -NpmArgs @('view', '@dmoisan/drm-harness-mcp@1.1.2', 'version') -ExecutableName 'Write-Output'
 
-        @($result.Output) | Should -Be @('view', '@danmoisan/drm-harness-mcp@1.1.2', 'version')
+        @($result.Output) | Should -Be @('view', '@dmoisan/drm-harness-mcp@1.1.2', 'version')
         $result.ExitCode | Should -BeOfType [int]
     }
 

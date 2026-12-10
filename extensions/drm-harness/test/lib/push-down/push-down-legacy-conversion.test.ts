@@ -48,7 +48,7 @@ const SETTINGS_LOCAL = ".claude/settings.local.json";
 const PREFIX_PAIR = LEGACY_NAME_TOKENS.find((pair) =>
   pair.new.startsWith("mcp__"),
 ) ?? { old: "", new: "" };
-const PACKAGE = "@danmoisan/drm-harness-mcp";
+const PACKAGE = "@dmoisan/drm-harness-mcp";
 const MCP_TEXT = `${JSON.stringify(
   { mcpServers: { "drm-harness": { command: "npx", args: ["-y", PACKAGE] } } },
   null,

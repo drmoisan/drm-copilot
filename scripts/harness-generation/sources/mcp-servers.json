@@ -107,7 +107,7 @@
       },
       "command": "npx",
       "name": "drm-harness",
-      "package": "@danmoisan/drm-harness-mcp"
+      "package": "@dmoisan/drm-harness-mcp"
     }
   ]
 }

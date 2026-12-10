@@ -66,7 +66,7 @@ jobs:
         run: npx --yes @vscode/vsce@^4.1.1 package
 
       # Issue #723: the extension ships a Codex MCP configuration that pins an exact
-      # @danmoisan/drm-harness-mcp version, so the Marketplace publish runs only after npm
+      # @dmoisan/drm-harness-mcp version, so the Marketplace publish runs only after npm
       # lists that version. The script reads the pin from the bundled configuration that
       # 'vsce package' packed, polls npm once a minute for 244 minutes, and fails with a
       # recovery message when the pin is unreadable or the version is not listed in time.

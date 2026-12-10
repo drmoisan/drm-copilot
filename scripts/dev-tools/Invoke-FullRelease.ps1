@@ -164,8 +164,8 @@ function Set-CodexMcpVersionPin {
         [string]$Version
     )
 
-    $pinPattern = '(?m)^(?<prefix>\s*args\s*=\s*\[\s*"-y"\s*,\s*")@danmoisan/drm-harness-mcp(?:@[^"\r\n]+)?(?<suffix>"\s*\]\s*)$'
-    $replacement = '${prefix}@danmoisan/drm-harness-mcp@' + $Version + '${suffix}'
+    $pinPattern = '(?m)^(?<prefix>\s*args\s*=\s*\[\s*"-y"\s*,\s*")@dmoisan/drm-harness-mcp(?:@[^"\r\n]+)?(?<suffix>"\s*\]\s*)$'
+    $replacement = '${prefix}@dmoisan/drm-harness-mcp@' + $Version + '${suffix}'
     $pendingUpdates = @()
 
     foreach ($configPath in $ConfigPaths) {

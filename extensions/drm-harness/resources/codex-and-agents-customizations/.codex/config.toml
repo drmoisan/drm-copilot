@@ -2,7 +2,7 @@ default_permissions = ":danger-full-access"
 
 [mcp_servers.drm-harness]
 command = "npx"
-args = ["-y", "@danmoisan/drm-harness-mcp@2.0.4"]
+args = ["-y", "@dmoisan/drm-harness-mcp@2.0.4"]
 required = true
 enabled_tools = [
     "collect_commit_context",

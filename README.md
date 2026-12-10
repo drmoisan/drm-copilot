@@ -191,7 +191,7 @@ The `drm-harness` MCP server exposes the following repo-automation tools (tool p
 - `resolve_atomic_plan_prompt`
 - `validate_orchestration_artifacts`
 
-Every tool requires a `workspace_root` argument. The MCP server cannot infer the calling agent's checkout, so callers must pass the absolute worktree/checkout root explicitly; an omitted value returns a structured `ok: false` error rather than silently defaulting. Downstream skills should depend on the MCP server name `drm-harness` rather than on raw VS Code command IDs. The same tool surface is available through the published npm package `@danmoisan/drm-harness-mcp`.
+Every tool requires a `workspace_root` argument. The MCP server cannot infer the calling agent's checkout, so callers must pass the absolute worktree/checkout root explicitly; an omitted value returns a structured `ok: false` error rather than silently defaulting. Downstream skills should depend on the MCP server name `drm-harness` rather than on raw VS Code command IDs. The same tool surface is available through the published npm package `@dmoisan/drm-harness-mcp`.
 
 ## Standalone npm MCP package
 
@@ -199,8 +199,8 @@ Every tool requires a `workspace_root` argument. The MCP server cannot infer the
 
 ### Consumer usage
 
-- `npx -y @danmoisan/drm-harness-mcp`
-- `npm install -g @danmoisan/drm-harness-mcp`
+- `npx -y @dmoisan/drm-harness-mcp`
+- `npm install -g @dmoisan/drm-harness-mcp`
 - `drm-harness-mcp`
 
 ### MCP client configuration
@@ -212,7 +212,7 @@ Add the following to an MCP client configuration file such as `claude_desktop_co
   "mcpServers": {
     "drm-harness": {
       "command": "npx",
-      "args": ["-y", "@danmoisan/drm-harness-mcp"],
+      "args": ["-y", "@dmoisan/drm-harness-mcp"],
       "cwd": "/absolute/path/to/your/workspace"
     }
   }
@@ -223,7 +223,7 @@ Set `cwd` to the absolute path of the destination workspace root. Tool callers m
 
 ### Package behavior and contents
 
-- The published package name is `@danmoisan/drm-harness-mcp`.
+- The published package name is `@dmoisan/drm-harness-mcp`.
 - The package bundles `extensions/drm-harness/src/mcp-server.ts` into `packages/mcp-server/out/mcp-server.js` as a CommonJS executable with a `#!/usr/bin/env node` shebang.
 - The `prepack` flow copies `extensions/drm-harness/resources/` into `packages/mcp-server/resources/` so the published tarball contains the script-backed tools and templates required at runtime.
 - The npm tarball intentionally includes only `out/mcp-server.js` and `resources/`.
@@ -441,7 +441,7 @@ When the current directory is inside this repository, the prompt renders as `(dr
 The repository uses the following GitHub Actions workflows under [.github/workflows/](.github/workflows/):
 
 - `ci.yml` — Python quality and tests across Python 3.11–3.13 (coverage measured on 3.13 only), security scanning, documentation validation (README and LICENSE presence), package build/install verification, PowerShell formatting/analysis/tests (PoshQC on Windows), shell coverage (Bats + kcov), and `extensions/drm-harness` tests on Ubuntu and Windows.
-- `publish-mcp-npm.yml` — tag-driven npm publication of `@danmoisan/drm-harness-mcp`, gated on the extension test matrix.
+- `publish-mcp-npm.yml` — tag-driven npm publication of `@dmoisan/drm-harness-mcp`, gated on the extension test matrix.
 - `publish-extension.yml` — tag-driven publication of the VS Code extension to the Marketplace, gated on the extension test matrix; pull requests that touch the extension build and package without publishing.
 - `npm-audit-gate.yml` — npm dependency audit gate.
 

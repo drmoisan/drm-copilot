@@ -162,12 +162,14 @@ PAT may have expired. Mint a new one (see One-Time Setup step 2) and run
 ## First Release of the Renamed Listings
 
 The first release of the `DanMoisan.drm-harness` extension and the
-`@danmoisan/drm-harness-mcp` package follows a one-time procedure that differs
+`@dmoisan/drm-harness-mcp` package follows a one-time procedure that differs
 from the routine release flow above: it includes an owner bootstrap of the new
 npm package, the creation of the npm trusted-publisher record and the
 Marketplace Trusted Publishing policy, and a verification step before any
-follow-up action. The procedure is recorded in issue #1254. Follow it for the
-first release, then use the routine flow for later releases.
+follow-up action. The procedure is recorded in issue #1254, and its step-by-step
+instructions are in the release runbook
+`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`.
+Follow it for the first release, then use the routine flow for later releases.
 
 ## CI/CD
 

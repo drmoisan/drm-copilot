@@ -95,10 +95,10 @@ jobs:
         shell: pwsh
         run: |
           $version = '${{ steps.resolve-publish-version.outputs.publishVersion }}'
-          $observed = (npm view "@danmoisan/drm-harness-mcp@$version" version 2>$null | Select-Object -First 1)
+          $observed = (npm view "@dmoisan/drm-harness-mcp@$version" version 2>$null | Select-Object -First 1)
           $LASTEXITCODE = 0
           if ("$observed".Trim() -eq $version) {
-            Write-Host "::notice::@danmoisan/drm-harness-mcp@$version already resolves on the registry, so the publish step is skipped."
+            Write-Host "::notice::@dmoisan/drm-harness-mcp@$version already resolves on the registry, so the publish step is skipped."
             "alreadyPublished=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           }
           else {
@@ -125,7 +125,7 @@ jobs:
         shell: pwsh
         run: |
           $version = '${{ steps.resolve-publish-version.outputs.publishVersion }}'
-          $packageOperand = "@danmoisan/drm-harness-mcp@$version"
+          $packageOperand = "@dmoisan/drm-harness-mcp@$version"
           $maxAttempts = 14
           $initialIntervalSeconds = 10
           $maxIntervalSeconds = 60
@@ -147,7 +147,7 @@ jobs:
               break
             }
             if (-not [string]::IsNullOrWhiteSpace($observed) -and $observed -ne $version) {
-              Write-Host "::error::The registry returned version '$observed' for $packageOperand instead of the tag version '$version'. Check the published versions with 'npm view @danmoisan/drm-harness-mcp versions' before re-running."
+              Write-Host "::error::The registry returned version '$observed' for $packageOperand instead of the tag version '$version'. Check the published versions with 'npm view @dmoisan/drm-harness-mcp versions' before re-running."
               exit 1
             }
             Write-Host "Attempt $attempt of ${maxAttempts}: $packageOperand not resolvable yet."
