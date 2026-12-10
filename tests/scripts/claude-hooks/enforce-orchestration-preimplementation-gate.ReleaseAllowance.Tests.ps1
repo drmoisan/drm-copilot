@@ -28,6 +28,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 release-commit allowa
     BeforeAll {
         $script:UnderTest = (Resolve-Path "$PSScriptRoot/../../../.claude/hooks/enforce-orchestration-preimplementation-gate.ps1").Path
         . $script:UnderTest
+        Mock Get-OrchestrationRecordsOnlyResult { [pscustomobject]@{ Allowed = $false; DenySuffix = '' } } # Records-only leg not applicable (issue #1296).
         . (Join-Path (Split-Path -Parent $script:UnderTest) 'enforce-orchestration-preimplementation-gate-release.ps1')
         . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
         . (Join-Path $PSScriptRoot 'enforce-orchestration-preimplementation-gate.ReleaseAllowance.Cases.ps1')

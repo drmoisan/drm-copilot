@@ -283,5 +283,17 @@ Describe 'Get-PrAuthorDocsOnlyExemption (issue #901)' {
                 $result.Reason.Contains($form) | Should -BeTrue -Because "the reason names $form"
             }
         }
+
+        It 'admits a records-only diff through E1 to E7' {
+            # Arrange: a records-only branch diff (intake record, follow-up evidence, agent memory) with no checkpoint (issue #1296, spec AC-5).
+            Mock Invoke-PrAuthorDocsOnlyGitExe -ParameterFilter { $GitArgs[0] -eq 'diff' } -MockWith { [pscustomobject]@{ ExitCode = 0; Output = ".dev/potential/2026-12-10-intake-a.md`0.dev/completed/2026-11-01-closed-item-1200/evidence/other/note.md`0.claude/agent-memory/example-agent/MEMORY.md`0" } }
+
+            # Act
+            $result = Invoke-DocsOnlyExemptionRow -Command $script:Create
+
+            # Assert
+            $result.Exempt | Should -BeTrue -Because "reason: $($result.Reason)"
+            $result.Reason | Should -BeNullOrEmpty
+        }
     }
 }

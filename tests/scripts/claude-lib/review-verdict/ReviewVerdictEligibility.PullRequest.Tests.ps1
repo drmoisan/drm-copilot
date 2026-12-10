@@ -218,9 +218,18 @@ Describe 'Get-ReviewVerdictPromotionPrDecision' {
         (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact (Get-PromotionFact -HeadRef $HeadRef -BaseRef $BaseRef)).Code | Should -Be 'REVIEW_VERDICT_BRANCH_MISMATCH'
     }
 
+    It 'posts on the listing <Name> (issue #1296, spec AC-13)' -TestCases @(
+        @{ Name = 'folder number differs from the branch'; Entry = @('A', 'docs/features/active/thing-78/issue.md'); Folders = @('docs/features/active/thing-78') }
+        @{ Name = 'two folders'; Entry = @('A', 'docs/features/active/thing-77/issue.md', 'A', 'docs/features/active/other-77/issue.md'); Folders = @('docs/features/active/thing-77', 'docs/features/active/other-77') }
+    ) {
+        param($Entry, $Folders)
+        $fact = Get-PromotionFact -Entry $Entry
+        (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact).Eligible | Should -BeTrue
+        $fact.Remove('FolderTree')
+        (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact).Request.Arguments | Should -Be (@('ls-tree', '-d', '--name-only', $script:Base, '--') + $Folders)
+    }
+
     It 'refuses the listing <Name>' -TestCases @(
-        @{ Name = 'folder number differs from the branch'; Entry = @('A', 'docs/features/active/thing-78/issue.md') }
-        @{ Name = 'two folders'; Entry = @('A', 'docs/features/active/thing-77/issue.md', 'A', 'docs/features/active/other-77/issue.md') }
         @{ Name = 'modified folder entry'; Entry = @('M', 'docs/features/active/thing-77/issue.md') }
         @{ Name = 'potential-only listing'; Entry = @('D', 'docs/features/potential/thing.md') }
         @{ Name = 'potential template'; Entry = @('M', 'docs/features/potential/template.md', 'A', 'docs/features/active/thing-77/issue.md') }
@@ -254,6 +263,90 @@ Describe 'Get-ReviewVerdictPromotionPrDecision' {
     It 'refuses a .dev promotion listing whose potential path is the template (issue #1035)' {
         $entry = @('M', '.dev/potential/template.md', 'A', '.dev/active/thing-77/issue.md')
         (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact (Get-PromotionFact -Entry $entry)).Code | Should -Be 'REVIEW_VERDICT_NOT_PROMOTION_RECORD'
+    }
+
+    It 'PromotionPr admits an issue-first folder' {
+        # Arrange
+        $entry = @('D', '.dev/potential/2026-12-10-records.md', 'A', '.dev/active/1296-records-only-changes-blocked-by-gates/issue.md', 'A', '.dev/active/1296-records-only-changes-blocked-by-gates/spec.md')
+        $fact = Get-PromotionFact -Entry $entry -HeadRef 'bug/records-only-changes-blocked-by-gates-1296'
+
+        # Act
+        $decision = Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact
+
+        # Assert
+        $decision.Eligible | Should -BeTrue -Because $decision.Detail
+    }
+
+    It 'PromotionPr admits a multi-folder intake batch' {
+        # Arrange
+        $entry = @('D', '.dev/potential/a.md', 'D', '.dev/potential/b.md', 'A', '.dev/active/1301-first-item/issue.md', 'A', '.dev/active/1302-second-item/issue.md', 'A', '.dev/active/2026-12-10-third-item-1303/issue.md')
+        $fact = Get-PromotionFact -Entry $entry -HeadRef 'feature/intake-batch-1301'
+
+        # Act
+        $eligible = (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact).Eligible
+        $fact.Remove('FolderTree')
+        $request = (Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact).Request.Arguments
+
+        # Assert
+        $eligible | Should -BeTrue
+        $request | Should -Be @('ls-tree', '-d', '--name-only', $script:Base, '--', '.dev/active/1301-first-item', '.dev/active/1302-second-item', '.dev/active/2026-12-10-third-item-1303')
+    }
+
+    It 'PromotionPr refuses a folder present at the merge base' {
+        # Arrange
+        $entry = @('A', '.dev/active/1301-first-item/issue.md', 'A', '.dev/active/1302-second-item/issue.md')
+        $fact = Get-PromotionFact -Entry $entry -Tree ".dev/active/1302-second-item`n"
+
+        # Act
+        $decision = Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact $fact
+
+        # Assert
+        $decision.Code | Should -Be 'REVIEW_VERDICT_NOT_PROMOTION_RECORD'
+        $decision.Detail | Should -Be '.dev/active/1302-second-item already exists at the merge base'
+    }
+
+    It 'refuses a promoted folder whose name carries no issue number' {
+        # Act
+        $decision = Get-ReviewVerdictPromotionPrDecision -PrNumber 9 -Fact (Get-PromotionFact -Entry @('A', '.dev/active/notes/issue.md'))
+
+        # Assert
+        $decision.Code | Should -Be 'REVIEW_VERDICT_NOT_PROMOTION_RECORD'
+    }
+}
+
+Describe 'Get-ReviewVerdictRecordsPrDecision shared path classes (issue #1296)' {
+    It 'RecordsPr refuses a templates path' {
+        # Act
+        $decision = Get-ReviewVerdictRecordsPrDecision -PrNumber 8 -Fact (Get-RecordsFact -Path @('.dev/potential/a.md', '.dev/templates/feature-template/spec.md'))
+
+        # Assert
+        $decision.Code | Should -Be 'REVIEW_VERDICT_NOT_RECORDS_ONLY'
+        $decision.Detail | Should -BeLike '*.dev/templates/feature-template/spec.md*'
+    }
+
+    It 'RecordsPr admits a docs/research note' {
+        # Act
+        $decision = Get-ReviewVerdictRecordsPrDecision -PrNumber 8 -Fact (Get-RecordsFact -Path @('docs/research/2026-12-10-records-survey.md'))
+
+        # Assert
+        $decision.Eligible | Should -BeTrue
+    }
+
+    It 'defines no records-path constant of its own' {
+        # Arrange
+        $path = Join-Path -Path $script:RepoRoot -ChildPath '.claude/lib/review-verdict/ReviewVerdictEligibility.psm1'
+        $tokens = $null
+        $errors = $null
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($path, [ref] $tokens, [ref] $errors)
+
+        # Act
+        $assigned = @($ast.FindAll({ param($node) $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and $node.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and $node.Left.VariablePath.IsScript }, $true) | ForEach-Object { $_.Left.VariablePath.UserPath -replace '^script:', '' })
+
+        # Assert
+        $assigned | Should -Contain 'FeatureRoot' -Because 'Test-ReviewVerdictFeatureFolder still reads it'
+        foreach ($name in 'PotentialRoot', 'PotentialTemplate', 'TemplateRoot', 'ActiveFolderPattern') {
+            $assigned | Should -Not -Contain $name -Because "the records paths come from hook-records-only-context.ps1, not `$script:$name"
+        }
     }
 }
 

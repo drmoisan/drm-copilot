@@ -446,6 +446,17 @@ An `orchestrator-state` checkpoint may carry the optional top-level key `gate_de
 - **Vocabulary unchanged.** A checkpoint that carries `gate_denial` records `blocked_reason` `policy_hold`. The key adds no blocked-reason value, the existing validators accept it unchanged, and a checkpoint without the key validates exactly as before.
 - **Record and clear.** The orchestrator records `gate_denial` when a child or worker return reports a preimplementation gate denial, and clears it when the item resumes. The epic progress report renders `policy_hold (gate: <reason_code>; recovery: <recovery>)` from it.
 
+## Records-Only Legs (issue #1296)
+
+A branch whose changes are only records needs no orchestration checkpoint to be committed, delegated to pr-author, and merged. Records are intake records under `.dev/potential/`, new promoted folders under `.dev/active/` whose name carries an issue number and that are absent from `origin/main`, `.md`, `.txt`, `.log`, `.json`, or `.xml` follow-ups in a finished folder (on `origin/main` or under `completed/`, held open by no live checkpoint) with `evidence/` files added only, and paths below `.claude/agent-memory/`.
+
+- **No checkpoint key.** The legs read no orchestrator-state key and write none; they apply only when no checkpoint exists at the worktree root, and a live worktree checkpoint whose feature folder is a touched folder holds that folder open.
+- **Preimplementation leg.** `Get-OrchestrationRecordsOnlyResult` runs in both preimplementation gates directly after the bookkeeping leg for `git add -- <operands>` and `git commit` with `-m`, `--message`, `-F`, `--file`, or `--trailer`, and on Claude for the Write of `artifacts/pr_body_<N>.receipt.json`. A decline appends ` Records-only leg not applied: RECORDS_ONLY_<CODE>: <detail>` after the bookkeeping suffix.
+- **Delegation leg.** `Get-ModelRoutingRecordsOnlyDecision` runs in the model-routing gate after the docs-estate leg for a checkpoint-free `Agent(pr-author)` with exactly one `branch:` line naming the checked-out branch (recommended form `records/<yyyy-MM-dd>-<slug>`) and `base: main`. A decline appends ` Records-only delegation leg not applied: RECORDS_ONLY_DELEGATION_<CODE>: <detail>`.
+- **Merge.** The docs-only merge exemption refuses `--admin`; policy requires `gh pr merge <N> --merge --match-head-commit <sha>`, although the hook keeps the head pin optional. A stale `origin/main` declines; run `git fetch origin main`.
+
+Honest disclosure: the legs are a policy-level control, not a security control. Codex has the preimplementation leg and the shared docs-only merge branch, and no pr-author or model-routing gate in this flow.
+
 ## Release-Commit Allowance Scope
 
 These rules apply only to a repository that commits `.claude/release-commit-allowance.json` at its worktree root (issue #1201). The file is destination-owned: it is never bundled, never published by push-down (both Claude publishers list it in `EXCLUDED_RELATIVE_PATHS`), and never shipped with a default; this repository commits none.

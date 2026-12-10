@@ -128,6 +128,8 @@
     ".codex/hooks/enforce-orchestration-preimplementation-gate-release.ps1",
     ".codex/hooks/hook-release-pull-request-context.ps1",
     ".codex/hooks/enforce-orchestration-preimplementation-gate-docs.ps1",
+    ".codex/hooks/hook-records-only-context.ps1",
+    ".codex/hooks/enforce-orchestration-preimplementation-gate-records.ps1",
     ".codex/hooks/hook-command-heredoc.ps1",
     ".codex/hooks/hook-command-invocation-operands.ps1",
     ".codex/hooks/hook-command-payload.ps1",

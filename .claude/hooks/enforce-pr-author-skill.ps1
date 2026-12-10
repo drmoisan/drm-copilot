@@ -31,7 +31,8 @@
                   --repo or --repo= token; no inline GH_REPO= prefix); refs/remotes/origin/<branch>
                   resolves to a commit; git diff --name-only -z --no-renames <commit>...HEAD
                   exits 0, ends its non-empty output with NUL, and lists at least one path; and
-                  every listed path starts with docs/ (ordinal, case-sensitive). Otherwise the
+                  every listed path is admitted: docs/, .dev/, the docs-init workflow path, or
+                  a path below .claude/agent-memory/ (ordinal, case-sensitive). Otherwise the
                   deny keeps ORCHESTRATOR_STATE_PREFLIGHT_FAILED and appends one sub-code:
                     DOCS_ONLY_EXEMPTION_NOT_CREATE         - gh pr edit is never exempt.
                     DOCS_ONLY_EXEMPTION_CHECKPOINT_PRESENT - a checkpoint file exists.
@@ -41,7 +42,7 @@
                     DOCS_ONLY_EXEMPTION_DIFF_FAILED        - the diff exits non-zero, throws, or
                                                              returns output not ending with NUL.
                     DOCS_ONLY_EXEMPTION_EMPTY_DIFF         - the diff lists no path.
-                    DOCS_ONLY_EXEMPTION_NON_DOCS_PATH      - a listed path is outside docs/.
+                    DOCS_ONLY_EXEMPTION_NON_DOCS_PATH      - a listed path is outside the admitted set.
                   The exemption never applies under epic scope.
       Release - issue #1231: when the docs-only and cleanup exemptions do not apply, a
                 checkpoint-free gh pr create --head <b> --base <base> proceeds to receipt

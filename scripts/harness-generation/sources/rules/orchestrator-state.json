@@ -44,6 +44,7 @@
         "owner-directive-scope-and-backward-compatibility",
         "regeneration-path-scope-and-backward-compatibility",
         "gate-denial-key-issue-1274",
+        "records-only-legs-issue-1296",
         "release-commit-allowance-scope",
         "epic-fast-mode-issue-1246",
         "enforcement"
@@ -70,6 +71,7 @@
         "invariants-per-remediation-cycle",
         "invariants-remediation-loop-review-outcomes",
         "concurrent-review-key-review-mode",
+        "records-only-legs-issue-1296",
         "human-interaction-scope-and-backward-compatibility-2",
         "invariants-human-interaction-block",
         "gate-denial-key-issue-1274",

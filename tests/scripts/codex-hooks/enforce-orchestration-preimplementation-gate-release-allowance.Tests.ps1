@@ -31,6 +31,7 @@ Describe 'Codex enforce-orchestration-preimplementation-gate release-commit allo
         $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
         $script:UnderTest = Join-Path $script:RepoRoot '.codex/hooks/enforce-orchestration-preimplementation-gate.ps1'
         . $script:UnderTest
+        Mock Get-OrchestrationRecordsOnlyResult { [pscustomobject]@{ Allowed = $false; DenySuffix = '' } } # Records-only leg not applicable (issue #1296).
         . (Join-Path (Split-Path -Parent $script:UnderTest) 'enforce-orchestration-preimplementation-gate-release.ps1')
         . (Join-Path $PSScriptRoot '../claude-hooks/EpicStateIsolation.Baseline.Helpers.ps1')
         . (Join-Path $PSScriptRoot '../claude-hooks/enforce-orchestration-preimplementation-gate.ReleaseAllowance.Cases.ps1')
