@@ -20,6 +20,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 records-only leg (iss
     BeforeAll {
         $script:UnderTest = (Resolve-Path "$PSScriptRoot/../../../.claude/hooks/enforce-orchestration-preimplementation-gate.ps1").Path
         . $script:UnderTest
+        . (Resolve-Path "$PSScriptRoot/../../../.claude/hooks/enforce-orchestration-preimplementation-gate-records.ps1").Path
         . (Join-Path $PSScriptRoot 'EpicStateIsolation.Baseline.Helpers.ps1')
         if (Get-Command Get-WorktreeResolutionGitFileText -ErrorAction SilentlyContinue) { Mock Get-WorktreeResolutionGitFileText { $null } }
         Register-EpicStateBaselineMock -Seam 'Get-WorktreeItemCheckpointText', 'Get-WorktreeItemLiveRoot', 'Get-EpicScopeCheckpointText' -Surface 'Claude'
@@ -81,6 +82,7 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 records-only leg (iss
         Mock Get-OrchestrationGateBookkeepingConfigText { $null }
         Mock Get-OrchestrationGateStagedIndex { [pscustomobject]@{ ExitCode = 0; Output = '' } }
         Mock Get-OrchestrationGateReleaseAllowanceConfigText { $null }
+        Mock Get-OrchestrationRecordsOnlyFileText { $null }
         Set-RecordsLegGitFact
     }
 
@@ -121,6 +123,189 @@ Describe 'enforce-orchestration-preimplementation-gate.ps1 records-only leg (iss
 
             # Assert
             $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because "reason: $($decision.hookSpecificOutput.permissionDecisionReason)"
+        }
+    }
+
+    Context 'Get-OrchestrationRecordsOnlyResult function rows (issue #1296)' {
+        BeforeAll {
+            $script:CheckpointPath = '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json'
+            $script:F = '.dev/active/1296-records-only-changes-blocked-by-gates'
+
+            function Invoke-RecordsLegFunction {
+                <#
+                .SYNOPSIS
+                    Call the leg with injected readers; every git fact is an argument.
+                #>
+                param(
+                    [string] $Command = '',
+                    [string] $FilePath = '',
+                    [string] $Staged = '',
+                    [int] $StagedExit = 0,
+                    [switch] $StagedThrows,
+                    [string] $Expansion = '',
+                    [int] $ExpansionExit = 0,
+                    [string] $Tree = '',
+                    [int] $TreeExit = 0,
+                    [string] $BranchDiff = '',
+                    [switch] $ListingThrows,
+                    [AllowNull()][object] $CheckpointText = $null,
+                    [AllowNull()][object] $LiveCheckpointText = $null
+                )
+
+                $checkpointPath = $script:CheckpointPath
+                $fact = @{ Staged = $Staged; StagedExit = $StagedExit; StagedThrows = [bool]$StagedThrows; Expansion = $Expansion; ExpansionExit = $ExpansionExit; Tree = $Tree; TreeExit = $TreeExit; BranchDiff = $BranchDiff; ListingThrows = [bool]$ListingThrows; CheckpointText = $CheckpointText; LiveCheckpointText = $LiveCheckpointText }
+                $stagedReader = { param([string] $Root) [void]$Root; if ($fact.StagedThrows) { throw 'staged index failed' }; [pscustomobject]@{ ExitCode = $fact.StagedExit; Output = $fact.Staged } }.GetNewClosure()
+                $gitInvoker = {
+                    param([string] $Root, [string[]] $GitArgs)
+                    [void]$Root
+                    if ($GitArgs[0] -ceq 'ls-files') { return [pscustomobject]@{ ExitCode = $fact.ExpansionExit; Output = $fact.Expansion } }
+                    if ($GitArgs[0] -ceq 'ls-tree') { return [pscustomobject]@{ ExitCode = $fact.TreeExit; Output = $fact.Tree } }
+                    if ($GitArgs[0] -ceq 'diff') { return [pscustomobject]@{ ExitCode = 0; Output = $fact.BranchDiff } }
+                    throw "unexpected git call: $($GitArgs -join ' ')"
+                }.GetNewClosure()
+                $listingReader = { param([string] $Root) [void]$Root; if ($fact.ListingThrows) { throw 'listing failed' }; [pscustomobject]@{ ExitCode = 0; Output = "worktree /synthetic-worktrees/records-item`nHEAD 1`n`nworktree /synthetic-worktrees/other-item`nHEAD 2`n" } }.GetNewClosure()
+                $checkpointReader = {
+                    param([string] $Path)
+                    if ($Path -ceq $checkpointPath) { return $fact.CheckpointText }
+                    if ($Path -ceq '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json') { return $fact.LiveCheckpointText }
+                    return $null
+                }.GetNewClosure()
+                return Get-OrchestrationRecordsOnlyResult -Command $Command -FilePath $FilePath -CheckpointPath $checkpointPath -StagedIndexReader $stagedReader -GitInvoker $gitInvoker -WorktreeListReader $listingReader -CheckpointTextReader $checkpointReader
+            }
+        }
+
+        It 'allows the AC-1 and AC-2 form <Name>' -ForEach @(
+            @{ Name = 'directory operand add'; Command = 'git add -- .dev/potential'; Expansion = "? .dev/potential/a.md`0"; Staged = '' }
+            @{ Name = 'add without --'; Command = 'git add .dev/potential/a.md'; Expansion = "? .dev/potential/a.md`0"; Staged = '' }
+            @{ Name = 'commit -m path-limited'; Command = "git commit -m 'records' -- .dev/potential/a.md"; Expansion = "C .dev/potential/a.md`0"; Staged = '' }
+            @{ Name = 'commit --message pathless'; Command = "git commit --message 'records'"; Expansion = ''; Staged = "A`0.dev/potential/a.md`0" }
+            @{ Name = 'commit -F pathless'; Command = 'git commit -F message.txt'; Expansion = ''; Staged = "A`0.dev/potential/a.md`0" }
+            @{ Name = 'commit --file pathless'; Command = 'git commit --file message.txt'; Expansion = ''; Staged = "M`0.claude/agent-memory/x/a.md`0" }
+            @{ Name = 'commit --trailer pathless'; Command = "git commit -m 'records' --trailer 'Refs: 1296'"; Expansion = ''; Staged = "A`0.dev/research/a.md`0" }
+            @{ Name = 'add of a new promoted folder'; Command = 'git add -- .dev/active/1296-records-only-changes-blocked-by-gates'; Expansion = "? .dev/active/1296-records-only-changes-blocked-by-gates/issue.md`0"; Staged = '' }
+        ) {
+            # Arrange
+            $parsed = ConvertFrom-RecordsOnlyNameStatus -Text $Staged
+            $names = ($parsed | ForEach-Object { "$($_.Path)`0" }) -join ''
+            Mock Get-OrchestrationGateStagedIndex -MockWith ({ [pscustomobject]@{ ExitCode = 0; Output = $names } }.GetNewClosure())
+
+            # Act
+            $result = Invoke-RecordsLegFunction -Command $Command -Expansion $Expansion -Staged $Staged
+
+            # Assert
+            $result.Allowed | Should -BeTrue -Because $result.DenySuffix
+            $result.DenySuffix | Should -BeExactly ''
+        }
+
+        It 'gives <Code> for <Name>' -ForEach @(
+            @{ Name = 'an expansion with a non-record path'; Command = 'git add -- .dev/potential'; Expansion = "? .dev/potential/a.md`0? .dev/potential/run.ps1`0"; Staged = ''; Code = 'PATH_NOT_RECORD' }
+            @{ Name = 'a record add while a non-record entry is staged'; Command = 'git add -- .dev/potential/a.md'; Expansion = "? .dev/potential/a.md`0"; Staged = "M`0src/app.ps1`0"; Code = 'PATH_NOT_RECORD' }
+            @{ Name = 'a path-limited commit with a non-record entry staged under its operand'; Command = 'git commit -m x -- .dev/potential'; Expansion = "C .dev/potential/a.md`0"; Staged = "A`0.dev/potential/tool.ps1`0"; Code = 'PATH_NOT_RECORD' }
+            @{ Name = 'an empty expansion and staged index'; Command = 'git add -- .dev/potential'; Expansion = ''; Staged = ''; Code = 'STAGED_INDEX_EMPTY' }
+            @{ Name = 'an evidence modify'; Command = 'git add -- .dev/active/1296-records-only-changes-blocked-by-gates/evidence'; Expansion = "C .dev/active/1296-records-only-changes-blocked-by-gates/evidence/a.md`0"; Staged = ''; Code = 'EVIDENCE_NOT_APPEND' }
+        ) {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command $Command -Expansion $Expansion -Staged $Staged -Tree "$($script:F)`n"
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeLike " Records-only leg not applied: RECORDS_ONLY_${Code}: *"
+        }
+
+        It 'allows a path-limited commit while a non-record entry is staged outside its operands' {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command 'git commit -m x -- .dev/potential' -Expansion "C .dev/potential/a.md`0" -Staged "M`0src/app.ps1`0"
+
+            # Assert
+            $result.Allowed | Should -BeTrue -Because $result.DenySuffix
+        }
+
+        It 'gives STAGED_INDEX_UNREADABLE for <Name>' -ForEach @(
+            @{ Name = 'a failed staged-index read'; StagedExit = 128; Throws = $false; ExpansionExit = 0 }
+            @{ Name = 'a timed-out staged-index read'; StagedExit = 124; Throws = $false; ExpansionExit = 0 }
+            @{ Name = 'a throwing staged-index seam'; StagedExit = 0; Throws = $true; ExpansionExit = 0 }
+            @{ Name = 'a timed-out expansion read'; StagedExit = 0; Throws = $false; ExpansionExit = 124 }
+        ) {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command 'git add -- .dev/potential' -Expansion "? .dev/potential/a.md`0" -StagedExit $StagedExit -StagedThrows:$Throws -ExpansionExit $ExpansionExit
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeLike ' Records-only leg not applied: RECORDS_ONLY_STAGED_INDEX_UNREADABLE: *'
+        }
+
+        It 'gives FOLDER_UNRESOLVED for <Name> without throwing' -ForEach @(
+            @{ Name = 'a failed ls-tree read'; TreeExit = 128; ListingThrows = $false }
+            @{ Name = 'a throwing listing seam'; TreeExit = 0; ListingThrows = $true }
+        ) {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command "git add -- $($script:F)/notes.md" -Expansion "C $($script:F)/notes.md`0" -Tree "$($script:F)`n" -TreeExit $TreeExit -ListingThrows:$ListingThrows
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeLike ' Records-only leg not applied: RECORDS_ONLY_FOLDER_UNRESOLVED: *'
+        }
+
+        It 'gives FOLDER_OPEN for a follow-up in a folder a live checkpoint holds' {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command "git add -- $($script:F)/notes.md" -Expansion "C $($script:F)/notes.md`0" -Tree "$($script:F)`n" -LiveCheckpointText ('{"feature-folder":"' + $script:F + '","next_step":"S5_atomic_execution"}')
+
+            # Assert
+            $result.DenySuffix | Should -BeLike ' Records-only leg not applied: RECORDS_ONLY_FOLDER_OPEN: *'
+        }
+
+        It 'gives COMMAND_NOT_MODELLED for <Command>' -ForEach @(
+            @{ Command = 'git commit -a -m x -- .dev/potential/a.md' }
+            @{ Command = 'git commit --all -m x -- .dev/potential/a.md' }
+            @{ Command = 'git commit --amend -m x -- .dev/potential/a.md' }
+            @{ Command = 'git add -A .dev/potential' }
+            @{ Command = 'git add . .dev/potential/a.md' }
+        ) {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command $Command -Expansion "? .dev/potential/a.md`0"
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeLike ' Records-only leg not applied: RECORDS_ONLY_COMMAND_NOT_MODELLED: *'
+        }
+
+        It 'is not applicable when a checkpoint exists at the root' {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command 'git add -- .dev/potential' -Expansion "? .dev/potential/a.md`0" -CheckpointText '{}'
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeExactly ''
+        }
+
+        It 'is not applicable for a code path, with no suffix' {
+            # Act
+            $result = Invoke-RecordsLegFunction -Command 'git add -- src/app.ps1'
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeExactly ''
+        }
+
+        It '<Outcome> the receipt Write with a <Kind> diff' -ForEach @(
+            @{ Kind = 'records-only'; Outcome = 'allows'; Diff = "A`0.dev/potential/a.md`0"; Allowed = $true }
+            @{ Kind = 'mixed'; Outcome = 'denies'; Diff = "A`0.dev/potential/a.md`0M`0src/app.ps1`0"; Allowed = $false }
+            @{ Kind = 'empty'; Outcome = 'denies'; Diff = ''; Allowed = $false }
+        ) {
+            # Act
+            $result = Invoke-RecordsLegFunction -FilePath '/synthetic-worktrees/records-item/artifacts/pr_body_1296.receipt.json' -BranchDiff $Diff
+
+            # Assert
+            $result.Allowed | Should -Be $Allowed -Because $result.DenySuffix
+        }
+
+        It 'ignores a receipt path beneath another directory of the root' {
+            # Act
+            $result = Invoke-RecordsLegFunction -FilePath '/synthetic-worktrees/records-item/docs/artifacts/pr_body_1296.receipt.json' -BranchDiff "A`0.dev/potential/a.md`0"
+
+            # Assert
+            $result.Allowed | Should -BeFalse
+            $result.DenySuffix | Should -BeExactly ''
         }
     }
 }

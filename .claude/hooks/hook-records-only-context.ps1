@@ -465,7 +465,8 @@ function Get-RecordsOnlyFolderDecision {
         if ($followUp.Count -gt 0) {
             $listing = & $WorktreeListReader $WorktreeRoot
             if ($null -eq $listing -or [int]$listing.ExitCode -ne 0) { return New-RecordsOnlyDecision -Allowed $false -Code 'FOLDER_UNRESOLVED' -Detail 'the worktree listing could not be read' }
-            foreach ($root in @(ConvertFrom-RecordsOnlyWorktreeList -Text ([string]$listing.Output))) {
+            $roots = ConvertFrom-RecordsOnlyWorktreeList -Text ([string]$listing.Output)
+            foreach ($root in $roots) {
                 foreach ($relative in $script:RecordsOnlyCheckpointRelativePath) {
                     $text = & $CheckpointTextReader ($root.TrimEnd('/') + '/' + $relative)
                     if ($null -eq $text) { continue }

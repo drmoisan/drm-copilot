@@ -388,7 +388,7 @@ Describe 'hook-records-only-context.ps1 (<Copy>)' -ForEach @(
     Context 'Get-RecordsOnlyFolderDecision' {
         BeforeAll {
             $script:Calls = [System.Collections.Generic.List[string]]::new()
-            $script:Listing = { param([string] $Root) [void]$Root; [pscustomobject]@{ ExitCode = 0; Output = "worktree /w/item`nHEAD 1`n" } }
+            $script:Listing = { param([string] $Root) [void]$Root; [pscustomobject]@{ ExitCode = 0; Output = "worktree /w/item`nHEAD 1`n`nworktree /w/other`nHEAD 2`n" } }
         }
 
         BeforeEach {
@@ -411,7 +411,7 @@ Describe 'hook-records-only-context.ps1 (<Copy>)' -ForEach @(
         It 'gives FOLDER_OPEN when a live checkpoint holds the folder' {
             # Arrange
             $git = { param([string] $Root, [string[]] $GitArgs) [void]$Root; [void]$GitArgs; [pscustomobject]@{ ExitCode = 0; Output = '.dev/active/1296-records-only-changes-blocked-by-gates' } }
-            $text = { param([string] $Path) if ($Path -like '*/orchestrator-state.json') { '{"feature-folder":".dev/active/1296-records-only-changes-blocked-by-gates","next_step":"S5"}' } }
+            $text = { param([string] $Path) if ($Path -ceq '/w/other/artifacts/orchestration/orchestrator-state.json') { '{"feature-folder":".dev/active/1296-records-only-changes-blocked-by-gates","next_step":"S5"}' } }
 
             # Act
             $decision = Get-RecordsOnlyFolderDecision -Entry @(ConvertTo-RecordsEntry -Status 'A' -Path "$($script:F)/notes.md") -WorktreeRoot '/w/item' -GitInvoker $git -WorktreeListReader $script:Listing -CheckpointTextReader $text
