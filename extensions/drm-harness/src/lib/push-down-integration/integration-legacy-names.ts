@@ -60,7 +60,7 @@ export const LEGACY_SCAN_SKIPPED_PATHS: ReadonlySet<string> = new Set([
 ]);
 
 /** Renamed MCP server package whose alias keys are exempt (B5). */
-export const RENAMED_MCP_PACKAGE = "@danmoisan/drm-harness-mcp";
+export const RENAMED_MCP_PACKAGE = "@dmoisan/drm-harness-mcp";
 
 /** Inputs of {@link scanLegacyNames}. */
 export interface LegacyNameScanInput {

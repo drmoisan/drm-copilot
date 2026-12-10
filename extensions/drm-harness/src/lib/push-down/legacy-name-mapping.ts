@@ -24,7 +24,7 @@ export interface LegacyNameToken {
 
 /** Old-to-new pairs, longest `old` first, in the rename tool's table order. */
 export const LEGACY_NAME_TOKENS: ReadonlyArray<LegacyNameToken> = [
-  { old: "@danmoisan/drm-copilot-mcp", new: "@danmoisan/drm-harness-mcp" },
+  { old: "@danmoisan/drm-copilot-mcp", new: "@dmoisan/drm-harness-mcp" },
   { old: "DanMoisan.drm-copilot", new: "DanMoisan.drm-harness" },
   { old: "danmoisan.drm-copilot", new: "danmoisan.drm-harness" },
   { old: "drmCopilotExtension", new: "drmHarnessExtension" },
