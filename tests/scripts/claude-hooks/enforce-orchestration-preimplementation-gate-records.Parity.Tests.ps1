@@ -79,4 +79,37 @@ Describe 'records-only gate leg parity contracts (issue #1296)' {
         ([regex]::Matches($text, [regex]::Escape("'hook-records-only-context.ps1')"))).Count | Should -Be 1 -Because 'one dot-source of the shared classifier'
         $text | Should -Not -Match 'python' -Because 'the leg invokes no Python'
     }
+
+    It 'keeps the bundle copy of <Leaf> byte-identical to the source' -ForEach @(
+        @{ Leaf = 'enforce-model-routing-receipt-records.ps1' }
+        @{ Leaf = 'enforce-model-routing-receipt.ps1' }
+    ) {
+        # Act
+        $source = Get-RecordsLegParityHash -RelativePath ".claude/hooks/$Leaf"
+        $bundle = Get-RecordsLegParityHash -RelativePath "extensions/drm-harness/resources/claude-customizations/.claude/hooks/$Leaf"
+
+        # Assert
+        $bundle | Should -Be $source -Because "the claude-customizations bundle copy of $Leaf equals .claude/hooks/$Leaf"
+    }
+
+    It 'lists the delegation leg once in the Claude core.json pack manifest' {
+        # Act
+        $paths = @((Get-RecordsLegParityText -RelativePath 'extensions/drm-harness/resources/claude-customizations/pack-manifests/core.json' | ConvertFrom-Json).paths)
+
+        # Assert
+        @($paths | Where-Object { $_ -ceq '.claude/hooks/enforce-model-routing-receipt-records.ps1' }).Count | Should -Be 1
+    }
+
+    It 'loads the shared classifier and the development-docs module in the guarded form in the delegation leg' {
+        # Act
+        $text = Get-RecordsLegParityText -RelativePath '.claude/hooks/enforce-model-routing-receipt-records.ps1'
+        $lineCount = @(Get-Content -LiteralPath (Join-Path $script:RepoRoot '.claude/hooks/enforce-model-routing-receipt-records.ps1')).Count
+
+        # Assert
+        $text.Contains("try { . (Join-Path `$PSScriptRoot 'hook-records-only-context.ps1') } catch { Add-HookDependencyFailure -Name 'hook-records-only-context.ps1' -ErrorRecord `$_ }") | Should -BeTrue
+        $text | Should -Match 'DevelopmentDocsRoot\.psm1' -Because 'the leg imports the development-docs module'
+        $text | Should -Match 'Add-HookDependencyFailure -Name ''DevelopmentDocsRoot\.psm1''' -Because 'the module import is guarded'
+        $text | Should -Not -Match 'python' -Because 'the leg invokes no Python'
+        $lineCount | Should -BeLessOrEqual 500
+    }
 }
