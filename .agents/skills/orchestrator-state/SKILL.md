@@ -134,6 +134,7 @@ A branch whose changes are only records needs no orchestration checkpoint to be 
 - **Merge.** The docs-only merge exemption refuses `--admin`; policy requires `gh pr merge <N> --merge --match-head-commit <sha>`, although the hook keeps the head pin optional. A stale `origin/main` declines; run `git fetch origin main`.
 
 Honest disclosure: the legs are a policy-level control, not a security control. Codex has the preimplementation leg and the shared docs-only merge branch, and no pr-author or model-routing gate in this flow.
+
 ## Human-Interaction Scope and Backward Compatibility
 
 These invariants apply only when the checkpoint contains a top-level `human_interaction` block. A checkpoint with no `human_interaction` key (the existing checkpoint shape) is unaffected: it validates exactly as before and produces no new errors. The invariants are additive and support the autonomous-execution mandate documented in `.agents/skills/orchestrate/SKILL.md`.

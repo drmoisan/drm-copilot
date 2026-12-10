@@ -91,16 +91,16 @@ Describe 'hook-records-only-context.ps1 (<Copy>)' -ForEach @(
     }
 
     Context 'plain-path rule' {
-        It 'refuses the non-plain path <Path>' -ForEach @(
-            @{ Path = '.dev\potential\a.md' }
-            @{ Path = '.dev/potential/*.md' }
-            @{ Path = '.dev/potential/a?.md' }
-            @{ Path = '.dev/potential/[a].md' }
-            @{ Path = '.dev/potential/./a.md' }
-            @{ Path = '.dev/potential/../active/a.md' }
-            @{ Path = '/.dev/potential/a.md' }
-            @{ Path = '.DEV/potential/a.md' }
-            @{ Path = '.dev/Potential/a.md' }
+        It 'refuses the non-plain path <Path> (<CaseLabel>)' -ForEach @(
+            @{ Path = '.dev\potential\a.md'; CaseLabel = 'backslash separators' }
+            @{ Path = '.dev/potential/*.md'; CaseLabel = 'star wildcard' }
+            @{ Path = '.dev/potential/a?.md'; CaseLabel = 'question-mark wildcard' }
+            @{ Path = '.dev/potential/[a].md'; CaseLabel = 'bracket wildcard' }
+            @{ Path = '.dev/potential/./a.md'; CaseLabel = 'dot segment' }
+            @{ Path = '.dev/potential/../active/a.md'; CaseLabel = 'parent segment' }
+            @{ Path = '/.dev/potential/a.md'; CaseLabel = 'rooted path' }
+            @{ Path = '.DEV/potential/a.md'; CaseLabel = 'case-variant root' }
+            @{ Path = '.dev/Potential/a.md'; CaseLabel = 'case-variant area' }
         ) {
             # Act
             $class = Get-RecordsOnlyPathClass -Path $Path

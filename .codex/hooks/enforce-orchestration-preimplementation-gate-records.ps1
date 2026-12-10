@@ -19,6 +19,8 @@
         paths (add operands that are not options or '.', and commit operands after '--') all lie
         under a record root, and that names at least one path or is a pathless commit whose staged
         names all lie under a record root.
+    The checkpoint is read after the checks that need only the call text, so a call outside the
+    record roots adds no checkpoint read to the gate's own.
 
     Command forms (Get-EpicFanInAllowance): git [-C <absolute>] add [--] <operands>, and git
     [-C <absolute>] commit with only -m, --message, -F, --file, or --trailer, pathless or followed
@@ -42,8 +44,8 @@
     a test injects a reader. Call-time dependencies loaded by the gate: Get-OrchestrationGateBookkeepingWorktreeRoot
     (bookkeeping sibling), $script:CheckpointPaths (gate file), Split-OrchestrationCommandLine and
     ConvertTo-OrchestrationCommandToken (helpers file), Get-EpicFanInAllowance (hook-epic-fan-in.ps1),
-    Invoke-DocsOnlyGitExe (hook-docs-only-diff.ps1), and the
-    DevelopmentDocsRoot.psm1 functions the shared classifier reads. Byte-identical at .claude/hooks/,
+    Invoke-DocsOnlyGitExe (hook-docs-only-diff.ps1), Get-CheckpointContent (epic-scope sibling), and the
+    functions of the development-docs root module that the shared classifier reads. Byte-identical at .claude/hooks/,
     .codex/hooks/, and both bundle mirrors under extensions/drm-harness/resources/. This hook file
     starts no interpreter process. A policy-level control, not a security control.
 #>
@@ -54,10 +56,17 @@ $script:RecordsOnlyReceiptPathPattern = '(^|/)artifacts/pr_body_[0-9]+\.receipt\
 $script:RecordsOnlyReceiptExactPattern = '^artifacts/pr_body_[0-9]+\.receipt\.json$'
 $script:RecordsOnlyCommandHint = 'use git add -- <record paths>, or git commit with only -m, --message, -F, --file, or --trailer, pathless or with -- <record paths>'
 
-function Get-OrchestrationRecordsOnlyFileText {
+function Get-OrchestrationRecordsOnlyCheckpointText {
     <#
     .SYNOPSIS
-        Return the text of a file, or $null when it does not exist (the checkpoint read seam).
+        Return the text of a checkpoint through the gate's checkpoint read seam, or $null when it is absent.
+    .DESCRIPTION
+        Get-CheckpointContent (the epic-scope sibling) does the read and returns '' for an absent
+        file. This adapter separates an absent file ($null, no checkpoint) from an existing empty
+        file or a $null seam result (both '', which count as a checkpoint). A read error or a path
+        that is not absolute throws, and the caller declines.
+    .PARAMETER Path
+        The absolute path of the checkpoint.
     .OUTPUTS
         System.String
     #>
@@ -65,8 +74,24 @@ function Get-OrchestrationRecordsOnlyFileText {
     [OutputType([string])]
     param([Parameter(Mandatory)][string] $Path)
 
-    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
-    return [string](Get-Content -LiteralPath $Path -Raw -ErrorAction Stop)
+    $text = Get-CheckpointContent -Path $Path -ErrorAction Stop
+    if (-not [string]::IsNullOrEmpty($text)) { return $text }
+    if ($null -ne $text -and -not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
+    return ''
+}
+
+function Test-OrchestrationRecordsOnlyCheckpointPresent {
+    <#
+    .SYNOPSIS
+        Return true when the checkpoint reader returns text for the path or throws.
+    .OUTPUTS
+        System.Boolean
+    #>
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param([Parameter(Mandatory)][string] $Path, [Parameter(Mandatory)][scriptblock] $Reader)
+
+    try { return ($null -ne (& $Reader $Path)) } catch { return $true }
 }
 
 function Get-OrchestrationRecordsOnlyNotApplied {
@@ -260,7 +285,7 @@ function Get-OrchestrationRecordsOnlyResult {
         [scriptblock] $StagedIndexReader = { param([string] $WorktreeRoot) Invoke-DocsOnlyGitExe -WorktreeRoot $WorktreeRoot -GitArgs @('diff', '--cached', '--name-status', '-z', '--no-renames') },
         [scriptblock] $GitInvoker = { param([string] $WorktreeRoot, [string[]] $GitArgs) Invoke-DocsOnlyGitExe -WorktreeRoot $WorktreeRoot -GitArgs $GitArgs },
         [scriptblock] $WorktreeListReader = { param([string] $WorktreeRoot) Invoke-DocsOnlyGitExe -WorktreeRoot $WorktreeRoot -GitArgs @('worktree', 'list', '--porcelain') },
-        [scriptblock] $CheckpointTextReader = { param([string] $Path) Get-OrchestrationRecordsOnlyFileText -Path $Path }
+        [scriptblock] $CheckpointTextReader = { param([string] $Path) Get-OrchestrationRecordsOnlyCheckpointText -Path $Path }
     )
 
     $declined = [pscustomobject]@{ Allowed = $false; DenySuffix = '' }
@@ -268,8 +293,6 @@ function Get-OrchestrationRecordsOnlyResult {
         if ([string]::IsNullOrWhiteSpace($FilePath) -and $null -ne $ToolInput -and $null -ne $ToolInput.PSObject.Properties['file_path']) { $FilePath = [string]$ToolInput.file_path }
         $root = Get-OrchestrationGateBookkeepingWorktreeRoot -CheckpointPath $CheckpointPath -CheckpointSuffix ([string]@($script:CheckpointPaths)[0])
         if ($null -eq $root) { return $declined }
-        try { $checkpointText = & $CheckpointTextReader $CheckpointPath } catch { return $declined }
-        if ($null -ne $checkpointText) { return $declined }
         $parseNameStatus = { param([string] $Text) ConvertFrom-RecordsOnlyNameStatus -Text $Text }
 
         if (-not [string]::IsNullOrWhiteSpace($FilePath)) {
@@ -278,6 +301,7 @@ function Get-OrchestrationRecordsOnlyResult {
             $rootPrefix = ($root -replace '\\', '/').TrimEnd('/') + '/'
             $relative = if ($normalized.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) { $normalized.Substring($rootPrefix.Length) } elseif ($normalized -match '^([A-Za-z]:/|/)') { '' } else { $normalized }
             if ($relative -cnotmatch $script:RecordsOnlyReceiptExactPattern) { return $declined }
+            if (Test-OrchestrationRecordsOnlyCheckpointPresent -Path $CheckpointPath -Reader $CheckpointTextReader) { return $declined }
             $diff = Get-OrchestrationRecordsOnlyRead -Reader $GitInvoker -ArgumentList @($root, [string[]]@('diff', '--name-status', '-z', '--no-renames', 'refs/remotes/origin/main...HEAD')) -Parser $parseNameStatus -Name 'origin/main...HEAD diff'
             if ($diff.Failed) { return Get-OrchestrationRecordsOnlyNotApplied -Code 'STAGED_INDEX_UNREADABLE' -Detail "$($diff.Detail); run git fetch origin main, then retry" }
             return ConvertTo-OrchestrationRecordsOnlyResult -Decision (Get-RecordsOnlyFolderDecision -Entry $diff.Entries -WorktreeRoot $root -GitInvoker $GitInvoker -WorktreeListReader $WorktreeListReader -CheckpointTextReader $CheckpointTextReader)
@@ -287,8 +311,9 @@ function Get-OrchestrationRecordsOnlyResult {
         $shape = Get-OrchestrationRecordsOnlyCommandShape -Command $Command
         if ($null -eq $shape) { return $declined }
         if (@($shape.Named | Where-Object { -not (Test-OrchestrationRecordsOnlyRootOperand -Path $_) }).Count -gt 0) { return $declined }
+        if ($shape.Named.Count -eq 0 -and ($shape.HasAdd -or -not $shape.Pathless)) { return $declined }
+        if (Test-OrchestrationRecordsOnlyCheckpointPresent -Path $CheckpointPath -Reader $CheckpointTextReader) { return $declined }
         if ($shape.Named.Count -eq 0) {
-            if ($shape.HasAdd -or -not $shape.Pathless) { return $declined }
             $names = Get-OrchestrationGateStagedIndex -WorktreeRoot $root
             if ($null -eq $names -or [int]$names.ExitCode -ne 0) { return $declined }
             if (@(([string]$names.Output).Split([char]0) | Where-Object { $_ -and -not (Test-OrchestrationRecordsOnlyRootOperand -Path $_) }).Count -gt 0) { return $declined }

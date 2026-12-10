@@ -75,7 +75,7 @@ Describe 'Codex enforce-orchestration-preimplementation-gate records-only leg (i
         Mock Get-OrchestrationGateBookkeepingConfigText { $null }
         Mock Get-OrchestrationGateStagedIndex { [pscustomobject]@{ ExitCode = 0; Output = '' } }
         Mock Get-OrchestrationGateReleaseAllowanceConfigText { $null }
-        Mock Get-OrchestrationRecordsOnlyFileText { $null }
+        Mock Get-CheckpointContent { '' }
         Set-CodexRecordsLegGitFact
     }
 
@@ -323,7 +323,7 @@ Describe 'Codex enforce-orchestration-preimplementation-gate records-only leg (i
         It 'keeps the decision and text when a checkpoint exists at the root' {
             # Arrange: a checkpoint that is not ready.
             Mock Read-OrchestrationGateCheckpoint { [pscustomobject]@{ Resolved = $true; Raw = '{"issue_number":1296}'; Path = '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json'; DenyReason = $null } }
-            Mock Get-OrchestrationRecordsOnlyFileText -ParameterFilter { $Path -ceq '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json' } -MockWith { '{"issue_number":1296}' }
+            Mock Get-CheckpointContent -ParameterFilter { $Path -ceq '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json' } -MockWith { '{"issue_number":1296}' }
             Set-CodexRecordsLegGitFact -Expansion "? .dev/potential/a.md$($script:Nul)"
 
             # Act
@@ -356,13 +356,83 @@ Describe 'Codex enforce-orchestration-preimplementation-gate records-only leg (i
             Set-CodexRecordsLegGitFact -Expansion "? $($script:Done)/evidence/other/note.md$($script:Nul)"
             Mock Invoke-DocsOnlyGitExe -ParameterFilter { $GitArgs[0] -ceq 'worktree' } -MockWith ({ $listing }.GetNewClosure())
             $open = '{"feature-folder":"' + $script:Done + '","next_step":"S5_atomic_execution"}'
-            Mock Get-OrchestrationRecordsOnlyFileText -ParameterFilter { $Path -ceq '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json' } -MockWith ({ $open }.GetNewClosure())
+            Mock Get-CheckpointContent -ParameterFilter { $Path -ceq '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json' } -MockWith ({ $open }.GetNewClosure())
 
             # Act
             $reason = [string](Get-CodexRecordsLegGateDecision -Command "git -C /synthetic-worktrees/records-item add -- $($script:Done)/evidence/other/note.md").hookSpecificOutput.permissionDecisionReason
 
             # Assert
             $reason | Should -BeLike "$($script:BaseDeny) Records-only leg not applied: RECORDS_ONLY_FOLDER_OPEN: *"
+        }
+    }
+
+    Context 'checkpoint read adapter (issue #1296)' {
+        BeforeAll {
+            $script:AdapterPath = '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json'
+            $script:AdapterOtherPath = '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json'
+            $script:AdapterBaseDeny = 'PREIMPLEMENTATION_GATE_BLOCKED: Implementation operations require artifacts/orchestration/orchestrator-state.json to contain issue number, feature folder, route metadata, lifecycle readiness, and checkpoint state before implementation begins.'
+        }
+
+        It 'returns <Expected> from the adapter for <Name>' -ForEach @(
+            @{ Name = 'a missing file'; Seam = ''; Exists = $false; Expected = $null }
+            @{ Name = 'existing text'; Seam = '{"issue_number":1296}'; Exists = $true; Expected = '{"issue_number":1296}' }
+            @{ Name = 'a null seam result'; Seam = $null; Exists = $false; Expected = '' }
+            @{ Name = 'an empty existing file'; Seam = ''; Exists = $true; Expected = '' }
+        ) {
+            # Arrange
+            $seam = $Seam
+            $exists = $Exists
+            Mock Get-CheckpointContent -MockWith ({ $seam }.GetNewClosure())
+            Mock Test-Path -ParameterFilter { $LiteralPath -ceq '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json' } -MockWith ({ $exists }.GetNewClosure())
+
+            # Act
+            $text = Get-OrchestrationRecordsOnlyCheckpointText -Path $script:AdapterPath
+
+            # Assert: an absent file is $null; every other empty result is text, which counts as a checkpoint.
+            if ($null -eq $Expected) { $null -eq $text | Should -BeTrue } else { $text | Should -BeExactly $Expected }
+            Should -Invoke Get-CheckpointContent -Times 1 -Exactly -ParameterFilter { $Path -ceq '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json' }
+        }
+
+        It 'propagates a throwing checkpoint seam from the adapter' {
+            # Arrange
+            Mock Get-CheckpointContent { throw 'synthetic read error' }
+
+            # Act / Assert
+            { Get-OrchestrationRecordsOnlyCheckpointText -Path $script:AdapterPath } | Should -Throw '*synthetic read error*'
+        }
+
+        It 'rejects a checkpoint path that is not absolute' {
+            # Act / Assert: the seam validates its path, so a relative path never reads the process directory.
+            { Get-OrchestrationRecordsOnlyCheckpointText -Path 'artifacts/orchestration/orchestrator-state.json' } | Should -Throw
+        }
+
+        It 'declines with the base text and no records suffix when the root checkpoint read throws' {
+            # Arrange
+            Mock Get-CheckpointContent { throw 'synthetic read error' }
+            Set-CodexRecordsLegGitFact -Expansion "? .dev/potential/a.md$($script:Nul)"
+
+            # Act
+            $decision = Get-CodexRecordsLegGateDecision -Command 'git -C /synthetic-worktrees/records-item add -- .dev/potential'
+
+            # Assert
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly $script:AdapterBaseDeny
+        }
+
+        It 'gives FOLDER_UNRESOLVED when the checkpoint read of another live worktree throws' {
+            # Arrange: the touched folder is finished, and the other worktree's checkpoint cannot be read.
+            $note = '.dev/completed/2026-11-01-closed-item-1200/evidence/other/note.md'
+            $listing = [pscustomobject]@{ ExitCode = 0; Output = "worktree /synthetic-worktrees/records-item`nHEAD 1`n`nworktree /synthetic-worktrees/other-item`nHEAD 2`n" }
+            Set-CodexRecordsLegGitFact -Expansion "? $note$($script:Nul)"
+            Mock Invoke-DocsOnlyGitExe -ParameterFilter { $GitArgs[0] -ceq 'worktree' } -MockWith ({ $listing }.GetNewClosure())
+            Mock Get-CheckpointContent -ParameterFilter { $Path -ceq '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json' } -MockWith { throw 'synthetic read error' }
+
+            # Act
+            $reason = [string](Get-CodexRecordsLegGateDecision -Command "git -C /synthetic-worktrees/records-item add -- $note").hookSpecificOutput.permissionDecisionReason
+
+            # Assert
+            $reason | Should -BeLike "$($script:AdapterBaseDeny) Records-only leg not applied: RECORDS_ONLY_FOLDER_UNRESOLVED: *"
+            Should -Invoke Get-CheckpointContent -Times 1 -Exactly -ParameterFilter { $Path -ceq $script:AdapterOtherPath }
         }
     }
 }

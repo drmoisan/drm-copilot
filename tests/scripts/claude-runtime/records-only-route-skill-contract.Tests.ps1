@@ -41,11 +41,11 @@ BeforeDiscovery {
 BeforeAll {
     $script:RepoRoot = (Resolve-Path "$PSScriptRoot/../../..").Path
     $script:LifecycleHeading = '## Committing Promotion Records'
-    $script:LifecycleTokens = @('records/<yyyy-MM-dd>-<slug>', 'git -C <abs> add -- <files or directories>', 'git -C <abs> commit -F <file>', 'pathless over a records-only staged index', '`branch: <branch>`', '`base: main`', 'gh pr merge <N> --merge --match-head-commit <sha>', 'requires `--match-head-commit`', '`--admin` is refused', 'git fetch origin main', 'Use `-F <file>` for a message that would name a promotion tool', 'RECORDS_ONLY_')
+    $script:LifecycleTokens = @('records/<yyyy-MM-dd>-<slug>', 'git -C <abs> add -- <files or directories>', 'git -C <abs> commit -F <file>', 'pathless over a records-only staged index', '`branch: <branch>`', '`base: main`', 'gh pr merge <N> --merge --match-head-commit <sha>', 'requires `--match-head-commit`', '`--admin` is refused', 'git fetch origin main', 'Use `-F <file>` for a message that would name a promotion tool', 'RECORDS_ONLY_', '.dev/research/', 'docs/research/', '(R5)')
     $script:PrAuthorHeading = '## Checkpoint-Free Records Delegation (issue #1296)'
     $script:PrAuthorTokens = @('`branch: <branch>`', '`base: main`', 'exactly once', 'records/<yyyy-MM-dd>-<slug>', 'RECORDS_ONLY_DELEGATION_<CODE>', 'git fetch origin main', 'gh pr create --head <branch> --base main', 'gh pr merge <N> --merge --match-head-commit <head sha>', 'required by policy', '.claude/agent-memory/')
     $script:VerdictHeading = '## Review Verdict Status (review/verdict)'
-    $script:VerdictTokens = @('one or more new promoted folders', 'issue-first (`<number>-<name>`)', 'its issue number is read from the folder name')
+    $script:VerdictTokens = @('one or more new promoted folders', 'issue-first (`<number>-<name>`)', 'its issue number is read from the folder name', 'R1 to R5 path classes')
 
     function Get-RecordsRouteText {
         # Read one committed copy with LF line endings.
@@ -136,6 +136,7 @@ Describe 'records route skill contract (issue #1296)' {
             @{ Path = '.agents/skills/orchestrate/SKILL.md'; Heading = '## Review Verdict Status (review/verdict)'; Token = 'one or more new promoted folders' }
             @{ Path = '.agents/skills/feature-promotion-lifecycle/SKILL.md'; Heading = '## Committing Promotion Records'; Token = 'git fetch origin main' }
             @{ Path = '.claude/skills/feature-promotion-lifecycle/SKILL.md'; Heading = '## Committing Promotion Records'; Token = 'records/<yyyy-MM-dd>-<slug>' }
+            @{ Path = '.agents/skills/feature-promotion-lifecycle/SKILL.md'; Heading = '## Committing Promotion Records'; Token = '(R5)' }
             @{ Path = '.agents/skills/pr-author/SKILL.md'; Heading = '## Checkpoint-Free Records Delegation (issue #1296)'; Token = 'RECORDS_ONLY_DELEGATION_<CODE>' }
             @{ Path = '.claude/skills/pr-author/SKILL.md'; Heading = '## Checkpoint-Free Records Delegation (issue #1296)'; Token = 'gh pr merge <N> --merge --match-head-commit <head sha>' }
         ) {

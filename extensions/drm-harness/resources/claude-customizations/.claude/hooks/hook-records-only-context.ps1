@@ -34,7 +34,7 @@
     text arrives as an argument or through an injected scriptblock (Get-RecordsOnlyFolderDecision).
     No StrictMode or preference assignment, because a dot-sourced file changes its caller's scope.
     Call-time dependencies: Get-DevelopmentDocsKnownRootPrefix, Get-DevelopmentDocsKnownRoot, and
-    ConvertFrom-FeatureFolderName (DevelopmentDocsRoot.psm1). Every function and script-scope name
+    ConvertFrom-FeatureFolderName (the development-docs root module). Every function and script-scope name
     carries the RecordsOnly prefix, so the names stay unique in the in-process dispatcher.
     Byte-identical at .claude/hooks/, .codex/hooks/, and both bundle mirrors under
     extensions/drm-harness/resources/. This file starts no interpreter process. A policy-level
