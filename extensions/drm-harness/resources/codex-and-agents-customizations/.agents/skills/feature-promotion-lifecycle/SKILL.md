@@ -136,6 +136,19 @@ Automation rule:
 
 12) Validate delivery via executor against `issue.md`, then run reduced audit/remediation loop until ready-to-merge.
 
+## Committing Promotion Records
+
+The promotion tools write records and run no git. An agent commits, pushes, and merges those records through the records route (issue #1296) without an orchestration checkpoint and without the owner running a command. The route admits only records: intake records under `.dev/potential/` (R1), new promoted folders under `.dev/active/` whose name carries an issue number and that are absent from `origin/main` (R2), `.md`, `.txt`, `.log`, `.json`, or `.xml` follow-ups in a finished folder, with `evidence/` files added only (R3), and paths below `.claude/agent-memory/` (R4). A folder is finished when it is on `refs/remotes/origin/main` or under `completed/` and no live worktree checkpoint holds it open. `spec.md` and plan files of a finished folder are not records.
+
+1. Create a branch named `records/<yyyy-MM-dd>-<slug>` in its own worktree from `origin/main`: `git worktree add -b records/<yyyy-MM-dd>-<slug> <abs> origin/main`. Write no orchestration checkpoint in it.
+2. Stage with `git -C <abs> add -- <files or directories>`; a directory operand such as `.dev/potential` or `.dev/active/<folder>` (no trailing slash) is expanded and every file it adds must be a record.
+3. Commit with `git -C <abs> commit -F <file>`, `-m <message>`, `--message`, `--file`, or `--trailer`, either pathless over a records-only staged index or path-limited with `-- <paths>`. Use `-F <file>` for a message that would name a promotion tool, because those names in command text trip the promotion hook.
+4. Push with `git -C <abs> push -u origin <branch>`.
+5. Open the pull request through `pr-author` with the prompt lines `branch: <branch>` and `base: main`, each exactly once; see `## Checkpoint-Free Records Delegation (issue #1296)` in the pr-author skill.
+6. After CI passes, merge with `gh pr merge <N> --merge --match-head-commit <sha>`. The hook accepts the merge without the head pin, but this policy requires `--match-head-commit`; `--admin` is refused.
+
+A gate that declines the route names one `RECORDS_ONLY_*` code (or `RECORDS_ONLY_DELEGATION_*` for the pr-author delegation) after its existing deny text. A just-merged folder reads as unfinished while `origin/main` is stale; run `git fetch origin main`, then retry.
+
 ## Required Outputs for Downstream Handoffs
 
 Before delegating research/spec/planning, provide:
