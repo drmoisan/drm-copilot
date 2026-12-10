@@ -1,0 +1,55 @@
+{
+  "issue": 1286,
+  "recorded_at": "2026-12-10T19:08:04Z",
+  "note": "Wall-clock times including queueing; the merge stage is not captured.",
+  "stage_timing": [
+    {
+      "stage": "S2_research",
+      "attempt": 1,
+      "started_at": "2026-12-10T15:03:48Z",
+      "ended_at": "2026-12-10T15:19:18Z"
+    },
+    {
+      "stage": "S2_feature_documents",
+      "attempt": 1,
+      "started_at": "2026-12-10T15:19:18Z",
+      "ended_at": "2026-12-10T15:52:00Z"
+    },
+    {
+      "stage": "S4_atomic_planning",
+      "attempt": 1,
+      "started_at": "2026-12-10T15:52:00Z",
+      "ended_at": "2026-12-10T16:08:00Z"
+    },
+    {
+      "stage": "S5_atomic_execution",
+      "attempt": 1,
+      "started_at": "2026-12-10T16:08:00Z",
+      "ended_at": "2026-12-10T18:01:11Z"
+    },
+    {
+      "stage": "S8_create_pr",
+      "attempt": 1,
+      "started_at": "2026-12-10T18:01:11Z",
+      "ended_at": "2026-12-10T18:05:10Z"
+    },
+    {
+      "stage": "S7_feature_review",
+      "attempt": 1,
+      "started_at": "2026-12-10T18:05:30Z",
+      "ended_at": "2026-12-10T18:21:30Z"
+    },
+    {
+      "stage": "remediation.cycle_1",
+      "attempt": 1,
+      "started_at": "2026-12-10T18:22:30Z",
+      "ended_at": "2026-12-10T18:49:00Z"
+    },
+    {
+      "stage": "S9_ci_gate",
+      "attempt": 1,
+      "started_at": "2026-12-10T18:49:00Z",
+      "ended_at": null
+    }
+  ]
+}
