@@ -1,4 +1,4 @@
-# @danmoisan/drm-harness-mcp
+# @dmoisan/drm-harness-mcp
 
 Stdio MCP server exposing drm-harness repo-automation tools. Intended for use with MCP-compatible AI clients such as Claude Desktop, GitHub Copilot, and Codex CLI.
 
@@ -7,13 +7,13 @@ Stdio MCP server exposing drm-harness repo-automation tools. Intended for use wi
 ### npx (recommended, no install required)
 
 ```bash
-npx -y @danmoisan/drm-harness-mcp
+npx -y @dmoisan/drm-harness-mcp
 ```
 
 ### Global install
 
 ```bash
-npm install -g @danmoisan/drm-harness-mcp
+npm install -g @dmoisan/drm-harness-mcp
 drm-harness-mcp
 ```
 
@@ -26,7 +26,7 @@ Add the following to your MCP client configuration file (e.g., `claude_desktop_c
   "mcpServers": {
     "drm-harness": {
       "command": "npx",
-      "args": ["-y", "@danmoisan/drm-harness-mcp"],
+      "args": ["-y", "@dmoisan/drm-harness-mcp"],
       "cwd": "/absolute/path/to/your/workspace"
     }
   }
@@ -52,7 +52,7 @@ The server exposes the drm-harness repo-automation MCP tools defined in the `ext
 The package bin also runs the `migrate_development_docs` tool (issue #1016) as a subcommand, without the VS Code extension:
 
 ```bash
-npx -y @danmoisan/drm-harness-mcp migrate-development-docs --workspace <path> --mode dry-run|apply [--decisions <path>] [--report-dir <path>]
+npx -y @dmoisan/drm-harness-mcp migrate-development-docs --workspace <path> --mode dry-run|apply [--decisions <path>] [--report-dir <path>]
 ```
 
 - `--workspace`: repository root to migrate (required).

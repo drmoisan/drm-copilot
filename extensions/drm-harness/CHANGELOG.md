@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Product rename (issue #1249): the extension id moves from `DanMoisan.drm-copilot` to `DanMoisan.drm-harness`, the MCP package from `@danmoisan/drm-copilot-mcp` to `@danmoisan/drm-harness-mcp`, the MCP server key and tool prefix from `drm-copilot` and `mcp__drm-copilot__` to `drm-harness` and `mcp__drm-harness__`, the command id prefix from `drmCopilotExtension` to `drmHarnessExtension`, and the settings key prefix from `drmCopilot` to `drmHarness`.
+- Product rename (issue #1249): the extension id moves from `DanMoisan.drm-copilot` to `DanMoisan.drm-harness`, the MCP package from `@danmoisan/drm-copilot-mcp` to `@dmoisan/drm-harness-mcp`, the MCP server key and tool prefix from `drm-copilot` and `mcp__drm-copilot__` to `drm-harness` and `mcp__drm-harness__`, the command id prefix from `drmCopilotExtension` to `drmHarnessExtension`, and the settings key prefix from `drmCopilot` to `drmHarness`.
 - Planned deprecation of the old listings (issue #1254): the old Marketplace extension and the old npm package are deprecated in favor of the new listings only after the first release of the new listings is published and verified. This entry states the intent; no deprecation has been performed.
 - Claude core pack skill `/epic-progress-report` (issue #1118): the report measures progress
   in typed steps (research, spec, plan, preflight, one execution step per plan task, review,
