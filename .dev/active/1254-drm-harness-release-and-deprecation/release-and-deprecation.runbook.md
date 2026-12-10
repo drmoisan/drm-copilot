@@ -97,9 +97,9 @@ Each step lists its verification check. The order in which the steps run is deci
 4. Owner, Marketplace: create the Trusted Publishing policy for `publish-extension.yml` on the `DanMoisan` publisher page.
    - Actor: Owner (Marketplace publisher page; the fallback manual publish also uses the owner's publisher login).
    - Action: create the policy with repository `drm-copilot`. Rename runbook Stage 2 replaces this policy after the repository rename.
-   - Fallback: if a policy cannot authorize the first publish of a new extension name, the owner performs a manual first publish of the packaged extension with an interactive publisher login, then creates the policy before the next release.
+   - Fallback: the policy is created in this step. If the step 6 extension publish job fails with an authorization error, the owner uploads the packaged extension manually (`### Owner step 4`), and later releases use the existing policy.
    - Instructions: `### Owner step 4` under `## Owner instructions`.
-   - Check: the publisher page lists the policy, or the manual publish shows the version on the Marketplace page.
+   - Check: the publisher page lists the policy.
 5. Version bump.
    - Actor: Agent, owner merges.
    - Action: run `scripts/dev-tools/Invoke-FullRelease.ps1` (confirm token `yes`). It opens the version bump pull request (both manifests, lock files, both Codex pins). Merge it through the normal pull request gate. With `packages/mcp-server/package.json` at `2.0.4`, the release version is `2.0.5`. It is a different version from the placeholder `2.0.5-bootstrap.0`, and its publish moves `latest`.
@@ -202,7 +202,7 @@ The instructions below are the record of what was done. Purpose: npm only lets y
    npm publish --access public --tag bootstrap
    ```
 
-   `--access public` is required the first time a scoped package is published; without it npm rejects the publish. `--tag bootstrap` labels the version so that it is not offered as the normal version. If npm asks for the code from your authenticator app or opens the browser for a passkey or security key, complete it. The last line of the output is `+ @dmoisan/drm-harness-mcp@2.0.5-bootstrap.0`. npm can also hold the publish for approval on its website; in that case it prints a link, and you open it, sign in as `dmoisan`, and approve the publish there.
+   `--access public` is required the first time a scoped package is published; without it npm rejects the publish. `--tag bootstrap` adds the `bootstrap` label to the version; because this was the first publish of the package, npm also set `latest` to the placeholder (see item 7). If npm asks for the code from your authenticator app or opens the browser for a passkey or security key, complete it. The last line of the output is `+ @dmoisan/drm-harness-mcp@2.0.5-bootstrap.0`. npm can also hold the publish for approval on its website; in that case it prints a link, and you open it, sign in as `dmoisan`, and approve the publish there.
 7. Verify:
 
    ```powershell
@@ -233,7 +233,7 @@ Purpose: this lets the GitHub workflow `publish-mcp-npm.yml` publish the package
 
    The repository name is `drm-copilot` until rename runbook Stage 2 (`docs/drm-harness-rename-runbook.md`) replaces this record.
 5. Save the form with the button at the bottom of it. npm does not check the values when you save, so read them again in the saved entry.
-6. Tell the agent that step 3 is done. The agent then starts step 5. The first successful publish in step 6 must happen within 2 days, or the record expires and has to be deleted and created again.
+6. Tell the agent that step 3 is done. The agent starts step 5 only after you have also reported step 4 done. The first successful publish in step 6 must happen within 2 days, or the record expires and has to be deleted and created again.
 
 Optional, after step 7 is green: under **Settings**, then **Publishing access**, select **Require two-factor authentication and disallow tokens**, then **Update Package Settings**. The npm documentation recommends this once trusted publishing works. Your own `npm login` keeps working.
 

@@ -62,6 +62,7 @@ This runbook uses placeholders in place of host-specific values. Substitute the 
 | `<encoded-old>` | The Claude Code project directory name derived from the old clone path. |
 | `<encoded-new>` | The Claude Code project directory name derived from the new clone path. |
 | `<name>` | The name of a single linked worktree. |
+| `<pack>` | The name of a harness CI pack, as it appears in the reusable workflow file name `harness-<pack>.yml`. |
 
 ## Ordering Table
 
@@ -74,7 +75,7 @@ The sequence table in `## Start here` decides when each stage starts; this table
 | Stage 2 - GitHub Repository Rename and Publishing Records | Row 7: Stage 1 Verify passed and release runbook step 11 done (step 10 is deferred and does not block). | Rename the repository back, recreate the publishing records with `drm-copilot`, and revert the pull request of Stage 2 step 6. |
 | Stage 3 - Local Folder Rename | Row 8: Stage 2 Verify passed and all sessions closed. | Rename the folder back and run `git worktree repair` again. |
 | Stage 4 - Claude Code Project Directory Move | Row 8: Stage 3 Verify passed. | Move the directory back or restore the Stage 0 backup. |
-| Stage 5 - Codex Trust Entries | Row 8: Stage 3 Verify passed. | Restore the Stage 0 backup of `config.toml`. |
+| Stage 5 - Codex Trust Entries | Row 8: Stage 4 Verify passed. | Restore the Stage 0 backup of `config.toml`. |
 
 ## Stage 0 - Preflight
 

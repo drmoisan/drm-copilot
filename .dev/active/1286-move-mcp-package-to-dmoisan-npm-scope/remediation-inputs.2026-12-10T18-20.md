@@ -54,9 +54,9 @@ Finding-Scope: contained
 
 ## Light Fix Tasks
 
-- [ ] [P0-T1] Fix finding R1 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (`### Owner step 3`, item 6): the agent starts step 5 only after step 4 is also reported done.
-- [ ] [P0-T2] Fix finding R2 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (ordered step 4 `Fallback`): state the owner step 4 order (policy first, manual upload only after an authorization failure in step 6, later releases use the policy).
-- [ ] [P0-T3] Fix finding R3 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (`### Owner step 2`, item 6): correct the `--tag bootstrap` clause to agree with item 7; then run the product rename guard and the parallel Pester selection `tests/scripts/docs/OwnerRunbookStartHere.Tests.ps1`, repeat the end-to-end reading of both runbooks in the `Start here` order, record it as a new `evidence/qa-gates/runbook-consistency.<timestamp>.md`, and re-check spec AC-17 and the matching user-story criterion.
+- [x] [P0-T1] Fix finding R1 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (`### Owner step 3`, item 6): the agent starts step 5 only after step 4 is also reported done.
+- [x] [P0-T2] Fix finding R2 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (ordered step 4 `Fallback`): state the owner step 4 order (policy first, manual upload only after an authorization failure in step 6, later releases use the policy).
+- [x] [P0-T3] Fix finding R3 in `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` (`### Owner step 2`, item 6): correct the `--tag bootstrap` clause to agree with item 7; then run the product rename guard and the parallel Pester selection `tests/scripts/docs/OwnerRunbookStartHere.Tests.ps1`, repeat the end-to-end reading of both runbooks in the `Start here` order, record it as a new `evidence/qa-gates/runbook-consistency.<timestamp>.md`, and re-check spec AC-17 and the matching user-story criterion.
 
 ## Non-remediation notes
 
