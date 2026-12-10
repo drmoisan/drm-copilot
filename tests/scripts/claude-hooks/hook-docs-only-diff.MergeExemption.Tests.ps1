@@ -57,6 +57,21 @@ Describe 'Get-DocsOnlyMergeExemption (issue #927)' {
             Should -Invoke Invoke-DocsOnlyGitExe -Times 0 -Exactly
         }
 
+        It 'denies an --admin flag' {
+            # Arrange: --admin bypasses the repository ruleset, so the docs-only branch refuses it (issue #1296).
+            $command = 'gh pr merge 5 --merge --admin'
+
+            # Act
+            $result = Get-DocsOnlyMergeExemption -CommandText $command -PrNumber 5 -WorktreeRoot $PSScriptRoot
+
+            # Assert
+            $result.Exempt | Should -BeFalse
+            $result.Reason | Should -BeLike 'DOCS_ONLY_EXEMPTION_PR_UNRESOLVED*'
+            $result.Reason | Should -BeLike '*--admin*'
+            Should -Invoke Invoke-DocsOnlyGhExe -Times 0 -Exactly
+            Should -Invoke Invoke-DocsOnlyGitExe -Times 0 -Exactly
+        }
+
         It 'denies a pull-request URL selector before any process (issue #952)' {
             # Arrange: a /pull/<n> URL can name another repository, while gh pr view would read
             # pull request 5 of the session repository.

@@ -89,6 +89,21 @@ Describe 'Codex enforce-epic-merge-gate docs-only branch (issue #927)' {
         $reason.Contains(' (docs-only exemption not applied: DOCS_ONLY_EXEMPTION_NON_DOCS_PATH') | Should -BeTrue
     }
 
+    It 'denies an --admin flag' {
+        # Arrange: a docs-only diff that would otherwise be admitted (codex, issue #1296).
+        Set-CodexGateDocsOnlySeam -DiffOutput "docs/a.md`0"
+        $payload = ConvertTo-CodexDocsOnlyPayload -Command 'gh pr merge 5 --merge --admin'
+
+        # Act
+        $decision = Invoke-CodexEpicMergeDecision -PayloadRaw $payload -ChildCheckpointRaw '' -EpicCheckpointRaw '' -RepositoryRoot $PSScriptRoot
+        $reason = [string]$decision.hookSpecificOutput.permissionDecisionReason
+
+        # Assert
+        $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+        $reason.Contains(' (docs-only exemption not applied: DOCS_ONLY_EXEMPTION_PR_UNRESOLVED: ') | Should -BeTrue
+        $reason | Should -Match 'DOCS_ONLY_EXEMPTION_PR_UNRESOLVED: [^)]*--admin'
+    }
+
     It 'allows a merge whose diff is docs paths plus the docs-init workflow path (codex, issue #1169)' {
         # Arrange
         Set-CodexGateDocsOnlySeam -DiffOutput "docs/a.md`0.github/workflows/_docs-quality.yml`0"
