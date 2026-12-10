@@ -1,7 +1,7 @@
 /**
  * `npx` subcommand `migrate-development-docs` (issue #1016, spec "CLI").
  *
- *     npx -y @danmoisan/drm-harness-mcp migrate-development-docs --workspace <path>
+ *     npx -y @dmoisan/drm-harness-mcp migrate-development-docs --workspace <path>
  *       --mode dry-run|apply [--decisions <path>] [--report-dir <path>]
  *
  * Exit codes: 0 success; 1 refusal or execution error (reason on stderr);

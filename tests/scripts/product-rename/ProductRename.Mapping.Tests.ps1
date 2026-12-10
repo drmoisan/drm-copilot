@@ -169,6 +169,76 @@ Describe 'ConvertFrom-ProductRenameMappingJson rules (fixture)' {
     }
 }
 
+Describe 'Scope moves: rule M7 and the M2 scope move (fixture)' {
+    # Each case sets or removes scope_moves and sets the to of the scoped package entry explicitly, so it
+    # does not depend on the values the fixture or the committed file carry.
+    It 'loads a mapping whose scoped to follows a declared scope move' {
+        $object = Get-ProductRenameSpecMappingObject
+        $object['scope_moves'] = @([ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' })
+        foreach ($entry in $object.entries) { if ($entry.from -ceq '@danmoisan/drm-copilot-mcp') { $entry.to = '@dmoisan/drm-harness-mcp' } }
+        $loaded = ConvertFrom-ProductRenameMappingJson -JsonText ($object | ConvertTo-Json -Depth 8)
+        @($loaded.ScopeMoves).Count | Should -Be 1
+        $loaded.ScopeMoves[0].From | Should -BeExactly '@danmoisan/'
+        $loaded.ScopeMoves[0].To | Should -BeExactly '@dmoisan/'
+        $result = Invoke-ProductRenameRewrite -Text '@danmoisan/drm-copilot-mcp' -Path 'probe/probe.txt' -TokenSet $loaded.TokenSet -Spans $loaded.Spans
+        $result.Text | Should -BeExactly '@dmoisan/drm-harness-mcp'
+    }
+
+    It 'names M2 for a @dmoisan/ target without scope_moves' {
+        Get-InvalidMappingRule {
+            param($m)
+            $m.Remove('scope_moves')
+            foreach ($entry in $m.entries) { if ($entry.from -ceq '@danmoisan/drm-copilot-mcp') { $entry.to = '@dmoisan/drm-harness-mcp' } }
+        } | Should -Be 'M2'
+    }
+
+    It 'names M2 for a scoped to that no declared move produces' {
+        Get-InvalidMappingRule {
+            param($m)
+            $m['scope_moves'] = @([ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' })
+            foreach ($entry in $m.entries) { if ($entry.from -ceq '@danmoisan/drm-copilot-mcp') { $entry.to = '@other/drm-harness-mcp' } }
+        } | Should -Be 'M2'
+        Get-InvalidMappingRule {
+            param($m)
+            $m['scope_moves'] = @([ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' })
+            foreach ($entry in $m.entries) { if ($entry.from -ceq '@danmoisan/drm-copilot-mcp') { $entry.to = '@danmoisan/drm-harness-' + 'mcp' } }
+        } | Should -Be 'M2' -Because 'a declared move applies to every entry whose rewrite starts with its from'
+    }
+
+    It 'names M7 for <Case>' -ForEach @(
+        @{ Case = 'scope_moves that is not an array'; Moves = [ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' } }
+        @{ Case = 'an item that is not an object'; Moves = @('@danmoisan/') }
+        @{ Case = 'a missing from'; Moves = @([ordered]@{ to = '@dmoisan/' }) }
+        @{ Case = 'a non-string from'; Moves = @([ordered]@{ from = 5; to = '@dmoisan/' }) }
+        @{ Case = 'a missing to'; Moves = @([ordered]@{ from = '@danmoisan/' }) }
+        @{ Case = 'a non-string to'; Moves = @([ordered]@{ from = '@danmoisan/'; to = $true }) }
+        @{ Case = 'a from without the trailing slash'; Moves = @([ordered]@{ from = '@danmoisan'; to = '@dmoisan/' }) }
+        @{ Case = 'a from without the leading at sign'; Moves = @([ordered]@{ from = 'danmoisan/'; to = '@dmoisan/' }) }
+        @{ Case = 'an upper-case to'; Moves = @([ordered]@{ from = '@danmoisan/'; to = '@DMoisan/' }) }
+        @{ Case = 'a duplicate from'; Moves = @([ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' }, [ordered]@{ from = '@danmoisan/'; to = '@other/' }) }
+        @{ Case = 'a from equal to its to'; Moves = @([ordered]@{ from = '@dmoisan/'; to = '@dmoisan/' }) }
+    ) {
+        $moves = $Moves
+        Get-InvalidMappingRule {
+            param($m)
+            $m['scope_moves'] = $moves
+            foreach ($entry in $m.entries) { if ($entry.from -ceq '@danmoisan/drm-copilot-mcp') { $entry.to = '@dmoisan/drm-harness-mcp' } }
+        }.GetNewClosure() | Should -Be 'M7'
+    }
+
+    It 'validates a mapping without scope_moves as before' {
+        $object = Get-ProductRenameSpecMappingObject
+        $object.Remove('scope_moves')
+        $object.entries = @($object.entries | Where-Object { $_.from -cne '@danmoisan/drm-copilot-mcp' })
+        $loaded = ConvertFrom-ProductRenameMappingJson -JsonText ($object | ConvertTo-Json -Depth 8)
+        $loaded.Entries.Count | Should -Be 16
+        $loaded.PSObject.Properties.Name | Should -Contain 'ScopeMoves'
+        @($loaded.ScopeMoves).Count | Should -Be 0
+        $object['scope_moves'] = @()
+        @((ConvertFrom-ProductRenameMappingJson -JsonText ($object | ConvertTo-Json -Depth 8)).ScopeMoves).Count | Should -Be 0
+    }
+}
+
 Describe 'Invoke-ProductRenameRewrite (fixture)' {
     It 'rewrites <From> to <To>' -ForEach $script:EntryRows {
         $result = Invoke-FixtureRewrite -Text "x $From y"

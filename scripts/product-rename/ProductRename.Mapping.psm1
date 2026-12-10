@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Pure module of the product rename tool (issue #1250). It loads and validates
-    scripts/product-rename/rename-mapping.json (rules M1 to M6), masks protected spans with
+    scripts/product-rename/rename-mapping.json (rules M1 to M7), masks protected spans with
     their paths and line_contains qualifiers, finds and rewrites old-name tokens (ordinal,
     case-sensitive, longest match first), and decides how a file's bytes are handled
     (BINARY, UNSUPPORTED_ENCODING, NOT_UTF8, SYMLINK, or decoded text with an optional UTF-8
@@ -475,9 +475,36 @@ function ConvertFrom-ProductRenameSpanObject {
     return [pscustomobject]@{ Value = [string]$Raw.value; Paths = $paths; LineContains = $lineContains }
 }
 
+function ConvertFrom-ProductRenameScopeMove {
+    # Validate the optional top-level scope_moves list (rule M7) and return its moves (From, To).
+    # Absent: no scope move is allowed. Each item is an object with string from and to, each a scope
+    # prefix such as '@name/'; from values are unique and differ from their to.
+    param([object] $Raw, [string[]] $Names)
+
+    $moves = [System.Collections.Generic.List[object]]::new()
+    if ($Names -cnotcontains 'scope_moves') { return , $moves.ToArray() }
+    if ($Raw.scope_moves -isnot [System.Array]) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail 'M7: scope_moves is not an array') }
+    $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    $position = 0
+    foreach ($item in $Raw.scope_moves) {
+        $position++
+        if ($item -isnot [System.Management.Automation.PSCustomObject]) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M7: scope move $position is not an object") }
+        $itemNames = @($item.PSObject.Properties.Name)
+        foreach ($key in @('from', 'to')) {
+            if ($itemNames -cnotcontains $key -or $item.$key -isnot [string]) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M7: scope move $position $key is missing or not a string") }
+            if ($item.$key -cnotmatch '\A@[a-z0-9][a-z0-9._-]*/\z') { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M7: scope move $position $key '$($item.$key)' is not a scope prefix") }
+        }
+        if (-not $seen.Add($item.from)) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M7: duplicate scope move from '$($item.from)'") }
+        if ($item.from -ceq $item.to) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M7: scope move $position from equals its to '$($item.to)'") }
+        $moves.Add([pscustomobject]@{ From = [string]$item.from; To = [string]$item.to })
+    }
+    return , $moves.ToArray()
+}
+
 function Assert-ProductRenameMappingEntry {
-    # Rules M1, M5, M3, and M2 over the entry list, in that order.
-    param([object[]] $Entries)
+    # Rules M1, M5, M3, and M2 over the entry list, in that order. M2 applies a declared scope move
+    # (rule M7) to the base-form rewrite when the rewrite starts with the move's from (ordinal).
+    param([object[]] $Entries, [object[]] $ScopeMoves = @())
 
     $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach ($entry in $Entries) {
@@ -503,6 +530,12 @@ function Assert-ProductRenameMappingEntry {
     $baseSet = New-ProductRenameTokenSet -Entries @($Entries | Where-Object { $script:ProductRenameBaseForm -ccontains $_.From })
     foreach ($entry in $Entries) {
         $expected = ConvertTo-ProductRenameMappedString -Value $entry.From -TokenSet $baseSet
+        foreach ($move in $ScopeMoves) {
+            if ($expected.StartsWith($move.From, [System.StringComparison]::Ordinal)) {
+                $expected = $move.To + $expected.Substring($move.From.Length)
+                break
+            }
+        }
         if ($expected -cne $entry.To) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail "M2: to '$($entry.To)' of '$($entry.From)' is not '$expected'") }
     }
 }
@@ -510,16 +543,19 @@ function Assert-ProductRenameMappingEntry {
 function ConvertFrom-ProductRenameMappingJson {
     <#
     .SYNOPSIS
-        Load and validate rename-mapping.json text (rules M1 to M6).
+        Load and validate rename-mapping.json text (rules M1 to M7).
     .DESCRIPTION
-        Rules run in the order M4, M1, M5, M3, M2, M6, and the first failure throws
+        Rules run in the order M4, M7, M1, M5, M3, M2, M6, and the first failure throws
         PRODUCT_RENAME_MAPPING_INVALID: <rule>: <detail>. Text that is not a JSON object fails
-        with the rule label JSON.
+        with the rule label JSON. Rule M7 validates the optional top-level scope_moves list; M2
+        then accepts a `to` whose scope is the declared move of its base-form rewrite. A mapping
+        without scope_moves validates as before.
     .PARAMETER JsonText
         The file text.
     .OUTPUTS
         PSCustomObject with SchemaVersion, MappingVersion, Entries (From, To), Spans (Value,
-        Paths, LineContains), and TokenSet.
+        Paths, LineContains), ScopeMoves (From, To; empty when scope_moves is absent), and
+        TokenSet.
     #>
     [CmdletBinding()]
     [OutputType([pscustomobject])]
@@ -534,6 +570,7 @@ function ConvertFrom-ProductRenameMappingJson {
     $names = @($raw.PSObject.Properties.Name)
     if ($names -cnotcontains 'schema_version' -or -not (Test-ProductRenameIntegerValue -Value $raw.schema_version) -or $raw.schema_version -ne 1) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail 'M4: schema_version is not 1') }
     if ($names -cnotcontains 'mapping_version' -or -not (Test-ProductRenameIntegerValue -Value $raw.mapping_version) -or $raw.mapping_version -lt 1) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail 'M4: mapping_version is not a positive integer') }
+    $scopeMoves = ConvertFrom-ProductRenameScopeMove -Raw $raw -Names $names
     if ($names -cnotcontains 'entries' -or $raw.entries -isnot [System.Array]) { throw (New-ProductRenameError -Code 'PRODUCT_RENAME_MAPPING_INVALID' -Detail 'M1: entries is not an array') }
 
     $entries = [System.Collections.Generic.List[object]]::new()
@@ -543,7 +580,7 @@ function ConvertFrom-ProductRenameMappingJson {
         }
         $entries.Add([pscustomobject]@{ From = [string]$item.from; To = [string]$item.to })
     }
-    Assert-ProductRenameMappingEntry -Entries $entries.ToArray()
+    Assert-ProductRenameMappingEntry -Entries $entries.ToArray() -ScopeMoves $scopeMoves
 
     $from = [string[]]@($entries | ForEach-Object { $_.From })
     $spans = [System.Collections.Generic.List[object]]::new()
@@ -565,6 +602,7 @@ function ConvertFrom-ProductRenameMappingJson {
         MappingVersion = [long]$raw.mapping_version
         Entries        = $entries.ToArray()
         Spans          = $spans.ToArray()
+        ScopeMoves     = $scopeMoves
         TokenSet       = New-ProductRenameTokenSet -Entries $entries.ToArray()
     }
 }

@@ -9,7 +9,7 @@
 function Get-ProductRenameSpecEntry {
     # The 17 mapping entries of the spec table, in canonical order (rule M5).
     $pairs = @(
-        @('@danmoisan/drm-copilot-mcp', '@danmoisan/drm-harness-mcp'),
+        @('@danmoisan/drm-copilot-mcp', '@dmoisan/drm-harness-mcp'),
         @('DanMoisan.drm-copilot', 'DanMoisan.drm-harness'),
         @('danmoisan.drm-copilot', 'danmoisan.drm-harness'),
         @('drmCopilotExtension', 'drmHarnessExtension'),
@@ -53,7 +53,8 @@ function Get-ProductRenameSpecSpan {
 }
 
 function Get-ProductRenameSpecMappingObject {
-    # The spec mapping as a JSON-shaped ordered object (schema_version 1, mapping_version 1).
+    # The spec mapping as a JSON-shaped ordered object (schema_version 1, mapping_version 1), with the
+    # declared scope move of the npm package (issue #1286, rule M7).
     $spans = foreach ($span in (Get-ProductRenameSpecSpan)) {
         $item = [ordered]@{ kind = 'literal'; value = $span.Value }
         if ($null -ne $span.Paths) { $item['paths'] = [string[]]$span.Paths }
@@ -61,7 +62,8 @@ function Get-ProductRenameSpecMappingObject {
         $item
     }
     $entries = foreach ($entry in (Get-ProductRenameSpecEntry)) { [ordered]@{ from = $entry.From; to = $entry.To } }
-    return [ordered]@{ schema_version = 1; mapping_version = 1; entries = @($entries); protected_spans = @($spans) }
+    $scopeMoves = @([ordered]@{ from = '@danmoisan/'; to = '@dmoisan/' })
+    return [ordered]@{ schema_version = 1; mapping_version = 1; scope_moves = $scopeMoves; entries = @($entries); protected_spans = @($spans) }
 }
 
 function Get-ProductRenameSpecMappingJson {

@@ -1,8 +1,9 @@
 {
   "schema_version": 1,
   "mapping_version": 1,
+  "scope_moves": [{ "from": "@danmoisan/", "to": "@dmoisan/" }],
   "entries": [
-    { "from": "@danmoisan/drm-copilot-mcp", "to": "@danmoisan/drm-harness-mcp" },
+    { "from": "@danmoisan/drm-copilot-mcp", "to": "@dmoisan/drm-harness-mcp" },
     { "from": "DanMoisan.drm-copilot", "to": "DanMoisan.drm-harness" },
     { "from": "danmoisan.drm-copilot", "to": "danmoisan.drm-harness" },
     { "from": "drmCopilotExtension", "to": "drmHarnessExtension" },

@@ -374,7 +374,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
                 param($LiteralPath, [switch]$Raw)
                 $null = $LiteralPath
                 $null = $Raw
-                return "[mcp_servers.drm-harness]`ncommand = `"npx`"`nargs = [`"-y`", `"@danmoisan/drm-harness-mcp@1.0.14`"]`nrequired = true`n"
+                return "[mcp_servers.drm-harness]`ncommand = `"npx`"`nargs = [`"-y`", `"@dmoisan/drm-harness-mcp@1.0.14`"]`nrequired = true`n"
             }
             Mock -CommandName Set-Content -MockWith {
                 param($LiteralPath, $Value, $Encoding, [switch]$NoNewline)
@@ -388,8 +388,8 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
             Should -Invoke -CommandName Set-Content -Times 2 -Exactly
             $writtenContent.Count | Should -Be 2
             foreach ($content in $writtenContent.Values) {
-                $content | Should -Match 'args = \["-y", "@danmoisan/drm-harness-mcp@1\.0\.15"\]'
-                $content | Should -Not -Match '@danmoisan/drm-harness-mcp@1\.0\.14'
+                $content | Should -Match 'args = \["-y", "@dmoisan/drm-harness-mcp@1\.0\.15"\]'
+                $content | Should -Not -Match '@dmoisan/drm-harness-mcp@1\.0\.14'
             }
         }
 
@@ -399,7 +399,7 @@ Describe "Invoke-FullRelease.ps1 - Invoke-FullReleaseGuarded" {
                 param($LiteralPath, [switch]$Raw)
                 $null = $Raw
                 if ($LiteralPath -match 'bundle') { return '[mcp_servers.other]' }
-                return 'args = ["-y", "@danmoisan/drm-harness-mcp@1.0.14"]'
+                return 'args = ["-y", "@dmoisan/drm-harness-mcp@1.0.14"]'
             }
             Mock -CommandName Set-Content -MockWith {
                 param($LiteralPath, $Value, $Encoding, [switch]$NoNewline)

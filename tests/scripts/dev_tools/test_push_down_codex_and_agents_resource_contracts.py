@@ -152,7 +152,7 @@ def assert_full_drm_harness_transport(config: dict[str, object]) -> None:
     """Require the complete drm-harness MCP transport configuration."""
 
     mcp_version = json.loads(MCP_SERVER_MANIFEST.read_text(encoding="utf-8"))["version"]
-    expected_package_spec = f"@danmoisan/drm-harness-mcp@{mcp_version}"
+    expected_package_spec = f"@dmoisan/drm-harness-mcp@{mcp_version}"
     mcp_servers = config.get("mcp_servers")
     assert isinstance(mcp_servers, dict)
     mcp_servers_by_name = cast("dict[str, object]", mcp_servers)
