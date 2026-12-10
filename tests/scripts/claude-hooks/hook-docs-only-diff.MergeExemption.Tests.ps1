@@ -283,4 +283,19 @@ Describe 'Get-DocsOnlyMergeExemption (issue #927)' {
             Should -Invoke Invoke-DocsOnlyGitExe -Times 0 -Exactly -ParameterFilter { $GitArgs[0] -eq 'fetch' }
         }
     }
+
+    Context 'records-only merge (issue #1296, spec AC-5)' {
+        It 'allows a records-only diff with a matching --match-head-commit' {
+            # Arrange: a records-only branch diff (intake record, follow-up evidence, agent memory) and a head pin equal to the pull request head.
+            Mock Invoke-DocsOnlyGitExe -ParameterFilter { $GitArgs[0] -eq 'diff' } -MockWith { [pscustomobject]@{ ExitCode = 0; Output = ".dev/potential/2026-12-10-intake-a.md`0.dev/completed/2026-11-01-closed-item-1200/evidence/other/note.md`0.claude/agent-memory/example-agent/MEMORY.md`0" } }
+            $command = 'gh pr merge 5 --merge --match-head-commit 0123456789abcdef0123456789abcdef01234567'
+
+            # Act
+            $result = Get-DocsOnlyMergeExemption -CommandText $command -PrNumber 5 -WorktreeRoot $PSScriptRoot
+
+            # Assert
+            $result.Exempt | Should -BeTrue -Because "reason: $($result.Reason)"
+            $result.Reason | Should -BeNullOrEmpty
+        }
+    }
 }

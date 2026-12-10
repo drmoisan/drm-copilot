@@ -19,8 +19,9 @@
                                                is balanced; a structural gh pr merge; no inline
                                                VAR= prefix token (GH_REPO=, GH_HOST=); no
                                                single-dash token containing R; no --repo or
-                                               --repo= token; no --auto token; no token
-                                               containing /pull/ (a URL selector).
+                                               --repo= token; no --auto token; no --admin
+                                               token (issue #1296); no token containing
+                                               /pull/ (a URL selector).
       M2 DOCS_ONLY_EXEMPTION_PR_UNRESOLVED   - the worktree root is an existing directory.
       M3 DOCS_ONLY_EXEMPTION_PR_UNRESOLVED   - gh pr view <N> --json baseRefName,headRefOid
                                                exits 0 and returns a JSON object; headRefOid
@@ -480,6 +481,12 @@ function Get-DocsOnlyMergeExemption {
     $shape = Get-DocsOnlyMergeShapeViolation -CommandText $CommandText -PrNumber $PrNumber
     if ($shape) {
         return [ordered]@{ Exempt = $false; Reason = $shape }
+    }
+    # M1 (issue #1296): an administrator merge bypasses branch protection, so the exemption refuses it here; the shared shape check above stays unchanged for the release and green-CI legs.
+    foreach ($token in @(@(Read-CommandLineSegment -CommandText $CommandText)[0].Tokens)) {
+        if ([string]$token -eq '--admin' -or ([string]$token).StartsWith('--admin=', [System.StringComparison]::OrdinalIgnoreCase)) {
+            return [ordered]@{ Exempt = $false; Reason = "DOCS_ONLY_EXEMPTION_PR_UNRESOLVED: the administrator override '$token' bypasses branch protection and is not accepted." }
+        }
     }
     if ([string]::IsNullOrWhiteSpace($WorktreeRoot) -or -not (Test-Path -LiteralPath $WorktreeRoot -PathType Container)) {
         return [ordered]@{ Exempt = $false; Reason = 'DOCS_ONLY_EXEMPTION_PR_UNRESOLVED: the worktree root for the lookup is not an existing directory.' }

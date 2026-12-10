@@ -21,7 +21,7 @@
       E5 DOCS_ONLY_EXEMPTION_DIFF_FAILED        - git diff <commit>...HEAD exits 0 without throwing,
                                                   and non-empty output ends with NUL.
       E6 DOCS_ONLY_EXEMPTION_EMPTY_DIFF         - the diff lists at least one path.
-      E7 DOCS_ONLY_EXEMPTION_NON_DOCS_PATH      - every path starts with docs/ (ordinal).
+      E7 DOCS_ONLY_EXEMPTION_NON_DOCS_PATH      - every path is admitted: docs/, .dev/, the docs-init workflow path, or below .claude/agent-memory/ (ordinal).
 
     The diff runs with --no-renames so a rename from outside docs/ reports its old path, with -z
     so no path is quoted, and with --no-relative, --no-color, and --no-ext-diff so repository
