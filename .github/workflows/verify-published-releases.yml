@@ -70,7 +70,7 @@ jobs:
           # .claude/rules/ci-workflows.md.
           $LASTEXITCODE = 0
 
-          $publishedJson = (npm view '@danmoisan/drm-harness-mcp' versions --json 2>$null | Out-String)
+          $publishedJson = (npm view '@dmoisan/drm-harness-mcp' versions --json 2>$null | Out-String)
           # An unpublished or renamed package makes this query exit non-zero. The sweep
           # must still report the divergence rather than abort on it, so the residual
           # exit code is reset here too.
