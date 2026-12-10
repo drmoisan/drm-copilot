@@ -124,6 +124,16 @@ Derivation order. The verdict is a pure function of the findings' classes, evalu
 
 The top-level checkpoint key `review_mode` selects the concurrent run sequence. Only the exact string `concurrent`, compared ordinally, activates it; an absent key, `null`, `sequential`, a case variant, a number, and every other value mean sequential. Under the key, each `remediation_loop.review_outcomes[]` entry carries `head_sha`, the full lowercase head the review ran against. `## Concurrent Review and CI (review_mode)` in `.agents/skills/orchestrate/SKILL.md` defines the run sequence.
 
+## Records-Only Legs (issue #1296)
+
+A branch whose changes are only records needs no orchestration checkpoint to be committed, delegated to pr-author, and merged. Records are intake records under `.dev/potential/`, new promoted folders under `.dev/active/` whose name carries an issue number and that are absent from `origin/main`, `.md`, `.txt`, `.log`, `.json`, or `.xml` follow-ups in a finished folder (on `origin/main` or under `completed/`, held open by no live checkpoint) with `evidence/` files added only, and paths below `.claude/agent-memory/`.
+
+- **No checkpoint key.** The legs read no orchestrator-state key and write none; they apply only when no checkpoint exists at the worktree root, and a live worktree checkpoint whose feature folder is a touched folder holds that folder open.
+- **Preimplementation leg.** `Get-OrchestrationRecordsOnlyResult` runs in both preimplementation gates directly after the bookkeeping leg for `git add -- <operands>` and `git commit` with `-m`, `--message`, `-F`, `--file`, or `--trailer`, and on Claude for the Write of `artifacts/pr_body_<N>.receipt.json`. A decline appends ` Records-only leg not applied: RECORDS_ONLY_<CODE>: <detail>` after the bookkeeping suffix.
+- **Delegation leg.** `Get-ModelRoutingRecordsOnlyDecision` runs in the model-routing gate after the docs-estate leg for a checkpoint-free `Agent(pr-author)` with exactly one `branch:` line naming the checked-out branch (recommended form `records/<yyyy-MM-dd>-<slug>`) and `base: main`. A decline appends ` Records-only delegation leg not applied: RECORDS_ONLY_DELEGATION_<CODE>: <detail>`.
+- **Merge.** The docs-only merge exemption refuses `--admin`; policy requires `gh pr merge <N> --merge --match-head-commit <sha>`, although the hook keeps the head pin optional. A stale `origin/main` declines; run `git fetch origin main`.
+
+Honest disclosure: the legs are a policy-level control, not a security control. Codex has the preimplementation leg and the shared docs-only merge branch, and no pr-author or model-routing gate in this flow.
 ## Human-Interaction Scope and Backward Compatibility
 
 These invariants apply only when the checkpoint contains a top-level `human_interaction` block. A checkpoint with no `human_interaction` key (the existing checkpoint shape) is unaffected: it validates exactly as before and produces no new errors. The invariants are additive and support the autonomous-execution mandate documented in `.agents/skills/orchestrate/SKILL.md`.

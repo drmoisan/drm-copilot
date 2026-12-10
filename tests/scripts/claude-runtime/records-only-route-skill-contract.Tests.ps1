@@ -153,3 +153,89 @@ Describe 'records route skill contract (issue #1296)' {
         }
     }
 }
+
+Describe 'records route brief, rule, and hook header contract (issue #1296)' {
+    BeforeDiscovery {
+        $claudeBundle = 'extensions/drm-harness/resources/claude-customizations'
+        $agentsBundle = 'extensions/drm-harness/resources/codex-and-agents-customizations'
+        $script:BriefRows = @(
+            @{ Path = '.agents/skills/execution-environment/SKILL.md' }
+            @{ Path = "$agentsBundle/.agents/skills/execution-environment/SKILL.md" }
+            @{ Path = '.claude/skills/execution-environment/SKILL.md' }
+            @{ Path = "$claudeBundle/.claude/skills/execution-environment/SKILL.md" }
+        )
+        $script:RuleRows = @(
+            @{ Path = '.claude/rules/orchestrator-state.md' }
+            @{ Path = "$claudeBundle/.claude/rules/orchestrator-state.md" }
+            @{ Path = '.agents/skills/orchestrator-state/SKILL.md' }
+            @{ Path = "$agentsBundle/.agents/skills/orchestrator-state/SKILL.md" }
+        )
+        $script:HookHeaderRows = @(
+            @{ Path = '.claude/hooks/enforce-pr-author-skill.docs-only.ps1'; Pattern = '(?m)^\s*E7 DOCS_ONLY_EXEMPTION_NON_DOCS_PATH\s+-.*$' }
+            @{ Path = "$claudeBundle/.claude/hooks/enforce-pr-author-skill.docs-only.ps1"; Pattern = '(?m)^\s*E7 DOCS_ONLY_EXEMPTION_NON_DOCS_PATH\s+-.*$' }
+            @{ Path = '.claude/hooks/enforce-pr-author-skill.ps1'; Pattern = '(?s)every listed path is admitted:.*?Otherwise the' }
+            @{ Path = "$claudeBundle/.claude/hooks/enforce-pr-author-skill.ps1"; Pattern = '(?s)every listed path is admitted:.*?Otherwise the' }
+        )
+    }
+
+    BeforeAll {
+        $script:BriefTokens = @('Records-only legs (#1296)', 'directly after the bookkeeping leg', 'receipt sub-leg', 'after the docs-estate leg', 'RECORDS_ONLY_<CODE>', 'RECORDS_ONLY_DELEGATION_<CODE>', 'refuses `--admin`', 'git fetch origin main', 'Codex gap')
+        $script:ContractTokens = @('tests/scripts/claude-hooks/hook-records-only-context.Parity.Tests.ps1', 'tests/scripts/claude-hooks/enforce-orchestration-preimplementation-gate-records.Parity.Tests.ps1', 'tests/scripts/claude-runtime/records-only-route-skill-contract.Tests.ps1')
+        $script:RuleHeading = '## Records-Only Legs (issue #1296)'
+        $script:RuleTokens = @('No checkpoint key', 'directly after the bookkeeping leg', 'after the docs-estate leg', 'RECORDS_ONLY_<CODE>', 'RECORDS_ONLY_DELEGATION_<CODE>', 'records/<yyyy-MM-dd>-<slug>', 'refuses `--admin`', '--match-head-commit', 'git fetch origin main', 'Codex has the preimplementation leg')
+    }
+
+    It 'states the records-only legs under Hook Execution Context in <Path>' -ForEach $script:BriefRows {
+        # Act
+        $missing = Get-RecordsRouteMissingToken -Text (Get-RecordsRouteText -RelativePath $Path) -Heading '## Hook Execution Context' -Token $script:BriefTokens
+
+        # Assert
+        $missing | Should -BeNullOrEmpty
+    }
+
+    It 'lists the three new suites under Contract Tests That Pin Mirrored Files in <Path>' -ForEach $script:BriefRows {
+        # Act
+        $missing = Get-RecordsRouteMissingToken -Text (Get-RecordsRouteText -RelativePath $Path) -Heading '## Contract Tests That Pin Mirrored Files' -Token $script:ContractTokens
+
+        # Assert
+        $missing | Should -BeNullOrEmpty
+    }
+
+    It 'states the records-only legs in the orchestrator-state rule copy <Path>' -ForEach $script:RuleRows {
+        # Act
+        $missing = Get-RecordsRouteMissingToken -Text (Get-RecordsRouteText -RelativePath $Path) -Heading $script:RuleHeading -Token $script:RuleTokens
+
+        # Assert
+        $missing | Should -BeNullOrEmpty
+    }
+
+    It 'names .dev/ and .claude/agent-memory/ in the E7 header block of <Path> (AC-18)' -ForEach $script:HookHeaderRows {
+        # Act
+        $match = [regex]::Match((Get-RecordsRouteText -RelativePath $Path), $Pattern)
+        $block = $match.Value -replace '\s+', ' '
+
+        # Assert
+        $match.Success | Should -BeTrue
+        $block.Contains('.dev/', [System.StringComparison]::Ordinal) | Should -BeTrue
+        $block.Contains('.claude/agent-memory/', [System.StringComparison]::Ordinal) | Should -BeTrue
+        $block.Contains('every path starts with docs/', [System.StringComparison]::Ordinal) | Should -BeFalse -Because 'the docs-only header no longer limits the set to docs/'
+    }
+
+    It 'reports <Token> missing when it is removed from <Path>' -ForEach @(
+        @{ Path = '.agents/skills/execution-environment/SKILL.md'; Heading = '## Hook Execution Context'; Token = 'RECORDS_ONLY_DELEGATION_<CODE>' }
+        @{ Path = '.claude/skills/execution-environment/SKILL.md'; Heading = '## Contract Tests That Pin Mirrored Files'; Token = 'tests/scripts/claude-runtime/records-only-route-skill-contract.Tests.ps1' }
+        @{ Path = '.claude/rules/orchestrator-state.md'; Heading = '## Records-Only Legs (issue #1296)'; Token = 'directly after the bookkeeping leg' }
+        @{ Path = '.agents/skills/orchestrator-state/SKILL.md'; Heading = '## Records-Only Legs (issue #1296)'; Token = 'git fetch origin main' }
+    ) {
+        # Arrange: the committed text carries the token; the in-memory copy drops every occurrence.
+        $text = Get-RecordsRouteText -RelativePath $Path
+
+        # Act
+        $before = Get-RecordsRouteMissingToken -Text $text -Heading $Heading -Token @($Token)
+        $after = Get-RecordsRouteMissingToken -Text $text.Replace($Token, '') -Heading $Heading -Token @($Token)
+
+        # Assert
+        $before | Should -BeNullOrEmpty
+        $after | Should -Be @($Token)
+    }
+}

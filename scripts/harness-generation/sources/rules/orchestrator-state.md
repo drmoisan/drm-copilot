@@ -475,6 +475,17 @@ Release merge leg (issue #1234): the same file also admits merging the release p
 
 Honest disclosure: the release pull-request legs are a policy-level control, not a security control. Whoever can commit the allowance file decides which paths may reach a pull request without an orchestration checkpoint. The legs compare local tracking refs and never fetch, so a push from another clone after the local push can leave `refs/remotes/origin/<branch>` stale; run `git push` immediately before `gh pr create`.
 
+<!-- harness-section: records-only-legs-issue-1296 -->
+## Records-Only Legs (issue #1296)
+
+A branch whose changes are only records needs no orchestration checkpoint to be committed, delegated to pr-author, and merged. Records are intake records under `.dev/potential/`, new promoted folders under `.dev/active/` whose name carries an issue number and that are absent from `origin/main`, `.md`, `.txt`, `.log`, `.json`, or `.xml` follow-ups in a finished folder (on `origin/main` or under `completed/`, held open by no live checkpoint) with `evidence/` files added only, and paths below `.claude/agent-memory/`.
+
+- **No checkpoint key.** The legs read no orchestrator-state key and write none; they apply only when no checkpoint exists at the worktree root, and a live worktree checkpoint whose feature folder is a touched folder holds that folder open.
+- **Preimplementation leg.** `Get-OrchestrationRecordsOnlyResult` runs in both preimplementation gates directly after the bookkeeping leg for `git add -- <operands>` and `git commit` with `-m`, `--message`, `-F`, `--file`, or `--trailer`, and on Claude for the Write of `artifacts/pr_body_<N>.receipt.json`. A decline appends ` Records-only leg not applied: RECORDS_ONLY_<CODE>: <detail>` after the bookkeeping suffix.
+- **Delegation leg.** `Get-ModelRoutingRecordsOnlyDecision` runs in the model-routing gate after the docs-estate leg for a checkpoint-free `Agent(pr-author)` with exactly one `branch:` line naming the checked-out branch (recommended form `records/<yyyy-MM-dd>-<slug>`) and `base: main`. A decline appends ` Records-only delegation leg not applied: RECORDS_ONLY_DELEGATION_<CODE>: <detail>`.
+- **Merge.** The docs-only merge exemption refuses `--admin`; policy requires `gh pr merge <N> --merge --match-head-commit <sha>`, although the hook keeps the head pin optional. A stale `origin/main` declines; run `git fetch origin main`.
+
+Honest disclosure: the legs are a policy-level control, not a security control. Codex has the preimplementation leg and the shared docs-only merge branch, and no pr-author or model-routing gate in this flow.
 <!-- harness-section: epic-fast-mode-issue-1246 -->
 ## Epic fast mode (issue #1246)
 
