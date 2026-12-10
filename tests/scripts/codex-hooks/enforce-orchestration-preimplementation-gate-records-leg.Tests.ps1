@@ -290,4 +290,79 @@ Describe 'Codex enforce-orchestration-preimplementation-gate records-only leg (i
             $result.DenySuffix | Should -BeExactly ''
         }
     }
+
+    Context 'gate-level rows with the leg wired in (codex, issue #1296)' {
+        BeforeAll {
+            $script:Folder = '.dev/active/1296-records-only-changes-blocked-by-gates'
+            # A completed/ folder is finished by D-1296-5 condition 1, and, unlike active/, it is not an issue #539 exempt tree, so these rows reach the leg.
+            $script:Done = '.dev/completed/2026-11-01-closed-item-1200'
+            $script:BaseDeny = 'PREIMPLEMENTATION_GATE_BLOCKED: Implementation operations require artifacts/orchestration/orchestrator-state.json to contain issue number, feature folder, route metadata, lifecycle readiness, and checkpoint state before implementation begins.'
+            $script:OtherListing = "worktree /synthetic-worktrees/records-item`nHEAD 1`n`nworktree /synthetic-worktrees/other-item`nHEAD 2`n"
+        }
+
+        It 'keeps the base deny text with no records suffix for a code-path commit' {
+            # Act
+            $decision = Get-CodexRecordsLegGateDecision -Command 'git -C /synthetic-worktrees/records-item commit -m x -- src/app.ps1'
+
+            # Assert
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly $script:BaseDeny
+        }
+
+        It 'appends the records suffix after the base text for a records-shaped non-record change' {
+            # Arrange: the directory operand expands to a script under the intake root.
+            Set-CodexRecordsLegGitFact -Expansion "? .dev/potential/a.md$($script:Nul)? .dev/potential/run.ps1$($script:Nul)"
+
+            # Act
+            $reason = [string](Get-CodexRecordsLegGateDecision -Command 'git -C /synthetic-worktrees/records-item add -- .dev/potential').hookSpecificOutput.permissionDecisionReason
+
+            # Assert
+            $reason | Should -BeLike "$($script:BaseDeny) Records-only leg not applied: RECORDS_ONLY_PATH_NOT_RECORD: *run.ps1*"
+        }
+
+        It 'keeps the decision and text when a checkpoint exists at the root' {
+            # Arrange: a checkpoint that is not ready.
+            Mock Read-OrchestrationGateCheckpoint { [pscustomobject]@{ Resolved = $true; Raw = '{"issue_number":1296}'; Path = '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json'; DenyReason = $null } }
+            Mock Get-OrchestrationRecordsOnlyFileText -ParameterFilter { $Path -ceq '/synthetic-worktrees/records-item/artifacts/orchestration/orchestrator-state.json' } -MockWith { '{"issue_number":1296}' }
+            Set-CodexRecordsLegGitFact -Expansion "? .dev/potential/a.md$($script:Nul)"
+
+            # Act
+            $decision = Get-CodexRecordsLegGateDecision -Command 'git -C /synthetic-worktrees/records-item add -- .dev/potential'
+
+            # Assert
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'deny'
+            $decision.hookSpecificOutput.permissionDecisionReason | Should -BeExactly $script:BaseDeny
+        }
+
+        It 'admits an AC-6 follow-up for <Name>' -ForEach @(
+            @{ Name = 'git add'; Command = 'git -C /synthetic-worktrees/records-item add -- .dev/completed/2026-11-01-closed-item-1200/evidence/other/note.md'; Staged = '' }
+            @{ Name = 'git commit'; Command = 'git -C /synthetic-worktrees/records-item commit -m x -- .dev/completed/2026-11-01-closed-item-1200/notes.md'; Staged = 'M' }
+        ) {
+            # Arrange: the folder lies under completed/ and no live checkpoint holds it.
+            $path = if ($Staged) { "$($script:Done)/notes.md" } else { "$($script:Done)/evidence/other/note.md" }
+            $tag = if ($Staged) { 'C' } else { '?' }
+            Set-CodexRecordsLegGitFact -Expansion "$tag $path$($script:Nul)"
+
+            # Act
+            $decision = Get-CodexRecordsLegGateDecision -Command $Command
+
+            # Assert
+            $decision.hookSpecificOutput.permissionDecision | Should -Be 'allow' -Because "reason: $($decision.hookSpecificOutput.permissionDecisionReason)"
+        }
+
+        It 'denies an AC-7 follow-up in a folder an open live checkpoint holds' {
+            # Arrange
+            $listing = [pscustomobject]@{ ExitCode = 0; Output = $script:OtherListing }
+            Set-CodexRecordsLegGitFact -Expansion "? $($script:Done)/evidence/other/note.md$($script:Nul)"
+            Mock Invoke-DocsOnlyGitExe -ParameterFilter { $GitArgs[0] -ceq 'worktree' } -MockWith ({ $listing }.GetNewClosure())
+            $open = '{"feature-folder":"' + $script:Done + '","next_step":"S5_atomic_execution"}'
+            Mock Get-OrchestrationRecordsOnlyFileText -ParameterFilter { $Path -ceq '/synthetic-worktrees/other-item/artifacts/orchestration/orchestrator-state.json' } -MockWith ({ $open }.GetNewClosure())
+
+            # Act
+            $reason = [string](Get-CodexRecordsLegGateDecision -Command "git -C /synthetic-worktrees/records-item add -- $($script:Done)/evidence/other/note.md").hookSpecificOutput.permissionDecisionReason
+
+            # Assert
+            $reason | Should -BeLike "$($script:BaseDeny) Records-only leg not applied: RECORDS_ONLY_FOLDER_OPEN: *"
+        }
+    }
 }
