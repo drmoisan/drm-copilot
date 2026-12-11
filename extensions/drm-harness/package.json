@@ -8,13 +8,13 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/drmoisan/drm-copilot.git",
+    "url": "https://github.com/drmoisan/drm-harness.git",
     "directory": "extensions/drm-harness"
   },
   "bugs": {
-    "url": "https://github.com/drmoisan/drm-copilot/issues"
+    "url": "https://github.com/drmoisan/drm-harness/issues"
   },
-  "homepage": "https://github.com/drmoisan/drm-copilot#readme",
+  "homepage": "https://github.com/drmoisan/drm-harness#readme",
   "categories": [
     "Other"
   ],
