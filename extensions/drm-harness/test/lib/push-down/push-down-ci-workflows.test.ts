@@ -261,7 +261,7 @@ describe("renderCiCaller", () => {
 
     for (const stem of ["python", "powershell", "typescript", "dotnet"]) {
       expect(jobBlock(text, stem)).toContain(
-        `    uses: drmoisan/drm-copilot/.github/workflows/harness-${stem}.yml@v1.2.3`,
+        `    uses: drmoisan/drm-harness/.github/workflows/harness-${stem}.yml@v1.2.3`,
       );
     }
     expect(text).not.toContain("drm-harness-python.yml");
@@ -287,7 +287,7 @@ describe("renderCiCaller", () => {
     expect(jobBlock(text, "powershell")).toEqual(
       expect.arrayContaining([
         "    with:",
-        "      harness_repository: drmoisan/drm-copilot",
+        "      harness_repository: drmoisan/drm-harness",
         "      harness_ref: v1.2.3",
       ]),
     );
@@ -316,7 +316,7 @@ describe("renderCiCaller", () => {
     }
     expect(text).not.toContain("harness_repository");
     expect(text).not.toContain("harness_ref");
-    expect(text).not.toContain("drmoisan/drm-copilot/");
+    expect(text).not.toContain("drmoisan/drm-harness/");
   });
 
   it("renders the gate job and triggers", () => {

@@ -207,7 +207,7 @@ describe("pushDownHarness ci_workflows", () => {
     expect(ciPaths(result).sort()).toEqual([COMMAND, DATA, CALLER].sort());
     const caller = fs.readTextFile(`/dest/${CALLER}`);
     expect(caller).toContain(
-      "uses: drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "uses: drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
     );
     expect(caller).toContain("harness_ref: v9.8.7");
   });

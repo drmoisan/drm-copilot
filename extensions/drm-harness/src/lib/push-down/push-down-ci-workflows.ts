@@ -62,7 +62,7 @@ export const CI_STEMS = [
 export type CiStem = (typeof CI_STEMS)[number];
 
 /** Repository that holds the `harness-<stem>.yml` reusable workflows. */
-export const CI_HARNESS_REPOSITORY = "drmoisan/drm-copilot";
+export const CI_HARNESS_REPOSITORY = "drmoisan/drm-harness";
 
 /** Template line replaced by the rendered pack jobs. */
 export const CI_JOBS_MARKER = "__DRM_HARNESS_CI_JOBS__";

@@ -253,7 +253,7 @@ describe("destination CI contract", () => {
       findPowerShellInputDivergences(
         HARNESS.powershell.replace(
           "repository: ${{ inputs.harness_repository }}",
-          "repository: drmoisan/drm-copilot",
+          "repository: drmoisan/drm-harness",
         ),
         renderAll("reference"),
       ),
