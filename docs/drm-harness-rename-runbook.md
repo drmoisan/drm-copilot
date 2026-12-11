@@ -2,319 +2,442 @@
 
 ## Start here
 
-Start with the release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`). Do not start the rename runbook until release step 9 is complete.
-
-| Runbook (path) | Covers | Does not cover | Who acts |
-| --- | --- | --- | --- |
-| Release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`) | Publishing `@dmoisan/drm-harness-mcp` on npm and `DanMoisan.drm-harness` on the Visual Studio Marketplace, verifying them, and deprecating the old npm package and the old extension. | Anything on the owner's computer, and the GitHub repository rename. | Owner and agent, as each step states. |
-| Rename runbook (`docs/drm-harness-rename-runbook.md`) | Installing the new extension and removing the old one, restarting sessions, the GitHub repository rename together with replacing both publishing records, the local folder rename, moving the Claude Code project directory, and the Codex trust entries. | Publishing and deprecation. | Owner, and the agent for the Stage 2 follow-up pull request and release. |
+Two runbooks take you through the change from `drm-copilot` to `drm-harness`. Begin with the release runbook, then follow the order in the second table.
 
-| Order | Runbook | Steps | Actor | Starts when | Status |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Release | Steps 1-2 | Agent (step 1) and Owner (step 2) | First row | Complete |
-| 2 | None (repository change) | Merge of issue #1286, which moves the npm package to `@dmoisan/drm-harness-mcp` and makes these runbooks current | Agent | Row 1 is complete | Complete |
-| 3 | Release | Steps 3-4 | Owner | Row 2 is complete, on release day, immediately before row 4 | Not started |
-| 4 | Release | Steps 5-9 | Agent; the owner merges the version bump pull request and approves the tag push | Row 3 is complete, within 2 days of release step 3 | Not started |
-| 5 | Rename | Stages 0-1 | Owner | Row 4 is complete (release step 9 passed) | Not started |
-| 6 | Release | Step 11; step 10 is deferred until the `danmoisan` npm account is recovered | Owner | Row 5 is complete (rename Stage 1 Verify passed) | Not started |
-| 7 | Rename | Stage 2, which includes the release step 12 record replacement and is followed by the agent's manifest URL pull request and a release within 2 days | Owner and Agent | Row 6 is complete (release step 11 done) | Not started |
-| 8 | Rename | Stages 3-5 | Owner | Row 7 is complete (rename Stage 2 Verify passed), in stage order | Not started |
-
-If a step in either runbook appears to conflict with this table, follow this table and report the conflict.
-
-## Terms
-
-- Agent: a Claude Code or Codex session that the owner starts in this repository and instructs directly.
-- dist-tag: a label on an npm package that points at one version. `latest` is the version that `npm install` and `npx` use when no version is given.
-- Trusted publisher: a record on the settings page of an npm package that allows one GitHub Actions workflow of one repository to publish the package without a stored token.
-- Trusted Publishing policy: the Visual Studio Marketplace counterpart of the npm trusted publisher, created on the publisher management page.
-- Provenance: a signed statement on the npm package page that names the repository and the workflow that built and published a version.
-- Epic run and parallel run: multi-task agent runs that a Claude Code or Codex session starts in this repository; each works in its own linked worktree.
-- Linked worktree: an additional working folder of the same clone, created with `git worktree add`. A sibling worktree is a linked worktree whose folder is outside `<repo-root>`, for example under `<repo-parent>`. `git worktree list` shows every linked worktree.
-- Push-down: the extension command that copies this repository's harness files, including CI workflow callers, into another repository (a destination).
+| Runbook | What you do in it |
+| --- | --- |
+| Release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`) | Publish the new npm package and the new VS Code extension, then mark the old ones as deprecated. |
+| Rename runbook (`docs/drm-harness-rename-runbook.md`) | Switch your computer to the new extension, rename the GitHub repository, and rename the local folder. |
 
-## Purpose and Audience
+Work through the rows from top to bottom. Finish one row before you start the next.
 
-This runbook is for the repository owner. It describes the owner-run steps that complete the rename of `drm-copilot` to `drm-harness`. The code rename merged into `main` on 2026-12-09 (pull request #1283). Publishing the new npm package and the new extension, and the deprecations, are in the release runbook, `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`. A repository change cannot perform the steps of this runbook, because they change state outside the repository: the installed extension, the GitHub repository name, the publishing records, the local clone folder, the Claude Code per-project directory, and the Codex trust entries.
+| Order | Do this | In this runbook | When | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Steps 1 and 2 | Release | Already done | Complete |
+| 2 | Steps 3 and 4: allow GitHub to publish | Release | On the day you release | Not started |
+| 3 | Steps 5 to 9: release and check | Release | The same day. Step 6 must finish within 2 days of step 3. | Not started |
+| 4 | Stages 0 and 1: switch to the new extension | Rename | After release step 9 | Not started |
+| 5 | Step 11: deprecate the old extension | Release | After rename Stage 1 | Not started |
+| 6 | Stage 2: rename the GitHub repository | Rename | After release step 11. Allow time for a second release within 2 days. | Not started |
+| 7 | Stages 3 to 5: rename the local folder | Rename | After rename Stage 2 | Not started |
+| Later | Step 10: deprecate the old npm package | Release | When you can sign in to the npm account `danmoisan` again. Nothing else waits for this. | Deferred |
 
-The rename changes these identifiers, which this runbook names on purpose:
+## Before you begin
 
-- Repository: `drmoisan/drm-copilot` becomes `drmoisan/drm-harness`.
-- Extension: `DanMoisan.drm-copilot` becomes `DanMoisan.drm-harness`.
-- npm package: `@danmoisan/drm-copilot-mcp` becomes `@dmoisan/drm-harness-mcp`. The scope changed to `@dmoisan` on 2026-12-10 (issue #1286), because the npm account that owns `@danmoisan` is not accessible.
-- MCP server key and tool prefix: `mcp__drm-copilot__` becomes `mcp__drm-harness__`.
-- Command id and settings prefix: `drmCopilotExtension.` becomes `drmHarnessExtension.`. The three settings are `newClaudeWorktreeSession.preClaudeScriptPath`, `newCodexWorktreeSession.postCodexScriptPath`, and `newCodexWorktreeSession.codexExecutablePath` under each prefix.
+1. Use PowerShell 7. Stages 0 to 2 run in the VS Code terminal of this repository (**Terminal**, then **New Terminal**). Stages 3 to 5 run in a separate PowerShell 7 window, because VS Code must be closed.
+2. The commands assume that the repository is in `$HOME\repos\drm-copilot`. If yours is somewhere else, change the `$repos` line in each block.
+3. Finish each stage before you start the next. Every stage ends with a check, followed by how to undo it.
 
-Because this file must name the old identifiers, it is listed by its exact path, `docs/drm-harness-rename-runbook.md`, in the permanent exclusion list of the rename tool and guard. The new names are on `main` since the rename merged on 2026-12-09. On a computer they take effect after Stage 1.
+Where a step has an agent prompt, start a Claude Code session in this repository, copy the whole block, and paste it as your message.
 
-The stages are ordered. Each stage has Steps, Verify, and Rollback sections. Complete the Verify section of a stage before starting the next stage. The stages interleave with the release runbook; the sequence table in `## Start here` decides the order.
+## Stage 0: Check and back up
 
-## Placeholder Legend
+a. Check that the new npm package is published:
 
-This runbook uses placeholders in place of host-specific values. Substitute the value for your host when you run a command.
+```powershell
+npm view "@dmoisan/drm-harness-mcp" dist-tags.latest
+```
 
-| Placeholder | Meaning |
-|---|---|
-| `<repo-root>` | The absolute path of the main clone folder of the repository. |
-| `<repo-parent>` | The absolute path of the folder that contains the clone folder. |
-| `<home>` | The home folder of the account that runs Claude Code and Codex. |
-| `<user>` | The account name of that user. |
-| `<encoded-old>` | The Claude Code project directory name derived from the old clone path. |
-| `<encoded-new>` | The Claude Code project directory name derived from the new clone path. |
-| `<name>` | The name of a single linked worktree. |
-| `<pack>` | The name of a harness CI pack, as it appears in the reusable workflow file name `harness-<pack>.yml`. |
+It must print a version without `-bootstrap`. If it does not, return to the release runbook, steps 3 to 7.
 
-## Ordering Table
+b. Check that the new extension is published:
 
-The sequence table in `## Start here` decides when each stage starts; this table only restates each stage's precondition from that table and how the stage is reversed.
-
-| Stage | Precondition (from `## Start here`) | Reversible by |
-|---|---|---|
-| Stage 0 - Preflight | Row 5: release runbook step 9 passed. | Nothing changes, so no reversal is needed. |
-| Stage 1 - Session Cutover | Row 5: Stage 0 Verify passed. | Reinstall `DanMoisan.drm-copilot` and uninstall `DanMoisan.drm-harness`. |
-| Stage 2 - GitHub Repository Rename and Publishing Records | Row 7: Stage 1 Verify passed and release runbook step 11 done (step 10 is deferred and does not block). | Rename the repository back, recreate the publishing records with `drm-copilot`, and revert the pull request of Stage 2 step 6. |
-| Stage 3 - Local Folder Rename | Row 8: Stage 2 Verify passed and all sessions closed. | Rename the folder back and run `git worktree repair` again. |
-| Stage 4 - Claude Code Project Directory Move | Row 8: Stage 3 Verify passed. | Move the directory back or restore the Stage 0 backup. |
-| Stage 5 - Codex Trust Entries | Row 8: Stage 4 Verify passed. | Restore the Stage 0 backup of `config.toml`. |
+```powershell
+npx --yes "@vscode/vsce@4" show DanMoisan.drm-harness
+```
 
-## Stage 0 - Preflight
+It must list at least one version.
 
-### Stage 0 Steps
+c. Let any running agent work finish. Do not start new work until Stage 5 is done, except where this runbook asks for it.
 
-1. Confirm that the code rename is merged into `main` (done on 2026-12-09, pull request #1283; recorded in step 1 of `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`).
-2. Confirm that the release version of the npm package is published: run `npm view @dmoisan/drm-harness-mcp dist-tags.latest`. It prints a version that has no `-bootstrap` suffix and equals `version` in `packages/mcp-server/package.json` on `main`.
-3. Confirm that the new Marketplace extension `DanMoisan.drm-harness` is published, as reported by step 7 of `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`.
-4. Confirm that no orchestration is in-flight: no Claude Code or Codex session is still working on a task in this repository, including an epic run or a parallel run (see `## Terms`).
-5. Confirm that no linked worktree holds unpushed work: for each linked worktree listed by `git worktree list`, either push its commits or preserve them in another way. A worktree with unpushed commits is called unpushed here.
-6. Back up the old Claude Code project directory `<home>/.claude/projects/<encoded-old>/` by copying the whole directory to a folder outside `<home>/.claude/projects/`.
-7. Back up `<home>/.codex/config.toml` by copying the file. Keep both backups until Stage 5 Verify passes.
-8. Record the repository rulesets: open the repository on GitHub, then **Settings**, **Rules**, **Rulesets**, and write down each ruleset name, its status, and its required status checks. Stage 2 Verify compares the rulesets with this record.
+d. Look for work that exists only on this computer:
 
-Rationale for the publish gate: the renamed `.mcp.json` runs `npx -y @dmoisan/drm-harness-mcp`, which runs the version that the `latest` dist-tag names. Until release step 6, `latest` is the placeholder `2.0.5-bootstrap.0`, which has no executable, so a session cannot start the `drm-harness` server. A check of the package version alone prints the placeholder and does not prove that the release is published; step 2 therefore reads `dist-tags.latest` and rejects a `-bootstrap` version.
+```powershell
+git fetch origin
+git worktree list --porcelain | Where-Object { $_ -like 'worktree *' } | ForEach-Object {
+    $path = $_.Substring(9)
+    [pscustomobject]@{
+        UnpushedCommits = @(git -C $path log --oneline HEAD --not --remotes).Count
+        ChangedFiles    = @(git -C $path status --porcelain).Count
+        Folder          = $path
+    }
+} | Where-Object { $_.UnpushedCommits -or $_.ChangedFiles } | Format-Table -AutoSize
+```
 
-### Stage 0 Verify
+If it prints nothing, go to e. If it lists folders, copy this prompt into a Claude Code session in this repository:
 
-- `npm view @dmoisan/drm-harness-mcp dist-tags.latest` prints a version that has no `-bootstrap` suffix and equals `version` in `packages/mcp-server/package.json` on `main`.
-- The Marketplace lists `DanMoisan.drm-harness`.
-- `git worktree list` shows no worktree with unpushed commits.
-- Both backups exist and are readable.
-- The ruleset record of step 8 exists.
+```text
+I am about to rename this repository and its folder. Some worktrees hold commits or files
+that exist only on this computer. For each worktree with unpushed commits or changed files,
+tell me in one line what the work is and whether it is already on main. Then push every
+branch that has unpushed commits that are not on main. Do not delete a worktree, a branch,
+or a file. List anything you could not push and tell me what to do about it.
+```
 
-### Stage 0 Rollback
+e. Back up the settings that later stages change:
 
-Stage 0 changes nothing except the two backup copies and the ruleset record. To roll back, delete the backup copies if they are no longer needed. If a gate in this stage fails, stop and do not start Stage 1.
+```powershell
+$repos = "$HOME\repos"
+$backup = "$HOME\drm-rename-backup"
+$project = "$repos\drm-copilot" -replace '[^A-Za-z0-9]', '-'
+New-Item -ItemType Directory -Force $backup | Out-Null
+Copy-Item "$HOME\.claude\projects\$project" "$backup\claude-project" -Recurse -Force
+Copy-Item "$HOME\.claude\settings.json" "$backup\claude-settings.json" -Force
+Copy-Item "$HOME\.codex\config.toml" "$backup\codex-config.toml" -Force
+gh api repos/drmoisan/drm-copilot/rulesets --jq '.[] | "\(.name) \(.enforcement)"' | Set-Content "$backup\rulesets.txt"
+Get-ChildItem $backup
+```
 
-## Stage 1 - Session Cutover
+You are done when the last command lists `claude-project`, `claude-settings.json`, `codex-config.toml`, and `rulesets.txt`.
 
-### Stage 1 Steps
+**To undo:** nothing has changed yet. Keep the backup until Stage 5 is done.
 
-1. Install `DanMoisan.drm-harness` from the Extensions view of VS Code.
-2. Verify the new extension (see Stage 1 Verify) before removing the old one.
-3. Uninstall `DanMoisan.drm-copilot` from the Extensions view. Running both extensions at the same time is the failure case.
-4. Reload the VS Code window.
-5. Restart every Claude Code and Codex session, so that the `drm-harness` MCP server key and the `mcp__drm-harness__*` tool names take effect.
-6. Expect one new approval prompt for the renamed project-scoped MCP server. The approval of the old server key is not expected to carry over (see Unverified 9.7).
-7. Search the user-level and local Claude Code settings for the string `mcp__drm-copilot__` and replace each match with `mcp__drm-harness__`.
-8. Check the settings migration. Nothing is required in the normal case. At its first start, `DanMoisan.drm-harness` copies the user-level and workspace-level values of `drmCopilotExtension.newClaudeWorktreeSession.preClaudeScriptPath`, `drmCopilotExtension.newCodexWorktreeSession.postCodexScriptPath`, and `drmCopilotExtension.newCodexWorktreeSession.codexExecutablePath` to the matching `drmHarnessExtension.` settings. The copy runs once, without a prompt or notification, and skips a setting that already has a new value.
-   - What you can check: open **View**, **Output**, select `drm-harness`, and read the lines that start with `[drmHarnessExtension.settingsMigration]`. Each copy writes a `copied` line. No such line means that no old setting had a value.
-   - If it fails: a `failed to copy` line means reload the window, and the copy runs again. A `Folder-level value ... was not migrated` line means set that value yourself in user or workspace settings.
-   - The old `drmCopilotExtension.` entries stay in the settings files. Delete them after you have confirmed the new values.
+## Stage 1: Switch to the new extension
 
-The `code` command-line options for installing and uninstalling extensions are an optional route. That route is unverified on this host; use the Extensions view as the primary route.
+a. Install the new extension:
 
-### Stage 1 Verify
+```powershell
+code --install-extension DanMoisan.drm-harness
+```
 
-- Only `DanMoisan.drm-harness` appears in the Extensions view.
-- In a restarted Claude Code session, `/mcp` lists `drm-harness` as connected.
-- `codex mcp list` shows `drm-harness`.
-- A search of the user-level and local settings finds no `mcp__drm-copilot__` string.
+b. Reload VS Code: press **Ctrl+Shift+P**, type `Developer: Reload Window`, and press **Enter**. At its first start, the new extension copies your settings from the old one.
 
-### Stage 1 Rollback
+c. Remove the old extension. Do not keep both, because their commands and tools would appear twice.
 
-Reinstall `DanMoisan.drm-copilot`, uninstall `DanMoisan.drm-harness`, reload the window, and restart sessions. Restore any settings string that was changed in step 7. The settings migration of step 8 added `drmHarnessExtension.` values and left the `drmCopilotExtension.` values unchanged. The old extension ignores the new keys; delete them if you roll back permanently.
+```powershell
+code --uninstall-extension DanMoisan.drm-copilot
+```
 
-## Stage 2 - GitHub Repository Rename and Publishing Records
+d. Reload VS Code again, as in b.
 
-This stage is the only procedure for the GitHub repository rename. Step 12 of the release runbook points here.
+e. Close every Claude Code and Codex session and start the ones you need again. If Claude Code asks whether to trust the MCP server `drm-harness`, approve it.
 
-Precondition: Stage 1 Verify passed, release runbook step 11 is done, no release is in progress (no open version bump pull request and no pending tag push), and you can finish the record replacement and the release within 2 days.
+f. Check the result:
 
-### Stage 2 Steps
+```powershell
+code --list-extensions | Select-String "drm-"
+claude mcp get drm-harness
+codex mcp list | Select-String "drm-harness"
+```
 
-1. Rename the repository: open `https://github.com/drmoisan/drm-copilot`, select **Settings**, and under **General** change **Repository name** from `drm-copilot` to `drm-harness`, then select **Rename**.
-   - Redirects: clone, fetch, and push against the old location continue to work through the redirect. Two cases are not redirected: GitHub Pages project-site URLs, and calls to an action or reusable workflow hosted by the renamed repository (a `uses:` reference). Destination repositories whose CI was pushed down in `reference` mode call `drmoisan/drm-copilot/.github/workflows/harness-<pack>.yml`; they fail after the rename until step 9 is done.
-   - Never create a new repository under the old name. A new repository with the old name ends the redirect.
-2. In each clone of the repository, run `git remote set-url origin https://github.com/drmoisan/drm-harness.git`, then `git remote -v`, which shows the new URL. A linked worktree reads `remote.origin.url` from the main checkout, so one command per clone is enough (see Verified Facts).
-3. Replace the npm trusted-publisher record. Sign in at `https://www.npmjs.com` as `dmoisan`, open `https://www.npmjs.com/package/@dmoisan/drm-harness-mcp`, and select **Settings**, then the **Trusted Publisher** section. npm records cannot be edited, so add a new GitHub Actions record and remove the old one; if npm accepts only one record, remove the old one first. Use the field values of `### Owner step 3: add the npm trusted publisher` in the release runbook, with **Repository** `drm-harness`. Save, then read the saved values again. The 2-day period of step 8 starts here.
-4. Replace the Marketplace Trusted Publishing policy. Open `https://marketplace.visualstudio.com/manage`, select **DanMoisan**, then **Trusted Publishing**, and create a new policy with the field values of `### Owner step 4: add the Marketplace Trusted Publishing policy` in the release runbook, with **Repository** `drm-harness`. Then delete the policy whose repository is `drm-copilot`. If the policy name is refused because the old policy holds it, delete the old policy first.
-5. Tell the agent that steps 1 to 4 are done.
-6. The agent opens a follow-up pull request, and the owner merges it. The pull request:
-   - updates the manifest URL fields `repository.url`, `bugs.url`, and `homepage` in `extensions/drm-harness/package.json` and `packages/mcp-server/package.json` to the `drmoisan/drm-harness` repository;
-   - sets `CI_HARNESS_REPOSITORY` in `extensions/drm-harness/src/lib/push-down/push-down-ci-workflows.ts` to `drmoisan/drm-harness`, because destination `uses:` references are not redirected;
-   - decides each other live reference to `drmoisan/drm-copilot` one by one: `.devcontainer/codespaces/devcontainer.json`, `.devcontainer/CODESPACES-SETUP.md`, `.devcontainer/RECREATE-CODESPACE.md`, the push-down `reference` mode line of `extensions/drm-harness/README.md`, the ruleset `gh api` sentence of the four execution-environment skill copies, `EXTERNAL_REFERENCE_EXEMPTIONS` and `FROZEN_IDENTIFIER_EXEMPTIONS` in `extensions/drm-harness/src/lib/push-down/legacy-name-mapping.ts`, the protected span in `scripts/product-rename/rename-mapping.json`, and the test fixtures.
+You are done when only `drm-harness` is in the extension list, Claude Code shows the server as connected, and Codex lists it.
 
-   The pull request merges after the records are replaced and before the tag push, because npm requires the published `package.json` `repository.url` to match the repository exactly. Merging it publishes nothing.
-7. The owner approves the tag push when the agent asks.
-8. The agent runs steps 5 to 7 of `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md` within 2 days of the new npm record of step 3: step 5 opens the version bump pull request, which the owner merges; step 6 pushes the tags on the approval of step 7; step 7 verifies both listings. Reason: a newly created npm trusted-publisher configuration expires if its first successful publish does not happen within 2 days, and an expired record must be deleted and created again.
-9. Search your other repositories for references to `drmoisan/drm-copilot`, as a `uses:` target in a workflow or as a devcontainer feature, and update each reference (see Unverified 9.4). For each destination whose CI calls the old repository's reusable workflows, refresh its push-down with the extension version of step 8 installed, or edit its `uses:` lines to `drmoisan/drm-harness`.
+**If the server is not connected:** start Claude Code in this repository, type `/mcp`, select `drm-harness`, and approve or reconnect it.
 
-### Stage 2 Verify
+**To undo:**
 
-- `git remote -v` in each clone shows `https://github.com/drmoisan/drm-harness.git`.
-- `git fetch` completes without a redirect warning.
-- The npm **Settings** page of `@dmoisan/drm-harness-mcp` lists one trusted-publisher record, and its repository is `drm-harness`.
-- The Marketplace **Trusted Publishing** page of **DanMoisan** lists one policy for `publish-extension.yml`, and its repository is `drm-harness`.
-- Release runbook step 7 is green for the release of step 8, and the npm package page shows a provenance statement that names `drmoisan/drm-harness`.
-- Under **Settings**, **Rules**, **Rulesets**, each ruleset matches the record of Stage 0 step 8 (see Unverified 9.3).
-- The search of the other repositories finds no remaining reference, or each reference is recorded for follow-up.
+```powershell
+code --install-extension DanMoisan.drm-copilot
+code --uninstall-extension DanMoisan.drm-harness
+```
 
-### Stage 2 Rollback
+Next: return to the release runbook and do step 11. Then come back for Stage 2.
 
-Rename the repository back to `drm-copilot` under repository Settings, then run `git remote set-url origin https://github.com/drmoisan/drm-copilot.git` in each clone. Recreate the npm trusted-publisher record and the Marketplace policy with repository `drm-copilot`, and revert the pull request of step 6. Re-run the Stage 2 Verify checks.
+## Stage 2: Rename the GitHub repository
 
-## Stage 3 - Local Folder Rename
+This stage includes a second release. Start only if you can finish it within 2 days, because the new npm permission from step d expires otherwise.
 
-### Stage 3 Steps
+**Never create a new repository named `drm-copilot`.** GitHub forwards the old address to the new one only while the old name is unused.
 
-1. Finish or abandon every in-flight orchestration before the rename. Close all Claude Code and Codex sessions and all VS Code windows for the repository.
-2. Rename the clone folder from `drm-copilot` to `drm-harness` inside `<repo-parent>`. The new path is `<repo-parent>/drm-harness`, which is the new `<repo-root>`.
-3. From the renamed main folder, run `git worktree repair` with explicit paths: one path for each linked worktree under `<repo-root>/.claude/worktrees/<name>` and one for each sibling worktree (see `## Terms`). Example: `git worktree repair <repo-root>/.claude/worktrees/<name>`. The explicit-path form is valid whether or not the no-argument form recovers the worktrees (see Unverified 9.2).
-4. Run `git worktree list` and confirm that every worktree shows its new path.
-5. Run `git worktree prune -n` (the dry run) and read its output. Run a prune without `-n` only after the dry run lists nothing that is still in use.
-6. Reinstall the dependencies in the renamed folder. Run `poetry install` for the Python packages. Then run `npm ci` in each folder that holds a `package-lock.json`: the repository root, `extensions/drm-harness`, and `packages/mcp-server`. If `poetry run python -c "import sys; print(sys.prefix)"` prints a path under the old folder, delete the `.venv` folder and run `poetry install` again.
-7. Reopen the VS Code workspace file, that is, the saved workspace file that names the old folder. If such a file is kept outside the repository, edit its folder entry to the new path.
+a. Check that no release is in progress. This must print nothing:
 
-A missed repair shows as `TARGET_WORKTREE_NOT_DERIVABLE` in a hook message that names a stale root.
+```powershell
+gh pr list --state open --search "release: bump in:title"
+```
 
-### Stage 3 Verify
+b. Rename the repository:
 
-- `git worktree list` shows only new paths and no prunable entry, and `git status` runs in each worktree.
-- `git worktree prune -n` lists no worktree that is still in use.
-- No hook reports `TARGET_WORKTREE_NOT_DERIVABLE`.
+```powershell
+gh repo rename drm-harness --repo drmoisan/drm-copilot --yes
+```
 
-### Stage 3 Rollback
+c. Point your local copy at the new address:
 
-Close all sessions, rename the folder back to `drm-copilot`, and run `git worktree repair` again with the explicit old paths. Reopen the old workspace file.
+```powershell
+git remote set-url origin https://github.com/drmoisan/drm-harness.git
+git remote -v
+git fetch origin
+```
 
-## Stage 4 - Claude Code Project Directory Move
+Both lines from `git remote -v` must end in `drm-harness.git`. If you have another clone of this repository, run the same commands there. Worktrees need nothing.
 
-### Stage 4 Steps
+d. Replace the npm permission. First show the current one and copy its id:
 
-1. Derive the directory names with the documented rule: every character of the absolute path that is not a letter or a digit becomes `-`, and letters keep their case. Apply the rule to the old clone path to obtain `<encoded-old>` and to the new clone path to obtain `<encoded-new>`. Do not hard-code the names for one host.
-2. List `<home>/.claude/projects/` and choose the directory that matches `<encoded-old>`, ignoring the case of the drive letter. Listing the directory is safer than composing the name (see Unverified 9.5).
-3. Confirm that no session is running, then move the directory with PowerShell: `Move-Item -LiteralPath '<home>/.claude/projects/<encoded-old>' -Destination '<home>/.claude/projects/<encoded-new>'`.
-4. Optional: for each worktree directory named `<encoded-old>--claude-worktrees-<name>`, move it to the name that replaces the `<encoded-old>` prefix with `<encoded-new>`.
-5. If `<encoded-new>` already exists, do not overwrite it. Merge the two directories by hand, and delete neither side until Stage 4 Verify passes.
-6. Do not edit transcripts. Files inside the project directory keep the old working directory (see Unknown rows of the Fact Table).
-7. Start Claude Code in the renamed folder. Accept the workspace trust prompt and approve the `drm-harness` project MCP server when prompted.
+```powershell
+npm trust list "@dmoisan/drm-harness-mcp"
+```
 
-### Stage 4 Verify
+Then put the id in place of `PASTE-ID-HERE` and run this block. Confirm and complete the two-factor check when npm asks.
 
-- `claude --resume` in the renamed folder lists the earlier sessions.
-- The auto memory of the project is present under `<home>/.claude/projects/<encoded-new>/memory/`.
-- `/mcp` shows `drm-harness` as connected.
+```powershell
+npm trust revoke "@dmoisan/drm-harness-mcp" --id "PASTE-ID-HERE"
+npm trust github "@dmoisan/drm-harness-mcp" --file publish-mcp-npm.yml --repo drmoisan/drm-harness --allow-publish
+npm trust list "@dmoisan/drm-harness-mcp"
+```
 
-### Stage 4 Rollback
+The last command must show `drmoisan/drm-harness`.
 
-Move `<encoded-new>` back to `<encoded-old>`, or restore the directory from the Stage 0 backup. Do this with all sessions closed.
+e. Replace the Marketplace permission. Open the publisher page:
 
-## Stage 5 - Codex Trust Entries
+```powershell
+Start-Process "https://marketplace.visualstudio.com/manage"
+```
 
-### Stage 5 Steps
+Select **DanMoisan**, then **Trusted Publishing**. Delete the policy for the repository `drm-copilot`. Then expand **Create**, enter these values, and select **Create**:
 
-1. Add a trust entry for `<repo-root>` and for each worktree path that is still in use. Either accept the Codex trust prompt on first launch, or add a table to `<home>/.codex/config.toml` with the same quoting shape as the existing entries: `[projects.'<repo-root>']` with the key `trust_level` set as in the existing entries.
-2. Optional: after verification, remove the stale tables for the old paths, which have the form `[projects.'<repo-root>']` with the old path as the key.
-3. Codex memories and sessions are not keyed by path, so nothing is moved.
-4. Restart the Codex sessions so that `[mcp_servers.drm-harness]` loads.
+| Field | Enter |
+| --- | --- |
+| Policy name | `drm-harness release workflow` |
+| Repository owner | `drmoisan` |
+| Repository | `drm-harness` |
+| Workflow | `publish-extension.yml` |
+| Environment | Leave empty |
 
-### Stage 5 Verify
+f. Update the repository name in your Claude Code settings, which list this repository as trusted:
 
-- Codex starts in `<repo-root>` without a trust prompt.
-- `codex mcp list` shows `drm-harness`.
+```powershell
+$file = "$HOME\.claude\settings.json"
+(Get-Content $file -Raw).Replace('drm-copilot', 'drm-harness') | Set-Content $file -NoNewline -Encoding utf8NoBOM
+Select-String $file -Pattern 'drm-copilot'
+```
 
-### Stage 5 Rollback
+The last command must print nothing. Restart your Claude Code sessions.
 
-Restore the Stage 0 backup of `config.toml`, then restart Codex sessions.
+g. Update the old address inside the repository. Copy this prompt into a Claude Code session in this repository:
 
-## Fact Table
+```text
+The GitHub repository was renamed from drmoisan/drm-copilot to drmoisan/drm-harness. Update
+the repository to match, open a pull request, and merge it when its checks pass.
 
-Each row has one status. A verified row states how it was verified.
+Required changes:
+- repository.url, bugs.url, and homepage in extensions/drm-harness/package.json and
+  packages/mcp-server/package.json. npm refuses the next release unless repository.url
+  matches the new name exactly.
+- CI_HARNESS_REPOSITORY in
+  extensions/drm-harness/src/lib/push-down/push-down-ci-workflows.ts.
 
-| Fact | Status | Basis |
-|---|---|---|
-| Claude Code transcripts live in one directory per project under `<home>/.claude/projects/`. | Verified locally | Directory listing on the host on 2026-11-29 with Claude Code 2.1.332. |
-| The drive letter appears in both upper-case and lower-case forms in the project directory names. | Verified locally | Directory listing on the host on 2026-11-29 with Claude Code 2.1.332. |
-| Worktree project directories carry a double hyphen before `claude-worktrees`. | Verified locally | Directory listing on the host on 2026-11-29 with Claude Code 2.1.332. |
-| Codex trust entries are `[projects.'<repo-root>']` style tables, keyed by absolute path, in `<home>/.codex/config.toml`. | Verified locally | Reading the file on the host on 2026-11-29 (Claude Code 2.1.332 host). |
-| Codex sessions use a date-keyed directory layout. | Verified locally | Directory listing on the host on 2026-11-29 with Claude Code 2.1.332. |
-| Session entries embed the working directory. | Verified locally | Reading a session file on the host on 2026-11-29 with Claude Code 2.1.332. |
-| Every non-alphanumeric character of the path becomes `-` in the project directory name. | Documented | Claude Code documentation page `sessions`. |
-| Names longer than 200 characters are truncated and end in a hash suffix. | Documented | Claude Code documentation page `sessions`. |
-| Auto memory lives in a `memory/` folder inside the project directory under `<home>/.claude/projects/` and is derived from the git repository. | Documented | Claude Code documentation page `memory`. |
-| Resume has a fallback for a deleted worktree. | Documented | Claude Code documentation page `worktrees`. |
-| `CLAUDE_CODE_PROJECT_DIR_NAME` and `autoMemoryDirectory` control the directory names. | Documented | Claude Code documentation pages `sessions` and `memory`. |
-| Project MCP servers need approval. | Documented | Claude Code documentation page `mcp`. |
-| Codex `trust_level` marks a project as trusted. | Documented | Codex configuration reference. |
-| Global Codex memories live under `$CODEX_HOME`. | Documented | Codex Memories page. |
-| A new npm trusted-publisher configuration expires if its first successful publish does not happen within 2 days; a record cannot be changed, only deleted and created again; the package `repository.url` must exactly match the GitHub repository. | Documented | npm documentation page `trusted-publishers`, read on 2026-12-10. |
-| Whether Claude Code rewrites paths stored inside session files after a move. | Unknown | Assume it does not; leave transcripts unedited. |
-| Which processes hold project files open. | Unknown | Close all sessions before any move. |
-| How Codex normalizes and matches project paths. | Unknown | Add an entry for each path in use. |
-| Whether Codex rollout files record the working directory. | Unknown | Do not rely on it; add the trust entries. |
+Decide each of these one by one, and explain any that you leave unchanged:
+- .devcontainer/codespaces/devcontainer.json, .devcontainer/CODESPACES-SETUP.md, and
+  .devcontainer/RECREATE-CODESPACE.md
+- the push-down "reference" mode text in extensions/drm-harness/README.md
+- the ruleset "gh api" sentence in the four copies of the execution-environment skill
+- EXTERNAL_REFERENCE_EXEMPTIONS and FROZEN_IDENTIFIER_EXEMPTIONS in
+  extensions/drm-harness/src/lib/push-down/legacy-name-mapping.ts
+- the protected span in scripts/product-rename/rename-mapping.json
+- test fixtures
 
-## Verified Facts
+Do not publish anything and do not push a tag. Tell me when the pull request is merged.
+```
 
-These facts were confirmed on the host on 2026-11-29 with Claude Code 2.1.332.
+h. Wait until the agent says that the pull request is merged. Then do steps 5 to 7 of the release runbook again. This publishes the next version from the renamed repository.
 
-- A linked worktree reads `remote.origin.url` from the `.git/config` of the main checkout, and `extensions.worktreeConfig` is unset on this host. One `git remote set-url origin https://github.com/drmoisan/drm-harness.git` per clone is sufficient, and no per-worktree remote step is needed.
-- `codex mcp list` exists on the installed Codex. It is the command used to verify the `drm-harness` server in Stage 1 and Stage 5.
+i. Check that the branch protection rules survived the rename:
 
-## Unverified Items
+```powershell
+Get-Content "$HOME\drm-rename-backup\rulesets.txt"
+gh api repos/drmoisan/drm-harness/rulesets --jq '.[] | "\(.name) \(.enforcement)"'
+```
 
-The items below are not verified. Each states the safe action to take. The numbers are identifiers from the research record of issue #1255; missing numbers are items that were verified or resolved.
+Both commands must print the same lines.
 
-Unverified 9.2: whether `git worktree repair` with no arguments recovers linked worktrees under `<repo-root>/.claude/worktrees/`. Safe action: use the explicit-path form in Stage 3, which is valid either way.
+j. Look for your other repositories that still use the old address:
 
-Unverified 9.3: whether the repository ruleset and its required status contexts persist across the rename. Safe action: record them in Stage 0 step 8 and compare them in the Stage 2 Verify section.
+```powershell
+gh search code "drmoisan/drm-copilot" --owner drmoisan --limit 100 --json repository,path --jq '.[] | "\(.repository.nameWithOwner)  \(.path)"' | Where-Object { $_ -notmatch '^drmoisan/drm-(harness|copilot) ' }
+```
 
-Unverified 9.4: whether any other repository of the owner references `drmoisan/drm-copilot`. Safe action: run the search in Stage 2 step 9.
+Only files under `.github/workflows/` and `.devcontainer/` need a change, because GitHub does not forward those references. Replace `drmoisan/drm-copilot` with `drmoisan/drm-harness` in them. Notes and history can stay as they are.
 
-Unverified 9.5: which repository path Claude Code encodes when it starts from a linked worktree. Safe action: list `<home>/.claude/projects/` instead of composing the name.
+You are done when the second release passed step 7 of the release runbook and the checks in i and j are clean.
 
-Unverified 9.7: whether the `.mcp.json` approval persists across a key rename. Safe action: expect a new approval prompt and approve it.
+**To undo:** rename the repository back, then repeat d and e with `drm-copilot` as the repository. Ask an agent to revert the pull request from g, and restore `claude-settings.json` from the backup.
 
-## Troubleshooting
+```powershell
+gh repo rename drm-copilot --repo drmoisan/drm-harness --yes
+git remote set-url origin https://github.com/drmoisan/drm-copilot.git
+```
 
-### Duplicate Extension
+## Stage 3: Rename the local folder
 
-Symptom: both `DanMoisan.drm-copilot` and `DanMoisan.drm-harness` are installed and commands or tools appear twice. Action: uninstall `DanMoisan.drm-copilot`, reload the window, and restart sessions.
+a. Close every Claude Code and Codex session and every VS Code window. Windows cannot rename a folder that a program is using.
 
-### Unpublished Package
+b. Open PowerShell 7 from the Start menu and keep this window open until the end of Stage 5.
 
-Symptom: `/mcp` shows `drm-harness` as failed, or `npx` cannot run `@dmoisan/drm-harness-mcp`. Action: run `npm view @dmoisan/drm-harness-mcp dist-tags.latest`. If it prints nothing or a `-bootstrap` version, the release is not published; the release runbook steps 3 to 7 (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`) publish it. Then restart the session.
+c. Rename the folder:
 
-### Stale Worktree Registration
+```powershell
+$repos = "$HOME\repos"
+Set-Location $repos
+Rename-Item "$repos\drm-copilot" "drm-harness"
+```
 
-Symptom: a hook reports `TARGET_WORKTREE_NOT_DERIVABLE` and names a stale root. Action: run `git worktree list`, then `git worktree repair` with the explicit path of each affected worktree, then `git worktree prune -n` before any prune.
+If Windows says that the folder is in use, something from a is still open. Close it and try again.
 
-### Existing Encoded-New Directory
+d. Reconnect the worktrees:
 
-Symptom: `Move-Item` reports that `<encoded-new>` exists, because Claude Code was started in the renamed folder before the move. Action: merge the two directories by hand and delete neither side until `claude --resume` lists the earlier sessions.
+```powershell
+$repos = "$HOME\repos"
+$main = "$repos\drm-harness"
+$paths = git -C $main worktree list --porcelain | Where-Object { $_ -like 'worktree *' } | Select-Object -Skip 1 | ForEach-Object { $_.Substring(9) -replace '/drm-copilot/', '/drm-harness/' }
+if ($paths) { git -C $main worktree repair @paths }
+git -C $main worktree list
+```
 
-### MCP Server Failed
+No line may end with `prunable`. The folder `drm-copilot-wt`, next to the repository, can keep its name.
 
-Symptom: `/mcp` shows `drm-harness` as failed. Action: check the package publication (see Unpublished Package), check that the server was approved, and restart the session.
+e. Reinstall the dependencies, because the Python environment stores the old folder path:
 
-### Trust Prompt
+```powershell
+$repos = "$HOME\repos"
+Set-Location "$repos\drm-harness"
+if (Test-Path .venv) { Remove-Item .venv -Recurse -Force }
+poetry install
+npm ci
+npm --prefix extensions/drm-harness ci
+npm --prefix packages/mcp-server ci
+```
 
-Symptom: Claude Code or Codex asks for trust in the renamed folder. Action: this is expected after the folder rename. Accept the prompt for `<repo-root>` and for each worktree in use.
+f. Check the result:
 
-## References
+```powershell
+git status --short --branch
+poetry env info --path
+```
 
-- Release runbook: `.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`.
-- Claude Code documentation pages `sessions`, `memory`, `worktrees`, and `mcp`.
-- Codex configuration reference and the Codex Memories page.
-- GitHub documentation page "Renaming a repository".
-- npm documentation page "Trusted publishing for npm packages" (`trusted-publishers`).
-- Git documentation page `git-worktree`.
-- VS Code MCP extension guide.
+You are done when Git reports the branch `main` and the second command prints a path that contains `drm-harness`.
+
+**To undo:** run this block, then repeat e in the old folder.
+
+```powershell
+$repos = "$HOME\repos"
+Set-Location $repos
+Rename-Item "$repos\drm-harness" "drm-copilot"
+$main = "$repos\drm-copilot"
+$paths = git -C $main worktree list --porcelain | Where-Object { $_ -like 'worktree *' } | Select-Object -Skip 1 | ForEach-Object { $_.Substring(9) -replace '/drm-harness/', '/drm-copilot/' }
+if ($paths) { git -C $main worktree repair @paths }
+```
+
+## Stage 4: Move the Claude Code history and memory
+
+Claude Code stores the history and memory of a project in a folder named after the project's path. Do this before you start Claude Code in the renamed folder.
+
+a. In the same PowerShell window, rename that folder:
+
+```powershell
+$repos = "$HOME\repos"
+$projects = "$HOME\.claude\projects"
+$oldName = "$repos\drm-copilot" -replace '[^A-Za-z0-9]', '-'
+$newName = "$repos\drm-harness" -replace '[^A-Za-z0-9]', '-'
+if (Test-Path "$projects\$newName") { "STOP: $newName already exists." } else { Rename-Item "$projects\$oldName" $newName }
+```
+
+b. If it printed `STOP`, Claude Code was already started in the renamed folder. Keep that newer folder under another name, then run block a again:
+
+```powershell
+Rename-Item "$projects\$newName" "$newName-early"
+```
+
+c. Check that the memory moved:
+
+```powershell
+Test-Path "$projects\$newName\memory\MEMORY.md"
+```
+
+It must print `True`.
+
+d. Start Claude Code in the renamed folder. Trust the folder and approve the `drm-harness` server if it asks.
+
+```powershell
+Set-Location "$repos\drm-harness"
+claude --resume
+```
+
+You are done when the list shows your earlier sessions.
+
+**To undo:** close Claude Code, then run:
+
+```powershell
+Rename-Item "$projects\$newName" $oldName
+```
+
+## Stage 5: Let Codex trust the new folder
+
+a. Close Codex, then add the new folder to its trusted projects:
+
+```powershell
+$repos = "$HOME\repos"
+$config = "$HOME\.codex\config.toml"
+$header = "[projects.'$repos\drm-harness']"
+if (Select-String -Path $config -Pattern $header -SimpleMatch) { "Already trusted." } else { Add-Content $config "`n$header`ntrust_level = `"trusted`"" }
+```
+
+b. Check that Codex still reads its settings and lists the server:
+
+```powershell
+codex mcp list | Select-String "drm-harness"
+```
+
+You are done when it prints the `drm-harness` line.
+
+**To undo:**
+
+```powershell
+Copy-Item "$HOME\drm-rename-backup\codex-config.toml" "$HOME\.codex\config.toml" -Force
+```
+
+c. Record that the rename is finished. Copy this prompt into a Claude Code session in the renamed folder:
+
+```text
+All stages of docs/drm-harness-rename-runbook.md are done. Confirm that the origin remote is
+drmoisan/drm-harness, that "git worktree list" shows no prunable worktree, and that the
+drm-harness MCP server is connected. Then set rows 4 to 7 of the "Start here" table to
+Complete in that file and in
+.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md.
+The "Start here" sections of both files must stay identical. Open a pull request, and merge
+it when its checks pass.
+```
+
+d. After a few days without problems, delete the backup:
+
+```powershell
+Remove-Item "$HOME\drm-rename-backup" -Recurse -Force
+```
+
+The rename is finished.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| Commands or tools appear twice in VS Code | Both extensions are installed. Do Stage 1 c and d. |
+| `drm-harness` shows as failed in `/mcp` | Do Stage 0 a. If the package is published, approve the server and restart the session. |
+| A message contains `TARGET_WORKTREE_NOT_DERIVABLE` | A worktree still points to the old folder. Do Stage 3 d. |
+| Claude Code does not list your earlier sessions | Do Stage 4 a to c again. If the folder is missing, copy `claude-project` from the backup to the new folder name. |
+| Claude Code or Codex asks whether to trust the folder | This is expected after the folder rename. Accept it. |
+
+For anything else, copy this prompt into a Claude Code session:
+
+```text
+I am following docs/drm-harness-rename-runbook.md and a step failed. The stage and step are:
+The message I got is:
+
+Find the cause without changing anything. Then tell me in plain language what happened and
+give me the exact PowerShell commands to fix it.
+```
+
+## Background
+
+You do not need this section to do the rename.
+
+| What changes | Old | New |
+| --- | --- | --- |
+| GitHub repository | `drmoisan/drm-copilot` | `drmoisan/drm-harness` |
+| VS Code extension | `DanMoisan.drm-copilot` | `DanMoisan.drm-harness` |
+| npm package | `@danmoisan/drm-copilot-mcp` | `@dmoisan/drm-harness-mcp` |
+| MCP tool prefix | `mcp__drm-copilot__` | `mcp__drm-harness__` |
+| VS Code commands and settings | `drmCopilotExtension.` | `drmHarnessExtension.` |
+
+- **Why this file names the old product:** the steps need both names. The product rename guard skips this file by its exact path, so do not move it.
+- **What GitHub forwards after the rename:** web, clone, fetch, and push addresses. It does not forward references to actions or reusable workflows (`uses:`).
+- **What was tested:** on 2026-12-10 the folder rename and worktree repair in Stage 3 were run on a test repository, with one worktree inside the folder and one next to it. The other changes were not run in advance.
+- **Sources, read on 2026-12-10:** the built-in help of `gh repo rename`, `npm trust`, and `code`, and `https://docs.npmjs.com/trusted-publishers`. The naming rule in Stage 4 is from the Claude Code documentation page `sessions`.
