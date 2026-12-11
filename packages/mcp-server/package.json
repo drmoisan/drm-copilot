@@ -1,6 +1,6 @@
 {
   "name": "@dmoisan/drm-harness-mcp",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Stdio MCP server exposing drm-harness repo-automation tools.",
   "license": "MIT",
   "type": "commonjs",
