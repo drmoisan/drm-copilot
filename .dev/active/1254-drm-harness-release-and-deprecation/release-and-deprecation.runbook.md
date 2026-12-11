@@ -1,295 +1,426 @@
-# Release and Deprecation Runbook (issue #1254)
+# Release runbook: publish drm-harness
 
 ## Start here
 
-Start with the release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`). Do not start the rename runbook until release step 9 is complete.
+Two runbooks take you through the change from `drm-copilot` to `drm-harness`. Begin with the release runbook, then follow the order in the second table.
 
-| Runbook (path) | Covers | Does not cover | Who acts |
-| --- | --- | --- | --- |
-| Release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`) | Publishing `@dmoisan/drm-harness-mcp` on npm and `DanMoisan.drm-harness` on the Visual Studio Marketplace, verifying them, and deprecating the old npm package and the old extension. | Anything on the owner's computer, and the GitHub repository rename. | Owner and agent, as each step states. |
-| Rename runbook (`docs/drm-harness-rename-runbook.md`) | Installing the new extension and removing the old one, restarting sessions, the GitHub repository rename together with replacing both publishing records, the local folder rename, moving the Claude Code project directory, and the Codex trust entries. | Publishing and deprecation. | Owner, and the agent for the Stage 2 follow-up pull request and release. |
-
-| Order | Runbook | Steps | Actor | Starts when | Status |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Release | Steps 1-2 | Agent (step 1) and Owner (step 2) | First row | Complete |
-| 2 | None (repository change) | Merge of issue #1286, which moves the npm package to `@dmoisan/drm-harness-mcp` and makes these runbooks current | Agent | Row 1 is complete | Complete |
-| 3 | Release | Steps 3-4 | Owner | Row 2 is complete, on release day, immediately before row 4 | Not started |
-| 4 | Release | Steps 5-9 | Agent; the owner merges the version bump pull request and approves the tag push | Row 3 is complete, within 2 days of release step 3 | Not started |
-| 5 | Rename | Stages 0-1 | Owner | Row 4 is complete (release step 9 passed) | Not started |
-| 6 | Release | Step 11; step 10 is deferred until the `danmoisan` npm account is recovered | Owner | Row 5 is complete (rename Stage 1 Verify passed) | Not started |
-| 7 | Rename | Stage 2, which includes the release step 12 record replacement and is followed by the agent's manifest URL pull request and a release within 2 days | Owner and Agent | Row 6 is complete (release step 11 done) | Not started |
-| 8 | Rename | Stages 3-5 | Owner | Row 7 is complete (rename Stage 2 Verify passed), in stage order | Not started |
-
-If a step in either runbook appears to conflict with this table, follow this table and report the conflict.
-
-## Terms
-
-- Agent: a Claude Code or Codex session that the owner starts in this repository and instructs directly (a main-session agent). A helper agent that such a session starts is not meant.
-- Owner: the repository owner, signed in with the personal npm, Microsoft, and GitHub accounts named in `### Before you start`.
-- dist-tag: a label on an npm package that points at one version. `latest` is the version that `npm install` and `npx` use when no version is given. This runbook also uses the label `bootstrap`.
-- Trusted publisher: a record on the settings page of an npm package that allows one GitHub Actions workflow of one repository to publish the package without a stored token.
-- OIDC (OpenID Connect): the standard that a GitHub Actions run uses to prove to npm and to the Visual Studio Marketplace which repository and workflow is running. Trusted publishing relies on it.
-- Provenance: a signed statement on the npm package page that names the repository and the workflow that built and published a version.
-- Trusted Publishing policy: the Visual Studio Marketplace counterpart of the npm trusted publisher, created on the publisher management page.
-- Epic and integration pull request: the rename was delivered as an epic, a set of related changes that were merged into one integration branch and then into `main` through one integration pull request (pull request #1283, merged on 2026-12-09).
-- Decision labels: labels such as OD-1254-1 and H5 are decision identifiers from the spec and research files of this feature folder (`.dev/active/1254-drm-harness-release-and-deprecation/`). In this runbook each label is followed by the decision it names.
-
-## About this runbook
-
-This runbook is the one-time procedure for the first release of the renamed listings, `DanMoisan.drm-harness` on the Visual Studio Marketplace and `@dmoisan/drm-harness-mcp` on npm, and for the deprecation of the old listings. The owner's local cutover and the GitHub repository rename are in the rename runbook, `docs/drm-harness-rename-runbook.md`.
-
-This runbook lives under `.dev/`, which the product rename guard does not scan (rule G1 in `scripts/product-rename/ProductRename.Surface.psm1`), so it can name the old listings. It stays at this path until step 12 is complete, because `docs/drm-harness-rename-runbook.md` names this path. A change that moves this feature folder updates the path in both runbooks, including both copies of `## Start here`, in the same change.
-
-Each step in the ordered procedure carries an `Actor:` line:
-
-- **Agent**: the agent (see `## Terms`) can perform the step on the owner's instruction, with the repository's own scripts, `gh`, `git`, and read-only registry and Marketplace queries. It needs no owner credential beyond the GitHub CLI login the session already uses.
-- **Owner**: the step needs the owner's personal npm or Marketplace login, a one-time password, a settings page of a third-party service, or a post made under the owner's name. An agent cannot perform it, but it can prepare the command or text.
-- **Agent, owner merges**: the agent performs the step, and the owner merges the pull request it opens, because an issue-less release pull request has no merge authorization record an agent can use.
-
-## Decisions and context
-
-Labels such as OD-1254-1 and H5 are decision identifiers from the spec and research files of this feature folder (see `## Terms`).
-
-- OD-1254-1: `publish-extension.yml` uses Marketplace Trusted Publishing (`vsce publish --oidc`, job permissions `contents: read` and `id-token: write`), because the VS Code publishing documentation states that global Azure DevOps personal access tokens are retired on 2026-12-01.
-- OD-1254-2: issue #723 (npm verify window) is already fixed in the tree: `publish-extension.yml` carries a tag-guarded gate step that waits for the pinned MCP server version on npm before the Marketplace publish. This runbook only records that a red `verify-published-releases` step after a green publish step is not a failed release (step 8).
-- Issue #724 (Marketplace publish authentication) is fixed in the tree by OD-1254-1; the owner-side policy in step 4 is its prerequisite.
-- Floor design decision: the reconciliation floor is an exclusive version floor stored in `config/release-reconciliation-floor.json` (key `version_floor`), copied once from `packages/mcp-server/package.json` when issue #1254 was implemented (value `2.0.4`). A floor read from the manifest at workflow run time would rise with every release bump and drop the newest tags from the daily sweep, so it is a data file. Tags at or below the floor belong to the pre-rename package and are not compared with the new package.
-- First-publish window (H5): until step 6 publishes the release version, `.mcp.json` (`npx -y @dmoisan/drm-harness-mcp`, unpinned) resolves the `latest` dist-tag, which is the placeholder `2.0.5-bootstrap.0` without an executable, and the Codex configuration pin names `@dmoisan/drm-harness-mcp@2.0.4`, which does not exist. MCP sessions in this repository cannot start the server in that window. Mitigation: run steps 3 to 7 on one day; `Invoke-FullRelease.ps1` rewrites both pins in the version bump pull request (step 5).
-- The release version is the next patch version produced by the existing automation. Both old tags `v2.0.1` and `mcp-server-v2.0.1` already exist. A hand-edited bump is not used.
-- `vsce unpublish` is rejected as a deprecation mechanism: it removes the listing and its install history instead of pointing users at the replacement.
-- Package scope move (issue #1286): on 2026-12-10 the MCP package moved from the `@danmoisan` scope to `@dmoisan/drm-harness-mcp`. The owner lost access to the npm account `danmoisan`, which owns the `@danmoisan` scope, and an npm scope belongs to one account, so the new account `dmoisan` cannot publish under `@danmoisan`. Neither package name had been published, and the new name was confirmed free on 2026-12-10 before step 2. The old package `@danmoisan/drm-copilot-mcp` stays under `danmoisan`, so its deprecation (step 10) waits until the owner regains that account.
-
-## Token-scope findings and owner actions
-
-Values and scopes of secrets are not readable by an agent; every check in this section is owner-only.
-
-| Finding | Owner action |
+| Runbook | What you do in it |
 | --- | --- |
-| `VSCE_PAT`: no workflow uses it after this change. Global Azure DevOps personal access tokens retire on 2026-12-01, so a token minted from `PUBLISHING.md` instructions would stop working. | Confirm that no workflow or script needs the secret, then delete the repository secret `VSCE_PAT` after the first OIDC publish succeeds. The manual first-publish fallback in step 4 does not need a repository secret. |
-| `NPM_TOKEN`: no workflow uses it, and the guard test `test_workflow_npm_token_guard.py` forbids `NPM_TOKEN` and `NODE_AUTH_TOKEN` in any workflow. | None. Step 2 was done with an interactive login on 2026-12-10. |
-| npm trusted-publisher record for `@dmoisan/drm-harness-mcp` does not exist yet. | Create it in step 3. |
-| Marketplace Trusted Publishing policy for `publish-extension.yml` does not exist yet. | Create it in step 4. |
+| Release runbook (`.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md`) | Publish the new npm package and the new VS Code extension, then mark the old ones as deprecated. |
+| Rename runbook (`docs/drm-harness-rename-runbook.md`) | Switch your computer to the new extension, rename the GitHub repository, and rename the local folder. |
 
-## Ordered procedure
+Work through the rows from top to bottom. Finish one row before you start the next.
 
-Each step lists its verification check. The order in which the steps run is decided by the sequence table in `## Start here`.
+| Order | Do this | In this runbook | When | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Steps 1 and 2 | Release | Already done | Complete |
+| 2 | Steps 3 and 4: allow GitHub to publish | Release | On the day you release | Not started |
+| 3 | Steps 5 to 9: release and check | Release | The same day. Step 6 must finish within 2 days of step 3. | Not started |
+| 4 | Stages 0 and 1: switch to the new extension | Rename | After release step 9 | Not started |
+| 5 | Step 11: deprecate the old extension | Release | After rename Stage 1 | Not started |
+| 6 | Stage 2: rename the GitHub repository | Rename | After release step 11. Allow time for a second release within 2 days. | Not started |
+| 7 | Stages 3 to 5: rename the local folder | Rename | After rename Stage 2 | Not started |
+| Later | Step 10: deprecate the old npm package | Release | When you can sign in to the npm account `danmoisan` again. Nothing else waits for this. | Deferred |
 
-1. Preconditions. This step only reads state and changes nothing.
-   - Status: complete on 2026-12-09 (`evidence/other/release-preconditions.2026-12-09T17-43.md` in this feature folder). The name `@dmoisan/drm-harness-mcp` was confirmed free on 2026-12-10 before step 2.
-   - Actor: Agent.
-   - Action: confirm each of the following, in this order:
-     1. `main` contains the merge of the rename integration pull request, and the push-triggered `CI` run on that commit is green.
-     2. Neither new name is taken. `npm view @dmoisan/drm-harness-mcp` returns 404, and the Marketplace page for `DanMoisan.drm-harness` returns HTTP 404.
-     3. The repository is public. npm provenance statements are only produced for public repositories.
-     4. Issues #723 (npm verify window) and #724 (Marketplace publish authentication) are closed, or their fixes are on `main`.
-   - Check: a file `evidence/other/release-preconditions.<timestamp>.md` in this feature folder records each result with the command used and the UTC time.
-2. Owner, npm: bootstrap the new package.
-   - Status: complete on 2026-12-10. The owner published `@dmoisan/drm-harness-mcp@2.0.5-bootstrap.0`.
-   - Actor: Owner. The publish runs from the owner's local npm login.
-   - Action: trusted publishing is package-scoped and cannot be configured before the package exists, and no workflow may use a token, so the owner published a placeholder from a local login with a non-colliding prerelease version and the dist-tag `bootstrap`.
-   - Instructions: `### Owner step 2` under `## Owner instructions` (kept as the record of what was done).
-   - Check: registry state after the step: the dist-tags `latest` and `bootstrap` both point to `2.0.5-bootstrap.0`, and the registry also lists a version `0.0.0-stage`, which npm created because the command-line publish was held for approval and approved on the npm website. Consequence: until step 6 publishes the release version, `latest` is the placeholder, which has no executable (see H5).
-3. Owner, npm: create the trusted-publisher record for `publish-mcp-npm.yml`.
-   - Actor: Owner (npm package settings page, signed in as `dmoisan`).
-   - Action: repository owner `drmoisan`, repository `drm-copilot` (rename runbook Stage 2 replaces this record after the repository rename), workflow file `publish-mcp-npm.yml`, environment field empty (no workflow uses `environment:`), and the allowed action `npm publish` enabled, because the workflow runs `npm publish --provenance --access public`. The npm documentation states that a new configuration expires if its first successful publish does not happen within 2 days, so do this step on release day, immediately before step 5.
-   - Instructions: `### Owner step 3` under `## Owner instructions`.
-   - Check: the npm package settings page lists the record.
-4. Owner, Marketplace: create the Trusted Publishing policy for `publish-extension.yml` on the `DanMoisan` publisher page.
-   - Actor: Owner (Marketplace publisher page; the fallback manual publish also uses the owner's publisher login).
-   - Action: create the policy with repository `drm-copilot`. Rename runbook Stage 2 replaces this policy after the repository rename.
-   - Fallback: the policy is created in this step. If the step 6 extension publish job fails with an authorization error, the owner uploads the packaged extension manually (`### Owner step 4`), and later releases use the existing policy.
-   - Instructions: `### Owner step 4` under `## Owner instructions`.
-   - Check: the publisher page lists the policy.
-5. Version bump.
-   - Actor: Agent, owner merges.
-   - Action: run `scripts/dev-tools/Invoke-FullRelease.ps1` (confirm token `yes`). It opens the version bump pull request (both manifests, lock files, both Codex pins). Merge it through the normal pull request gate. With `packages/mcp-server/package.json` at `2.0.4`, the release version is `2.0.5`. It is a different version from the placeholder `2.0.5-bootstrap.0`, and its publish moves `latest`.
-   - Check: the pull request is merged on `main` and `packages/mcp-server/package.json` holds the next patch version.
-6. Tag push.
-   - Actor: Agent, only on the owner's explicit instruction, because the tag push is the publish and cannot be undone.
-   - Action: from updated `main`, run `scripts/dev-tools/Invoke-ReleaseTagPush.ps1` (confirm token `yes`). It pushes `mcp-server-v<version>` first, verifies the run and the registry, checks that the Codex pin resolves, and then pushes `v<version>`. The tag `mcp-server-v*` triggers `publish-mcp-npm.yml`; `v*` triggers `publish-extension.yml`.
-   - Check: both workflow runs finish green.
-7. Verify both listings.
-   - Actor: Agent.
-   - Action: `npm view @dmoisan/drm-harness-mcp@<version> version` returns the version and the npm page shows the provenance statement; the Marketplace page for `DanMoisan.drm-harness` shows the version; dispatch `verify-published-releases.yml` with `gh workflow run verify-published-releases.yml`.
-   - Check: the dispatched run ends green.
-8. Recovery from a red verify step.
-   - Actor: Agent. A step of the missed npm publish runbook that needs the owner's login stays with the owner.
-   - Action: a red verify step after a green publish step is not a failed release. Query the registry for the version (do not re-publish), and follow `.dev/engineering/missed-npm-publish.runbook.md`, using `@dmoisan/drm-harness-mcp` as the package name in its commands. If the npm publish succeeded and the extension did not, push the paired extension tag `v<version>`.
-   - Check: `npm view` returns the version and a re-dispatched verify run is green.
-9. Gate for the rename runbook and the deprecations.
-   - Actor: Agent.
-   - Action: confirm that step 7 is green for both listings. After that, the owner runs rename runbook Stages 0 and 1 (`docs/drm-harness-rename-runbook.md`), then step 11. Step 10 is deferred until the owner regains the `danmoisan` npm account and does not block later rows. The sequence table in `## Start here` decides the order.
-   - Check: the step 7 evidence exists for both listings.
-10. Owner, npm: deprecate the old package.
-    - Status: deferred until the owner regains the `danmoisan` npm account. Only the owner of the `@danmoisan` scope can deprecate `@danmoisan/drm-copilot-mcp`.
-    - Actor: Owner (local npm login signed in as `danmoisan`, one-time password). An agent can verify the result.
-    - Action: after `npm login` signed in as `danmoisan`, run this command, verbatim: `npm deprecate "@danmoisan/drm-copilot-mcp" "This package was renamed. Use @dmoisan/drm-harness-mcp instead. @danmoisan/drm-copilot-mcp receives no further releases."` Add `--otp <code>` when two-factor authentication is required. Trusted publishing covers `npm publish` only, so this is an owner action from a local login.
-    - Instructions: `### Owner step 10` under `## Owner instructions`.
-    - Check: the registry document of `@danmoisan/drm-copilot-mcp` shows a `deprecated` value on each version.
-11. Owner, Marketplace: request deprecation of the old extension.
-    - Actor: Owner (the request is posted under the publisher's own account).
-    - Action: after rename runbook Stage 1 Verify passed (row 6 of `## Start here`), post this comment in the VS Code Deprecated extensions discussion thread: `Please mark DanMoisan.drm-copilot (https://marketplace.visualstudio.com/items?itemName=DanMoisan.drm-copilot) as deprecated in favor of the extension DanMoisan.drm-harness (https://marketplace.visualstudio.com/items?itemName=DanMoisan.drm-harness). Reason: the product was renamed from drm-copilot to drm-harness. I am the publisher of both. The new extension migrates settings and keeps the old command ids as deprecated aliases for one release.`
-    - Instructions: `### Owner step 11` under `## Owner instructions`.
-    - Check: the listing of the old extension later shows as deprecated in VS Code (the team processes the request manually).
-12. Repository rename and publishing records.
-    - Actor: Owner and Agent.
-    - Procedure: rename runbook Stage 2 (`docs/drm-harness-rename-runbook.md`, `## Stage 2 - GitHub Repository Rename and Publishing Records`).
-    - Check: Stage 2 Verify of that runbook.
+## Before you begin
 
-## Owner instructions
-
-Step-by-step instructions for every step whose actor is the owner. They assume no earlier experience with npm publishing, npm trusted publishing, or the Visual Studio Marketplace. Commands are for PowerShell on Windows; each command block is run in one PowerShell window, top to bottom.
-
-Order and timing:
-
-- The sequence table in `## Start here` decides the order.
-- Steps 3 and 4 are done on release day, immediately before the agent starts step 5, because an npm trusted-publisher record that is not used for a successful publish within 2 days expires.
-- Step 11 follows rename runbook Stages 0 and 1, which follow step 9.
-- Step 10 is deferred until the owner regains the `danmoisan` npm account. It does not block later rows of the sequence table.
-
-### Before you start
-
-1. Accounts you need:
-   - The npm account `dmoisan`, which owns the `@dmoisan` scope. You use it for step 3 and for rename runbook Stage 2.
-   - The npm account `danmoisan`, only for the deferred step 10.
-   - The Microsoft account that owns the `DanMoisan` publisher on the Visual Studio Marketplace.
-   - The GitHub account `drmoisan`.
-2. Check that Node.js and npm are installed. In PowerShell, run `node --version` and `npm --version`. Each prints a version number. If either command is not found, install the LTS version of Node.js from `https://nodejs.org` and open a new PowerShell window.
-3. Have the second factor of your npm account at hand: the authenticator app, the passkey, or the security key. npm asks for it when you sign in, publish, or deprecate.
-
-### Owner step 2: publish the placeholder package
-
-Status: completed on 2026-12-10. Do not repeat this step.
-
-Registry state after this step, recorded as status: the dist-tags `latest` and `bootstrap` both point to `2.0.5-bootstrap.0`. npm held the command-line publish for approval on the npm website, the owner approved it there, and npm recorded an extra version `0.0.0-stage`.
-
-The instructions below are the record of what was done. Purpose: npm only lets you configure trusted publishing for a package that already exists. This step created `@dmoisan/drm-harness-mcp` with a placeholder version that contains only a README.
-
-1. Sign in at `https://www.npmjs.com` as `dmoisan`.
-   - If the account does not exist, create it first at `https://www.npmjs.com/signup`: enter the user name `dmoisan`, your email address, and a password, accept the terms, and select **Create An Account**.
-   - If npm asks you to verify your email address, open the email that npm sent and select the verification link. npm does not let an account publish until its email address is verified.
-   - Turn on two-factor authentication: select your profile picture, then **Account**, then **Two-Factor Authentication**, then **Enable 2FA**, and enter your password. When npm offers an authenticator app, choose it rather than only a security key: scan the QR code with the authenticator app and enter the six-digit code it shows. Keep the default level, which asks for the second factor for authorization and for writes. Reason: a lost security key locked the previous npm account.
-   - If npm offers only a security key or passkey, register a synced passkey, one that is stored on your phone or in a password manager, instead of a single physical key. Add a second key where npm offers it.
-   - npm then shows recovery codes. Save them in a safe place, for example a password manager or a printed copy kept apart from your phone and keys. Each code works once. Then select **Go back to settings**.
-2. Create a folder outside the repository and open it in a terminal:
+1. Open this repository in VS Code and select **Terminal**, then **New Terminal**. The terminal opens in the repository folder. Run every PowerShell block in this runbook there.
+2. Check that you are signed in to npm and GitHub:
 
    ```powershell
-   New-Item -ItemType Directory -Force "$HOME\drm-harness-mcp-bootstrap" | Out-Null
-   Set-Location "$HOME\drm-harness-mcp-bootstrap"
+   npm whoami
+   gh api user --jq .login
    ```
 
-3. Create the package files. The version `2.0.5-bootstrap.0` assumes that `version` in `packages/mcp-server/package.json` is still `2.0.4`.
+   The first line must be `dmoisan` and the second `drmoisan`. If not, run `npm login` or `gh auth login` and sign in with that account.
+3. Have your npm second factor ready (authenticator app, passkey, or security key).
 
-   ```powershell
-   npm init -y
-   npm pkg set name=@dmoisan/drm-harness-mcp version=2.0.5-bootstrap.0 license=MIT
-   npm pkg set description="Placeholder that reserves the package name. Do not install this version."
-   npm pkg delete main scripts keywords
-   Set-Content README.md "# @dmoisan/drm-harness-mcp (placeholder)`n`nThis version only reserves the package name. Install a version without the -bootstrap suffix."
-   ```
+Where a step has an agent prompt, start a Claude Code session in this repository, copy the whole block, and paste it as your message.
 
-4. Check what would be published, without publishing:
+## Step 1: Check that the new names are free (complete)
 
-   ```powershell
-   npm publish --dry-run --access public --tag bootstrap
-   ```
+Done on 2026-12-09 and 2026-12-10. Nothing to do.
 
-   Check the output: the name is `@dmoisan/drm-harness-mcp`, the version is `2.0.5-bootstrap.0`, the tag is `bootstrap`, and the file list holds only `package.json` and `README.md`. If anything differs, repeat item 3 of this list.
-5. Sign in to npm in the terminal. If another npm account is signed in, run `npm logout` first. Run `npm login`. It prints a URL and offers to open the browser; press Enter, sign in as `dmoisan` in the browser, and return to PowerShell. Then run `npm whoami`; it prints `dmoisan`.
-6. Publish:
+## Step 2: Reserve the npm package name (complete)
 
-   ```powershell
-   npm publish --access public --tag bootstrap
-   ```
+Done on 2026-12-10. You published the placeholder version `2.0.5-bootstrap.0` of `@dmoisan/drm-harness-mcp`. Do not repeat this step.
 
-   `--access public` is required the first time a scoped package is published; without it npm rejects the publish. `--tag bootstrap` adds the `bootstrap` label to the version; because this was the first publish of the package, npm also set `latest` to the placeholder (see item 7). If npm asks for the code from your authenticator app or opens the browser for a passkey or security key, complete it. The last line of the output is `+ @dmoisan/drm-harness-mcp@2.0.5-bootstrap.0`. npm can also hold the publish for approval on its website; in that case it prints a link, and you open it, sign in as `dmoisan`, and approve the publish there.
-7. Verify:
+The placeholder cannot run. Until step 6 is finished, anything that starts the MCP server from npm fails. This is expected.
 
-   ```powershell
-   npm view @dmoisan/drm-harness-mcp dist-tags
-   ```
+## Step 3: Allow GitHub to publish the npm package
 
-   The expected output is `{ latest: '2.0.5-bootstrap.0', bootstrap: '2.0.5-bootstrap.0' }`. npm sets `latest` on the first publish of a new package, so `latest` also points to the placeholder until step 6.
-8. Tell the agent that step 2 is done. The folder `drm-harness-mcp-bootstrap` can be deleted afterward.
+This lets the workflow `publish-mcp-npm.yml` publish to npm without a stored password or token. The permission expires if nothing is published with it within 2 days, so do this on the day you release.
 
-If the publish fails with `E403` and a message that the name is taken or that you have no permission, stop and report the full message to the agent; do not try another name.
+a. Create the permission:
 
-### Owner step 3: add the npm trusted publisher
+```powershell
+npm trust github "@dmoisan/drm-harness-mcp" --file publish-mcp-npm.yml --repo drmoisan/drm-copilot --allow-publish
+```
 
-Purpose: this lets the GitHub workflow `publish-mcp-npm.yml` publish the package without any stored token.
+b. Read the summary that npm prints. It must show the repository `drmoisan/drm-copilot`, the file `publish-mcp-npm.yml`, and the permission `publish`. Confirm when npm asks.
 
-1. In a browser, sign in at `https://www.npmjs.com` as `dmoisan`.
-2. Open `https://www.npmjs.com/package/@dmoisan/drm-harness-mcp` and select the **Settings** tab. If no Settings tab is shown, you are not signed in as an owner of the package.
-3. Find the **Trusted Publisher** section. Under **Select your publisher**, select **GitHub Actions**.
-4. Fill in the form exactly as follows. Values are case-sensitive.
+c. Complete the two-factor check. npm may open your browser for it.
 
-   | Field | Value |
-   | --- | --- |
-   | Organization or user | `drmoisan` |
-   | Repository | `drm-copilot` |
-   | Workflow filename | `publish-mcp-npm.yml` (the file name only, not a path) |
-   | Environment name | leave empty |
-   | Allowed actions | enable **npm publish**. Leave **npm dist-tag** disabled. |
+d. Check that the permission was saved:
 
-   The repository name is `drm-copilot` until rename runbook Stage 2 (`docs/drm-harness-rename-runbook.md`) replaces this record.
-5. Save the form with the button at the bottom of it. npm does not check the values when you save, so read them again in the saved entry.
-6. Tell the agent that step 3 is done. The agent starts step 5 only after you have also reported step 4 done. The first successful publish in step 6 must happen within 2 days, or the record expires and has to be deleted and created again.
+```powershell
+npm trust list "@dmoisan/drm-harness-mcp"
+```
 
-Optional, after step 7 is green: under **Settings**, then **Publishing access**, select **Require two-factor authentication and disallow tokens**, then **Update Package Settings**. The npm documentation recommends this once trusted publishing works. Your own `npm login` keeps working.
+You are done when the list shows `publish-mcp-npm.yml` and `drmoisan/drm-copilot`.
 
-### Owner step 4: add the Marketplace Trusted Publishing policy
+**If a value is wrong, or npm says a permission already exists:** copy the id from the list, remove that entry, and repeat from a.
 
-Purpose: this lets the GitHub workflow `publish-extension.yml` publish the extension to the Visual Studio Marketplace without a personal access token.
+```powershell
+npm trust revoke "@dmoisan/drm-harness-mcp" --id "PASTE-ID-HERE"
+```
 
-1. In a browser, open `https://marketplace.visualstudio.com/manage` and sign in with the Microsoft account that owns the `DanMoisan` publisher.
-2. If more than one publisher is listed, select **DanMoisan**.
-3. Select **Trusted Publishing**, then expand **Create**.
-4. Fill in the form:
+## Step 4: Allow GitHub to publish the VS Code extension
 
-   | Field | Value |
-   | --- | --- |
-   | Policy name | `drm-harness release workflow` |
-   | Repository owner | `drmoisan` |
-   | Repository | `drm-copilot` |
-   | Workflow | `publish-extension.yml` |
-   | Environment | leave empty |
+This is the same kind of permission for the Visual Studio Marketplace. It can only be created on the website.
 
-   Rename runbook Stage 2 (`docs/drm-harness-rename-runbook.md`) replaces this policy after the repository rename.
-5. Select **Create**. The policy appears in the list.
-6. Tell the agent that step 4 is done.
+a. Open the publisher page:
 
-The VS Code documentation does not state whether a policy can authorize the first publish of an extension name that does not exist yet. If the extension publish job of step 6 fails with an authorization error, the agent reports it and builds the extension package file (`drm-harness-<version>.vsix`). Then upload it yourself:
+```powershell
+Start-Process "https://marketplace.visualstudio.com/manage"
+```
 
-1. Open `https://marketplace.visualstudio.com/manage` and select **DanMoisan**.
-2. Select **New extension**, then **Visual Studio Code**.
-3. Drag the `.vsix` file into the upload area, or browse to it, and confirm the upload.
-4. The Marketplace verifies the package, which can take several minutes. When the status shows the version as published, tell the agent. Later releases use the policy.
+b. Sign in with the Microsoft account that owns the **DanMoisan** publisher.
 
-### Owner step 10: deprecate the old npm package
+c. If you see more than one publisher, select **DanMoisan**.
 
-Status: deferred until the owner regains the `danmoisan` npm account. Do this only after the account is accessible again and the agent has reported step 7 green for both listings.
+d. Select **Trusted Publishing**, then expand **Create**.
 
-1. Open PowerShell, run `npm login`, and sign in as `danmoisan` in the browser. Then run `npm whoami`; it prints `danmoisan`.
-2. Run the command exactly as written, on one line:
+e. Fill in the form:
 
-   ```powershell
-   npm deprecate "@danmoisan/drm-copilot-mcp" "This package was renamed. Use @dmoisan/drm-harness-mcp instead. @danmoisan/drm-copilot-mcp receives no further releases."
-   ```
+| Field | Enter |
+| --- | --- |
+| Policy name | `drm-harness release workflow` |
+| Repository owner | `drmoisan` |
+| Repository | `drm-copilot` |
+| Workflow | `publish-extension.yml` |
+| Environment | Leave empty |
 
-   If npm asks for a one-time password, enter it. If it fails with `EOTP`, add `--otp <code>` with the current code from your authenticator app and run it again.
-3. Verify: `npm view @danmoisan/drm-copilot-mcp deprecated` prints the message. Users who install the old package now see it as a warning. The old versions stay installable.
-4. Run `npm logout`, so that later npm commands do not run as `danmoisan`.
+f. Select **Create**.
 
-### Owner step 11: request deprecation of the old extension
+You are done when the policy appears in the list.
 
-Do this after rename runbook Stage 1 Verify passed (row 6 of `## Start here`). By then step 7 is green for both listings, which matters because the request points users to the new extension.
+## Step 5: Create and merge the version update
 
-1. Sign in to `https://github.com` as `drmoisan`.
-2. Open `https://github.com/microsoft/vscode-discussions/discussions/1`, the thread titled "Deprecated extensions". The VS Code documentation names this thread as the way to deprecate an extension.
-3. Scroll to the comment box at the bottom of the page and paste the request text from step 11 of the ordered procedure.
-4. Select **Comment**.
-5. The VS Code team processes requests by hand. It may contact the publisher's email address to confirm ownership; answer from that address. There is no fixed processing time. Once processed, VS Code shows the old extension with a strike-through and offers to switch users to `DanMoisan.drm-harness`. Installed copies are not migrated automatically.
+This raises the version number of both packages, normally from `2.0.4` to `2.0.5`. It publishes nothing.
 
-### Owner step 12: rename the repository and update the publishing records
+a. Make sure no Claude Code or Codex session is working in this folder. The script changes the branch.
 
-Follow rename runbook Stage 2 (`docs/drm-harness-rename-runbook.md`, `## Stage 2 - GitHub Repository Rename and Publishing Records`).
+b. Update `main`:
+
+```powershell
+git switch main
+git pull origin main
+git status --short
+```
+
+The last command must print nothing. If it lists files, commit or stash them before you continue.
+
+c. Create the version update pull request:
+
+```powershell
+pwsh ./scripts/dev-tools/Invoke-FullRelease.ps1 -ConfirmToken yes
+```
+
+The last line is the address of the new pull request.
+
+d. Wait about one minute for the checks to start, then watch them:
+
+```powershell
+gh pr checks --watch
+```
+
+This can take 20 minutes or more. Continue only when every check has passed or was skipped. If a check fails, go to step 8, case D.
+
+e. Merge the pull request:
+
+```powershell
+gh pr merge --merge
+```
+
+f. Go back to `main` and read the new version:
+
+```powershell
+git switch main
+git pull origin main
+(Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+```
+
+You are done when the last line shows the new version, normally `2.0.5`.
+
+## Step 6: Publish
+
+**This step cannot be undone.** A published version number can never be used again. Continue only if steps 3, 4, and 5 are done.
+
+a. Start both publish workflows:
+
+```powershell
+pwsh ./scripts/dev-tools/Invoke-ReleaseTagPush.ps1 -ConfirmToken yes
+```
+
+You should see two lines that begin with `Workflow run for`. If you see an error, do not run the command again. Go to step 8, case D.
+
+b. Watch the npm workflow until it ends:
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+$npmRun = gh run list --workflow publish-mcp-npm.yml --branch "mcp-server-v$version" --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run watch $npmRun
+gh run view $npmRun --json conclusion --jq .conclusion
+```
+
+The last line must be `success`. If it is not, go to step 8, case A.
+
+c. Watch the extension workflow until it ends:
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+$extRun = gh run list --workflow publish-extension.yml --branch "v$version" --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run watch $extRun
+gh run view $extRun --json conclusion --jq .conclusion
+```
+
+This workflow waits until npm lists the new package, which can take from a few minutes to about 4 hours. The last line must be `success`. If it is not, go to step 8, case B or C.
+
+You are done when both workflows show `success`.
+
+## Step 7: Check that both were published
+
+a. Check the npm package:
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+npm view "@dmoisan/drm-harness-mcp" dist-tags.latest
+npm view "@dmoisan/drm-harness-mcp@$version" dist.attestations.provenance.predicateType
+```
+
+The first line must be the new version, without `-bootstrap`. The second must be `https://slsa.dev/provenance/v1`, which confirms that GitHub built the package.
+
+b. Check the extension:
+
+```powershell
+npx --yes "@vscode/vsce@4" show DanMoisan.drm-harness
+```
+
+The new version must be in the list. If the extension is not found, wait 10 minutes and try again.
+
+c. Run the repository's own release check:
+
+```powershell
+gh workflow run verify-published-releases.yml
+Start-Sleep -Seconds 15
+$checkRun = gh run list --workflow verify-published-releases.yml --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run watch $checkRun
+gh run view $checkRun --json conclusion --jq .conclusion
+```
+
+You are done when a and b show the new version and c ends with `success`. Skip step 8 and go to step 9.
+
+## Step 8: Fix a failed release (only if something went wrong)
+
+Find the case that matches and follow only that one.
+
+### Case A: the npm workflow failed
+
+a. Read the error:
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+$npmRun = gh run list --workflow publish-mcp-npm.yml --branch "mcp-server-v$version" --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run view $npmRun --log-failed
+```
+
+b. If the **Publish to npm** step failed with a permission, sign-in, or not-found error (`E401`, `E403`, or `E404`), the permission from step 3 is wrong or expired. Remove it and create it again as step 3 describes. For any other error, use case D.
+
+c. Run the failed workflow again. This is safe, because it skips the publish if the version is already on npm.
+
+```powershell
+gh run rerun $npmRun --failed
+```
+
+d. Return to step 6b.
+
+### Case B: the extension workflow was refused by the Marketplace
+
+Use this case if the **Publish to Marketplace** step failed with a permission or sign-in error. Microsoft does not say whether the permission from step 4 works for an extension that has never been published. If it does not, upload the first version yourself. Later releases use the permission.
+
+a. Check the form values from step 4. If one was wrong, delete the policy, create it again, run the command below, and return to step 6c. If they were all correct, continue with b.
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+$extRun = gh run list --workflow publish-extension.yml --branch "v$version" --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run rerun $extRun --failed
+```
+
+b. Build the extension file and open its folder:
+
+```powershell
+npm --prefix extensions/drm-harness ci
+npm --prefix extensions/drm-harness run compile
+Push-Location extensions/drm-harness
+npx --yes "@vscode/vsce@4" package
+Invoke-Item .
+Pop-Location
+```
+
+c. Open `https://marketplace.visualstudio.com/manage` and select **DanMoisan**.
+
+d. Select **New extension**, then **Visual Studio Code**.
+
+e. Drag the new `drm-harness-<version>.vsix` file from the folder onto the page and confirm the upload.
+
+f. Wait until the page shows the version as published. This can take several minutes. Then go to step 7.
+
+### Case C: the extension workflow stopped waiting for npm
+
+Use this case if the step **Wait for the pinned MCP server version on npm** failed. Nothing was published to the Marketplace, so trying again is safe.
+
+a. Check that npm lists the new version:
+
+```powershell
+$version = (Get-Content packages/mcp-server/package.json -Raw | ConvertFrom-Json).version
+npm view "@dmoisan/drm-harness-mcp@$version" version
+```
+
+b. If it prints the version, run the workflow again and return to step 6c. If it prints an error, use case A.
+
+```powershell
+$extRun = gh run list --workflow publish-extension.yml --branch "v$version" --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run rerun $extRun --failed
+```
+
+### Case D: anything else
+
+Copy this prompt into a Claude Code session in this repository:
+
+```text
+The drm-harness release failed. I am following
+.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md.
+
+Find the cause. Check the open version update pull request, the latest runs of
+publish-mcp-npm.yml and publish-extension.yml, the release tags on origin, and the
+published versions on npm and the Visual Studio Marketplace.
+
+Only read. Do not publish, push or delete a tag, merge, or change a file.
+
+Tell me in plain language what failed, whether the version number has been used up,
+and which step of the runbook to return to. Give me the exact PowerShell commands to run.
+```
+
+## Step 9: Finish the release
+
+a. Remove the temporary setting that makes Claude Code run the MCP server from this folder. From now on it uses the published package.
+
+```powershell
+claude mcp remove drm-harness -s local
+```
+
+If it says that no such server exists, the setting is already gone.
+
+b. Delete the two old publishing tokens from GitHub. No workflow uses them now.
+
+```powershell
+gh secret delete VSCE_PAT
+gh secret delete NPM_TOKEN
+```
+
+c. Optional: block token publishing for the npm package. Run the command below and sign in as `dmoisan`. Select **Settings**, then **Publishing access**, then **Require two-factor authentication and disallow tokens**, then **Update Package Settings**.
+
+```powershell
+Start-Process "https://www.npmjs.com/package/@dmoisan/drm-harness-mcp"
+```
+
+d. Record the result. Copy this prompt into a Claude Code session in this repository:
+
+```text
+Steps 3 to 9 of
+.dev/active/1254-drm-harness-release-and-deprecation/release-and-deprecation.runbook.md
+are done. Confirm on npm and the Visual Studio Marketplace that the new version is
+published. Then set rows 2 and 3 of the "Start here" table to Complete in that file and
+in docs/drm-harness-rename-runbook.md. The "Start here" sections of both files must stay
+identical. Open a pull request, and merge it when its checks pass.
+```
+
+Next: open the rename runbook (`docs/drm-harness-rename-runbook.md`) and do Stages 0 and 1. Then return here for step 11.
+
+## Step 10: Deprecate the old npm package (deferred)
+
+Do this when you can sign in to the npm account `danmoisan` again. It does not hold up any other step.
+
+a. Sign in as `danmoisan`:
+
+```powershell
+npm logout
+npm login
+npm whoami
+```
+
+The last line must be `danmoisan`.
+
+b. Deprecate the old package. If npm asks for a code, enter the one from your second factor.
+
+```powershell
+npm deprecate "@danmoisan/drm-copilot-mcp" "This package was renamed. Use @dmoisan/drm-harness-mcp instead. @danmoisan/drm-copilot-mcp receives no further releases."
+```
+
+c. Check the result. It must print the message from b.
+
+```powershell
+npm view "@danmoisan/drm-copilot-mcp" deprecated
+```
+
+d. Sign back in as `dmoisan`:
+
+```powershell
+npm logout
+npm login
+npm whoami
+```
+
+You are done when the last line is `dmoisan`. People who already use the old package can still install it, and they now see the message.
+
+## Step 11: Deprecate the old VS Code extension
+
+Do this after rename runbook Stage 1. It points users of the old extension to the new one.
+
+a. Open the publisher page:
+
+```powershell
+Start-Process "https://marketplace.visualstudio.com/manage"
+```
+
+b. Sign in and select **DanMoisan**.
+
+c. Find the old extension, **drm-copilot**, in the list. Make sure it is not `drm-harness`.
+
+d. Open the actions for that extension and select **Deprecate**. Do not select **Unpublish** or **Remove**; those take the extension away from its users.
+
+e. In the dialog, enter this as the replacement extension, then confirm:
+
+```text
+DanMoisan.drm-harness
+```
+
+You are done when the publisher page shows `drm-copilot` as deprecated. VS Code 1.149.0 and later show this to users.
+
+**If you cannot find Deprecate:** contact Marketplace support from the publisher page. Microsoft announced this option on 2026-12-07 in `https://github.com/microsoft/vscode-discussions/discussions/1` and asks publishers not to post new requests in that thread.
+
+## Step 12: Rename the GitHub repository
+
+Open the rename runbook (`docs/drm-harness-rename-runbook.md`) and follow Stage 2, then Stages 3 to 5. Stage 2 sends you back here to repeat steps 5 to 7 for a second release.
+
+## Background
+
+You do not need this section to do the release.
+
+- **Why the npm scope changed:** the account `danmoisan` is locked, and an npm scope belongs to one account. The new package is therefore under `@dmoisan` (issue #1286).
+- **Why step 3 comes after step 2:** npm only accepts a publishing permission for a package that already exists.
+- **Why the release tag check ignores older versions:** `config/release-reconciliation-floor.json` holds `2.0.4`, the last version published under the old name.
+- **Why the old extension is not unpublished:** unpublishing removes it, instead of pointing its users to the new one.
+- **Where this file must stay:** the rename runbook and `extensions/drm-harness/PUBLISHING.md` link to this path. Both runbooks must have the same **Start here** section, and a test checks this.
+- **Sources, read on 2026-12-10:** `https://docs.npmjs.com/trusted-publishers`, `https://docs.npmjs.com/cli/v11/commands/npm-trust`, `https://code.visualstudio.com/api/working-with-extensions/publishing-extension`, and the discussion linked in step 11.
