@@ -18,7 +18,7 @@
   "customizations": {
     "codespaces": {
       "repositories": {
-        "drmoisan/drm-copilot": {
+        "drmoisan/drm-harness": {
           "permissions": {
             "actions": "write"
           }

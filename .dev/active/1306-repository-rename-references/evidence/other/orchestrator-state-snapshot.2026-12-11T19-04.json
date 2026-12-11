@@ -1,0 +1,189 @@
+{
+  "objective": "Update the repository to the renamed GitHub repository drmoisan/drm-harness, open a pull request, and merge it when its checks pass.",
+  "change_budget_estimate": "3 production TypeScript files plus manifests, rename-tool data, documentation, and tests",
+  "path_selected": "small",
+  "route_id": "small",
+  "lifecycle_ready": true,
+  "review_mode": "concurrent",
+  "promotion-type": "feature",
+  "short-name": "repository-rename-references",
+  "relativeFile": ".dev/potential/2026-12-11-repository-rename-references.md",
+  "long-name": "2026-12-11-repository-rename-references",
+  "issue-num": "1306",
+  "feature-folder": ".dev/active/1306-repository-rename-references",
+  "work-mode": "minor-audit",
+  "plan-path": ".dev/active/1306-repository-rename-references/plan.2026-12-11T18-35.md",
+  "branch": "feature/repository-rename-references-1306",
+  "base_branch": "main",
+  "completed_steps": [
+    "S0_startup_checks",
+    "S1_change_budget_estimation",
+    "S3_promotion",
+    "S4_atomic_planning"
+  ],
+  "next_step": "S5_atomic_execution",
+  "last_updated": "2026-12-11T19:04:15Z",
+  "step5_status": "in_progress",
+  "step6_status": "pending",
+  "step7_status": "pending",
+  "step8_status": "pending",
+  "step9_status": "pending",
+  "step10_status": "pending",
+  "blocked_reason": "user_requested_stop",
+  "draft_note": "The implementation was drafted in the working tree by the main session before promotion, and is uncommitted. The executor verifies it task by task.",
+  "complexity_assessments": [
+    {
+      "phase": "small-path",
+      "band": "C2",
+      "floor": "C1",
+      "signals_present": [
+        "mechanical_rename_or_move"
+      ],
+      "rationale": "A rename of one external reference with a small behavior change in the legacy-name scanner exemptions and one rename-tool span.",
+      "assessed_at": "2026-12-11T18:33:30Z"
+    }
+  ],
+  "model_routing_receipts": [
+    {
+      "agent": "atomic-planner",
+      "phase": "small-path",
+      "complexity_band": "C2",
+      "fable_policy": "available",
+      "table_model": "sonnet",
+      "clamped_from": null,
+      "model": "sonnet"
+    },
+    {
+      "agent": "atomic-executor",
+      "phase": "small-path",
+      "complexity_band": "C2",
+      "fable_policy": "available",
+      "table_model": "sonnet",
+      "clamped_from": null,
+      "model": "sonnet"
+    },
+    {
+      "agent": "feature-review",
+      "phase": "small-path",
+      "complexity_band": "C2",
+      "fable_policy": "available",
+      "table_model": "sonnet",
+      "clamped_from": null,
+      "model": "sonnet"
+    },
+    {
+      "agent": "pr-author",
+      "phase": "small-path",
+      "complexity_band": "C2",
+      "fable_policy": "available",
+      "table_model": "sonnet",
+      "clamped_from": null,
+      "model": "sonnet"
+    }
+  ],
+  "delegation_receipts": {
+    "promotion": {
+      "potential_entry": {
+        "ok": true,
+        "tool": "new_potential_entry",
+        "summary": "Created a new potential entry for 'repository-rename-references'.",
+        "artifacts": [
+          ".dev/potential/2026-12-11-repository-rename-references.md"
+        ]
+      },
+      "issue": {
+        "ok": true,
+        "tool": "potential_to_issue",
+        "summary": "Promoted the potential entry as a feature workflow in minor-audit mode.",
+        "artifacts": [
+          "https://github.com/drmoisan/drm-harness/issues/1306"
+        ],
+        "destination_path": ".dev/potential/promoted/2026-12-11-repository-rename-references.md",
+        "target_repository": "drmoisan/drm-harness"
+      },
+      "feature_folder": {
+        "ok": true,
+        "tool": "new_active_feature_folder",
+        "summary": "Created a new active feature folder for '2026-12-11-repository-rename-references'.",
+        "artifacts": [
+          ".dev/active/1306-repository-rename-references/issue.md"
+        ],
+        "destination_path": ".dev/active/1306-repository-rename-references"
+      }
+    },
+    "agents": [
+      {
+        "step": "S4_atomic_planning",
+        "agent_name": "atomic-planner",
+        "agent_id": "a59ec685be3c1c986",
+        "skill_source": ".claude/agents/atomic-planner.md",
+        "started_at": "2026-12-11T18:34:13.414Z",
+        "completed_at": "2026-12-11T18:36:35.738Z",
+        "result_signal": "plan written; plan validator passed; preflight requested",
+        "artifact_paths": [
+          ".dev/active/1306-repository-rename-references/plan.2026-12-11T18-35.md"
+        ]
+      },
+      {
+        "step": "S4_atomic_planning",
+        "agent_name": "atomic-executor",
+        "agent_id": "af214b9e061790c15",
+        "skill_source": ".claude/agents/atomic-executor.md",
+        "started_at": "2026-12-11T18:37:39.843Z",
+        "completed_at": "2026-12-11T18:41:04.543Z",
+        "result_signal": "PREFLIGHT: ALL CLEAR",
+        "artifact_paths": [
+          ".dev/active/1306-repository-rename-references/plan.2026-12-11T18-35.md",
+          ".dev/active/1306-repository-rename-references/evidence/other/preflight-fixes.2026-12-11T18-43.md"
+        ]
+      },
+      {
+        "step": "S5_atomic_execution",
+        "agent_name": "atomic-executor",
+        "agent_id": "ac9e44146760b8808",
+        "skill_source": ".claude/agents/atomic-executor.md",
+        "started_at": "2026-12-11T18:41:46.278Z",
+        "completed_at": "2026-12-11T19:03:19.942Z",
+        "result_signal": "stopped by the orchestrator at the owner's request after P1-T5; P1-T6 to P2-T6 not run",
+        "artifact_paths": [
+          ".dev/active/1306-repository-rename-references/plan.2026-12-11T18-35.md"
+        ]
+      }
+    ]
+  },
+  "skill_receipts": [
+    {
+      "skill": "orchestrate",
+      "required": true,
+      "evidence": "read:.claude/skills/orchestrate/SKILL.md"
+    },
+    {
+      "skill": "feature-promotion-lifecycle",
+      "required": true,
+      "evidence": "read:.claude/skills/feature-promotion-lifecycle/SKILL.md"
+    },
+    {
+      "skill": "atomic-plan-contract",
+      "required": true,
+      "evidence": "read:.claude/skills/atomic-plan-contract/SKILL.md"
+    }
+  ],
+  "mcp_call_receipts": [
+    {
+      "tool": "new_potential_entry",
+      "ok": true,
+      "evidence": ".dev/potential/2026-12-11-repository-rename-references.md"
+    },
+    {
+      "tool": "potential_to_issue",
+      "ok": true,
+      "evidence": "https://github.com/drmoisan/drm-harness/issues/1306"
+    },
+    {
+      "tool": "new_active_feature_folder",
+      "ok": true,
+      "evidence": ".dev/active/1306-repository-rename-references"
+    }
+  ],
+  "pause_note": "Owner requested a stop to wipe and rebuild the host. Tasks P0-T1 to P1-T5 are committed per task; the rest of the draft (P1-T6 to P1-T8 paths) and the feature folder are committed as one pause commit. Resume at P1-T6."
+}

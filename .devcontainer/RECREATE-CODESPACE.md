@@ -53,7 +53,7 @@ gh codespace delete --codespace <name-of-wrong-codespace>
 
 # Create new with explicit config path
 gh codespace create \
-  --repo drmoisan/drm-copilot \
+  --repo drmoisan/drm-harness \
   --branch main \
   --devcontainer-path .devcontainer/codespaces/devcontainer.json
 ```

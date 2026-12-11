@@ -52,6 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Repository rename: the source repository is now `drmoisan/drm-harness`. Reference-mode callers written by `ci_workflows` call `drmoisan/drm-harness/.github/workflows/harness-<pack>.yml`, and the legacy-name scan reports a managed file that still names the old repository. Destination action: GitHub does not forward `uses:` references, so re-run the push-down with this version; an unedited caller is rewritten, and an edited caller needs its `uses:` lines and `harness_repository` input changed by hand.
 - Product rename (issue #1249): the extension id moves from `DanMoisan.drm-copilot` to `DanMoisan.drm-harness`, the MCP package from `@danmoisan/drm-copilot-mcp` to `@dmoisan/drm-harness-mcp`, the MCP server key and tool prefix from `drm-copilot` and `mcp__drm-copilot__` to `drm-harness` and `mcp__drm-harness__`, the command id prefix from `drmCopilotExtension` to `drmHarnessExtension`, and the settings key prefix from `drmCopilot` to `drmHarness`.
 - Planned deprecation of the old listings (issue #1254): the old Marketplace extension and the old npm package are deprecated in favor of the new listings only after the first release of the new listings is published and verified. This entry states the intent; no deprecation has been performed.
 - Claude core pack skill `/epic-progress-report` (issue #1118): the report measures progress

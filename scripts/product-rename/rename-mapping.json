@@ -36,7 +36,7 @@
     { "kind": "literal", "value": "\"drm-copilot\", \"test-execution\"" },
     { "kind": "literal", "value": "drm-copilot.generation" },
     { "kind": "literal", "value": "drm-copilot.migration-v1" },
-    { "kind": "literal", "value": "drmoisan/drm-copilot" },
+    { "kind": "literal", "value": "drmoisan/drm-copilot", "paths": [".dev/**", "extensions/*/test/**", "tests/**"] },
     {
       "kind": "literal",
       "value": "drm-copilot CI Required Gate",

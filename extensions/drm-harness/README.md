@@ -315,7 +315,7 @@ The three push-down tools (`push_down_claude_customizations`, `push_down_codex_a
 The three push-down tools accept the optional `ci_workflows` input with the values `off` (default), `reference`, and `copy`; when it is omitted, the mode recorded in the destination manifest is reused.
 
 - `off`: no CI file is planned; CI files delivered earlier are reported as `orphaned` and left in place.
-- `reference`: the push-down writes the caller `.github/workflows/drm-harness-ci.yml` (workflow `CI` with one job per selected language pack and the `CI Required Gate` job) and the data file `.github/drm-harness/ci-required-checks.json`; each caller job calls `drmoisan/drm-copilot/.github/workflows/harness-<pack>.yml` at the pinned tag.
+- `reference`: the push-down writes the caller `.github/workflows/drm-harness-ci.yml` (workflow `CI` with one job per selected language pack and the `CI Required Gate` job) and the data file `.github/drm-harness/ci-required-checks.json`; each caller job calls `drmoisan/drm-harness/.github/workflows/harness-<pack>.yml` at the pinned tag.
 - `copy`: the push-down also writes the selected packs' reusable workflows as `.github/workflows/drm-harness-<pack>.yml`, and the caller jobs use those local copies.
 - Pin: reference mode pins the harness workflows at the release tag `v<payload_version>`, where `payload_version` is the extension version that ran the push-down.
 - Bump process: upgrade the extension and re-run the push-down; an unedited caller is reported `update` and rewritten with the new tag.

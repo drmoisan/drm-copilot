@@ -133,13 +133,13 @@ Describe 'Invoke-ProductRename.ps1 apply and reference scope' {
                 '.dev/active/1250-drm-harness-rename-tool-and-guard/plan.md' = "drm-copilot`n"
                 'scripts/product-rename/drm-copilot.md'                      = "drm-copilot`n"
                 'poetry.lock'                                                = "drm-copilot`n"
-                'scripts/dev_tools/slug.py'                                  = "url = 'drmoisan/drm-copilot'`n"
+                'tests/scripts/dev_tools/slug.py'                            = "url = 'drmoisan/drm-copilot'`n"
             }
             $script:World.GhResult['200'] = [pscustomobject]@{ ExitCode = 0; Output = '{"state":"CLOSED"}' }
             foreach ($surface in 'residual', 'python') { $null = Invoke-Tool -Arguments @{ Surface = $surface; Apply = $true } }
             $touched = @($script:World.Log | Where-Object { $_ -match 'completed|0200-closed|epics|1250-|product-rename|poetry.lock|slug.py' })
             $touched | Should -BeNullOrEmpty
-            Get-Text -Path 'scripts/dev_tools/slug.py' | Should -BeExactly "url = 'drmoisan/drm-copilot'`n"
+            Get-Text -Path 'tests/scripts/dev_tools/slug.py' | Should -BeExactly "url = 'drmoisan/drm-copilot'`n"
         }
 
         It 'reports a directory unit of another surface as deferred-to-owner and does not move it' {
@@ -201,8 +201,8 @@ Describe 'Invoke-ProductRename.ps1 apply and reference scope' {
             }
         }
 
-        It 'X-1: keeps every fixture span 1 to 15 after an apply' {
-            $text = (@(Get-ProductRenameSpecSpan | Where-Object { $_.Number -le 15 } | ForEach-Object { $_.Value }) -join "`n") + "`n"
+        It 'X-1: keeps every unqualified fixture span 1 to 14 after an apply' {
+            $text = (@(Get-ProductRenameSpecSpan | Where-Object { $_.Number -le 14 } | ForEach-Object { $_.Value }) -join "`n") + "`n"
             $script:World = Get-TestWorld -File @{ 'docs/spans.md' = $text }
             $null = Invoke-Tool -Arguments @{ Surface = 'residual'; Apply = $true }
             Get-Text -Path 'docs/spans.md' | Should -BeExactly $text

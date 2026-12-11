@@ -187,10 +187,16 @@ Describe 'Invoke-ProductRenameGuard.ps1' {
             (Invoke-Guard).ExitCode | Should -Be 0
         }
 
-        It 'X-1: gives no finding for a file holding every fixture span 1 to 15' {
-            $text = (@(Get-ProductRenameSpecSpan | Where-Object { $_.Number -le 15 } | ForEach-Object { $_.Value }) -join "`n") + "`n"
+        It 'X-1: gives no finding for a file holding every unqualified fixture span 1 to 14' {
+            $text = (@(Get-ProductRenameSpecSpan | Where-Object { $_.Number -le 14 } | ForEach-Object { $_.Value }) -join "`n") + "`n"
             $script:World = Get-GuardWorld -Marker 'full' -File @{ 'docs/spans.md' = $text }
             (Invoke-Guard).ExitCode | Should -Be 0
+        }
+
+        It 'reports the old repository slug outside records and test fixtures' {
+            $text = "drmoisan/drm-copilot`n"
+            $script:World = Get-GuardWorld -Marker 'full' -File @{ 'docs/slug.md' = $text; 'tests/fixtures/slug.json' = $text }
+            (Invoke-Guard).Lines | Should -Be @('docs/slug.md:1:10: drm-copilot (residual)', 'PRODUCT_RENAME_GUARD_FINDINGS: 1 findings in 1 files; enforced=none; full=true')
         }
 
         It 'X-5: span 16 protects only the Legacy line under a push-down marker' {

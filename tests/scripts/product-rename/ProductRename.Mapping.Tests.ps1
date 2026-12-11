@@ -11,7 +11,7 @@ BeforeDiscovery {
     . (Join-Path -Path $PSScriptRoot -ChildPath 'ProductRename.SpecTables.ps1')
     $script:EntryRows = @(Get-ProductRenameSpecEntry | ForEach-Object { @{ From = $_.From; To = $_.To } })
     $script:SpanRows = @(Get-ProductRenameSpecSpan | ForEach-Object { @{ Number = $_.Number; Value = $_.Value; Paths = $_.Paths; LineContains = $_.LineContains } })
-    $script:UnqualifiedSpanRows = @($script:SpanRows | Where-Object { $_.Number -le 15 })
+    $script:UnqualifiedSpanRows = @($script:SpanRows | Where-Object { $_.Number -le 14 })
 }
 
 BeforeAll {
@@ -262,10 +262,24 @@ Describe 'Invoke-ProductRenameRewrite (fixture)' {
         $result.Total | Should -Be 1
     }
 
-    It 'keeps the repository slug inside a URL and a uses: line' {
+    It 'keeps the old repository slug in <Path>' -ForEach @(
+        @{ Path = '.dev/active/0001-x/issue.md' }
+        @{ Path = 'extensions/drm-harness/test/lib/a.test.ts' }
+        @{ Path = 'tests/fixtures/a.json' }
+    ) {
         $text = "uses: drmoisan/drm-copilot/.github/workflows/ci.yml@main`nsee https://github.com/drmoisan/drm-copilot/issues drm-copilot`n"
-        $result = Invoke-FixtureRewrite -Text $text
+        $result = Invoke-FixtureRewrite -Text $text -Path $Path
         $result.Text | Should -BeExactly "uses: drmoisan/drm-copilot/.github/workflows/ci.yml@main`nsee https://github.com/drmoisan/drm-copilot/issues drm-harness`n"
+        $result.Total | Should -Be 1
+    }
+
+    It 'rewrites the old repository slug in <Path>' -ForEach @(
+        @{ Path = 'packages/mcp-server/package.json' }
+        @{ Path = 'extensions/drm-harness/src/a.ts' }
+        @{ Path = '.github/workflows/a.yml' }
+    ) {
+        $result = Invoke-FixtureRewrite -Text 'https://github.com/drmoisan/drm-copilot.git' -Path $Path
+        $result.Text | Should -BeExactly 'https://github.com/drmoisan/drm-harness.git'
         $result.Total | Should -Be 1
     }
 

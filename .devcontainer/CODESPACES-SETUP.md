@@ -15,7 +15,7 @@ This avoids conflicts where one environment's config interferes with the other.
 ### Method 1: GitHub Web UI (Recommended)
 
 1. **Go to the repository on GitHub.com**
-   - Navigate to: `https://github.com/drmoisan/drm-copilot`
+   - Navigate to: `https://github.com/drmoisan/drm-harness`
 
 2. **Click the "Code" button** (green button, top right)
 
@@ -69,7 +69,7 @@ This avoids conflicts where one environment's config interferes with the other.
 ```bash
 # Create Codespace with specific config
 gh codespace create \
-  --repo drmoisan/drm-copilot \
+  --repo drmoisan/drm-harness \
   --branch your-branch-name \
   --devcontainer-path .devcontainer/codespaces/devcontainer.json
 
@@ -85,7 +85,7 @@ gh codespace code --codespace <codespace-name>
 1. Open VS Code
 2. Press `F1` or `Ctrl+Shift+P`
 3. Type: **Codespaces: Create New Codespace**
-4. Select repository: `drmoisan/drm-copilot`
+4. Select repository: `drmoisan/drm-harness`
 5. Select branch
 6. **Important:** When prompted for dev container config:
    - Select `.devcontainer/codespaces/devcontainer.json`
@@ -190,7 +190,7 @@ Both environments provide identical tooling and configurations.
 
 ### Create Codespace (correct config)
 ```bash
-gh codespace create --repo drmoisan/drm-copilot \
+gh codespace create --repo drmoisan/drm-harness \
   --devcontainer-path .devcontainer/codespaces/devcontainer.json
 ```
 

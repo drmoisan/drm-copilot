@@ -32,17 +32,19 @@ function Get-ProductRenameSpecEntry {
 
 function Get-ProductRenameSpecSpan {
     # The 17 protected spans of the spec table (X-1 spans 1 to 15, X-5 spans 16 and 17), in order.
+    # Span 15 is limited to records and test fixtures since the GitHub repository was renamed.
     $values = @(
         'urn:drm-copilot:', 'https://drm-copilot.dev/schemas/', 'drm-copilot.dev/schemas/', 'semantic-tool:drm-copilot.',
         'drm-copilot/discovery', 'drm-copilot\discovery', "'drm-copilot', 'discovery'", '"drm-copilot", "discovery"',
         'drm-copilot/test-execution', 'drm-copilot\test-execution', "'drm-copilot', 'test-execution'", '"drm-copilot", "test-execution"',
-        'drm-copilot.generation', 'drm-copilot.migration-v1', 'drmoisan/drm-copilot'
+        'drm-copilot.generation', 'drm-copilot.migration-v1'
     )
     $number = 0
     foreach ($value in $values) {
         $number++
         [pscustomobject]@{ Number = $number; Value = $value; Paths = $null; LineContains = $null }
     }
+    [pscustomobject]@{ Number = 15; Value = 'drmoisan/drm-copilot'; Paths = [string[]]@('.dev/**', 'extensions/*/test/**', 'tests/**'); LineContains = $null }
     [pscustomobject]@{
         Number       = 16
         Value        = 'drm-copilot CI Required Gate'
