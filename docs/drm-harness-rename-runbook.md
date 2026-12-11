@@ -14,8 +14,8 @@ Work through the rows from top to bottom. Finish one row before you start the ne
 | Order | Do this | In this runbook | When | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Steps 1 and 2 | Release | Already done | Complete |
-| 2 | Steps 3 and 4: allow GitHub to publish | Release | On the day you release | Not started |
-| 3 | Steps 5 to 9: release and check | Release | The same day. Step 6 must finish within 2 days of step 3. | Not started |
+| 2 | Steps 3 and 4: allow GitHub to publish | Release | On the day you release | Complete |
+| 3 | Steps 5 to 9: release and check | Release | The same day. Step 6 must finish within 2 days of step 3. | Complete |
 | 4 | Stages 0 and 1: switch to the new extension | Rename | After release step 9 | Not started |
 | 5 | Step 11: deprecate the old extension | Release | After rename Stage 1 | Not started |
 | 6 | Stage 2: rename the GitHub repository | Rename | After release step 11. Allow time for a second release within 2 days. | Not started |
