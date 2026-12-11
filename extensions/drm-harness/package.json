@@ -3,7 +3,7 @@
   "displayName": "drm-harness",
   "description": "Repository automation, customization publishing, and MCP bridge for drm-harness workflows.",
   "icon": "resources/icon.png",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "publisher": "DanMoisan",
   "license": "MIT",
   "repository": {
