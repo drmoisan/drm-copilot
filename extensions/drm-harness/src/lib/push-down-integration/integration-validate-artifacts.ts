@@ -19,6 +19,7 @@ import {
   matchesExclusionEntry,
   parseExclusionManifest,
 } from "../push-down/claude-exclusion-manifest";
+import { toLegacyName } from "../push-down/legacy-name-mapping";
 import { CI_HARNESS_REPOSITORY } from "../push-down/push-down-ci-workflows";
 import {
   DESTINATION_MANIFEST_RELATIVE_PATH,
@@ -42,12 +43,13 @@ export const COVERAGE_ARTIFACT_PATHS: Readonly<Record<string, string>> = {
 
 /**
  * Repository forms a reference-mode job may name (issue #1253, spec B12): the
- * current harness repository and its form after the repository rename (D3),
- * so V4 passes before and after the rename.
+ * harness repository and its form before the repository rename (D3). V4 only
+ * checks that a coverage job is declared; the legacy-name scanner reports a
+ * caller that still names the old repository.
  */
 const HARNESS_REPOSITORY_FORMS: ReadonlyArray<string> = [
   CI_HARNESS_REPOSITORY,
-  "drmoisan/drm-harness",
+  toLegacyName(CI_HARNESS_REPOSITORY),
 ];
 
 /** Workflow stem per language pack (#1050 D4). */

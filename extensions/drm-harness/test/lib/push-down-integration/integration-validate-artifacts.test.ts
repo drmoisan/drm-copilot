@@ -76,7 +76,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
   it("S39 positive: passes for a copy-mode workflow job", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
       "./.github/workflows/drm-harness-python.yml",
     );
 
@@ -85,7 +85,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
   it("S39 positive: passes when a transitively reached local workflow names the artifact path", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
       "./.github/workflows/a.yml",
     );
     const extra = {
@@ -127,7 +127,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
   it("S39 negative: fails once per selected pack that passes neither test", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
       "./.github/workflows/missing.yml",
     );
 
@@ -147,10 +147,10 @@ describe("validate rule V4 (coverage artifact path)", () => {
     expect(rule(files(CALLER_TEXT, []), V4).status).toBe("not-applicable");
   });
 
-  it("passes for a reference-mode job naming the renamed harness repository (issue #1253)", () => {
+  it("passes for a reference-mode job naming the harness repository by its old name (issue #1253)", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
       "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
     );
 
     expect(rule(files(caller, ["python"]), V4).status).toBe("pass");
@@ -158,7 +158,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
   it("fails for a reference-mode job naming an unrelated repository (issue #1253)", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
       "someone/other-repo/.github/workflows/harness-python.yml@v9.8.7",
     );
 
@@ -167,7 +167,7 @@ describe("validate rule V4 (coverage artifact path)", () => {
 
   it("follows no job of a reached local workflow outside the reader subset", () => {
     const caller = CALLER_TEXT.replace(
-      "drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+      "drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
       "./.github/workflows/a.yml",
     );
     const extra = {

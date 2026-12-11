@@ -133,7 +133,7 @@ export const CALLER_TEXT = [
   "jobs:",
   "  python:",
   "    name: Python",
-  "    uses: drmoisan/drm-copilot/.github/workflows/harness-python.yml@v9.8.7",
+  "    uses: drmoisan/drm-harness/.github/workflows/harness-python.yml@v9.8.7",
   "  ci-required-gate:",
   "    name: CI Required Gate",
   "    if: always()",
