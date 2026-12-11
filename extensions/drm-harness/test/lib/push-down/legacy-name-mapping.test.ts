@@ -9,7 +9,6 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 
 import {
-  EXTERNAL_REFERENCE_EXEMPTIONS,
   FROZEN_IDENTIFIER_EXEMPTIONS,
   LEGACY_NAME_TOKENS,
   LEGACY_RULESET_NAME,
@@ -141,9 +140,8 @@ describe("scan exemptions parity with the rename tool (issue #1253)", () => {
     );
   });
 
-  it("combines the external, frozen, and ruleset exemptions", () => {
+  it("combines the frozen and ruleset exemptions", () => {
     expect(LEGACY_SCAN_EXEMPTIONS).toEqual([
-      ...EXTERNAL_REFERENCE_EXEMPTIONS,
       ...FROZEN_IDENTIFIER_EXEMPTIONS,
       LEGACY_RULESET_NAME,
     ]);
@@ -155,15 +153,19 @@ describe("compatibility constants", () => {
     expect(MCP_SERVER_KEY_ALIASES).toEqual([]);
   });
 
-  it("exempts the external repository reference", () => {
-    expect(EXTERNAL_REFERENCE_EXEMPTIONS).toEqual(["drmoisan/drm-copilot"]);
+  it("matches the exemption before its embedded token", () => {
+    const matches = [
+      ..."see urn:drm-copilot:x here".matchAll(legacyTokenPattern()),
+    ].map((match) => match[0]);
+
+    expect(matches).toEqual(["urn:drm-copilot:"]);
   });
 
-  it("matches the exemption before its embedded token", () => {
+  it("matches the product token inside the old repository name", () => {
     const matches = [
       ..."see drmoisan/drm-copilot here".matchAll(legacyTokenPattern()),
     ].map((match) => match[0]);
 
-    expect(matches).toEqual(["drmoisan/drm-copilot"]);
+    expect(matches).toEqual(["drm-copilot"]);
   });
 });

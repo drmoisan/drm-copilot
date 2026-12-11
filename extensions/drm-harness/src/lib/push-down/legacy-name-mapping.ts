@@ -49,15 +49,12 @@ export const LEGACY_NAME_TOKENS: ReadonlyArray<LegacyNameToken> = [
  */
 export const MCP_SERVER_KEY_ALIASES: ReadonlyArray<string> = [];
 
-/** External references that keep the old name until the repository rename. */
-export const EXTERNAL_REFERENCE_EXEMPTIONS: ReadonlyArray<string> = [
-  "drmoisan/drm-copilot",
-];
-
 /**
  * Frozen persisted identifiers that keep the old name on purpose (epic row
  * X-1): the unqualified literal protected spans of the rename tool's mapping
- * table, in table order, so the scanner never reports them.
+ * table, in table order, so the scanner never reports them. The old repository
+ * slug is not exempt: GitHub does not forward `uses:` references after the
+ * repository rename, so a destination that still names it must be reported.
  */
 export const FROZEN_IDENTIFIER_EXEMPTIONS: ReadonlyArray<string> = [
   "urn:drm-copilot:",
@@ -74,7 +71,6 @@ export const FROZEN_IDENTIFIER_EXEMPTIONS: ReadonlyArray<string> = [
   '"drm-copilot", "test-execution"',
   "drm-copilot.generation",
   "drm-copilot.migration-v1",
-  "drmoisan/drm-copilot",
 ];
 
 /**
@@ -85,7 +81,6 @@ export const LEGACY_RULESET_NAME = "drm-copilot CI Required Gate";
 
 /** Every literal the scanner consumes without reporting it. */
 export const LEGACY_SCAN_EXEMPTIONS: ReadonlyArray<string> = [
-  ...EXTERNAL_REFERENCE_EXEMPTIONS,
   ...FROZEN_IDENTIFIER_EXEMPTIONS,
   LEGACY_RULESET_NAME,
 ];

@@ -16,7 +16,6 @@ import {
 } from "../../../src/lib/push-down-integration/integration-legacy-names";
 import { type IntegrationReadFileSystem } from "../../../src/lib/push-down-integration/integration-ecosystems";
 import {
-  EXTERNAL_REFERENCE_EXEMPTIONS,
   FROZEN_IDENTIFIER_EXEMPTIONS,
   LEGACY_RULESET_NAME,
   LEGACY_NAME_TOKENS,
@@ -24,6 +23,7 @@ import {
 } from "../../../src/lib/push-down/legacy-name-mapping";
 import {
   CI_CALLER_RELATIVE_PATH,
+  CI_HARNESS_REPOSITORY,
   ciCopyRelativePath,
 } from "../../../src/lib/push-down/push-down-ci-workflows";
 import { type DestinationManifest } from "../../../src/lib/push-down/push-down-destination-manifest";
@@ -113,8 +113,14 @@ describe("countLegacyTokens", () => {
     expect(countLegacyTokens("Drm-Copilot and drm-Copilot").size).toBe(0);
   });
 
-  it("consumes an external reference exemption without reporting it", () => {
-    const text = `uses: ${EXTERNAL_REFERENCE_EXEMPTIONS[0] ?? ""}/x.yml`;
+  it("reports a workflow reference to the old repository name", () => {
+    const text = `uses: ${toLegacyName(CI_HARNESS_REPOSITORY)}/x.yml`;
+
+    expect([...countLegacyTokens(text)]).toEqual([[OLD_KEY, 1]]);
+  });
+
+  it("does not report a workflow reference to the current repository name", () => {
+    const text = `uses: ${CI_HARNESS_REPOSITORY}/x.yml`;
 
     expect(countLegacyTokens(text).size).toBe(0);
   });
